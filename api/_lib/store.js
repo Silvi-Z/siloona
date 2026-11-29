@@ -83,7 +83,7 @@ export function createSupabaseStore(db) {
     insertRsvp: async (row) => must(await db.from('invitation_rsvps').insert(row).select().single()),
     // a guest's personal link (supabase/personal-links.sql)
     listInvitationGuests: async (invitationId) =>
-      must(await db.from('invitation_guests').select('display_name, name_key, token').eq('invitation_id', invitationId).order('created_at').limit(5000)),
+      must(await db.from('invitation_guests').select('id, display_name, name_key, token, phone').eq('invitation_id', invitationId).order('created_at').limit(5000)),
     addInvitationGuest: async (row) => must(await db.from('invitation_guests').insert(row).select('id').single()),
     // what scripts/import-seating.js does (supabase/seating.sql)
     importSeating: async ({ invitation = null, event = null, revealAt = null, enabled = null, rows = null }) =>

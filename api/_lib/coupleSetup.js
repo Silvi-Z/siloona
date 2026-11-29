@@ -66,7 +66,15 @@ export async function coupleSeating(store, body) {
 // ---------------------------------------------------------------------------
 // «Անհատական դիմում հյուրին»
 // ---------------------------------------------------------------------------
-const guestsView = (list) => ({ guests: list.map((g) => ({ name: g.display_name, token: g.token })) })
+// Only the couple (the order's secret link) sees this. `phone` is what they
+// uploaded themselves; `reply` is the answer that came from this guest's own
+// link ('confirmed' | 'declined' | null) — for the send kit's «no reply yet».
+export async function guestsView(store, inv, list) {
+  const rsvps = store.listRsvps ? await store.listRsvps(inv.id) : []
+  const reply = new Map()
+  for (const r of rsvps || []) if (r.guest_id && !reply.has(r.guest_id)) reply.set(r.guest_id, r.status) // newest first
+  return { guests: list.map((g) => ({ name: g.display_name, token: g.token, phone: g.phone || null, reply: (g.id && reply.get(g.id)) || null })) }
+}
 
 export async function coupleGuests(store, body) {
   const { inv } = await couple(store, body, 'personal_greeting', 'Այս պատվերը չունի «Անհատական դիմում հյուրին» հավելումը։')
@@ -84,9 +92,9 @@ export async function coupleGuests(store, body) {
       await store.addInvitationGuest({ invitation_id: inv.id, token: newGuestToken(), display_name: r.name, name_key: r.key, phone: r.phone, note: r.note })
       existing.add(r.key)
     }
-    return { ...guestsView(await store.listInvitationGuests(inv.id)), skipped: prepared.skipped }
+    return { ...(await guestsView(store, inv, await store.listInvitationGuests(inv.id))), skipped: prepared.skipped }
   }
-  return guestsView(await store.listInvitationGuests(inv.id))
+  return guestsView(store, inv, await store.listInvitationGuests(inv.id))
 }
 
 export const SETUP_ACTIONS = { seating_get: coupleSeating, seating_save: coupleSeating, guests_get: coupleGuests, guests_add: coupleGuests }

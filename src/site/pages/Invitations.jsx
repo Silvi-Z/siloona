@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import WebCatalog from '../WebCatalog'
 import CardCatalog from '../CardCatalog'
 import { CATEGORY_LABELS_I18N } from '../designI18n'
 import { useLang, useText } from '../i18n'
+
+// its own chunk: it reads every design's demo content (languages)
+const DesignFinder = lazy(() => import('../DesignFinder'))
 
 const MODE_IDS = ['web', 'card']
 const CATEGORY_IDS = ['all', 'wedding', 'baptism', 'genderReveal', 'birthday', 'corporate']
@@ -64,6 +67,11 @@ export default function Invitations() {
               ))}
             </div>
           </div>
+          {mode === 'web' && (
+            <Suspense fallback={null}>
+              <DesignFinder onCategory={(c) => setCategory(c)} />
+            </Suspense>
+          )}
         </div>
       </section>
 

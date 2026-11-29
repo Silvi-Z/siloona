@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import PhoneFrame from './PhoneFrame'
 import './catalog.css'
 import { designTitle } from './designI18n'
@@ -53,11 +54,13 @@ export function DesignThumb({ design }) {
 // dashboard's design picker so both always present a design identically.
 // Context-specific parts come in as props: `children` for extra body
 // content (e.g. price options), `actions` for the button row.
-export default function DesignCard({ design, label, className = '', badge, children, actions, actionsClassName = '' }) {
+// `href` (optional) makes the picture a link — the public catalog points it
+// at the design's own page; the dashboard's picker passes none.
+export default function DesignCard({ design, label, className = '', badge, children, actions, actionsClassName = '', href }) {
   return (
     <article className={`catalog-card ${className}`.trim()}>
       <div className="thumb-wrap">
-        <DesignThumb design={design} />
+        {href ? <Link to={href} className="thumb-link" aria-label={design.code}><DesignThumb design={design} /></Link> : <DesignThumb design={design} />}
         {badge && <span className="thumb-badge">{badge}</span>}
       </div>
       <div className="card-body">
