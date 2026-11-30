@@ -3,11 +3,13 @@ import { TYPES } from './constants';
 import { TODAY, dayDiff, pct } from '../utils/format';
 
 export const EV = id => EVENTS.find(e => e.id === id);
-export const orgEvents = () => EVENTS.filter(e => e.owner === 'org');
-// The couple's one personal event — looked up by owner, not a hardcoded
-// id, because a real (Supabase-backed) account's event gets a generated
-// uuid, not the mock seed's literal 'C1'.
-export const coupleEvent = () => EVENTS.find(e => e.owner === 'couple');
+// The account's events — every account can have several, one per paid
+// order (a wedding, later a birthday…). Old 'couple' and 'org' events alike
+// (owner_mode stays in the database, nothing reads it). An event with no
+// type yet is the empty one the database makes at sign-up
+// (handle_new_user, supabase/schema.sql): not shown, and reused by the
+// first claimed order (data/claim.js).
+export const myEvents = () => EVENTS.filter(e => e.type);
 export const grp = (ev, id) => ev.groups.find(g => g.id === id) || { name: '—', color: '#ccc' };
 export const fullName = g => `${g.first} ${g.last}`.trim();
 export const ppl = g => 1 + (+g.companions || 0);

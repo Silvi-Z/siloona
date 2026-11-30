@@ -27,8 +27,7 @@ function DesignMini({ design }) {
 
 export default function EventDashboard({ ev }) {
   const dash = useDashboard();
-  const { mode, go } = dash;
-  const couple = mode === 'couple';
+  const { go } = dash;
   const s = stats(ev);
   const st = evStatus(ev);
   const d = dayDiff(ev.date, TODAY);
@@ -72,7 +71,7 @@ export default function EventDashboard({ ev }) {
 
   return (
     <>
-      {!couple && st === 'draft' && (
+      {st === 'draft' && (
         <div className="banner">
           <div><b style={{ fontWeight: 500 }}>Հրավիրատոմսը դեռ հրապարակված չէ։</b> Հյուրերը չեն կարող տեսնել այն և պատասխանել։</div>
           <div className="spacer" /><button className="btn sm primary" onClick={publish}>Հրապարակել</button>
@@ -80,7 +79,7 @@ export default function EventDashboard({ ev }) {
       )}
       <section className="hero">
         <div>
-          <div className="eyebrow">{couple ? TYPES[ev.type].l : <>{ev.client ? ev.client + ' · ' : ''}{EV_ST[st].l}</>} {!couple && <Badge map={EV_ST} value={st} />}</div>
+          <div className="eyebrow">{TYPES[ev.type].l} <Badge map={EV_ST} value={st} /></div>
           <h2><EventTitle ev={ev} /></h2>
           <div className="hero-meta">
             <span><Icon name="events" /> {fmtDay(ev.date)}</span>
@@ -175,9 +174,9 @@ export default function EventDashboard({ ev }) {
             <button className="qa" onClick={() => openPublicPreview(dash, ev)}><Icon name="eye" /><span>Դիտել ինչպես հյուր</span><span className="r"><Icon name="chevSm" /></span></button>
             {d >= 0 && pub && <button className="qa" onClick={remindAll}><Icon name="send" /><span>Հիշեցնել չպատասխանածներին</span><span className="r">{s.pR} հյուր</span></button>}
             {d === 0 && <button className="qa" onClick={() => guestsBy({ rsvp: 'confirmed' })}><Icon name="check" /><span>Հյուրերի ժամանման նշում</span><span className="r">{s.arrived} / {s.confirmed}</span></button>}
-            <button className="qa" onClick={() => go('details')}><Icon name="clock" /><span>{couple ? 'Վայրեր և օրվա ծրագիր' : 'Միջոցառման մանրամասներ'}</span><span className="r">{ev.schedule.length} կետ</span></button>
+            <button className="qa" onClick={() => go('details')}><Icon name="clock" /><span>Վայրեր և օրվա ծրագիր</span><span className="r">{ev.schedule.length} կետ</span></button>
           </div>
-          {couple && mss.length > 0 && (
+          {mss.length > 0 && (
             <>
               <div className="panel-h" style={{ borderTop: '1px solid var(--line)' }}><h3>Առաջիկա քայլեր</h3><div className="spacer" /><button className="link" onClick={() => go('calendar')}>Օրացույց</button></div>
               <div className="panel-b" style={{ paddingTop: 4, paddingBottom: 6 }}>{mss.map(m => <MilestoneRow key={m.id} dash={dash} ev={ev} m={m} />)}</div>

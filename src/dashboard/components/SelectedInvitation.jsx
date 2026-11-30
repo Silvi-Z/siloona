@@ -24,8 +24,8 @@ export default function SelectedInvitation({ dash, ev, focus }) {
     return (
       <div className="preview-stage my-inv-stage">
         <EmptyState
-          title="Դուք դեռ հրավեր չեք ընտրել"
-          sub={<p className="muted" style={{ margin: '8px auto 0', maxWidth: '34ch' }}>Ընտրեք դիզայն «Բոլոր հրավերները» բաժնից․ այն կհայտնվի այստեղ՝ ձեր միջոցառման տվյալներով։</p>}
+          title="Այս միջոցառումը դեռ հրավեր չունի"
+          sub={<p className="muted" style={{ margin: '8px auto 0', maxWidth: '34ch' }}>Պատվիրեք դիզայն «Բոլոր հրավերները» բաժնից․ վճարելուց հետո այն կհայտնվի այստեղ։</p>}
         >
           <button type="button" className="btn primary" onClick={() => dash.go('designs')}>Բոլոր հրավերները</button>
         </EmptyState>
@@ -65,10 +65,10 @@ export default function SelectedInvitation({ dash, ev, focus }) {
           <>
             <button type="button" className="btn sm" onClick={() => setEditing(true)}><Icon name="edit" /> Խմբագրել նախադիտման մեջ</button>
             <button type="button" className="btn sm" onClick={() => openFull(false)}>Ամբողջ էկրանով</button>
-            <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Փոխել դիզայնը</button>
+            <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Այլ դիզայններ</button>
           </>
         ))}
-        {!web && <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Փոխել դիզայնը</button>}
+        {!web && <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Այլ դիզայններ</button>}
       </div>
 
       <StudioHost dash={dash} ev={ev} studio={studio} onClose={() => setStudio(null)} />

@@ -7,25 +7,26 @@ import SetupScreen from './auth/SetupScreen';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 import BulkBar from './components/BulkBar';
-import EventTypeGate from './components/EventTypeGate';
+import EmptyState from './components/EmptyState';
 import { ModalHost, DrawerHost, MenuHost, ToastHost } from './components/Overlays';
 import { PAGES } from './pages';
+import { SCOPED } from './navConfig';
 import { CUSTOMER_DASHBOARD } from '../site/features';
 import { claimOrder, dropClaim, pendingClaim, stashClaimFromUrl } from './data/claim';
 
 // Came from the order page (/dashboard?claim=…): once signed in, the paid
-// order is brought into this account (data/claim.js) and the invitation
-// page opens with it.
+// order is brought into this account as an event of its own (data/claim.js)
+// and that event's invitation page opens.
 function useOrderClaim(dash) {
   const ran = useRef(false);
   useEffect(() => {
     const c = pendingClaim();
     if (!c || ran.current) return;
     ran.current = true;
-    claimOrder(c, dash.mode === 'couple' ? dash.ctx() : null)
+    claimOrder(c)
       .then((r) => {
         dropClaim();
-        if (dash.mode !== 'couple') dash.setOrgEvent(r.eventId);
+        dash.setEventId(r.eventId);
         dash.bump();
         dash.go('invitation');
         dash.toast(r.already ? `Պատվեր №${r.orderNumber}-ն արդեն Ձեր վահանակում է` : `Պատվեր №${r.orderNumber}-ն ավելացվեց Ձեր վահանակ`);
@@ -38,19 +39,18 @@ function useOrderClaim(dash) {
 function Shell() {
   const dash = useDashboard();
   const { isAdmin } = useAuth();
-  const { mode, page, go, ctx, sidebarOpen, setSidebarOpen, drawer, closeDrawer } = dash;
-  const def = PAGES[page] && (!PAGES[page].admin || isAdmin) ? PAGES[page] : PAGES.overview;
+  const { page, go, ctx, sidebarOpen, setSidebarOpen, drawer, closeDrawer } = dash;
+  const def = PAGES[page] && (!PAGES[page].admin || isAdmin) ? PAGES[page] : PAGES.event;
   const Page = def.component;
   const ev = ctx();
-  // The platform isn't wedding-only: a fresh couple-mode event has no type
-  // yet, so nothing event-specific renders until one is picked. Admin pages
-  // aren't about the event, so they never wait for that.
-  const gated = mode === 'couple' && !ev.type && !def.admin;
+  // No event yet (no order brought in): the event pages have nothing to
+  // show, so they make way for the «no invitations yet» page.
+  const noEvent = !ev && SCOPED.includes(PAGES[page] ? page : 'event');
   useOrderClaim(dash);
 
   useEffect(() => {
     const initial = location.hash.slice(1);
-    go(PAGES[initial] ? initial : 'overview');
+    go(PAGES[initial] ? initial : 'event');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -67,16 +67,10 @@ function Shell() {
       <div className="app">
         <Sidebar />
         <div className="main">
-          {gated ? (
-            <EventTypeGate dash={dash} ev={ev} />
-          ) : (
-            <>
-              <TopBar />
-              <main className="view" key={page + (page === 'event' || page === 'designs' || page === 'invitation' || page === 'guests' || page === 'rsvp' || page === 'details' ? dash.orgEvent : '') + ':' + ev?.type}>
-                <Page />
-              </main>
-            </>
-          )}
+          <TopBar />
+          <main className="view" key={page + (SCOPED.includes(page) ? dash.eventId : '') + ':' + ev?.type}>
+            {noEvent ? <NoEvents /> : <Page />}
+          </main>
         </div>
       </div>
       <BulkBar dash={dash} ev={dash.ctx()} />
@@ -86,6 +80,18 @@ function Shell() {
       <MenuHost />
       <ToastHost />
     </div>
+  );
+}
+
+// An account with no invitation in it yet.
+function NoEvents() {
+  return (
+    <EmptyState
+      title="Դեռ հրավեր չունեք"
+      sub={<p className="muted" style={{ margin: '6px 0 0' }}>Ընտրեք դիզայն կայքում և պատվիրեք այն։ Վճարելուց հետո պատվերի էջում սեղմեք «Բացել վահանակը», և հրավերը կհայտնվի այստեղ։</p>}
+    >
+      <a className="btn primary" href="/invitations">+ Նոր հրավեր</a>
+    </EmptyState>
   );
 }
 
@@ -126,7 +132,7 @@ function NoAccess() {
 }
 
 function AuthGate() {
-  const { isSupabaseConfigured, status, error, profile, isAdmin } = useAuth();
+  const { isSupabaseConfigured, status, error, isAdmin } = useAuth();
 
   if (!isSupabaseConfigured) return <SetupScreen />;
   if (status === 'loading') return <div className="siloona-dashboard"><div className="auth-screen"><p className="muted">Բեռնվում է…</p></div></div>;
@@ -137,7 +143,7 @@ function AuthGate() {
   // Siloona staff get the admin panel (Orders) alone — never the customer's
   // own dashboard (choosing an event, designs, «Իմ հրավերը»).
   return (
-    <DashboardProvider initialMode={profile.mode}>
+    <DashboardProvider>
       {CUSTOMER_DASHBOARD && !isAdmin ? <Shell /> : <StaffOrders />}
     </DashboardProvider>
   );

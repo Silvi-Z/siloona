@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
-import { EV, coupleEvent, orgEvents } from '../data/selectors';
+import { EV, myEvents } from '../data/selectors';
 import { schedulePersist } from '../data/sync';
 import { syncReplies } from '../data/replies';
 import Icon from '../utils/icons';
@@ -16,17 +16,16 @@ const initialUi = () => ({
 const DashboardCtx = createContext(null);
 export const useDashboard = () => useContext(DashboardCtx);
 
-export function DashboardProvider({ children, initialMode = 'couple' }) {
+export function DashboardProvider({ children }) {
   const [rev, setRev] = useState(0);
 
-  const [mode, setModeState] = useState(initialMode);
-  const [page, setPage] = useState('overview');
-  // An organizer who already has events must land with one of them as the
-  // current event — with none selected, ctx() is undefined and every
-  // event-scoped component (Sidebar switcher, TopBar, pages) would throw.
+  const [page, setPage] = useState('event');
+  // The current event: the next one coming up (else the latest). An account
+  // with no events yet has none — ctx() is then undefined and the Shell
+  // shows its «no invitations yet» page instead of the event pages.
   // EVENTS is fully loaded before this provider mounts (see AuthGate).
-  const [orgEvent, setOrgEventState] = useState(() => {
-    const evs = orgEvents().sort((a, b) => a.date - b.date);
+  const [eventId, setEventIdState] = useState(() => {
+    const evs = myEvents().sort((a, b) => a.date - b.date);
     const now = new Date(); now.setHours(0, 0, 0, 0);
     return (evs.find(e => e.date >= now) || evs[evs.length - 1])?.id ?? null;
   });
@@ -36,8 +35,8 @@ export function DashboardProvider({ children, initialMode = 'couple' }) {
   // Supabase save on the same signal instead of touching every action.
   const bump = useCallback(() => {
     setRev(r => r + 1);
-    schedulePersist(mode === 'couple' ? coupleEvent() : EV(orgEvent));
-  }, [mode, orgEvent]);
+    schedulePersist(EV(eventId));
+  }, [eventId]);
 
   const resetGuestUi = useCallback(() => {
     Object.assign(uiRef.current.g, { q: '', rsvp: 'all', gender: 'all', group: 'all', att: 'all', channel: 'all', side: 'all', page: 1, open: {} });
@@ -59,10 +58,9 @@ export function DashboardProvider({ children, initialMode = 'couple' }) {
     try { if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); } catch { /* no-op */ }
     window.scrollTo(0, 0);
   }, []);
-  const setMode = useCallback((m) => { setModeState(prev => { if (prev === m) return prev; resetGuestUi(); return m; }); }, [resetGuestUi]);
-  const setOrgEvent = useCallback((id) => { setOrgEventState(prev => { if (prev === id) return prev; resetGuestUi(); return id; }); }, [resetGuestUi]);
+  const setEventId = useCallback((id) => { setEventIdState(prev => { if (prev === id) return prev; resetGuestUi(); return id; }); }, [resetGuestUi]);
 
-  const ctx = useCallback(() => mode === 'couple' ? coupleEvent() : EV(orgEvent), [mode, orgEvent]);
+  const ctx = useCallback(() => (eventId ? EV(eventId) : undefined), [eventId]);
 
   // New answers from guests' links while the dashboard is open: check every
   // minute (and when the tab comes back into view) and redraw if any came.
@@ -124,9 +122,8 @@ export function DashboardProvider({ children, initialMode = 'couple' }) {
 
   const value = {
     rev, bump,
-    mode, setMode,
     page, go, setPage,
-    orgEvent, setOrgEvent,
+    eventId, setEventId,
     ctx,
     ui: uiRef.current, setPath, patchUi, resetGuestUi,
     sidebarOpen, setSidebarOpen, closeOverlays,

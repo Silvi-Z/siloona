@@ -1,19 +1,15 @@
-export const NAV = {
-  couple: [{ items: [['overview', 'Գլխավոր'], ['designs', 'Բոլոր հրավերները'], ['invitation', 'Իմ հրավերը'], ['guests', 'Հյուրեր'], ['rsvp', 'RSVP պատասխաններ'], ['details', 'Միջոցառման մանրամասներ'], ['calendar', 'Օրացույց']] }],
-  org: [
-    { label: 'Աշխատանքային տարածք', items: [['overview', 'Ընդհանուր պատկեր'], ['events', 'Միջոցառումներ'], ['calendar', 'Օրացույց'], ['archive', 'Արխիվ']] },
-    { label: 'Ընթացիկ միջոցառում', switcher: true, items: [['event', 'Վահանակ'], ['designs', 'Բոլոր հրավերները'], ['invitation', 'Իմ հրավերը'], ['guests', 'Հյուրեր'], ['rsvp', 'RSVP'], ['details', 'Մանրամասներ']] },
-  ],
-};
+// One kind of account: a list of the account's events (one per paid order)
+// and, below it, the pages of the current event (switched in the sidebar).
+// «+ Նոր հրավեր» (Sidebar) leads to the site's catalog: a new event comes
+// from a new order, not from a form here.
+export const NAV = [
+  { items: [['events', 'Իմ միջոցառումները']] },
+  { label: 'Ընթացիկ միջոցառում', switcher: true, items: [['event', 'Վահանակ'], ['designs', 'Բոլոր հրավերները'], ['invitation', 'Իմ հրավերը'], ['guests', 'Հյուրեր'], ['rsvp', 'RSVP'], ['details', 'Մանրամասներ']] },
+];
 export const TITLES = {
-  couple: { overview: 'Գլխավոր', designs: 'Բոլոր հրավերները', invitation: 'Իմ հրավերը', guests: 'Հյուրեր', rsvp: 'RSVP պատասխաններ', details: 'Միջոցառման մանրամասներ', calendar: 'Օրացույց', account: 'Կարգավորումներ', orders: 'Պատվերներ և վճարումներ' },
-  org: { overview: 'Ընդհանուր պատկեր', events: 'Միջոցառումներ', calendar: 'Օրացույց', archive: 'Արխիվ', event: 'Միջոցառման վահանակ', designs: 'Բոլոր հրավերները', invitation: 'Իմ հրավերը', guests: 'Հյուրեր', rsvp: 'RSVP', details: 'Միջոցառման մանրամասներ', account: 'Կարգավորումներ', orders: 'Պատվերներ և վճարումներ' },
+  events: 'Իմ միջոցառումները', archive: 'Արխիվ', event: 'Վահանակ', designs: 'Բոլոր հրավերները', invitation: 'Իմ հրավերը',
+  guests: 'Հյուրեր', rsvp: 'RSVP պատասխաններ', details: 'Միջոցառման մանրամասներ', calendar: 'Կարևոր ամսաթվեր', account: 'Կարգավորումներ',
+  orders: 'Պատվերներ և վճարումներ',
 };
-// Shown only to Siloona admins (AuthContext isAdmin), in either mode.
-export const ADMIN_NAV = { label: 'Siloona', items: [['orders', 'Պատվերներ']] };
-export const SCOPED = ['event', 'designs', 'invitation', 'guests', 'rsvp', 'details'];
-export const PAGE_MODES = {
-  overview: ['couple', 'org'], designs: ['couple', 'org'], invitation: ['couple', 'org'], guests: ['couple', 'org'], rsvp: ['couple', 'org'],
-  details: ['couple', 'org'], calendar: ['couple', 'org'], account: ['couple', 'org'],
-  event: ['org'], events: ['org'], archive: ['org'], orders: ['couple', 'org'],
-};
+// The pages about the current event (they need one to exist).
+export const SCOPED = ['event', 'designs', 'invitation', 'guests', 'rsvp', 'details', 'calendar'];

@@ -36,25 +36,17 @@ function SaveBar({ onSave, onCancel }) {
 }
 
 function ProfileTab({ dash }) {
-  const P = dash.mode === 'couple' ? SETTINGS.couple.profile : SETTINGS.org.profile;
+  const P = SETTINGS.profile;
   const [form, setForm] = useState({ ...P });
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
-  const save = () => { actions.saveProfile(dash.mode, form); dash.bump(); dash.toast('Կարգավորումները պահպանվեցին'); };
+  const save = () => { actions.saveProfile(form); dash.bump(); dash.toast('Կարգավորումները պահպանվեցին'); };
   const cancel = () => setForm({ ...P });
   return (
     <>
       <div className="set-sec">
         <h3>Պրոֆիլ</h3>
-        <p>{dash.mode === 'couple' ? 'Ձեր հաշվի տվյալները։' : 'Ձեր տվյալները երևում են հյուրերին՝ որպես կազմակերպչի կոնտակտ։'}</p>
-        {dash.mode === 'couple' ? (
-          <Row l="Անուն Ազգանուն"><input className="input" value={form.name} onChange={e => set('name', e.target.value)} /></Row>
-        ) : (
-          <>
-            <Row l="Անուն Ազգանուն"><input className="input" value={form.name} onChange={e => set('name', e.target.value)} /></Row>
-            <Row l="Ընկերություն"><input className="input" value={form.company} onChange={e => set('company', e.target.value)} /></Row>
-            <Row l="Պաշտոն"><input className="input" value={form.role} onChange={e => set('role', e.target.value)} /></Row>
-          </>
-        )}
+        <p>Ձեր հաշվի տվյալները։</p>
+        <Row l="Անուն Ազգանուն"><input className="input" value={form.name} onChange={e => set('name', e.target.value)} /></Row>
         <Row l="Email"><input className="input" type="email" value={form.email} onChange={e => set('email', e.target.value)} /></Row>
         <Row l="Հեռախոս"><input className="input" type="tel" value={form.phone} onChange={e => set('phone', e.target.value)} /></Row>
       </div>
@@ -64,7 +56,7 @@ function ProfileTab({ dash }) {
 }
 
 function AccountTab({ dash }) {
-  const P = dash.mode === 'couple' ? SETTINGS.couple.profile : SETTINGS.org.profile;
+  const P = SETTINGS.profile;
   const [cur, setCur] = useState(''); const [pw1, setPw1] = useState(''); const [pw2, setPw2] = useState('');
   const [twofa, setTwofa] = useState(SETTINGS.account.twofa);
   const [err, setErr] = useState('');
