@@ -4,13 +4,29 @@ import { fullName, ppl } from './selectors';
 import { TODAY, NOW, nowX, dayDiff } from '../utils/format';
 
 /* Settings — mutable singleton, saved in-place by data/actions.jsx */
+// The signed-in user's own details (filled from their profile on sign-in,
+// see AuthContext). Empty by default — never someone else's sample data.
+const EMPTY_PROFILES = {
+  couple: { name: '', email: '', phone: '' },
+  org: { name: '', company: '', role: 'Միջոցառումների կազմակերպիչ', email: '', phone: '' },
+};
 export const SETTINGS = {
-  couple: { profile: { name: 'Անի Հովհաննիսյան', email: 'ani.davit@gmail.com', phone: '+374 91 23 45 67' } },
-  org: { profile: { name: 'Նարինե Պետրոսյան', company: 'Narine Events', role: 'Միջոցառումների կազմակերպիչ', email: 'narine@narine-events.am', phone: '+374 99 45 67 89' } },
+  couple: { profile: { ...EMPTY_PROFILES.couple } },
+  org: { profile: { ...EMPTY_PROFILES.org } },
   account: { twofa: false },
   lang: { ui: 'hy', inv: ['hy', 'en'], dateFmt: 'long' },
   notif: { rsvp: true, digest: true, deadline: true, views: false, email: true, sms: false, telegram: true },
 };
+
+// Back to empty — on sign-out, and before the next user's profile is
+// applied, so no one sees the previous user's details.
+export function resetProfiles() {
+  for (const mode of ['couple', 'org']) {
+    const P = SETTINGS[mode].profile;
+    Object.keys(P).forEach(k => { delete P[k]; });
+    Object.assign(P, EMPTY_PROFILES[mode]);
+  }
+}
 
 /* Recent-activity feed: initial responses from the last few days + live user actions appended via logActivity() */
 export const ACTIVITY = [];
