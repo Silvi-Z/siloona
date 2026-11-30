@@ -1,0 +1,11 @@
+# Guests' invitations, orders and the dashboard are private: not for search.
+User-agent: *
+Disallow: /i/
+Disallow: /dashboard
+Disallow: /checkout/
+Disallow: /my-orders
+Disallow: /ru/checkout/
+Disallow: /ru/my-orders
+Disallow: /en/checkout/
+Disallow: /en/my-orders
+Disallow: /api/

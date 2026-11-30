@@ -234,7 +234,7 @@ body{margin:0}
 
 /* ---------- Page header (inner pages) ---------- */
 .siloona-site .page-hero{padding:72px 0 56px; border-bottom:1px solid var(--line)}
-.siloona-site .page-hero h1{font-family:var(--serif); font-weight:500; font-size:clamp(2.1rem,4vw,3.2rem); margin:0 0 18px}
+.siloona-site .page-hero h1{font-family:var(--serif); font-weight:500; font-size:clamp(2.1rem,4vw,3.2rem); margin:0 0 18px; overflow-wrap:break-word; hyphens:auto}
 .siloona-site .page-hero p{color:var(--ink-2); max-width:56ch; font-size:16px}
 
 /* ---------- Legal pages (/terms, /privacy, /refund) ---------- */

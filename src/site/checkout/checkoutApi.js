@@ -1,5 +1,5 @@
 import { supabase } from '../../lib/supabaseClient'
-import { langOf } from '../i18n'
+import { langOf, rememberLang } from '../i18n'
 
 // Browser side of the checkout. The browser only ever asks the server to
 // do things; it never decides a price or whether a payment went through.
@@ -90,6 +90,10 @@ export const paymentChoices = (methods) => methods.flatMap((m) => (m === 'test' 
 export const isTestChoice = (c) => c === 'test' || c === 'test-idram'
 
 export async function startPayment(orderId, token, choice) {
+  // The bank (and Idram) send the customer back to the plain /checkout/result
+  // address; remembering the page's language here lets LangSync (App.jsx)
+  // open the result in the language they paid in.
+  rememberLang(langOf(window.location.pathname))
   const r = await call('/api/payments/start', { method: 'POST', body: { orderId, token, method: isTestChoice(choice) ? 'test' : choice } })
   if (isTestChoice(choice) && r.redirectUrl) {
     const u = new URL(r.redirectUrl, window.location.origin)
