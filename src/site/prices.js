@@ -17,6 +17,8 @@ export const DESIGN_PRICES = {
   'wd-garden': { diy: 15000, assisted: 20000 },
   'wd-velvet': { diy: 15000, assisted: 20000 },
   'wd-line': { diy: 15000, assisted: 20000 },
+  // not confirmed yet: the catalog says so, orders come in as requests
+  'wd-sketch': { diy: null, assisted: null },
   'wd-calla': { diy: 15000, assisted: 20000 },
   'wd-meadow': { diy: 15000, assisted: 20000 },
   'wd-mono': { diy: 15000, assisted: 20000 },

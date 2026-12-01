@@ -22,6 +22,7 @@ export const MOOD_LABELS = {
 export const MOODS = {
   'wd-velvet': ['floral', 'cinematic'],
   'wd-line': ['minimal', 'floral'],
+  'wd-sketch': ['playful', 'minimal'],
   'wd-calla': ['floral', 'minimal'],
   'wd-meadow': ['floral'],
   'wd-mono': ['photo', 'cinematic'],

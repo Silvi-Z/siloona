@@ -24,6 +24,7 @@ import wdNoirThumb from './invitations/wd-noir/assets/catalog-thumb.webp'
 import wdNoirLiteThumb from './invitations/wd-noir-lite/assets/catalog-thumb.webp'
 import wdVelvetThumb from './invitations/wd-velvet/assets/catalog-thumb.webp'
 import wdLineThumb from './invitations/wd-line/assets/catalog-thumb.webp'
+import wdSketchThumb from './invitations/wd-sketch/assets/catalog-thumb.webp'
 import wdCallaThumb from './invitations/wd-calla/assets/catalog-thumb.webp'
 import wdMeadowThumb from './invitations/wd-meadow/assets/catalog-thumb.webp'
 import bdPlanetThumb from './invitations/bd-planet/assets/catalog-thumb.webp'
@@ -117,6 +118,19 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-line',
     previewRoute: '/invitations/preview/wd-line',
     image: wdLineThumb,
+  },
+  {
+    id: 'wd-sketch',
+    kind: 'web',
+    title: 'Գոռ & Մարիամ',
+    code: 'WEB-WED-19',
+    type: 'Հարսանիք',
+    category: 'wedding',
+    eventTypes: ['wedding'],
+    available: true,
+    previewSlug: 'wd-sketch',
+    previewRoute: '/invitations/preview/wd-sketch',
+    image: wdSketchThumb,
   },
   {
     id: 'wd-calla',

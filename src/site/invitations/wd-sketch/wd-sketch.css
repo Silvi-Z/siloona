@@ -1,0 +1,218 @@
+/* =========================================================
+   "wd-sketch" — a hand-drawn couple on cream paper (the bride
+   leading the groom by his tie), from the supplied save-the-date
+   card. Pencil ink, a little sage and blush from the bouquet.
+   One continuous sheet; sizes are cqw of the sheet so the cover
+   keeps the card's proportions (736 × 1104) on every screen.
+   Everything is scoped under .wsk.
+   ========================================================= */
+.wsk{
+  --paper:#f1e9dc; --ink:#2f342c; --soft:#6d685e; --sage:#7d8a68; --sage-d:#5d6a4b; --blush:#c49580;
+  --line:rgba(47,52,44,.24);
+  --arm:"Noto Serif Armenian","Sylfaen",Georgia,serif;
+  --lat:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
+  --hand:"Mrs Saint Delafield","Noto Serif Armenian",cursive;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  min-height:100vh; color:var(--ink); text-align:center; overflow-x:hidden;
+  font:300 1rem/1.8 var(--arm); -webkit-font-smoothing:antialiased;
+  background:#e7dfd1;
+}
+.wsk,.wsk *{box-sizing:border-box; margin:0; padding:0}
+.wsk :focus-visible{outline:1px solid var(--sage-d); outline-offset:4px}
+
+/* the sheet: cream paper with a faint grain */
+.wsk .sheet{
+  position:relative; width:min(100%,500px); margin:0 auto; overflow:hidden; container-type:inline-size;
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (min-width:700px){.wsk .sheet{margin:40px auto; box-shadow:0 1px 3px rgba(70,55,35,.08),0 30px 80px -30px rgba(70,55,35,.3)}}
+
+.wsk .blk{position:relative; padding:13cqw 10cqw}
+
+/* ---------- type ---------- */
+.wsk .caps{font:400 max(10.5px,2.5cqw)/1.8 var(--arm); letter-spacing:.3em; text-transform:uppercase; padding-left:.3em; color:var(--ink)}
+.wsk .caps.small{font-size:max(10px,2.25cqw); letter-spacing:.22em; padding-left:.22em; color:var(--soft)}
+.wsk .title{font:400 max(24px,7cqw)/1.3 var(--arm); color:var(--ink); text-wrap:balance}
+.wsk .body{font:300 max(15px,3.8cqw)/1.9 var(--arm); color:var(--soft); max-width:30em; margin:6cqw auto 0}
+.wsk .amp{font-family:var(--lat); font-style:italic; font-weight:400; text-transform:none; color:var(--sage-d)}
+
+/* reveal: .r children appear once their section is in view */
+.wsk .r{opacity:0; transform:translateY(12px); transition:opacity 1s var(--ease),transform 1s var(--ease); transition-delay:calc(var(--i,0)*.12s)}
+.wsk .in .r{opacity:1; transform:none}
+
+/* pencil doodles: one stroke each, drawn once their section is in view */
+.wsk .heart path,.wsk .swash path,.wsk .circled path{fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1}
+.wsk .heart{display:block; width:max(22px,6.4cqw); height:auto; margin:0 auto 3cqw; overflow:visible}
+.wsk .heart path{stroke:var(--sage-d); stroke-width:1.3}
+.wsk .in .heart path{transition:stroke-dashoffset 1.4s .2s var(--ease); stroke-dashoffset:0}
+@keyframes wskDraw{to{stroke-dashoffset:0}}
+
+/* hairline — heart — hairline */
+.wsk .div{display:flex; align-items:center; justify-content:center; gap:3cqw; margin:5cqw auto}
+.wsk .div i{display:block; width:12cqw; height:1px; background:var(--line)}
+.wsk .div .heart{width:max(14px,3.4cqw); margin:0}
+.wsk .div .heart path{stroke:var(--soft); stroke-dashoffset:0}
+
+/* ---------- cover: the card (736 × 1104) ---------- */
+.wsk .hero{--u:calc(100cqw/736); position:relative; min-height:calc(var(--u)*1104); padding:calc(var(--u)*150) calc(var(--u)*60) calc(var(--u)*80); display:flex; flex-direction:column; align-items:center}
+
+/* the drawing (couple box 465 × 322 of the card) and its moving parts */
+.wsk .drawing{width:calc(var(--u)*465); margin-left:calc(var(--u)*-22)}
+.wsk .tug{position:relative; transform-origin:72% 100%}
+.wsk .drawing img{display:block; user-select:none; -webkit-user-drag:none}
+.wsk .couple{width:100%; height:auto}
+.wsk .bang{position:absolute; left:33.118%; top:1.242%; width:7.527%; height:auto; transform-origin:20% 90%}
+.wsk .bouquet{position:absolute; left:81.29%; top:49.689%; width:15.484%; height:auto; transform-origin:29.2% 37.9%}
+
+/* 1 — the pencil sketches the couple in, left to right */
+.wsk .couple{animation:wskSketch 1.9s .2s cubic-bezier(.45,.05,.3,1) both}
+@keyframes wskSketch{
+  from{clip-path:inset(0 100% 0 0); filter:blur(1.5px); opacity:.5}
+  60%{opacity:1}
+  to{clip-path:inset(0 -2% 0 0); filter:none; opacity:1}
+}
+/* 2 — then she tugs: a pull towards her, a stumble, every few seconds */
+.wsk .tug{animation:wskTug 4.8s 2.6s ease-in-out infinite}
+@keyframes wskTug{
+  0%,58%,100%{transform:none}
+  68%{transform:translateX(1.4%) rotate(-1.1deg)}
+  76%{transform:translateX(-.35%) rotate(.35deg)}
+  84%{transform:translateX(.25%) rotate(-.15deg)}
+}
+/* 3 — the groom's "!" pops when she pulls, and twitches with each tug */
+.wsk .bang{animation:wskPop .7s 1.9s cubic-bezier(.3,1.6,.5,1) both,wskTwitch 4.8s 2.6s ease-in-out infinite}
+@keyframes wskPop{from{transform:scale(0); opacity:0}to{transform:none; opacity:1}}
+@keyframes wskTwitch{
+  0%,62%,100%{scale:1; rotate:0deg}
+  68%{scale:1.22; rotate:-7deg}
+  76%{scale:.96; rotate:3deg}
+}
+/* 4 — the bouquet sways from her hand */
+.wsk .bouquet{animation:wskFadeIn .8s 1.5s both,wskSway 3.6s 1.5s ease-in-out infinite alternate}
+@keyframes wskSway{from{rotate:-4deg}to{rotate:3.5deg}}
+@keyframes wskFadeIn{from{opacity:0}}
+
+/* 5 — the handwriting writes itself, then the pen swash under it */
+.wsk .script-wrap{position:relative; margin-top:calc(var(--u)*48); width:calc(var(--u)*520)}
+.wsk .script{position:relative; z-index:1; font:400 calc(var(--u)*128)/.78 var(--hand); color:var(--ink); rotate:-7deg; padding:.12em .1em .05em; overflow-wrap:anywhere; animation:wskWrite 2s 1.5s cubic-bezier(.5,.1,.35,1) both}
+@keyframes wskWrite{from{clip-path:inset(-20% 100% -20% -10%)}to{clip-path:inset(-20% -10% -20% -10%)}}
+.wsk .swash{display:block; width:calc(var(--u)*330); margin:calc(var(--u)*-46) 0 0 calc(var(--u)*120); rotate:-4deg; overflow:visible}
+.wsk .swash path{stroke:var(--ink); stroke-width:1.6; animation:wskDraw .9s 3.3s var(--ease) forwards}
+
+/* 6 — the details settle in below */
+.wsk .h-in{opacity:0; animation:wskUp 1s calc(3.4s + var(--i,0)*.15s) var(--ease) forwards}
+@keyframes wskUp{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.wsk .hero .names{margin-top:calc(var(--u)*62); font:400 calc(var(--u)*36)/1.35 var(--arm); letter-spacing:.17em; padding-left:.17em; text-transform:uppercase; text-wrap:balance}
+.wsk .hero .names .amp{margin:0 .35em 0 .2em; letter-spacing:0}
+.wsk .hdate{margin-top:calc(var(--u)*14); font:500 calc(var(--u)*25)/1.4 var(--lat); letter-spacing:.32em; padding-left:.32em; font-variant-numeric:lining-nums}
+.wsk .hero .div{margin:calc(var(--u)*30) auto calc(var(--u)*24)}
+.wsk .hero .div i{width:calc(var(--u)*90)}
+.wsk .hero .caps{font-size:max(10.5px,calc(var(--u)*21))}
+.wsk .note{margin-top:calc(var(--u)*34); font:300 max(13px,calc(var(--u)*22))/1.6 var(--arm); color:var(--soft)}
+
+/* ---------- welcome ---------- */
+.wsk .welcome{padding-top:6cqw}
+
+/* ---------- date: the day circled by hand ---------- */
+.wsk .day{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:2cqw; margin:7cqw auto 0; max-width:86cqw}
+.wsk .day .caps{padding-left:0; letter-spacing:.18em; font-size:max(10px,2.4cqw); line-height:1.6}
+.wsk .circled{position:relative; display:grid; place-items:center; width:30cqw; aspect-ratio:1.2}
+.wsk .circled b{font:400 20cqw/1 var(--lat); color:var(--ink); font-variant-numeric:lining-nums; translate:0 1cqw}
+.wsk .circled svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.wsk .circled path{stroke:var(--blush); stroke-width:1.5}
+.wsk .in .circled path{transition:stroke-dashoffset 1.6s .6s var(--ease); stroke-dashoffset:0}
+.wsk .time{font:400 max(16px,4.4cqw)/1.6 var(--arm); margin-top:3cqw}
+.wsk .cd{margin-top:10cqw}
+.wsk .cells{display:flex; justify-content:center; gap:6cqw; margin-top:3cqw}
+.wsk .cells span{display:flex; flex-direction:column; align-items:center; min-width:11cqw; font:400 max(11px,2.4cqw)/1.4 var(--arm); color:var(--soft)}
+.wsk .cells b{font:400 max(26px,8.4cqw)/1.15 var(--lat); color:var(--ink); font-variant-numeric:lining-nums tabular-nums}
+
+/* underlined text links (calendar, maps): a pencil underline */
+.wsk .link{display:inline-block; margin-top:9cqw; padding:1.2cqw .2em; color:var(--ink); font:400 max(11px,2.6cqw)/1.6 var(--arm); letter-spacing:.2em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid var(--ink); cursor:pointer; transition:color .3s,border-color .3s}
+.wsk .link:hover{color:var(--sage-d); border-color:var(--sage-d)}
+
+/* ---------- program ---------- */
+.wsk .tl{list-style:none; max-width:74cqw; margin:8cqw auto 0}
+.wsk .tl li{display:grid; grid-template-columns:22cqw 1fr; align-items:baseline; gap:5cqw; padding:3.4cqw 0; text-align:left; border-top:1px dashed var(--line)}
+.wsk .tl li:last-child{border-bottom:1px dashed var(--line)}
+.wsk .tl time{text-align:right; font:500 max(20px,5.8cqw)/1 var(--lat); color:var(--sage-d); font-variant-numeric:lining-nums}
+.wsk .tl li>span{font:400 max(15px,3.9cqw)/1.4 var(--arm); color:var(--ink)}
+
+/* ---------- places ---------- */
+.wsk .place{margin-top:9cqw}
+.wsk .place .div{margin:0 auto 9cqw}
+.wsk .pname{font:400 max(18px,5.4cqw)/1.4 var(--arm); margin-top:2cqw; text-wrap:balance}
+.wsk .paddr{font:300 max(14px,3.5cqw)/1.6 var(--arm); color:var(--soft); margin-top:1.4cqw}
+.wsk .place .link{margin-top:5cqw}
+
+/* ---------- dress code: hand-cut paper swatches ---------- */
+.wsk .sw{display:flex; justify-content:center; gap:4cqw; margin-top:9cqw}
+.wsk .sw-i{display:block; width:13cqw; aspect-ratio:1; border-radius:47% 53% 50% 50% / 52% 48% 52% 48%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(47,52,44,.18); rotate:calc((var(--k,0) - 1.5) * 4deg); transition:transform .5s var(--ease)}
+.wsk .sw-i:hover{transform:translateY(-1.5cqw)}
+.wsk .sw-edit{width:13cqw; height:13cqw; border:1px solid var(--ink); border-radius:50%; padding:0; background:none; cursor:pointer; overflow:hidden}
+
+/* ---------- rsvp ---------- */
+.wsk .rsvp{padding-top:10cqw}
+.wsk .card{position:relative; padding:11cqw 7cqw; border:1px solid var(--line); border-radius:3px; outline:1px solid rgba(47,52,44,.12); outline-offset:-2cqw}
+.wsk .form{display:grid; gap:6cqw; margin:8cqw auto 0; text-align:left}
+.wsk .field{display:grid; gap:1cqw}
+.wsk .field .caps{padding-left:0}
+.wsk .field input,.wsk .field select,.wsk .field textarea{width:100%; font:400 16px/1.5 var(--arm); color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); padding:8px 2px; border-radius:0; resize:vertical; transition:border-color .3s}
+.wsk .field select{appearance:none; background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 6px center/6px 6px no-repeat}
+.wsk .field input:focus,.wsk .field select:focus,.wsk .field textarea:focus{outline:0; border-color:var(--ink)}
+.wsk .field input[aria-invalid]{border-color:#b4574a}
+.wsk .err{font-size:13px; color:#a2463a}
+.wsk .choice{display:grid; grid-template-columns:1fr 1fr; gap:3cqw}
+.wsk .choice label{position:relative; display:flex; align-items:center; justify-content:center; text-align:center; min-height:44px; padding:2.4cqw 2cqw; border:1px solid var(--line); border-radius:3px; font:400 max(14px,3.3cqw)/1.35 var(--arm); color:var(--ink); cursor:pointer; transition:background .35s,color .35s,border-color .35s}
+.wsk .choice input{position:absolute; opacity:0; pointer-events:none}
+.wsk .choice label.on{background:var(--sage-d); color:var(--paper); border-color:var(--sage-d)}
+.wsk .choice label:has(input:focus-visible){outline:1px solid var(--sage-d); outline-offset:3px}
+.wsk .send{justify-self:center; min-width:56%; min-height:44px; margin-top:2cqw; padding:3.2cqw 6cqw; border:0; border-radius:3px; background:var(--ink); color:var(--paper); font:400 max(12px,2.7cqw)/1.4 var(--arm); letter-spacing:.2em; text-transform:uppercase; cursor:pointer; transition:background .35s}
+.wsk .send:hover{background:var(--sage-d)}
+.wsk .thanks{margin-top:8cqw; font:400 max(18px,5.2cqw)/1.6 var(--arm); color:var(--ink); animation:wskFadeIn 1s both}
+
+/* ---------- closing: the bouquet, swaying, over the last words ---------- */
+.wsk .closing{padding:12cqw 10cqw 16cqw}
+.wsk .c-bouquet{display:block; width:max(64px,16cqw); height:auto; margin:0 auto 6cqw; transform-origin:55% 96%}
+.wsk .in .c-bouquet{animation:wskSway 3.6s 1s ease-in-out infinite alternate}
+.wsk .closing .sign{font:300 max(15px,4.2cqw)/1.4 var(--arm); color:var(--soft); margin-top:5cqw}
+.wsk .closing .names{font:400 max(26px,8cqw)/1.25 var(--arm); margin-top:1cqw}
+.wsk .closing .names .amp{margin:0 .22em}
+
+/* ---------- live editing: everything shown at rest ---------- */
+.wsk .wdb-editable{outline:1px dashed transparent; outline-offset:3px; border-radius:2px; transition:outline-color .2s}
+.wsk .wdb-editable:hover,.wsk .wdb-editable:focus{outline-color:var(--sage-d)}
+.wsk .wdb-edit-input{font:400 15px var(--arm); color:var(--ink); background:#f8f3ea; border:1px dashed var(--sage-d); border-radius:4px; padding:6px 8px; margin:3cqw 0}
+.wsk.editing .r,.wsk.editing .h-in{opacity:1; transform:none; transition:none; animation:none}
+.wsk.editing .couple,.wsk.editing .script,.wsk.editing .bang,.wsk.editing .bouquet,.wsk.editing .tug{animation:none; clip-path:none}
+.wsk.editing .heart path,.wsk.editing .swash path,.wsk.editing .circled path{stroke-dashoffset:0; animation:none; transition:none}
+
+@media (prefers-reduced-motion:reduce){
+  .wsk *,.wsk *::before,.wsk *::after{animation:none!important; transition:none!important}
+  .wsk .r,.wsk .h-in{opacity:1; transform:none}
+  .wsk .couple,.wsk .script{clip-path:none!important}
+  .wsk .heart path,.wsk .swash path,.wsk .circled path{stroke-dashoffset:0}
+}
+
+/* ---------- «Ձեր սեղանը» (only on invitations with seating) ---------- */
+.wsk .seat-card{max-width:80cqw; margin:0 auto}
+.wsk .seat-card:focus{outline:none}
+.wsk .seat-cta{border-left:0; border-right:0; border-top:0; background:none; cursor:pointer}
+.wsk .seat-res{display:grid; justify-items:center; margin-top:5cqw}
+.wsk .seat-res .seat-table{font:400 22cqw/1.05 var(--lat); color:var(--sage-d); overflow-wrap:anywhere; animation:wsk-seat 1s cubic-bezier(.2,.7,.2,1) both}
+.wsk .seat-res .seat-table.long{font:400 9cqw/1.25 var(--arm)}
+.wsk .seat-again{margin-top:3cqw; padding:1cqw 0; border:0; background:none; color:var(--soft); font:400 max(14px,3.3cqw) var(--arm); text-decoration:underline; text-underline-offset:.25em; cursor:pointer}
+@keyframes wsk-seat{from{opacity:0; letter-spacing:.2em}}
+.wsk-seat{
+  --sd-paper:#f6f0e6; --sd-ink:#2f342c; --sd-muted:#6d685e; --sd-accent:#5d6a4b; --sd-on-accent:#f6f0e6; --sd-err:#a2463a;
+  --sd-font:"Noto Serif Armenian","Sylfaen",Georgia,serif; --sd-title:"Noto Serif Armenian","Sylfaen",Georgia,serif; --sd-num:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
+  --sd-title-size:25px; --sd-title-weight:400; --sd-radius:3px; --sd-btn-radius:3px; --sd-backdrop:rgba(47,52,44,.4);
+}
+.wsk-seat .seat-box{border:1px solid rgba(47,52,44,.24)}
+.wsk-seat .seat-go,.wsk-seat .seat-ok{font-size:12px; letter-spacing:.2em; text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.wsk .seat-res .seat-table{animation:none}}
+
+/* «Թողեք մաղթանք» (the wishes book): the pencil link as a <button> */
+.wsk .wish .link{border-left:0; border-right:0; border-top:0; background:none; cursor:pointer}
+.wsk .wish-in{margin-top:6cqw}
