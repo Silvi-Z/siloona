@@ -11,14 +11,15 @@ import { Closing, Countdown, DateCard, Details, DressCode, Gallery, Gate, Hero, 
 const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+Armenian:wght@200;300;400;500&display=swap'
 
 // "Ալեն & Միլենա" — Noir. The most complete Siloona wedding invitation:
-// a sealed black card with the couple's monogram opens onto a cinematic
+// a plain ivory card with the couple's monogram opens onto a full-width
 // cover photo; then the greeting, a live countdown, their story in three
 // chapters, a gallery, the month calendar, every place of the day (the
 // houses, the ceremony, the reception with its map), the seating finder
 // where ordered, the programme, the dress code, the details, the reply
-// and a closing photograph. Black and ivory parts alternate; champagne
-// gold is the only accent. The demo photos are from Unsplash
-// (assets/CREDITS.md) and are replaced by the couple's own.
+// and a closing photograph. Light and minimal: white and warm off-white
+// parts alternate, charcoal type, one muted bronze accent; photographs
+// run edge to edge. The demo photos are replaced by the couple's own
+// (sources in assets/CREDITS.md).
 export default function WdNoirInvitation() {
   const { editing } = useInvitationContent()
   useDesignFonts('wnr-fonts', FONTS_HREF)

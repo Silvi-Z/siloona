@@ -1,4 +1,4 @@
-import hero from './assets/hero.webp'
+import hero from './assets/hero.jpg'
 import story1 from './assets/story1.webp'
 import story2 from './assets/story2.webp'
 import story3 from './assets/story3.webp'
