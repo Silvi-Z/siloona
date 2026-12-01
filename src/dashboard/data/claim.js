@@ -5,8 +5,9 @@
 // an account and confirm their email) and used once they are signed in:
 //   1. the server checks the order (paid, theirs to claim) and returns its
 //      details — names, date, venue, the design and their edits;
-//   2. their event is filled with those (the couple's own event, or a new
-//      one for an organizer account) and saved;
+//   2. an event of its own is filled with those and saved — every order
+//      is its own event (a wedding, later a birthday…), never one that
+//      already has an order;
 //   3. the server links the order to that event. From then on the event's
 //      guest links open, and the order's own /i/<code> link shows it too.
 import { supabase } from '../../lib/supabaseClient';
@@ -18,6 +19,7 @@ import { deepMerge } from '../../site/invitations/shared/pathUtils';
 import { TYPES } from './constants';
 import { saveDesignEdit } from './designPrefill';
 import { LINKS } from './orderLinks';
+import { EVENTS } from './mockEvents';
 import { persistNow } from './sync';
 import * as actions from './actions';
 import { toISO } from '../utils/format';
@@ -90,21 +92,20 @@ function fillFromOrder(ev, info, design) {
   if (ev.inv.status !== 'published') { ev.inv.status = 'published'; ev.inv.published = new Date(); }
 }
 
-// → { eventId, orderNumber, already }. `couple`: the couple's own event, or
-// null for an organizer account (a new event is made).
-export async function claimOrder({ id, t }, couple) {
+// The empty event the database made at sign-up (handle_new_user in
+// supabase/schema.sql: no type, nothing in it, no order): the first order
+// fills it, rather than leaving it unused next to a new one.
+const blankEvent = () => EVENTS.find((e) => !e.type && !LINKS.has(e.id) && !e.guests?.length);
+
+// → { eventId, orderNumber, already }.
+export async function claimOrder({ id, t }) {
   const info = await ask({ id, t });
   if (info.linked) {
     if (!LINKS.has(info.eventId)) LINKS.set(info.eventId, { orderNumber: info.orderNumber, designId: null, live: true });
     return { eventId: info.eventId, orderNumber: info.orderNumber, already: true };
   }
   const design = findDesign(info.designId);
-  let ev = couple;
-  if (ev && LINKS.has(ev.id)) {
-    const e = new Error('Ձեր միջոցառումն արդեն կապված է մեկ այլ պատվերի հետ։ Գրեք մեզ՝ այս պատվերը ևս ավելացնելու համար։');
-    e.final = true;
-    throw e;
-  }
+  let ev = blankEvent();
   if (!ev) {
     const c = eventFromCustomization(info.customization || {});
     const made = actions.createEvent({

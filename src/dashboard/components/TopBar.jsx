@@ -3,7 +3,7 @@ import Icon from '../utils/icons';
 import { useDashboard } from '../state/DashboardContext';
 import { useAuth } from '../auth/AuthContext';
 import { MenuItem } from './Overlays';
-import { orgEvents } from '../data/selectors';
+import { myEvents } from '../data/selectors';
 import { fullName, grp } from '../data/selectors';
 import { SETTINGS, NOTIFS } from '../data/mockMeta';
 import { TYPES } from '../data/constants';
@@ -14,7 +14,7 @@ import { openRef } from '../refs';
 export default function TopBar() {
   const dash = useDashboard();
   const { logOut } = useAuth();
-  const { mode, page, go, ctx, sidebarOpen, setSidebarOpen, openMenu, closeMenu } = dash;
+  const { page, go, ctx, sidebarOpen, setSidebarOpen, openMenu, closeMenu } = dash;
   const ev = ctx();
   const [query, setQuery] = useState('');
   const [hl, setHl] = useState(-1);
@@ -29,12 +29,12 @@ export default function TopBar() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase(); if (!q) return { events: [], guests: [] };
-    const evs = mode === 'couple' ? [ctx()] : orgEvents();
+    const evs = myEvents();
     const guests = [];
     evs.forEach(e => e.guests.forEach(g => { if (guests.length < 8 && `${fullName(g)} ${g.family} ${g.phone.replace(/\s/g, '')}`.toLowerCase().includes(q)) guests.push([e, g]); }));
-    const events = mode === 'org' ? evs.filter(e => `${e.title} ${e.client || ''}`.toLowerCase().includes(q)).slice(0, 4) : [];
+    const events = evs.length > 1 ? evs.filter(e => e.title.toLowerCase().includes(q)).slice(0, 4) : [];
     return { events, guests };
-  }, [query, mode, ctx]);
+  }, [query]);
   const flat = [...results.events.map(e => ({ type: 'event', e })), ...results.guests.map(([e, g]) => ({ type: 'guest', e, g }))];
   const open = focused && query.trim().length > 0;
 
@@ -44,11 +44,10 @@ export default function TopBar() {
     else openRef(dash, `guest:${item.e.id}:${item.g.id}`);
   };
 
-  const crumbRoot = mode === 'couple' ? ev.title : SETTINGS.org.profile.company || SETTINGS.org.profile.name;
-  const showScoped = mode === 'org' && SCOPED.includes(page);
+  const showScoped = !!ev && SCOPED.includes(page);
 
   const openNotifMenu = (anchorEl) => {
-    const list = NOTIFS[mode];
+    const list = NOTIFS;
     openMenu(anchorEl, (
       <div className="notif">
         <div className="nh"><b>Ծանուցումներ</b><div className="spacer" /><button className="link" onClick={() => { list.forEach(n => n.unread = false); closeMenu(); dash.bump(); }}>Նշել կարդացված</button></div>
@@ -66,7 +65,7 @@ export default function TopBar() {
   const openProfileMenu = (anchorEl) => {
     openMenu(anchorEl, (
       <>
-        <div className="mh">{mode === 'couple' ? SETTINGS.couple.profile.email : SETTINGS.org.profile.email}</div>
+        <div className="mh">{SETTINGS.profile.email}</div>
         <MenuItem label="Պրոֆիլ" icon="user" onClick={() => { closeMenu(); dash.ui.set.tab = 'profile'; go('account'); }} />
         <MenuItem label="Հաշիվ" icon="account" onClick={() => { closeMenu(); dash.ui.set.tab = 'account'; go('account'); }} />
         <MenuItem label="Լեզու" icon="globe" onClick={() => { closeMenu(); dash.ui.set.tab = 'lang'; go('account'); }} />
@@ -76,18 +75,17 @@ export default function TopBar() {
     ));
   };
 
-  const hasUnread = NOTIFS[mode].some(n => n.unread);
+  const hasUnread = NOTIFS.some(n => n.unread);
 
   return (
     <header className="topbar">
       <button className="icon-btn menu-btn" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Մենյու"><Icon name="menu" /></button>
       <div>
         <div className="crumbs">
-          <button onClick={() => go('overview')}>{crumbRoot}</button>
-          {showScoped && <><span>/</span><button onClick={() => go('events')}>Միջոցառումներ</button>{page !== 'event' && <><span>/</span><button onClick={() => go('event')}>{ev?.title}</button></>}</>}
-          {!showScoped && page !== 'overview' && <><span>/</span><span>{TITLES[mode][page]}</span></>}
+          <button onClick={() => go('events')}>Իմ միջոցառումները</button>
+          {showScoped && page !== 'event' && <><span>/</span><button onClick={() => go('event')}>{ev.title}</button></>}
         </div>
-        <h1 className="page-title">{page === 'event' ? ev?.title : TITLES[mode][page]}</h1>
+        <h1 className="page-title">{page === 'event' && ev ? ev.title : TITLES[page]}</h1>
       </div>
       <div className="spacer-m" />
       <div className="top-search">
@@ -114,15 +112,15 @@ export default function TopBar() {
           {results.guests.length > 0 && <div className="sp-h">Հյուրեր</div>}
           {results.guests.map(([e, g]) => (
             <button key={g.id} className={`sp-i ${flat[hl]?.g?.id === g.id ? 'hl' : ''}`} onClick={() => pick({ type: 'guest', e, g })}>
-              <div className="cell-2"><span>{fullName(g)}</span><small>{mode === 'org' ? e.title + ' · ' : ''}{grp(e, g.group).name}</small></div><Icon name="arrow" />
+              <div className="cell-2"><span>{fullName(g)}</span><small>{myEvents().length > 1 ? e.title + ' · ' : ''}{grp(e, g.group).name}</small></div><Icon name="arrow" />
             </button>
           ))}
         </div>
       </div>
       <button className="icon-btn" onClick={e => openNotifMenu(e.currentTarget)} aria-label="Ծանուցումներ"><Icon name="bell" />{hasUnread && <span className="dot" />}</button>
       <button className="profile" onClick={e => openProfileMenu(e.currentTarget)} aria-label="Պրոֆիլ">
-        <span className="avatar">{initials(mode === 'couple' ? SETTINGS.couple.profile.name : SETTINGS.org.profile.name)}</span>
-        <span className="pn"><span>{mode === 'couple' ? SETTINGS.couple.profile.name : SETTINGS.org.profile.name}</span><small>{mode === 'couple' ? 'Իմ հաշիվ' : SETTINGS.org.profile.company || 'Կազմակերպիչ'}</small></span>
+        <span className="avatar">{initials(SETTINGS.profile.name)}</span>
+        <span className="pn"><span>{SETTINGS.profile.name}</span><small>Իմ հաշիվ</small></span>
       </button>
     </header>
   );

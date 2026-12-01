@@ -5,7 +5,7 @@
 // this file has no React/overlay concerns, matching "business logic separate
 // from presentation."
 import { nid } from './seed';
-import { EVENTS, mkGroups, phoneGen, F_NAMES, M_NAMES, ORGANIZER } from './mockEvents';
+import { EVENTS, mkGroups, phoneGen, F_NAMES, M_NAMES } from './mockEvents';
 import { GROUP_COLORS, TYPES, CHANNELS } from './constants';
 import { grp, fullName, ppl } from './selectors';
 import { logActivity, SETTINGS } from './mockMeta';
@@ -192,11 +192,6 @@ export function saveInvitationSettings(ev, data) {
 // The event's chosen invitation design (an id from site/designCatalog.js).
 // Only the choice changes — every other event detail, and any content
 // already customized for other designs, is left exactly as it was.
-export function selectInvitationDesign(ev, design) {
-  if (ev.inv.design === design.id) return;
-  ev.inv.design = design.id;
-  logActivity(ev, <>Ընտրվեց հրավիրատոմսի դիզայն <b>{design.code}</b></>, 'page:invitation', 'var(--champagne)');
-}
 // Per-design customized content, keyed by design slug, holding only the
 // user's own edits (see shared/pathUtils.js diffData) — so switching designs
 // back and forth never loses what was customized for each one.
@@ -237,9 +232,8 @@ export function setEventType(ev, type) {
 }
 
 // Which identity fields apply is driven entirely by the event's type (see
-// TYPES[*].identity in constants.js), not by couple/org mode — a wedding
-// is a "pair" identity whether a couple or an organizer is managing it.
-export function saveDetails(ev, mode, form) {
+// TYPES[*].identity in constants.js).
+export function saveDetails(ev, form) {
   if (!form.date) return { error: 'Նշեք ամսաթիվը' };
   const kind = TYPES[ev.type]?.identity || 'none';
   if (kind === 'pair') {
@@ -267,42 +261,33 @@ export function saveDetails(ev, mode, form) {
     if (!form.title?.trim()) return { error: 'Նշեք միջոցառման անվանումը' };
     ev.title = form.title.trim();
   }
-  if (mode !== 'couple') {
-    ev.client = form.client.trim(); ev.description = form.description.trim();
-    ev.organizer = { name: form.oName.trim(), company: form.oCompany.trim(), phone: form.oPhone.trim(), email: form.oEmail.trim() };
-  }
   ev.date = fromISO(form.date); ev.time = form.time || ev.time;
   Object.assign(ev.info, { dress: form.dress.trim(), dressColors: form.dressColors?.length ? form.dressColors : ['#6B1D2C'], kids: form.kids.trim(), parking: form.parking.trim(), maxPlus: +form.maxPlus, extra: form.extra.trim() });
   const main = (ev.milestones || []).find(m => m.main); if (main) main.date = ev.date;
   return {};
 }
 
-/* ---------- Organizer: events ---------- */
-export function createEvent(form, srcEv) {
+/* ---------- Events ---------- */
+// A new event for a claimed order (data/claim.js).
+export function createEvent(form) {
   const t = form.title.trim();
   if (!form.type) return { error: 'Ընտրեք միջոցառման տեսակը։' };
   if (!t) return { error: 'Նշեք անվանումը։' };
   if (!form.date) return { error: 'Նշեք ամսաթիվը։' };
   const id = nid('E'), parts = t.split(' & ');
   const e = {
-    id, owner: 'org', type: form.type, title: t, client: form.client.trim(), date: fromISO(form.date), time: form.time || '18:00', description: form.description.trim(),
-    locations: form.venue.trim() ? [{ id: nid('l'), kind: 'Վայր', name: form.venue.trim(), address: '', time: form.time }] : [],
-    schedule: srcEv ? srcEv.schedule.map(x => ({ ...x, id: nid('x') })) : [],
-    info: srcEv ? { ...srcEv.info } : { dress: '', dressColors: ['#6B1D2C'], kids: '', parking: '', maxPlus: 2, extra: '' },
-    customVenueTypes: srcEv ? [...srcEv.customVenueTypes] : [],
-    organizer: { ...SETTINGS.org.profile }, milestones: [], groups: [], guests: [],
+    id, owner: 'org', type: form.type, title: t, date: fromISO(form.date), time: form.time || '18:00', description: '',
+    locations: [], schedule: [],
+    info: { dress: '', dressColors: ['#6B1D2C'], kids: '', parking: '', maxPlus: 2, extra: '' },
+    customVenueTypes: [], milestones: [], groups: mkGroups(form.type), guests: [],
     inv: { slug: `event-${id}`, status: 'draft', published: null, views: 0, deadline: addDays(fromISO(form.date), -10), message: 'Սիրով հրավիրում ենք Ձեզ։', langs: ['hy'], rsvp: true, personalize: true, greeting: 'Սիրով հրավիրում ենք Ձեզ, {name}, մեր հատուկ օրը միասին նշելու' },
   };
   if (TYPES[e.type]?.identity === 'pair' && parts.length === 2) { e.person1 = { first: parts[0].trim(), last: '' }; e.person2 = { first: parts[1].trim(), last: '' }; }
-  // Duplicated guests are new invite records: fresh token/status, not the
-  // source event's (a guest's link must stay unique to one event+guest).
-  if (srcEv) { e.groups = srcEv.groups.map(g => ({ ...g })); e.guests = srcEv.guests.map(g => ({ ...g, id: nid('g'), rsvp: 'pending', att: 'unknown', at: null, reminded: null, inviteToken: genInviteToken(), inviteStatus: 'draft', inviteSentAt: null, inviteOpenedAt: null })); }
-  else e.groups = mkGroups(e.type);
   EVENTS.push(e);
   logActivity(e, <>Ստեղծվեց միջոցառում <b>{t}</b></>, `event:${id}`, 'var(--amber)');
   // Don't wait for the next incidental bump() to persist this — bump()'s
   // ctx() still resolves to the previously-active event at this exact
-  // point (setOrgEvent(e.id) hasn't re-rendered yet), so a brand-new event
+  // point (setEventId(e.id) hasn't re-rendered yet), so a brand-new event
   // could otherwise go unsaved if the user navigates away immediately.
   persistNow(e);
   return { event: e };
@@ -343,8 +328,8 @@ export function savePersonalization(ev, { personalize, greeting }) {
 }
 
 /* ---------- Settings ---------- */
-export function saveProfile(mode, form) {
-  const P = mode === 'couple' ? SETTINGS.couple.profile : SETTINGS.org.profile;
+export function saveProfile(form) {
+  const P = SETTINGS.profile;
   Object.keys(P).forEach(k => { if (form[k] !== undefined) P[k] = form[k].trim(); });
   persistProfile(P);
 }

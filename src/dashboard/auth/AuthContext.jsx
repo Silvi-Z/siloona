@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import { EVENTS } from '../data/mockEvents';
-import { SETTINGS, resetProfiles } from '../data/mockMeta';
+import { SETTINGS, resetProfile } from '../data/mockMeta';
 import { setSyncOwner, markSaved } from '../data/sync';
 import { syncReplies } from '../data/replies';
 import { loadLinks } from '../data/orderLinks';
@@ -35,7 +35,7 @@ function rowToEvent(row) {
   const date = row.event_date ? fromISO(row.event_date) : (row.data.date ? new Date(row.data.date) : addDays(new Date(), 60));
   const defaults = {
     guests: [], groups: [], locations: [], schedule: [], milestones: [], customVenueTypes: [],
-    description: '', client: '',
+    description: '',
     info: { dress: '', dressColors: ['#6B1D2C'], kids: '', parking: '', maxPlus: 2, extra: '' },
     // deadline must be a real Date, never null — several pages compute
     // dayDiff(ev.inv.deadline, TODAY) unconditionally (not just once
@@ -78,7 +78,7 @@ export function AuthProvider({ children }) {
   const loadedFor = useRef(null);
 
   const bootstrap = useCallback(async (sess) => {
-    if (!sess) { loadedFor.current = null; resetProfiles(); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); return; }
+    if (!sess) { loadedFor.current = null; resetProfile(); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); return; }
     if (loadedFor.current === sess.user.id) return;
     loadedFor.current = sess.user.id;
     try {
@@ -117,8 +117,10 @@ export function AuthProvider({ children }) {
   // and the part of it before «@» as the name.
   function applyProfile(prof, sess) {
     setProfile(prof);
-    resetProfiles();
-    const bucket = prof.mode === 'couple' ? SETTINGS.couple.profile : SETTINGS.org.profile;
+    resetProfile();
+    // (profile.mode, couple/org, is kept in the database for old accounts
+    // but no longer changes anything: every account is the same kind)
+    const bucket = SETTINGS.profile;
     Object.assign(bucket, prof.data);
     const email = sess?.user?.email || '';
     if (!bucket.email) bucket.email = email;
@@ -130,7 +132,7 @@ export function AuthProvider({ children }) {
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); bootstrap(data.session); });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, sess) => {
       setSession(sess);
-      if (_event === 'SIGNED_OUT') { loadedFor.current = null; setProfile(null); resetProfiles(); setIsAdmin(false); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); }
+      if (_event === 'SIGNED_OUT') { loadedFor.current = null; setProfile(null); resetProfile(); setIsAdmin(false); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); }
       else bootstrap(sess);
     });
     return () => sub.subscription.unsubscribe();

@@ -42,13 +42,10 @@ function ColorPicker({ colors, onChange }) {
 export default function Details() {
   const dash = useDashboard();
   const ev = dash.ctx();
-  const couple = dash.mode === 'couple';
   const kind = identityKind(ev);
   const t = TYPES[ev.type];
 
   const [title, setTitle] = useState(ev.title);
-  const [client, setClient] = useState(ev.client || '');
-  const [description, setDescription] = useState(ev.description || '');
   const [p1First, setP1First] = useState(ev.person1?.first || '');
   const [p1Last, setP1Last] = useState(ev.person1?.last || '');
   const [p2First, setP2First] = useState(ev.person2?.first || '');
@@ -69,18 +66,14 @@ export default function Details() {
   const [parking, setParking] = useState(ev.info.parking);
   const [maxPlus, setMaxPlus] = useState(ev.info.maxPlus);
   const [extra, setExtra] = useState(ev.info.extra);
-  const [oName, setOName] = useState(ev.organizer?.name || '');
-  const [oCompany, setOCompany] = useState(ev.organizer?.company || '');
-  const [oPhone, setOPhone] = useState(ev.organizer?.phone || '');
-  const [oEmail, setOEmail] = useState(ev.organizer?.email || '');
   const [changingType, setChangingType] = useState(false);
 
   const save = () => {
     const form = {
-      title, client, description, date, time, dress, dressColors, kids, parking, maxPlus, extra, oName, oCompany, oPhone, oEmail,
+      title, date, time, dress, dressColors, kids, parking, maxPlus, extra,
       p1First, p1Last, p2First, p2Last, childFirst, childLast, motherName, fatherName, celebrantFirst, celebrantLast, celebrantAge, company,
     };
-    const res = actions.saveDetails(ev, couple ? 'couple' : 'org', form);
+    const res = actions.saveDetails(ev, form);
     if (res.error) { dash.toast(res.error); return; }
     dash.bump(); dash.toast('Մանրամասները պահպանվեցին');
   };
@@ -105,14 +98,6 @@ export default function Details() {
             </div>
           )}
         </section>
-
-        {!couple && (
-          <section className="set-sec">
-            <h3>Միջոցառում</h3><p>Հիմնական տվյալներ, որոնք երևում են հրավիրատոմսում։</p>
-            <Row l="Պատվիրատու" s="Ընկերություն կամ ընտանիք"><input className="input" value={client} onChange={e => setClient(e.target.value)} /></Row>
-            <Row l="Նկարագրություն"><textarea className="input" value={description} onChange={e => setDescription(e.target.value)} /></Row>
-          </section>
-        )}
 
         <section className="set-sec">
           <h3>{t.l}</h3>
@@ -152,7 +137,7 @@ export default function Details() {
 
         <section className="set-sec">
           <h3>Ամսաթիվ և ժամ</h3><p>{fmtDay(ev.date)} · {untilLabel(ev.date)}</p>
-          <Row l={couple ? 'Միջոցառման օրը' : 'Ամսաթիվ'}><input className="input" type="date" value={date} onChange={e => setDate(e.target.value)} /></Row>
+          <Row l="Միջոցառման օրը"><input className="input" type="date" value={date} onChange={e => setDate(e.target.value)} /></Row>
           <Row l="Սկիզբ"><TimeField value={time} onChange={setTime} /></Row>
         </section>
         <section className="set-sec">
@@ -164,15 +149,6 @@ export default function Details() {
           <Row l="Ուղեկցողներ" s="Առավելագույնը մեկ հյուրին"><select className="input" value={maxPlus} onChange={e => setMaxPlus(+e.target.value)}>{[0, 1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}</option>)}</select></Row>
           <Row l="Լրացուցիչ"><textarea className="input" value={extra} onChange={e => setExtra(e.target.value)} /></Row>
         </section>
-        {!couple && (
-          <section className="set-sec">
-            <h3>Կազմակերպիչ</h3><p>Հյուրերը կարող են կապ հաստատել այս տվյալներով։</p>
-            <Row l="Անուն"><input className="input" value={oName} onChange={e => setOName(e.target.value)} /></Row>
-            <Row l="Ընկերություն"><input className="input" value={oCompany} onChange={e => setOCompany(e.target.value)} /></Row>
-            <Row l="Հեռախոս"><input className="input" type="tel" value={oPhone} onChange={e => setOPhone(e.target.value)} /></Row>
-            <Row l="Email"><input className="input" type="email" value={oEmail} onChange={e => setOEmail(e.target.value)} /></Row>
-          </section>
-        )}
         <div className="save-bar" style={{ justifyContent: 'flex-start' }}>
           <button type="button" className="btn primary" onClick={save}>Պահպանել փոփոխությունները</button>
           <button type="button" className="btn ghost" onClick={cancel}>Չեղարկել</button>
@@ -195,7 +171,7 @@ export default function Details() {
           </div>
         </section>
         <section className="panel">
-          <div className="panel-h"><h3>{couple ? 'Օրվա ծրագիր' : 'Ծրագիր'}</h3><div className="spacer" /><button className="btn sm" onClick={() => openScheduleModal(dash, ev, null)}><Icon name="plus" /> Ավելացնել</button></div>
+          <div className="panel-h"><h3>Օրվա ծրագիր</h3><div className="spacer" /><button className="btn sm" onClick={() => openScheduleModal(dash, ev, null)}><Icon name="plus" /> Ավելացնել</button></div>
           <div className="panel-b">
             {ev.schedule.length ? (
               <ul className="tl">

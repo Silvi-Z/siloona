@@ -29,5 +29,11 @@ export async function loadLinks(userId) {
 
 export const linkedOrder = (ev) => (ev ? LINKS.get(ev.id) || null : null);
 export const isLive = (ev) => !!linkedOrder(ev)?.live;
+// The design guests see: the one the event's paid order is for (or null).
+// (An order linked earlier may not have reported its design: then the one
+// the claim put on the event, which is that same design.)
+export const paidDesignId = (ev) => (isLive(ev) ? linkedOrder(ev).designId || ev.inv.design || null : null);
+// The site's order page for a design.
+export const checkoutHref = (design) => `/checkout/${encodeURIComponent(design.id)}`;
 
 export const NOT_LINKED = 'Հյուրերը հրավերը կտեսնեն դիզայնը պատվիրելուց և վճարելուց հետո։ Ընտրեք դիզայն կայքում, ապա պատվերի էջից բացեք Ձեր վահանակը։';

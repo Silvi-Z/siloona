@@ -1,4 +1,3 @@
-import Overview from './Overview';
 import EventDashboard from './EventDashboard';
 import Invitation from './Invitation';
 import Designs from './Designs';
@@ -18,16 +17,15 @@ function EventPage() {
 }
 
 export const PAGES = {
-  overview: { component: Overview, modes: ['couple', 'org'] },
-  event: { component: EventPage, modes: ['org'] },
-  designs: { component: Designs, modes: ['couple', 'org'] },
-  invitation: { component: Invitation, modes: ['couple', 'org'] },
-  guests: { component: Guests, modes: ['couple', 'org'] },
-  rsvp: { component: Rsvp, modes: ['couple', 'org'] },
-  details: { component: Details, modes: ['couple', 'org'] },
-  calendar: { component: Calendar, modes: ['couple', 'org'] },
-  events: { component: Events, modes: ['org'] },
-  archive: { component: Archive, modes: ['org'] },
-  account: { component: Account, modes: ['couple', 'org'] },
-  orders: { component: Orders, modes: ['couple', 'org'], admin: true },
+  event: { component: EventPage },
+  designs: { component: Designs },
+  invitation: { component: Invitation },
+  guests: { component: Guests },
+  rsvp: { component: Rsvp },
+  details: { component: Details },
+  calendar: { component: Calendar },
+  events: { component: Events },
+  archive: { component: Archive },
+  account: { component: Account },
+  orders: { component: Orders, admin: true },
 };

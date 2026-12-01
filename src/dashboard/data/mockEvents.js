@@ -78,12 +78,10 @@ export function newGroup(ev, name) {
   return { id: nid('gr'), name, kind: 'ind', w: 0, color: GROUP_COLORS[ev.groups.length % GROUP_COLORS.length] };
 }
 
-export const ORGANIZER = { name: 'Նարինե Պետրոսյան', company: 'Narine Events', phone: '+374 99 45 67 89', email: 'narine@narine-events.am' };
 export const EVENTS = [];
 export function addEvent(e, target) {
   e.groups = mkGroups(e.type); e.guests = [];
   e.info = Object.assign({ dress: '', dressColors: ['#6B1D2C'], kids: '', parking: '', maxPlus: 2, extra: '' }, e.info || {});
-  e.organizer = e.organizer || (e.owner === 'org' ? { ...ORGANIZER } : null);
   e.milestones = e.milestones || [];
   e.customVenueTypes = e.customVenueTypes || [];
   e.inv = Object.assign({ status: e.inv.published ? 'published' : 'draft', langs: ['hy'], rsvp: true, views: 0, personalize: true, greeting: 'Սիրով հրավիրում ենք Ձեզ, {name}, մեր հատուկ օրը միասին նշելու' }, e.inv);
@@ -95,12 +93,9 @@ export function addEvent(e, target) {
 export const loc = (kind, name, address, time) => ({ id: nid('l'), kind, name, address, time });
 export const sched = rows => mkList(rows, ([time, title, place]) => ({ time, title, place }));
 
-/* Couple: one personal event, kept as a genuinely empty shell on first
-   open — no event type is pre-selected (the dashboard is not wedding-only;
-   see EventTypeGate), so there's no title, identity, guests, milestones,
-   schedule, locations or published invitation until the user both picks a
-   type and fills it in. See 0 passed as the guest target (genGuests is a
-   no-op), and `type: null` skips group-preset creation (mkGroups(null)). */
+/* An empty event with no type, like the one the database makes at sign-up
+   — not shown (selectors.myEvents) until an order fills it. Replaced by the
+   account's own events as soon as they load (AuthContext). */
 addEvent({
   id: 'C1', owner: 'couple', type: null, title: '',
   date: D(2026, 12, 19), time: '15:00', description: '',
@@ -108,6 +103,3 @@ addEvent({
   schedule: [],
   inv: { slug: 'my-event', published: null, deadline: D(2026, 12, 5), message: '', langs: ['hy'] },
 }, 0);
-
-/* Organizer: starts with zero events — a fresh organizer account sees the
-   "create your first event" empty state until they add one via the UI. */
