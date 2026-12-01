@@ -134,9 +134,11 @@ function AuthGate() {
   if (status === 'signed-out') return <AuthScreen />;
   if (!CUSTOMER_DASHBOARD && !isAdmin) return <NoAccess />;
 
+  // Siloona staff get the admin panel (Orders) alone — never the customer's
+  // own dashboard (choosing an event, designs, «Իմ հրավերը»).
   return (
     <DashboardProvider initialMode={profile.mode}>
-      {CUSTOMER_DASHBOARD ? <Shell /> : <StaffOrders />}
+      {CUSTOMER_DASHBOARD && !isAdmin ? <Shell /> : <StaffOrders />}
     </DashboardProvider>
   );
 }

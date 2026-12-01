@@ -994,7 +994,7 @@ test('personal links: the guest is greeted by name, nothing else leaks, unknown 
 
 test('seating add-on: offered in every wedding design that has the section', async () => {
   const { orderableAddons, SEATING_DESIGNS } = await import(pathToFileURL(path.join(ROOT, 'src/site/addons.js')).href)
-  for (const id of ['wd-calla', 'wd-chateau', 'wd-cherry', 'wd-line', 'wd-meadow', 'wd-mono', 'wd-rouge', 'wd-velvet', 'wd-portrait', 'wd-noir', 'wd-noir-lite']) {
+  for (const id of ['wd-calla', 'wd-chateau', 'wd-cherry', 'wd-line', 'wd-meadow', 'wd-mono', 'wd-rouge', 'wd-velvet', 'wd-portrait', 'wd-noir', 'wd-noir-lite', 'wd-sketch']) {
     assert.ok(SEATING_DESIGNS.includes(id), id)
     assert.ok(orderableAddons(id, 'diy').some((a) => a.id === 'seating'), `${id} offers «Ձեր սեղանը»`)
   }

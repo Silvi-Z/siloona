@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import SendKit from './SendKit'
 import { useText } from '../i18n'
 import { useOrderContent } from './OrderPreview'
 import { scheduleParts } from '../invitations/shared/liveTimes'
@@ -186,6 +187,7 @@ export function GuestsSetup({ id, token, code }) {
           <div className="co-actions center">
             <button type="button" className="btn btn-ghost" onClick={() => downloadCsv('siloona-guest-links.csv', [['display_name', 'link'], ...guests.map((g) => [g.name, link(g)])])}>{t.downloadLinks}</button>
           </div>
+          <SendKit orderId={id} guests={guests} linkFor={link} />
         </>
       )}
     </section>

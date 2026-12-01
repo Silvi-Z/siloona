@@ -8,6 +8,7 @@ const TITLES = {
   'wd-garden': { ru: 'Наре и Арам', en: 'Nare & Aram' },
   'wd-velvet': { ru: 'Арман и Лилит', en: 'Arman & Lilit' },
   'wd-line': { ru: 'Эрик и Сона', en: 'Erik & Sona' },
+  'wd-sketch': { ru: 'Гор и Мариам', en: 'Gor & Mariam' },
   'wd-calla': { ru: 'Рубен и Элен', en: 'Ruben & Elen' },
   'wd-meadow': { ru: 'Арен и Нане', en: 'Aren & Nane' },
   'wd-mono': { ru: 'Лиана и Айк', en: 'Liana & Hayk' },

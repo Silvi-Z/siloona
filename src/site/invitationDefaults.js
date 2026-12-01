@@ -22,6 +22,8 @@ import { wdVelvetDefaultData } from './invitations/wd-velvet/data'
 import { wdVelvetSections } from './invitations/wd-velvet/sections'
 import { wdLineDefaultData } from './invitations/wd-line/data'
 import { wdLineSections } from './invitations/wd-line/sections'
+import { wdSketchDefaultData } from './invitations/wd-sketch/data'
+import { wdSketchSections } from './invitations/wd-sketch/sections'
 import { wdCallaDefaultData } from './invitations/wd-calla/data'
 import { wdCallaSections } from './invitations/wd-calla/sections'
 import { wdMeadowDefaultData } from './invitations/wd-meadow/data'
@@ -96,6 +98,7 @@ export const INVITATION_DEFAULTS = {
   'wd-portrait': wdPortraitDefaultData,
   'wd-velvet': wdVelvetDefaultData,
   'wd-line': wdLineDefaultData,
+  'wd-sketch': wdSketchDefaultData,
   'wd-calla': wdCallaDefaultData,
   'wd-meadow': wdMeadowDefaultData,
   'bd-planet': bdPlanetDefaultData,
@@ -134,6 +137,7 @@ export const INVITATION_SECTIONS = {
   'wd-portrait': wdPortraitSections,
   'wd-velvet': wdVelvetSections,
   'wd-line': wdLineSections,
+  'wd-sketch': wdSketchSections,
   'wd-calla': wdCallaSections,
   'wd-meadow': wdMeadowSections,
   'bd-planet': bdPlanetSections,

@@ -26,6 +26,7 @@ const WishesBook = lazy(() => import('./site/checkout/WishesBook'))
 const SimulatedGateway = lazy(() => import('./site/checkout/SimulatedGateway'))
 const SharedInvitation = lazy(() => import('./site/pages/SharedInvitation'))
 const MyOrders = lazy(() => import('./site/pages/MyOrders'))
+const DesignDetail = lazy(() => import('./site/pages/DesignDetail'))
 
 // Every page opens at the top. Lives here, not in SiteLayout, so the
 // full-page invitation routes (rendered outside SiteLayout) are covered
@@ -62,6 +63,7 @@ function LangSync() {
 const SITE_PAGES = [
   ['/', <Home />],
   ['/invitations', <Invitations />],
+  ['/invitations/design/:id', <Suspense fallback={null}><DesignDetail /></Suspense>],
   ['/invitation-cards', <InvitationCards />],
   ['/prices', <Prices />],
   ['/about', <About />],

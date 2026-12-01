@@ -15,8 +15,8 @@ import WishForm, { useWishBook, useWishWords } from '../../shared/WishForm'
 
 // One part of the page. Gets `.in` once it scrolls into view; its `.r`
 // children rise in from that, staggered by --i. `tone` is the part's
-// paper: 'noir' (black) or 'ivory'.
-function Block({ tone = 'noir', className = '', label, children }) {
+// paper: 'paper' (white) or 'stone' (a warm off-white).
+function Block({ tone = 'paper', className = '', label, children }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -38,24 +38,13 @@ function Caps({ path, as: Tag = 'span', className, style }) {
   return <Tag className={className} style={style}>{caps(getByPath(data, path))}</Tag>
 }
 
-// A section heading: a hairline, the title in spaced capitals, a hairline.
+// A section heading: the title in spaced capitals over one short hairline.
 function Heading({ path, i = 0 }) {
   return (
     <div className="hd r" style={{ '--i': i }}>
-      <i aria-hidden="true" />
       <Caps as="h2" path={path} />
       <i aria-hidden="true" />
     </div>
-  )
-}
-
-// A small gold diamond between two lines.
-function Ornament({ i = 0 }) {
-  return (
-    <svg className="orn r" style={{ '--i': i }} viewBox="0 0 120 12" aria-hidden="true" focusable="false">
-      <path d="M0 6H50M70 6H120" />
-      <path d="M60 1l5 5-5 5-5-5z" className="fill" />
-    </svg>
   )
 }
 
@@ -70,28 +59,21 @@ function Names({ as: Tag = 'p', className = 'names' }) {
   )
 }
 
-// The couple's initials in a gold seal.
-function Seal({ className = 'seal' }) {
+// The couple's initials, set as a quiet monogram.
+function Monogram() {
   const { data } = useInvitationContent()
   return (
-    <div className={className} aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="96" className="ring" />
-        <circle cx="100" cy="100" r="86" className="ring thin" />
-        {Array.from({ length: 48 }, (_, k) => {
-          const a = (k / 48) * Math.PI * 2
-          return <line key={k} x1={100 + Math.cos(a) * 89} y1={100 + Math.sin(a) * 89} x2={100 + Math.cos(a) * 93} y2={100 + Math.sin(a) * 93} className="tick" />
-        })}
-      </svg>
-      <span className="mono">{initial(data.couple.first)}<em>&amp;</em>{initial(data.couple.second)}</span>
+    <div className="mono" aria-hidden="true">
+      {initial(data.couple.first)}<em>&amp;</em>{initial(data.couple.second)}
     </div>
   )
 }
 
-// ---------- the sealed opening ----------
-// A black card with the couple's monogram. Opening breaks it in two (the
-// halves slide away) and hands the page over to the cover. Skipped in edit
-// mode, when the host opens straight to the content, and for reduced motion.
+// ---------- the opening ----------
+// A plain ivory card with the couple's monogram. Opening parts it in two
+// (the halves slide away) and hands the page over to the cover. Skipped in
+// edit mode, when the host opens straight to the content, and for reduced
+// motion.
 export function Gate({ onOpen }) {
   const { data, editing, skipIntro, guestName } = useInvitationContent()
   const [phase, setPhase] = useState('closed') // closed → open → done
@@ -129,7 +111,7 @@ export function Gate({ onOpen }) {
       <div className="half hr" aria-hidden="true" />
       <div className="gate-c">
         <p className="kick">{guestName ? fillName(data.greeting.personal, guestName) : caps(data.gate.kicker)}</p>
-        <Seal />
+        <Monogram />
         <p className="gate-names">{data.couple.first} <em>&amp;</em> {data.couple.second}</p>
         <p className="gate-date">{d.numeric}</p>
         <button ref={btn} type="button" className="gate-btn" onClick={open}>{data.gate.button}</button>
@@ -162,8 +144,7 @@ export function Welcome() {
   const isHidden = useSectionHidden()
   if (isHidden('greeting') && isHidden('message')) return null
   return (
-    <Block tone="ivory" className="welcome" label="Հրավեր">
-      <Ornament />
+    <Block className="welcome" label="Հրավեր">
       <Section id="greeting">
         <p className="greet r" style={{ '--i': 1 }}>
           <GuestGreeting personalPath="greeting.personal"><Editable path="greeting.general" /></GuestGreeting>
@@ -211,7 +192,7 @@ export function Countdown() {
 export function Story() {
   const { data } = useInvitationContent()
   return (
-    <Block tone="ivory" className="story" label="Մեր պատմությունը">
+    <Block tone="stone" className="story" label="Մեր պատմությունը">
       <Heading path="story.title" />
       <ol className="chapters">
         {data.story.items.map((_, i) => (
@@ -291,7 +272,7 @@ export function DateCard() {
   const d = formatEventDate(data.eventDate)
   const last = data.places[data.places.length - 1] || {}
   return (
-    <Block tone="ivory" className="date" label="Ամսաթիվ">
+    <Block tone="stone" className="date" label="Ամսաթիվ">
       <Heading path="dateTitle" />
       <div className="cal r" style={{ '--i': 1 }}>
         <p className="cal-m">{caps(d.month)}</p>
@@ -377,7 +358,6 @@ export function Seating() {
   return (
     <Block className="seat" label={f.t.title}>
       <div className="seat-card r" tabIndex={f.result ? -1 : undefined} data-seat-return>
-        <Seal className="seal small" />
         <h2 className="seat-h">{caps(f.t.title)}</h2>
         {!f.revealed ? (
           <p className="seat-soon">{f.soon}</p>
@@ -393,7 +373,7 @@ export function Seating() {
           </>
         )}
       </div>
-      <SeatDialog finder={f} className="wnr-seat">
+      <SeatDialog finder={f} className="wnr-seat wnr-seat-light">
         {(titleId) => <SeatForm finder={f} titleId={titleId} title={caps(f.t.title)} />}
       </SeatDialog>
     </Block>
@@ -405,7 +385,7 @@ export function Program() {
   const { data } = useInvitationContent()
   const live = useLiveSchedule()
   return (
-    <Block tone="ivory" className="program" label="Օրվա ծրագիրը">
+    <Block tone="stone" className="program" label="Օրվա ծրագիրը">
       <Heading path="scheduleTitle" />
       <ol className="plist">
         {data.schedule.map((_, i) => (
@@ -450,7 +430,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
 export function Details() {
   const { data } = useInvitationContent()
   return (
-    <Block tone="ivory" className="details" label="Մանրամասներ">
+    <Block tone="stone" className="details" label="Մանրամասներ">
       <Heading path="details.title" />
       <ul className="dlist">
         {data.details.items.map((_, i) => (
@@ -499,7 +479,6 @@ export function Rsvp() {
       <Editable as="p" path="rsvp.intro" className="body r" style={{ '--i': 1 }} />
       {thanks ? (
         <div className="thanks" role="status">
-          <Ornament />
           <p>{thanks}</p>
         </div>
       ) : (
@@ -543,8 +522,8 @@ export function WishBook() {
   const t = useWishWords()
   if (!on) return null
   return (
-    <Block tone="ivory" className="wish" label={t.title}>
-      <div className="hd r"><i aria-hidden="true" /><h2>{caps(t.title)}</h2><i aria-hidden="true" /></div>
+    <Block tone="stone" className="wish" label={t.title}>
+      <div className="hd r"><h2>{caps(t.title)}</h2><i aria-hidden="true" /></div>
       <div className="wish-in r" style={{ '--i': 2 }}>
         <WishForm btnClass="btn-gold" bodyClass="wish-txt" />
       </div>
@@ -562,7 +541,6 @@ export function Closing() {
         <div className="closing-shade" aria-hidden="true" />
       </EditablePhoto>
       <div className="closing-c">
-        <Seal className="seal small r" />
         <Editable as="p" path="closing.line" className="cl r" style={{ '--i': 1 }} />
         <div className="r" style={{ '--i': 2 }}><Names /></div>
         <p className="cdate r" style={{ '--i': 3 }}>{d.numeric}</p>

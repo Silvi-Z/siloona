@@ -44,7 +44,7 @@ export default function TopBar() {
     else openRef(dash, `guest:${item.e.id}:${item.g.id}`);
   };
 
-  const crumbRoot = mode === 'couple' ? ev.title : SETTINGS.org.profile.company;
+  const crumbRoot = mode === 'couple' ? ev.title : SETTINGS.org.profile.company || SETTINGS.org.profile.name;
   const showScoped = mode === 'org' && SCOPED.includes(page);
 
   const openNotifMenu = (anchorEl) => {
@@ -122,7 +122,7 @@ export default function TopBar() {
       <button className="icon-btn" onClick={e => openNotifMenu(e.currentTarget)} aria-label="Ծանուցումներ"><Icon name="bell" />{hasUnread && <span className="dot" />}</button>
       <button className="profile" onClick={e => openProfileMenu(e.currentTarget)} aria-label="Պրոֆիլ">
         <span className="avatar">{initials(mode === 'couple' ? SETTINGS.couple.profile.name : SETTINGS.org.profile.name)}</span>
-        <span className="pn"><span>{mode === 'couple' ? SETTINGS.couple.profile.name : SETTINGS.org.profile.name}</span><small>{mode === 'couple' ? 'Իմ հաշիվ' : SETTINGS.org.profile.company}</small></span>
+        <span className="pn"><span>{mode === 'couple' ? SETTINGS.couple.profile.name : SETTINGS.org.profile.name}</span><small>{mode === 'couple' ? 'Իմ հաշիվ' : SETTINGS.org.profile.company || 'Կազմակերպիչ'}</small></span>
       </button>
     </header>
   );

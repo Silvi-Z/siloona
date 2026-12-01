@@ -1,0 +1,55 @@
+/* «Help me choose» on /invitations (DesignFinder.jsx) */
+.siloona-site .df-teaser{display:flex; justify-content:center; margin-top:28px}
+.siloona-site .df-open{
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; justify-content:center;
+  background:none; border:0; border-bottom:1px solid var(--line-2); padding:10px 4px; cursor:pointer; font:inherit; color:var(--ink);
+}
+.siloona-site .df-open:hover{border-color:var(--violet)}
+.siloona-site .df-open-title{font-family:var(--serif); font-size:18px; color:var(--violet)}
+.siloona-site .df-open-hint{font-size:13px; color:var(--muted)}
+.siloona-site .df-open-arr{color:var(--violet); transition:transform .2s ease}
+.siloona-site .df-open:hover .df-open-arr{transform:translateX(4px)}
+
+.siloona-site .df{margin-top:32px; border-top:1px solid var(--violet); padding-top:24px; text-align:left}
+.siloona-site .df-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px}
+.siloona-site .df-head h2{font-family:var(--serif); font-weight:400; font-size:clamp(1.5rem,2.6vw,2rem); margin:0; color:var(--ink)}
+.siloona-site .df-close{background:none; border:0; font:inherit; font-size:13px; color:var(--muted); cursor:pointer; text-decoration:underline; text-underline-offset:4px}
+
+.siloona-site .df-qs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:22px}
+.siloona-site .df-q{border:0; margin:0; padding:0 28px 0 0}
+.siloona-site .df-q + .df-q{border-left:1px solid var(--line); padding-left:28px}
+.siloona-site .df-q legend{font-size:14px; color:var(--ink); margin-bottom:14px; padding:0}
+.siloona-site .df-q legend small{color:var(--muted); font-size:12px}
+.siloona-site .df-n{font-family:var(--serif); font-style:italic; color:var(--violet); margin-right:10px}
+.siloona-site .df-chips{display:flex; flex-wrap:wrap; gap:8px}
+.siloona-site .df-chip{
+  font:inherit; font-size:13px; padding:7px 13px; border:1px solid var(--line-2); border-radius:999px;
+  background:transparent; color:var(--ink-2); cursor:pointer; transition:background .15s, color .15s, border-color .15s;
+}
+.siloona-site .df-chip:hover{border-color:var(--ink)}
+.siloona-site .df-chip.on{background:var(--violet); border-color:var(--violet); color:#fff}
+.siloona-site .df-chip:focus-visible, .siloona-site .df-open:focus-visible{outline:2px solid var(--violet); outline-offset:3px}
+
+.siloona-site .df-results{margin-top:30px; border-top:1px solid var(--line); padding-top:22px}
+.siloona-site .df-none{color:var(--muted); font-size:14px; margin:0}
+.siloona-site .df-label{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0 0 16px}
+.siloona-site .df-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px}
+.siloona-site .df-item{display:flex; flex-direction:column; gap:12px; text-decoration:none; color:var(--ink)}
+.siloona-site .df-thumb .thumb{aspect-ratio:auto; display:flex; justify-content:center}
+.siloona-site .df-thumb .phone-frame{width:min(100%,150px)}
+.siloona-site .df-item:hover .phone-frame{transform:translateY(-3px)}
+.siloona-site .df-thumb .phone-frame{transition:transform .2s ease}
+.siloona-site .df-item-body{display:flex; flex-direction:column; gap:6px}
+.siloona-site .df-item-title{font-family:var(--serif); font-size:16px}
+.siloona-site .df-why{display:flex; flex-direction:column; gap:2px; font-size:12.5px}
+.siloona-site .df-yes{color:var(--ink-2)}
+.siloona-site .df-no{color:var(--muted)}
+.siloona-site .df-view{font-size:12px; letter-spacing:.06em; color:var(--violet)}
+
+@media (max-width:900px){
+  .siloona-site .df-qs{grid-template-columns:1fr; gap:22px}
+  .siloona-site .df-q{padding:0}
+  .siloona-site .df-q + .df-q{border-left:0; padding-left:0; border-top:1px solid var(--line); padding-top:18px}
+  .siloona-site .df-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px}
+}
+.siloona-site .df-via{color:var(--gold)}

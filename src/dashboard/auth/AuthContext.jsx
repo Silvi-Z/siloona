@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import { EVENTS } from '../data/mockEvents';
-import { SETTINGS } from '../data/mockMeta';
+import { SETTINGS, resetProfiles } from '../data/mockMeta';
 import { setSyncOwner, markSaved } from '../data/sync';
 import { syncReplies } from '../data/replies';
 import { loadLinks } from '../data/orderLinks';
@@ -78,7 +78,7 @@ export function AuthProvider({ children }) {
   const loadedFor = useRef(null);
 
   const bootstrap = useCallback(async (sess) => {
-    if (!sess) { loadedFor.current = null; setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); return; }
+    if (!sess) { loadedFor.current = null; resetProfiles(); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); return; }
     if (loadedFor.current === sess.user.id) return;
     loadedFor.current = sess.user.id;
     try {
@@ -91,9 +91,9 @@ export function AuthProvider({ children }) {
         await new Promise(r => setTimeout(r, 600));
         const retry = await supabase.from('profiles').select('*').eq('id', sess.user.id).maybeSingle();
         if (retry.error || !retry.data) throw retry.error || new Error('Պրոֆիլը դեռ չի ստեղծվել։ Թարմացրեք էջը։');
-        applyProfile(retry.data);
+        applyProfile(retry.data, sess);
       } else {
-        applyProfile(prof);
+        applyProfile(prof, sess);
       }
       setSyncOwner(sess.user.id);
       await loadEvents(sess.user.id);
@@ -112,10 +112,17 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  function applyProfile(prof) {
+  // The profile's own details; what it lacks (a user made in Supabase's
+  // dashboard has none) comes from the sign-in itself: the account's email,
+  // and the part of it before «@» as the name.
+  function applyProfile(prof, sess) {
     setProfile(prof);
+    resetProfiles();
     const bucket = prof.mode === 'couple' ? SETTINGS.couple.profile : SETTINGS.org.profile;
     Object.assign(bucket, prof.data);
+    const email = sess?.user?.email || '';
+    if (!bucket.email) bucket.email = email;
+    if (!bucket.name) bucket.name = (bucket.email || email).split('@')[0];
   }
 
   useEffect(() => {
@@ -123,7 +130,7 @@ export function AuthProvider({ children }) {
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); bootstrap(data.session); });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, sess) => {
       setSession(sess);
-      if (_event === 'SIGNED_OUT') { loadedFor.current = null; setProfile(null); setIsAdmin(false); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); }
+      if (_event === 'SIGNED_OUT') { loadedFor.current = null; setProfile(null); resetProfiles(); setIsAdmin(false); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); }
       else bootstrap(sess);
     });
     return () => sub.subscription.unsubscribe();

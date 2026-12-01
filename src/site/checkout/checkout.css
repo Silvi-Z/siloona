@@ -485,3 +485,36 @@
 .siloona-site .co-guest-link{grid-column:1; font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .siloona-site .co-guest-copy{grid-column:2; grid-row:1 / span 2; min-width:112px; min-height:40px; padding:6px 12px; border:1px solid var(--violet); border-radius:999px; background:none; color:var(--violet); font:inherit; font-size:13px; white-space:nowrap; cursor:pointer}
 .siloona-site .co-live-list{margin:10px 0 0; padding-left:20px; font-size:14.5px; color:var(--ink-2)}
+
+/* ---------- Send kit (SendKit.jsx): messages per guest, by messenger ---------- */
+.siloona-site .sk{margin-top:40px; padding-top:30px; border-top:1px solid var(--violet)}
+.siloona-site .sk-title{font-family:var(--serif); font-weight:400; font-size:clamp(1.4rem,2.4vw,1.8rem); margin:6px 0 8px; color:var(--ink)}
+.siloona-site .sk-lead{margin-bottom:18px}
+.siloona-site .sk-kind, .siloona-site .sk-tabs{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px}
+.siloona-site .sk-kind button, .siloona-site .sk-tabs button{
+  font:inherit; font-size:13px; padding:7px 14px; border:1px solid var(--line-2); border-radius:999px; background:none; color:var(--ink-2); cursor:pointer;
+}
+.siloona-site .sk-kind button.on, .siloona-site .sk-tabs button.on{background:var(--violet); border-color:var(--violet); color:#fff}
+.siloona-site .sk-n{opacity:.7; margin-left:4px}
+.siloona-site .sk-reset{background:none; border:0; padding:0; font:inherit; color:var(--violet); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.siloona-site .sk-progress{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:22px 0 12px}
+.siloona-site .sk-list{list-style:none; margin:0; padding:0}
+.siloona-site .sk-list li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 18px; align-items:center; padding:14px 0; border-top:1px solid var(--line)}
+.siloona-site .sk-list li:last-child{border-bottom:1px solid var(--line)}
+.siloona-site .sk-list li.is-sent .sk-name{color:var(--ink-2)}
+.siloona-site .sk-who{display:flex; flex-direction:column; gap:3px; min-width:0}
+.siloona-site .sk-name{font-size:15px; color:var(--ink); overflow-wrap:anywhere}
+.siloona-site .sk-status{display:flex; gap:10px; font-size:12px}
+.siloona-site .sk-yes{color:#3F6B4A}
+.siloona-site .sk-no{color:var(--violet)}
+.siloona-site .sk-sent{color:var(--muted)}
+.siloona-site .sk-actions{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end}
+.siloona-site .sk-ch{font-size:12.5px; padding:7px 12px; min-height:36px; display:inline-flex; align-items:center; border:1px solid var(--line-2); border-radius:999px; color:var(--ink); text-decoration:none}
+.siloona-site .sk-ch:hover{border-color:var(--violet); color:var(--violet)}
+.siloona-site .sk-mark{font:inherit; font-size:12px; background:none; border:0; color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:7px 4px}
+.siloona-site .sk-empty{margin:8px 0}
+.siloona-site .sk-note{margin-top:14px}
+@media (max-width:680px){
+  .siloona-site .sk-list li{grid-template-columns:1fr}
+  .siloona-site .sk-actions{justify-content:flex-start}
+}

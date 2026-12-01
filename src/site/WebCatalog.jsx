@@ -32,13 +32,10 @@ export default function WebCatalog({ category = 'all' }) {
               key={d.id}
               design={d}
               label={CATEGORY_LABELS_I18N[lang][d.category]}
+              href={d.available ? to(`/invitations/design/${d.id}`) : undefined}
               actions={d.available ? (
                 <>
-                  {d.previewRoute ? (
-                    <Link className="btn btn-ghost" to={to(d.previewRoute)}>{t.view}</Link>
-                  ) : (
-                    <button type="button" className="btn btn-ghost" disabled>{t.view}</button>
-                  )}
+                  <Link className="btn btn-ghost" to={to(`/invitations/design/${d.id}`)}>{t.view}</Link>
                   <Link className="btn btn-primary" to={to(`/checkout/${d.id}?option=${optFor(d.id)}`)}>{t.buy}</Link>
                 </>
               ) : (
