@@ -1,9 +1,10 @@
 import { Suspense, lazy, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Reveal from '../Reveal'
+import EclipseCard from '../EclipseCard'
 import '../home.css'
 import { CARD_DESIGNS, WEB_DESIGNS } from '../designCatalog'
-import { designTitle, designType } from '../designI18n'
+import { designTitle } from '../designI18n'
 import { formatAmount, useLang, useText } from '../i18n'
 import portraitShot from '../invitations/wd-portrait/assets/catalog-thumb.webp'
 import cherryShot from '../invitations/wd-cherry/assets/catalog-thumb.webp'
@@ -577,16 +578,11 @@ export default function Home() {
               </div>
               <p>{t.exP}</p>
             </Reveal>
-            {/* the whole card opens the invitation's live preview */}
-            <Reveal as="ul" className="hm-ex-list">
+            {/* the same «Խավարում» card as the catalog; opens the design's page */}
+            <Reveal as="ul" className="ec-grid hm-ex-grid">
               {examples.map((d) => (
                 <li key={d.id}>
-                  <Link className="hm-ex-card" to={to(d.previewRoute)}>
-                    <span className="hm-ex-shot">
-                      <img src={d.image} alt="" loading="lazy" decoding="async" />
-                    </span>
-                    <h3>{designTitle(d, lang)} <span className="hm-ex-kind">· {designType(d, lang)}</span></h3>
-                  </Link>
+                  <EclipseCard design={d} href={to(`/invitations/design/${d.id}`)} />
                 </li>
               ))}
             </Reveal>

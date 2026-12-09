@@ -185,15 +185,6 @@
 .hm-phone--solo{left:calc(var(--u)*266); top:calc(var(--u)*40); width:calc(var(--u)*316); height:calc(var(--u)*664); z-index:3}
 .hm-screen video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center}
 
-/* ---------- examples ---------- */
-.hm-ex-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(40px,4vw,64px) clamp(20px,3vw,48px)}
-.hm-ex-shot{display:block; aspect-ratio:4/5; overflow:hidden; background:var(--paper); border:1px solid var(--line)}
-.hm-ex-shot img{width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .8s var(--ease)}
-.hm-ex-list li:hover .hm-ex-shot img{transform:scale(1.03)}
-.hm-ex-type{margin-top:20px!important; font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:400; color:var(--ink-soft)}
-.hm-ex-list h3{font-size:clamp(22px,2vw,28px); line-height:1.25; margin-top:6px}
-.hm-ex-price{margin-top:4px!important; font-size:15px; color:var(--burgundy)}
-.hm-ex-list .hm-link{margin-top:16px}
 
 /* ---------- timing under the steps ---------- */
 .hm-timing{margin-top:clamp(28px,3vw,40px)!important; padding-top:20px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:16px; max-width:46em}
@@ -235,7 +226,6 @@
 .hm-credo :focus-visible{outline-color:var(--champagne)}
 .hm-steps li::before,.hm-mark{color:var(--burgundy)}
 .hm-steps,.hm-services,.hm-tiers,.hm-faq-list,.hm-rev-list{border-top-color:var(--burgundy)}
-.hm-ex-type{color:var(--burgundy)}
 /* the occasions strip under the hero: a burgundy band near the top */
 .hm-occasions{background:var(--burgundy); border-block:0; color:var(--ivory)}
 .hm-occasions .hm-eyebrow{color:var(--champagne)}
@@ -292,11 +282,6 @@
 .hm-h2{font-weight:200; letter-spacing:-.01em}
 .hm-steps li::before,.hm-mark{font-weight:200}
 
-/* examples: a gold inner frame on the pictures */
-.hm-ex-shot{position:relative; border-color:var(--line)}
-.hm-ex-shot::after{content:""; position:absolute; inset:8px; border:1px solid rgba(211,183,132,0); transition:border-color .5s var(--ease); pointer-events:none}
-.hm-ex-list li:hover .hm-ex-shot::after{border-color:rgba(211,183,132,.85)}
-.hm-ex-price{font-family:var(--serif); font-style:italic; font-size:16px}
 
 /* prices plate: gold figures and rules */
 .hm-prices .hm-tier-price{color:var(--gold-2); font-weight:200}
@@ -318,7 +303,6 @@
 @media (max-width:1080px){
   .hm-credo .hm-wrap{grid-template-columns:minmax(0,1fr) minmax(0,6fr)}
   .hm-personal{grid-column:2; max-width:36em}
-  .hm-ex-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
   .hm-tiers{grid-template-columns:1fr; border-top:0}
@@ -330,10 +314,6 @@
 @media (max-width:700px){
   .hm-main-cta{flex-direction:column; align-items:stretch; gap:10px}
   .hm-from{text-align:center}
-  .hm-ex-list{gap:36px 16px}
-  .hm-ex-list h3{font-size:19px}
-  .hm-ex-type{font-size:11px; letter-spacing:.1em}
-  .hm-ex-list .hm-link{font-size:13px}
   .hm-credo .hm-wrap{grid-template-columns:1fr}
   .hm-personal{grid-column:auto}
   .hm-rev-list{grid-template-columns:1fr}
@@ -383,8 +363,3 @@
 /* Home page only (main.hm-home): sections open on their heading, with no
    eyebrow above it, so the heading's top margin goes. */
 .hm-home h2:first-child{margin-top:0!important}
-/* «Օրինակներ»: the whole card is the link — picture, then «Names · type» */
-.hm-ex-card{display:block; color:inherit}
-.hm-ex-card h3{margin-top:18px; transition:color .3s}
-.hm-ex-card:hover h3{color:var(--burgundy)}
-.hm-ex-kind{font-size:.72em; color:var(--ink-soft); white-space:nowrap}

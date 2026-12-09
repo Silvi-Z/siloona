@@ -27,6 +27,7 @@ export default function WebCatalog({ category = 'all' }) {
               key={d.id}
               design={d}
               href={d.available ? to(`/invitations/design/${d.id}`) : undefined}
+              soon={!d.available}
             />
           ))}
         </div>

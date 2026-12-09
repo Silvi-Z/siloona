@@ -2,11 +2,11 @@ import { useState } from 'react';
 import Icon from '../utils/icons';
 import EmptyState from './EmptyState';
 import StudioHost from './StudioHost';
-import DesignCard, { DesignThumb } from '../../site/DesignCard';
+import { DesignThumb } from '../../site/DesignCard';
+import EclipseCard from '../../site/EclipseCard';
 import { WEB_DESIGNS, CARD_DESIGNS, CATEGORY_LABELS, findDesign } from '../../site/designCatalog';
 import { checkoutHref, paidDesignId } from '../data/orderLinks';
 
-const KIND_LABELS = { web: 'Վեբ հրավիրատոմս', card: 'Քարտային հրավիրատոմս' };
 const KIND_TABS = { web: 'Վեբ', card: 'Քարտային' };
 
 function CardPreview({ dash, design }) {
@@ -51,11 +51,11 @@ export default function DesignPicker({ dash, ev }) {
         <section className="panel" style={{ marginBottom: 20 }}>
           <div className="panel-h"><h3>Ձեր հրավերը</h3><span className="sub">վճարված · հյուրերը տեսնում են այս դիզայնը</span></div>
           <div className="panel-b">
-            <div className="catalog-grid sil-catalog design-grid">
-              <DesignCard
+            <div className="ec-grid ec-grid-fill">
+              <EclipseCard
                 design={paid}
-                label={KIND_LABELS[paid.kind]}
                 className="is-selected"
+                note="Վճարված"
                 badge="✓ Ձեր հրավերը"
                 actions={
                   <>
@@ -97,12 +97,11 @@ export default function DesignPicker({ dash, ev }) {
                   </div>
                 )}
               </div>
-              <div className="catalog-grid sil-catalog design-grid">
+              <div className="ec-grid ec-grid-fill">
                 {shown.map((d) => (
-                  <DesignCard
+                  <EclipseCard
                     key={d.id}
                     design={d}
-                    label={KIND_LABELS[d.kind]}
                     actions={
                       <>
                         <button type="button" className="btn sm" onClick={() => view(d)}>Դիտել</button>

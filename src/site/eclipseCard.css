@@ -4,9 +4,11 @@
    hover a second phone fans out from behind when the design has a
    second screenshot. Scoped to .ec-grid / .ec-card.
    ========================================================= */
-.ec-grid{
+.ec-grid,.ec-card{
   --ec-ink:#191716; --ec-muted:#7A736B; --ec-burgundy:#8F1028;
   --ec-serif:"Noto Serif Armenian",Georgia,serif; --ec-sans:"Noto Sans Armenian",system-ui,sans-serif;
+}
+.ec-grid{
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px 28px;
 }
 .ec-card{display:block; color:var(--ec-ink); text-decoration:none}
@@ -63,8 +65,43 @@
   .ec-card:hover .ec-arrow{background:var(--ec-burgundy); border-color:var(--ec-burgundy); color:#fff}
 }
 
+/* ---------- printed card: the sheet itself instead of a phone ---------- */
+.ec-paper{
+  position:absolute; left:23%; top:3%; width:54%; aspect-ratio:1200/1697; z-index:2; overflow:hidden;
+  background:#fff; box-shadow:0 1px 2px rgba(58,5,16,.08), 0 22px 38px -22px rgba(58,5,16,.5);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.ec-paper .cmo-art{background:transparent}
+
+/* ---------- badge, buttons, selected (dashboard, printed cards) ---------- */
+.ec-card,.ec-face{position:relative}
+.ec-face{display:block !important; color:inherit; text-decoration:none}
+.ec-badge{
+  position:absolute; top:0; left:0; z-index:3; padding:5px 11px; border-radius:99px;
+  font-family:var(--ec-sans); font-size:11px; letter-spacing:.04em;
+  background:var(--ec-burgundy); color:#FBF3F1;
+}
+.ec-actions{display:flex; gap:8px; margin-top:16px}
+.ec-actions > *{flex:1 1 0; min-width:0; justify-content:center; text-align:center}
+.ec-card.is-selected .ec-ring{border:1.5px solid var(--ec-burgundy)}
+.ec-face:focus-visible{outline:2px solid var(--ec-burgundy); outline-offset:6px}
+
+/* ---------- grid variants ---------- */
+ul.ec-grid{list-style:none; margin:0; padding:0}
+.ec-grid.ec-grid-4{grid-template-columns:repeat(4,minmax(0,1fr)); gap:40px 24px}
+.ec-grid.ec-grid-4 .ec-name{font-size:19px}
+/* the dashboard: as many ~230px cards as the panel fits */
+.ec-grid.ec-grid-fill{grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:36px 24px}
+
+@media (hover:hover) and (min-width:820px){
+  .ec-card:hover .ec-paper{transform:translateY(-8px)}
+}
+
 /* ---------- grid ---------- */
 @media (max-width:819px){
+  .ec-grid.ec-grid-4{grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 16px}
+  .ec-grid.ec-grid-4 .ec-name{font-size:min(19px,4.6vw)}
+  .ec-grid.ec-grid-fill{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:32px 16px}
   .ec-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 16px}
   /* 19px, shrinking a little on the narrowest phones so a code such as
      WEB-BDAY-01 stays on one line next to the arrow */
@@ -75,7 +112,8 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .ec-phone,.ec-arrow{transition:none}
+  .ec-phone,.ec-paper,.ec-arrow{transition:none}
+  .ec-card:hover .ec-paper{transform:none}
   .ec-card:hover .ec-front,.ec-card.has-back:hover .ec-front{transform:none}
   .ec-card.has-back:hover .ec-back{opacity:0; transform:none}
 }

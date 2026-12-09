@@ -650,27 +650,14 @@
 }
 
 /* ---------- Invitation design picker (pages/Invitation.jsx) ----------
-   Card visuals come from site/catalog.css (.sil-catalog), shared with the
-   public /invitations catalog; only dashboard-specific density, actions
-   and the selected state live here. */
+   The cards are site/EclipseCard (eclipseCard.css), shared with the
+   public catalogs; the picker's preview modal still uses DesignThumb
+   (site/catalog.css). */
 /* The dashboard's own .thumb (event-list artwork, 76px) must not apply to
    the shared catalog thumbnail. */
 .siloona-dashboard .sil-catalog .thumb{width:100%;border-radius:0;box-shadow:none;overflow:visible;flex:initial}
-.siloona-dashboard .design-grid.sil-catalog.catalog-grid{grid-template-columns:repeat(auto-fill,300px);justify-content:start;gap:20px}
-.siloona-dashboard .design-grid .catalog-card .thumb{padding:16px 0}
-.siloona-dashboard .design-grid .catalog-card .card-body{padding:14px 14px 0}
-.siloona-dashboard .design-grid .catalog-card h3{font-size:17px;margin:0}
-.siloona-dashboard .design-grid .catalog-card .card-cat{font-size:10px;margin-bottom:6px}
-.siloona-dashboard .design-grid .catalog-card .card-actions{flex-wrap:wrap;gap:8px;padding:12px 14px 14px}
-.siloona-dashboard .design-grid .card-actions .btn{flex:1 1 0;min-width:0;padding:0 8px;justify-content:center}
-.siloona-dashboard .design-grid .card-actions .btn.select{flex-basis:100%}
-.siloona-dashboard .design-grid .card-actions .btn.select.is-on{background:var(--wine-tint);border-color:var(--wine);color:var(--wine);cursor:default}
-.siloona-dashboard .design-grid .catalog-card.is-selected{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine),0 24px 48px -24px rgba(74,6,17,.35)}
-.siloona-dashboard .design-grid .catalog-card.is-selected .thumb-badge{background:var(--wine);border-color:var(--wine);color:#FBF3F1}
 .siloona-dashboard .card-preview .thumb{aspect-ratio:3/4;border-radius:10px;overflow:hidden}
-@media (prefers-reduced-motion:reduce){.siloona-dashboard .design-grid .catalog-card{transition:none}.siloona-dashboard .design-grid .catalog-card:hover{transform:none}}
 
-@media (max-width:560px){.siloona-dashboard .design-grid.sil-catalog.catalog-grid{justify-content:center}}
 
 /* ---------- «Իմ հրավերը» — selected design (components/SelectedInvitation.jsx) ---------- */
 .siloona-dashboard .my-inv-stage{padding:32px 20px;min-height:420px;align-content:center}

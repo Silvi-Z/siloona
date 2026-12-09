@@ -54,13 +54,7 @@
 .siloona-site .dd-step-n{display:block; font-family:var(--serif); font-style:italic; font-size:2.4rem; color:var(--violet); margin-bottom:12px}
 .siloona-site .dd-how p{margin:0; color:var(--ink-2); line-height:1.6; font-size:15px}
 
-.siloona-site .dd-similar-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:36px}
-.siloona-site .dd-similar-card{display:flex; flex-direction:column; align-items:center; text-decoration:none; color:var(--ink)}
-.siloona-site .dd-similar-card .thumb{aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; width:100%}
-.siloona-site .dd-similar-title{font-family:var(--serif); font-size:16px; margin-top:12px}
-.siloona-site .dd-similar-open{font-size:12px; letter-spacing:.08em; color:var(--violet); margin-top:4px}
-.siloona-site .dd-similar-card:hover .phone-frame{transform:translateY(-4px)}
-.siloona-site .dd-similar-card .phone-frame{transition:transform .25s ease}
+.siloona-site .dd-similar-grid{margin-top:36px}
 
 .siloona-site .dd-missing{padding:120px 0}
 
@@ -69,7 +63,6 @@
   .siloona-site .dd-stage{position:static; order:2}
   .siloona-site .dd-info{order:1}
   .siloona-site .dd-addon-list{grid-template-columns:1fr}
-  .siloona-site .dd-similar-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:680px){
   .siloona-site .dd-hero{padding:28px 0 48px}
@@ -80,5 +73,4 @@
   .siloona-site .dd-how ol{grid-template-columns:1fr; gap:28px}
   .siloona-site .dd-how li{border-left:0; padding-left:0; border-top:1px solid var(--line-2); padding-top:20px}
   .siloona-site .dd-addons, .siloona-site .dd-how, .siloona-site .dd-similar{padding:56px 0}
-  .siloona-site .dd-similar-grid{gap:20px 12px}
 }

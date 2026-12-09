@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { findDesign } from '../designCatalog'
 import { CATEGORY_LABELS_I18N, designTitle } from '../designI18n'
 import { DesignThumb } from '../DesignCard'
+import EclipseCard from '../EclipseCard'
 import PriceOptions from '../PriceOptions'
 import { addonsFor, moodsOf, MOOD_LABELS, similarDesigns } from '../designFacts'
 import { defaultsFor, invitationLang, invitationLangs } from '../invitationDefaults'
@@ -21,7 +22,7 @@ const TEXT = {
     langs: 'Հրավերի լեզուները', mood: 'Ոճը', included: 'Ներառված է', free: 'անվճար',
     addons: 'Կարելի է ավելացնել', addonsHint: 'Հավելումներն ընտրվում են պատվիրելիս։',
     how: 'Ինչպես է աշխատում', steps: ['Ընտրում եք տարբերակը՝ ինքնուրույն խմբագրում կամ պատվեր։', 'Լրացնում եք անունները, ամսաթիվը, վայրերը և լուսանկարները։', 'Ստանում եք հրավերի հղումը և ուղարկում հյուրերին։'],
-    similar: 'Նման դիզայններ', open: 'Դիտել',
+    similar: 'Նման դիզայններ',
   },
   ru: {
     back: 'Все приглашения', notFound: 'Этот дизайн не найден.',
@@ -31,7 +32,7 @@ const TEXT = {
     langs: 'Языки приглашения', mood: 'Стиль', included: 'Включено', free: 'бесплатно',
     addons: 'Можно добавить', addonsHint: 'Дополнения выбираются при заказе.',
     how: 'Как это работает', steps: ['Выбираете вариант: самостоятельно или под ключ.', 'Заполняете имена, дату, места и фотографии.', 'Получаете ссылку на приглашение и отправляете гостям.'],
-    similar: 'Похожие дизайны', open: 'Смотреть',
+    similar: 'Похожие дизайны',
   },
   en: {
     back: 'All invitations', notFound: 'This design was not found.',
@@ -41,7 +42,7 @@ const TEXT = {
     langs: 'Invitation languages', mood: 'Style', included: 'Included', free: 'free',
     addons: 'You can add', addonsHint: 'Add-ons are chosen when you order.',
     how: 'How it works', steps: ['Pick an option: do it yourself, or done for you.', 'Fill in the names, date, places and photos.', 'Get the invitation link and send it to your guests.'],
-    similar: 'Similar designs', open: 'View',
+    similar: 'Similar designs',
   },
 }
 
@@ -185,13 +186,9 @@ export default function DesignDetail() {
         <section className="dd-similar">
           <div className="wrap">
             <h2>{t.similar}</h2>
-            <div className="sil-catalog dd-similar-grid">
+            <div className="ec-grid ec-grid-4 dd-similar-grid">
               {similar.map((d) => (
-                <Link key={d.id} className="dd-similar-card" to={to(`/invitations/design/${d.id}`)}>
-                  <DesignThumb design={d} />
-                  <span className="dd-similar-title">{designTitle(d, lang)}</span>
-                  <span className="dd-similar-open">{t.open} →</span>
-                </Link>
+                <EclipseCard key={d.id} design={d} href={to(`/invitations/design/${d.id}`)} />
               ))}
             </div>
           </div>
