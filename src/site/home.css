@@ -379,3 +379,12 @@
 @media (prefers-reduced-motion:reduce){
   .hm *,.hm *::before,.hm *::after{transition:none!important; animation:none!important}
 }
+
+/* Home page only (main.hm-home): sections open on their heading, with no
+   eyebrow above it, so the heading's top margin goes. */
+.hm-home h2:first-child{margin-top:0!important}
+/* «Օրինակներ»: the whole card is the link — picture, then «Names · type» */
+.hm-ex-card{display:block; color:inherit}
+.hm-ex-card h3{margin-top:18px; transition:color .3s}
+.hm-ex-card:hover h3{color:var(--burgundy)}
+.hm-ex-kind{font-size:.72em; color:var(--ink-soft); white-space:nowrap}

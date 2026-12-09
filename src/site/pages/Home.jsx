@@ -33,8 +33,6 @@ const HERO_POSTER = null
 const CUSTOM_FROM = null
 // TODO: how long a custom design takes, per language (e.g. { hy: '5–7 աշխատանքային օր', ru: '5–7 рабочих дней', en: '5–7 working days' }).
 const CUSTOM_TIME = null
-// TODO: a photo for «Մեր մասին» (e.g. '/media/about.jpg' in public/).
-const ABOUT_PHOTO = null
 // Real reviews only, never invented: { name, event, text: { hy, ru, en } }.
 // The «Կարծիքներ» section appears once there is one.
 const REVIEWS = []
@@ -73,9 +71,9 @@ export const amt = (v) => `${formatAmount(v)} ֏`
 // Also read by the prices page (pages/Prices.jsx): tiers, benefits, FAQ.
 export const TEXT = {
   hy: {
-    eyebrow: 'Թվային հրավիրատոմսերի ատելիե',
+    eyebrow: 'Թվային հրավիրատոմսեր',
     h1: ['Ամեն տոն', 'սկսվում է', 'հրավերից'],
-    lede: 'Գեղեցիկ և անհատական թվային հրավիրատոմսեր ձեր կյանքի կարևոր պահերի համար։',
+    lede: 'Անհատական թվային հրավերներ ձեր կարևոր պահերի համար։',
     view: 'Դիտել հրավիրատոմսերը',
     from: (p) => `սկսած ${p}`,
     customLink: 'Ստեղծել անհատական հրավեր',
@@ -83,27 +81,19 @@ export const TEXT = {
     phoneLabel: (t) => `Դիտել «${t}» հրավիրատոմսը`,
     videoLabel: 'Իրական հրավիրատոմսի տեսագրություն',
 
-    occEyebrow: 'Առիթներ',
     occH: 'Յուրաքանչյուր կարևոր պահի համար',
     occasions: { wedding: 'Հարսանիք', birthday: 'Ծննդյան օր', baptism: 'Կնունք', genderReveal: 'Սեռի բացահայտում', corporate: 'Կորպորատիվ միջոցառում', other: 'Այլ միջոցառումներ' },
 
-    exEyebrow: 'Օրինակներ',
-    exH: 'Բացեք և տեսեք՝ ինչպես են դրանք աշխատում',
-    exP: 'Սրանք մեր իրական հրավիրատոմսերն են՝ այնպիսին, ինչպիսին կտեսնեն ձեր հյուրերը։',
-    exOpen: 'Բացել օրինակը',
+    exH: 'Մեր իրական հրավերները',
+    exP: 'Բացեք՝ ինչպես կտեսնեն ձեր հյուրերը։',
     exAll: 'Բոլոր հրավիրատոմսերը',
 
-    howEyebrow: 'Ինչպես է աշխատում',
     howH: 'Երեք քայլ մինչև ձեր հրավերը',
-    howP: 'Ամեն ինչ անում եք կայքում՝ առանց հատուկ ծրագրերի և դիզայնի հմտությունների։',
     steps: [
-      { title: 'Ընտրեք', text: 'Գտեք ձեր միջոցառմանը և ոճին համապատասխան հրավիրատոմսը։' },
-      { title: 'Անհատականացրեք', text: 'Ավելացրեք անունները, ամսաթիվը, վայրը և ձեր նախընտրած մանրամասները։' },
-      { title: 'Հրավիրեք', text: 'Ստացեք ձեր հրավիրատոմսի հղումը և կիսվեք այն հյուրերի հետ։' },
+      { title: 'Ընտրեք', text: 'Ձեր միջոցառմանն ու ոճին համապատասխան։' },
+      { title: 'Լրացրեք', text: 'Անուններ, ամսաթիվ, վայր՝ հենց կայքում։' },
+      { title: 'Ուղարկեք', text: 'Մեկ հղում․ հյուրերը պատասխանում են հրավերից։' },
     ],
-    timing: (custom) => (custom
-      ? `Հայտից հետո կկապվենք Ձեզ հետ նույն օրը, կճշտենք վճարումը և կուղարկենք հրավերի հղումը։ Անհատական դիզայնը՝ ${custom}։`
-      : 'Հայտից հետո կկապվենք Ձեզ հետ նույն օրը, կճշտենք վճարումը և կուղարկենք հրավերի հղումը։ Անհատական դիզայնի ժամկետը համաձայնեցնում ենք պատվերի ժամանակ։'),
     choose: 'Ընտրել հրավիրատոմս',
 
     prEyebrow: 'Գներ',
@@ -128,11 +118,14 @@ export const TEXT = {
         cta: 'Ներկայացնել հայտ',
       },
     ],
+    // the home page's short version of each tier's points (tiers' items stay for the prices page)
+    tierPoints: [
+      ['Լրացնում եք ինքներդ՝ կայքում', 'Հղումը՝ վճարման օրը'],
+      ['Պատրաստում ենք ձեր տվյալներով', 'Մանրամասները համաձայնեցնում ենք ձեզ հետ'],
+      ['Նոր դիզայն կամ ընտրածի փոփոխություն', 'Գինն ու ժամկետը՝ հայտից հետո'],
+    ],
 
-    benEyebrow: 'Առավելություններ',
-    benH: 'Ավելին, քան պարզապես հրավիրատոմս',
-    leadTitle: 'Անհատականացված դիզայն',
-    leadText: 'Ձեր անունները, ձեր խոսքերը և ձեր ոճը՝ մեկ ամբողջական հրավերում։',
+    // read by the prices page only
     benefits: [
       { title: 'Հարմար խմբագրում', text: 'Տեքստն ու մանրամասները փոխում եք ինքներդ՝ անմիջապես կայքում։' },
       { title: 'Մեկ հղում բոլոր հյուրերին', text: 'Հրավերը հասնում է հյուրերին վայրկյանների ընթացքում՝ առանց տպագրության։' },
@@ -140,21 +133,6 @@ export const TEXT = {
       { title: 'Մասնակցության հաստատում', text: 'Հյուրերը պատասխանում են հենց հրավերից, իսկ դուք տեսնում եք ամբողջ ցուցակը։' },
     ],
 
-    srvEyebrow: 'Ծառայություններ',
-    srvH: 'Ձեր պատմությունը՝ յուրահատուկ ձևավորմամբ',
-    srvP: 'Ստեղծում ենք հրավիրատոմսեր, որոնք արտահայտում են ձեր միջոցառման տրամադրությունն ու անհատականությունը։',
-    services: [
-      { mark: 'ա.', title: 'Թվային հրավիրատոմսեր', text: 'Պատրաստի դիզայններ, որոնք անհատականացնում և պատվիրում եք ինքներդ։', link: 'Դիտել հրավիրատոմսերը' },
-      { mark: 'բ.', title: 'Անհատական դիզայն', text: 'Հարմարեցնում ենք ձեր ընտրած դիզայնը կամ ստեղծում ենք նորը՝ հատուկ ձեր միջոցառման համար։', link: 'Պատվիրել անհատական դիզայն' },
-    ],
-
-    aboutLabel: 'Մեր մասին',
-    quote: 'Հրավերը պարզապես միջոցառման մասին տեղեկություն չէ։ Այն ձեր պատմության առաջին էջն է։',
-    by: 'Siloona · թվային հրավիրատոմսերի ատելիե',
-    personal: 'Siloona-ն իմ ատելիեն է։ Յուրաքանչյուր հրավեր ստեղծում եմ ինքս՝ առաջին էսքիզից մինչև վերջին մանրուքը, և նույն ուշադրությամբ եմ մոտենում թե՛ պատրաստի ձևանմուշին, թե՛ անհատական պատվերին։ Ինձ համար կարևոր է, որ ձեր հյուրերը հրավերը բացելիս զգան ձեր տոնի տրամադրությունը։',
-    photoAlt: 'Siloona-ի հիմնադիրը',
-
-    revEyebrow: 'Կարծիքներ',
     revH: 'Ինչ են ասում մեր հաճախորդները',
 
     faqEyebrow: 'Հարցեր',
@@ -163,7 +141,7 @@ export const TEXT = {
       { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Պատրաստի ձևանմուշը՝ սկսած ${amt(DIY_FROM)}․ այն լրացնում եք ինքներդ։ Եթե ուզում եք, որ մենք պատրաստենք հրավերը ձեր տվյալներով՝ սկսած ${amt(ASSISTED_FROM)}։ Անհատական դիզայնի գինը կախված է գաղափարից, և այն համաձայնեցնում ենք հայտից հետո։` },
       { q: 'Ինչպե՞ս վճարել', a: 'Պատվերը ուղարկելուց հետո մենք կկապվենք ձեզ հետ նույն օրը և կճշտենք վճարման եղանակը։ Վճարումից հետո կուղարկենք հրավերի հղումը։' },
       { q: 'Կարո՞ղ եմ փոփոխել հրավերը ուղարկելուց հետո', a: 'Այո։ Գրեք մեզ, և մենք կթարմացնենք հրավերը։ Հղումը կմնա նույնը, ուստի հյուրերին նորից ուղարկել պետք չէ։' },
-      { q: 'Որքա՞ն ժամանակ է հղումն ակտիվ', a: 'Հղումը ժամկետային սահմանափակում չունի․ այն գործում է թե՛ միջոցառումից առաջ, թե՛ դրանից հետո։' },
+      // { q: 'Որքա՞ն ժամանակ է հղումն ակտիվ', a: 'Հղումը ժամկետային սահմանափակում չունի․ այն գործում է թե՛ միջոցառումից առաջ, թե՛ դրանից հետո։' },
       { q: 'Կարո՞ղ եմ ավելացնել երաժշտություն, լուսանկարներ, քարտեզ', a: 'Քարտեզի հղումը կա բոլոր հրավերներում՝ հյուրը մեկ սեղմումով բացում է ճանապարհը։ Լուսանկարներ կարելի է ավելացնել այն դիզայններում, որոնք դրանք նախատեսում են։ Որոշ դիզայններ ունեն երաժշտություն, որը հյուրը միացնում է մեկ սեղմումով, իսկ մյուսներում այն կարող ենք քննարկել անհատական դիզայնի դեպքում։' },
       { q: 'Հրավերը կարո՞ղ է լինել անգլերեն կամ ռուսերեն', a: 'Այո։ Հրավերը կարող է լինել հայերեն, ռուսերեն կամ անգլերեն․ լեզուն ընտրում եք պատվերի ժամանակ։', langs: true },
       { q: 'Ինչպե՞ս պատվիրել թվային հրավիրատոմս', a: 'Ընտրեք հրավիրատոմսը հավաքածուից, լրացրեք ձեր միջոցառման տվյալները և ձևակերպեք պատվերը կայքում։' },
@@ -173,17 +151,28 @@ export const TEXT = {
       { q: 'Ինչպե՞ս են հյուրերը հաստատում մասնակցությունը', a: 'Հյուրը բացում է հրավերի հղումը և նշում իր պատասխանը։' },
       { q: 'Կարո՞ղ եմ հրավիրատոմսն ուղարկել WhatsApp-ով, Viber-ով կամ Telegram-ով', a: 'Այո։ Հրավիրատոմսը հղում է, ուստի կարող եք ուղարկել այն ցանկացած հավելվածով կամ հաղորդագրությամբ։' },
     ],
+    // The home page's FAQ: short answers (faq above stays for the prices page).
+    homeFaq: (custom) => [
+      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Ձևանմուշը՝ սկսած ${amt(DIY_FROM)}, մեր պատրաստածը՝ սկսած ${amt(ASSISTED_FROM)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
+      { q: 'Ինչպե՞ս պատվիրել', a: 'Ընտրեք հրավիրատոմսը, լրացրեք տվյալները և ձևակերպեք պատվերը կայքում։' },
+      { q: 'Ի՞նչ է լինում պատվերից հետո', a: 'Նույն օրը կկապվենք, կճշտենք վճարումը և կուղարկենք հրավերի հղումը։' },
+      { q: 'Որքա՞ն է տևում անհատական դիզայնը', a: custom ? `${custom}։` : 'Ժամկետը համաձայնեցնում ենք պատվերի ժամանակ։' },
+      { q: 'Կարո՞ղ եմ անհատականացնել հրավերը', a: 'Այո, անունները, ամսաթիվը, վայրը և տեքստը փոխում եք ինքներդ։ Կարող ենք փոխել նաև գույներն ու կառուցվածքը կամ ստեղծել նոր դիզայն։' },
+      { q: 'Կարո՞ղ եմ փոփոխել ուղարկելուց հետո', a: 'Այո, գրեք մեզ։ Հղումը մնում է նույնը։' },
+      { q: 'Կարո՞ղ եմ ավելացնել երաժշտություն, լուսանկարներ, քարտեզ', a: 'Քարտեզը կա բոլոր հրավերներում, լուսանկարներն ու երաժշտությունը՝ որոշ դիզայններում։' },
+      { q: 'Ինչպե՞ս են հյուրերը հաստատում մասնակցությունը', a: 'Հյուրը բացում է հղումը և նշում իր պատասխանը։' },
+      { q: 'Կարո՞ղ եմ ուղարկել WhatsApp-ով, Viber-ով կամ Telegram-ով', a: 'Այո, հրավերը հղում է։ Այն կարող եք ուղարկել ցանկացած հավելվածով։' },
+      { q: 'Հրավերը կարո՞ղ է լինել ռուսերեն կամ անգլերեն', a: 'Այո, լեզուն ընտրում եք պատվերի ժամանակ։', langs: true },
+    ],
 
-    ctaEyebrow: 'Սկսենք',
     ctaH: 'Ձեր պատմությունը սկսվում է այստեղ',
-    ctaP: 'Ստեղծեք հրավիրատոմս, որը կարտահայտի ձեր կարևոր պահի յուրահատուկ տրամադրությունը։',
     ctaCustom: 'Անհատական դիզայն',
   },
 
   ru: {
     eyebrow: 'Ателье цифровых приглашений',
     h1: ['Каждый праздник', 'начинается', 'с приглашения'],
-    lede: 'Красивые и персональные цифровые приглашения для важных моментов вашей жизни.',
+    lede: 'Персональные цифровые приглашения для ваших важных моментов.',
     view: 'Смотреть приглашения',
     from: (p) => `от ${p}`,
     customLink: 'Создать индивидуальное приглашение',
@@ -191,27 +180,19 @@ export const TEXT = {
     phoneLabel: (t) => `Открыть приглашение «${t}»`,
     videoLabel: 'Запись настоящего приглашения',
 
-    occEyebrow: 'Поводы',
     occH: 'Для каждого важного момента',
     occasions: { wedding: 'Свадьба', birthday: 'День рождения', baptism: 'Крестины', genderReveal: 'Гендер-пати', corporate: 'Корпоратив', other: 'Другие события' },
 
-    exEyebrow: 'Примеры',
-    exH: 'Откройте и посмотрите, как они работают',
-    exP: 'Это наши настоящие приглашения — такими их увидят ваши гости.',
-    exOpen: 'Открыть пример',
+    exH: 'Наши настоящие приглашения',
+    exP: 'Откройте — такими их увидят ваши гости.',
     exAll: 'Все приглашения',
 
-    howEyebrow: 'Как это работает',
     howH: 'Три шага до вашего приглашения',
-    howP: 'Всё делается на сайте — без специальных программ и навыков дизайна.',
     steps: [
-      { title: 'Выберите', text: 'Найдите приглашение, которое подходит вашему событию и стилю.' },
-      { title: 'Персонализируйте', text: 'Добавьте имена, дату, место и детали, которые важны для вас.' },
-      { title: 'Пригласите', text: 'Получите ссылку на приглашение и отправьте её гостям.' },
+      { title: 'Выберите', text: 'Под ваше событие и стиль.' },
+      { title: 'Заполните', text: 'Имена, дата, место — прямо на сайте.' },
+      { title: 'Отправьте', text: 'Одна ссылка, гости отвечают в приглашении.' },
     ],
-    timing: (custom) => (custom
-      ? `После заявки мы свяжемся с Вами в тот же день, уточним оплату и пришлём ссылку на приглашение. Индивидуальный дизайн — ${custom}.`
-      : 'После заявки мы свяжемся с Вами в тот же день, уточним оплату и пришлём ссылку на приглашение. Срок индивидуального дизайна согласуем при заказе.'),
     choose: 'Выбрать приглашение',
 
     prEyebrow: 'Цены',
@@ -236,11 +217,12 @@ export const TEXT = {
         cta: 'Оставить заявку',
       },
     ],
+    tierPoints: [
+      ['Заполняете сами — на сайте', 'Ссылка — в день оплаты'],
+      ['Готовим по вашим данным', 'Детали согласуем с вами'],
+      ['Новый дизайн или изменение выбранного', 'Цена и срок — после заявки'],
+    ],
 
-    benEyebrow: 'Преимущества',
-    benH: 'Больше, чем просто приглашение',
-    leadTitle: 'Персональный дизайн',
-    leadText: 'Ваши имена, ваши слова и ваш стиль — в одном цельном приглашении.',
     benefits: [
       { title: 'Удобное редактирование', text: 'Текст и детали вы меняете сами — прямо на сайте.' },
       { title: 'Одна ссылка для всех гостей', text: 'Приглашение доходит до гостей за секунды — без печати.' },
@@ -248,21 +230,6 @@ export const TEXT = {
       { title: 'Подтверждение участия', text: 'Гости отвечают прямо в приглашении, а вы видите весь список.' },
     ],
 
-    srvEyebrow: 'Услуги',
-    srvH: 'Ваша история в особом оформлении',
-    srvP: 'Мы создаём приглашения, которые передают настроение и характер вашего события.',
-    services: [
-      { mark: 'а.', title: 'Цифровые приглашения', text: 'Готовые дизайны, которые вы сами персонализируете и заказываете.', link: 'Смотреть приглашения' },
-      { mark: 'б.', title: 'Индивидуальный дизайн', text: 'Адаптируем выбранный вами дизайн или создаём новый — специально для вашего события.', link: 'Заказать индивидуальный дизайн' },
-    ],
-
-    aboutLabel: 'О нас',
-    quote: 'Приглашение — это не просто информация о событии. Это первая страница вашей истории.',
-    by: 'Siloona · ателье цифровых приглашений',
-    personal: 'Siloona — моё ателье. Каждое приглашение я создаю сама — от первого эскиза до последней детали — и с одинаковым вниманием отношусь и к готовому шаблону, и к индивидуальному заказу. Мне важно, чтобы ваши гости, открыв приглашение, почувствовали настроение вашего праздника.',
-    photoAlt: 'Основательница Siloona',
-
-    revEyebrow: 'Отзывы',
     revH: 'Что говорят наши клиенты',
 
     faqEyebrow: 'Вопросы',
@@ -271,7 +238,7 @@ export const TEXT = {
       { q: 'Сколько стоит приглашение?', a: `Готовый шаблон — от ${amt(DIY_FROM)}, его вы заполняете сами. Если хотите, чтобы мы подготовили приглашение по вашим данным, — от ${amt(ASSISTED_FROM)}. Цена индивидуального дизайна зависит от идеи, её мы согласуем после заявки.` },
       { q: 'Как оплатить?', a: 'После заказа мы свяжемся с вами в тот же день и уточним способ оплаты. После оплаты пришлём ссылку на приглашение.' },
       { q: 'Можно ли изменить приглашение после отправки?', a: 'Да. Напишите нам, и мы обновим приглашение. Ссылка останется прежней, поэтому отправлять её гостям заново не нужно.' },
-      { q: 'Как долго действует ссылка?', a: 'У ссылки нет ограничения по сроку: она работает и до события, и после него.' },
+      // { q: 'Как долго действует ссылка?', a: 'У ссылки нет ограничения по сроку: она работает и до события, и после него.' },
       { q: 'Можно ли добавить музыку, фотографии, карту?', a: 'Ссылка на карту есть во всех приглашениях — гость открывает маршрут одним нажатием. Фотографии можно добавить в дизайнах, где они предусмотрены. В некоторых дизайнах есть музыка, которую гость включает одним нажатием, а для остальных её можно обсудить в индивидуальном дизайне.' },
       { q: 'Может ли приглашение быть на английском или русском?', a: 'Да. Приглашение может быть на армянском, русском или английском — язык вы выбираете при заказе.', langs: true },
       { q: 'Как заказать цифровое приглашение?', a: 'Выберите приглашение в коллекции, заполните данные вашего события и оформите заказ на сайте.' },
@@ -279,17 +246,27 @@ export const TEXT = {
       { q: 'Как гости подтверждают участие?', a: 'Гость открывает ссылку на приглашение и отмечает свой ответ.' },
       { q: 'Можно ли отправить приглашение через WhatsApp, Viber или Telegram?', a: 'Да. Приглашение — это ссылка, поэтому её можно отправить в любом мессенджере или сообщении.' },
     ],
+    homeFaq: (custom) => [
+      { q: 'Сколько стоит приглашение?', a: `Шаблон — от ${amt(DIY_FROM)}, подготовленное нами — от ${amt(ASSISTED_FROM)}. Цену индивидуального дизайна согласуем после заявки.` },
+      { q: 'Как заказать?', a: 'Выберите приглашение, заполните данные и оформите заказ на сайте.' },
+      { q: 'Что происходит после заказа?', a: 'В тот же день свяжемся, уточним оплату и пришлём ссылку на приглашение.' },
+      { q: 'Сколько делается индивидуальный дизайн?', a: custom ? `${custom}.` : 'Срок согласуем при заказе.' },
+      { q: 'Можно ли персонализировать приглашение?', a: 'Да, имена, дату, место и текст вы меняете сами. Можем изменить и цвета, и структуру или создать новый дизайн.' },
+      { q: 'Можно ли изменить после отправки?', a: 'Да, напишите нам. Ссылка останется прежней.' },
+      { q: 'Можно ли добавить музыку, фотографии, карту?', a: 'Карта есть во всех приглашениях, фотографии и музыка — в некоторых дизайнах.' },
+      { q: 'Как гости подтверждают участие?', a: 'Гость открывает ссылку и отмечает свой ответ.' },
+      { q: 'Можно ли отправить через WhatsApp, Viber или Telegram?', a: 'Да, приглашение — это ссылка. Её можно отправить в любом мессенджере.' },
+      { q: 'Может ли приглашение быть на русском или английском?', a: 'Да, язык вы выбираете при заказе.', langs: true },
+    ],
 
-    ctaEyebrow: 'Начнём',
     ctaH: 'Ваша история начинается здесь',
-    ctaP: 'Создайте приглашение, которое передаст особое настроение вашего важного момента.',
     ctaCustom: 'Индивидуальный дизайн',
   },
 
   en: {
     eyebrow: 'A digital invitation atelier',
     h1: ['Every celebration', 'begins', 'with an invitation'],
-    lede: 'Beautiful, personal digital invitations for the important moments of your life.',
+    lede: 'Personal digital invitations for your important moments.',
     view: 'View invitations',
     from: (p) => `from ${p}`,
     customLink: 'Create a custom invitation',
@@ -297,27 +274,19 @@ export const TEXT = {
     phoneLabel: (t) => `Open the “${t}” invitation`,
     videoLabel: 'A recording of a real invitation',
 
-    occEyebrow: 'Occasions',
     occH: 'For every meaningful moment',
     occasions: { wedding: 'Wedding', birthday: 'Birthday', baptism: 'Christening', genderReveal: 'Gender reveal', corporate: 'Corporate event', other: 'Other events' },
 
-    exEyebrow: 'Examples',
-    exH: 'Open one and see how it works',
-    exP: 'These are our real invitations — exactly as your guests will see them.',
-    exOpen: 'Open the example',
+    exH: 'Our real invitations',
+    exP: 'Open one — just as your guests will see it.',
     exAll: 'All invitations',
 
-    howEyebrow: 'How it works',
     howH: 'Three steps to your invitation',
-    howP: 'Everything happens on the site — no special software or design skills needed.',
     steps: [
-      { title: 'Choose', text: 'Find the invitation that suits your event and your style.' },
-      { title: 'Personalize', text: 'Add the names, date, venue and the details you want.' },
-      { title: 'Invite', text: 'Get your invitation link and share it with your guests.' },
+      { title: 'Choose', text: 'To suit your event and style.' },
+      { title: 'Fill in', text: 'Names, date, venue — right on the site.' },
+      { title: 'Send', text: 'One link; guests reply from the invitation.' },
     ],
-    timing: (custom) => (custom
-      ? `After your request we’ll get in touch the same day to arrange payment and send you the invitation link. A custom design takes ${custom}.`
-      : 'After your request we’ll get in touch the same day to arrange payment and send you the invitation link. For a custom design, we agree the timing when you order.'),
     choose: 'Choose an invitation',
 
     prEyebrow: 'Prices',
@@ -342,11 +311,12 @@ export const TEXT = {
         cta: 'Send a request',
       },
     ],
+    tierPoints: [
+      ['You fill it in, on the site', 'Your link the day you pay'],
+      ['We prepare it with your details', 'We agree the details with you'],
+      ['A new design, or yours changed', 'Price and timing after your request'],
+    ],
 
-    benEyebrow: 'Why Siloona',
-    benH: 'More than just an invitation',
-    leadTitle: 'A personal design',
-    leadText: 'Your names, your words and your style, in one complete invitation.',
     benefits: [
       { title: 'Easy editing', text: 'You change the text and details yourself, right on the site.' },
       { title: 'One link for every guest', text: 'Your invitation reaches guests in seconds, with no printing.' },
@@ -354,21 +324,6 @@ export const TEXT = {
       { title: 'Attendance confirmation', text: 'Guests reply right from the invitation, and you see the whole list.' },
     ],
 
-    srvEyebrow: 'Services',
-    srvH: 'Your story, uniquely designed',
-    srvP: 'We create invitations that capture the mood and character of your event.',
-    services: [
-      { mark: 'a.', title: 'Digital invitations', text: 'Ready-made designs you personalize and order yourself.', link: 'View invitations' },
-      { mark: 'b.', title: 'Custom design', text: 'We adapt the design you choose or create a new one just for your event.', link: 'Order a custom design' },
-    ],
-
-    aboutLabel: 'About',
-    quote: 'An invitation is more than event details. It is the first page of your story.',
-    by: 'Siloona · a digital invitation atelier',
-    personal: 'Siloona is my atelier. I create every invitation myself, from the first sketch to the last detail, and give a ready-made template the same care as a custom order. What matters to me is that your guests feel the mood of your celebration the moment they open the invitation.',
-    photoAlt: 'The founder of Siloona',
-
-    revEyebrow: 'Reviews',
     revH: 'What our clients say',
 
     faqEyebrow: 'Questions',
@@ -377,7 +332,7 @@ export const TEXT = {
       { q: 'How much does an invitation cost?', a: `A ready-made template starts at ${amt(DIY_FROM)}, and you fill it in yourself. If you’d like us to prepare the invitation with your details, it starts at ${amt(ASSISTED_FROM)}. The price of a custom design depends on the idea; we agree it after your request.` },
       { q: 'How do I pay?', a: 'After you order, we’ll get in touch the same day to agree how you pay. Once paid, we send you the invitation link.' },
       { q: 'Can I change the invitation after sending it?', a: 'Yes. Write to us and we’ll update the invitation. The link stays the same, so there’s no need to send it to your guests again.' },
-      { q: 'How long does the link stay active?', a: 'The link has no time limit: it works before the event and after it.' },
+      // { q: 'How long does the link stay active?', a: 'The link has no time limit: it works before the event and after it.' },
       { q: 'Can I add music, photos or a map?', a: 'Every invitation has a map link, so guests open directions with one tap. Photos can be added in the designs made for them. Some designs have music guests turn on with one tap; for the others, we can discuss it as a custom design.' },
       { q: 'Can the invitation be in English or Russian?', a: 'Yes. The invitation can be in Armenian, Russian or English — you choose the language when you order.', langs: true },
       { q: 'How do I order a digital invitation?', a: 'Choose an invitation from the collection, fill in your event details and place the order on the site.' },
@@ -385,10 +340,20 @@ export const TEXT = {
       { q: 'How do guests RSVP?', a: 'The guest opens the invitation link and marks their answer.' },
       { q: 'Can I send the invitation via WhatsApp, Viber or Telegram?', a: 'Yes. The invitation is a link, so you can send it through any app or message.' },
     ],
+    homeFaq: (custom) => [
+      { q: 'How much does an invitation cost?', a: `A template starts at ${amt(DIY_FROM)}, one we prepare at ${amt(ASSISTED_FROM)}. We agree the price of a custom design after your request.` },
+      { q: 'How do I order?', a: 'Choose an invitation, fill in your details and place the order on the site.' },
+      { q: 'What happens after I order?', a: 'We get in touch the same day, arrange payment and send the invitation link.' },
+      { q: 'How long does a custom design take?', a: custom ? `${custom}.` : 'We agree the timing when you order.' },
+      { q: 'Can I personalize the invitation?', a: 'Yes, you change the names, date, venue and text yourself. We can also change colours and layout, or create a new design.' },
+      { q: 'Can I change it after sending?', a: 'Yes, write to us. The link stays the same.' },
+      { q: 'Can I add music, photos or a map?', a: 'Every invitation has a map; photos and music come with some designs.' },
+      { q: 'How do guests RSVP?', a: 'The guest opens the link and marks their answer.' },
+      { q: 'Can I send it via WhatsApp, Viber or Telegram?', a: 'Yes, the invitation is a link. Send it through any app.' },
+      { q: 'Can the invitation be in Russian or English?', a: 'Yes, you choose the language when you order.', langs: true },
+    ],
 
-    ctaEyebrow: 'Let’s begin',
     ctaH: 'Your story starts here',
-    ctaP: 'Create an invitation that captures the unique mood of your special moment.',
     ctaCustom: 'Custom design',
   },
 }
@@ -396,7 +361,7 @@ export const TEXT = {
 /* Dashboard section — hidden: customers can't see their guests' answers
    yet (features.js CUSTOMER_DASHBOARD). Shortened to the one benefit it
    gives the invitation; to show it, add hy/ru/en texts to TEXT and put it
-   back after «Առավելություններ».
+   back after «Ինչպես է աշխատում».
 const SAMPLE_GUESTS = [
   { name: 'Մարիամ Հակոբյան', n: '2 հոգի', st: 'yes', label: 'Կգա' },
   { name: 'Տիգրան Սարգսյան', n: '4 հոգի', st: 'yes', label: 'Կգա' },
@@ -450,16 +415,6 @@ export function Arrow() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 12h16M14 6l6 6-6 6" />
-    </svg>
-  )
-}
-
-function Pomegranate(props) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <path d="M24 13c-8.5 0-14 6-14 14.5S16 42 24 42s14-6 14-14.5S32.5 13 24 13Z" />
-      <path d="M20 13l-2-6 3.5 2.5L24 5l2.5 4.5L30 7l-2 6" />
-      <path d="M24 20c-3.5 2-5 5-5 8.5M24 20c3.5 2 5 5 5 8.5" opacity=".6" />
     </svg>
   )
 }
@@ -571,11 +526,10 @@ export default function Home() {
     CUSTOM_FROM != null ? t.from(amt(CUSTOM_FROM)) : t.customPrice,
   ]
   const tierLinks = [to('/invitations'), to('/invitations'), CUSTOM_HASH]
-  const faq = t.faq.filter((f) => !f.langs || INVITATION_LANGS_READY)
-  const customTime = CUSTOM_TIME?.[lang] || null
+  const faq = t.homeFaq(CUSTOM_TIME?.[lang] || null).filter((f) => !f.langs || INVITATION_LANGS_READY)
 
   return (
-    <main className="hm">
+    <main className="hm hm-home">
       {/* Hero */}
       <section className="hm-hero">
         <div className="hm-wrap">
@@ -601,7 +555,6 @@ export default function Home() {
       <section className="hm-occasions" aria-labelledby="hm-occ-h">
         <div className="hm-wrap">
           <Reveal>
-            <p className="hm-eyebrow">{t.occEyebrow}</p>
             <h2 id="hm-occ-h">{t.occH}</h2>
           </Reveal>
           <Reveal as="ul" className="hm-occ-list">
@@ -620,26 +573,22 @@ export default function Home() {
           <div className="hm-wrap">
             <Reveal className="hm-sec-head">
               <div>
-                <p className="hm-eyebrow">{t.exEyebrow}</p>
                 <h2 className="hm-h2" id="hm-ex-h">{t.exH}</h2>
               </div>
               <p>{t.exP}</p>
             </Reveal>
+            {/* the whole card opens the invitation's live preview */}
             <Reveal as="ul" className="hm-ex-list">
-              {examples.map((d) => {
-                const title = designTitle(d, lang)
-                return (
-                  <li key={d.id}>
-                    <Link className="hm-ex-shot" to={to(d.previewRoute)} tabIndex={-1} aria-hidden="true">
+              {examples.map((d) => (
+                <li key={d.id}>
+                  <Link className="hm-ex-card" to={to(d.previewRoute)}>
+                    <span className="hm-ex-shot">
                       <img src={d.image} alt="" loading="lazy" decoding="async" />
-                    </Link>
-                    <p className="hm-ex-type">{designType(d, lang)}</p>
-                    <h3>{title}</h3>
-                    {d.pricing?.diy != null && <p className="hm-ex-price">{t.from(amt(d.pricing.diy))}</p>}
-                    <Link className="hm-link" to={to(d.previewRoute)} aria-label={`${t.exOpen}: ${title}`}>{t.exOpen} <Arrow /></Link>
-                  </li>
-                )
-              })}
+                    </span>
+                    <h3>{designTitle(d, lang)} <span className="hm-ex-kind">· {designType(d, lang)}</span></h3>
+                  </Link>
+                </li>
+              ))}
             </Reveal>
             <p className="hm-steps-foot"><Link className="hm-link" to={to('/invitations')}>{t.exAll} <Arrow /></Link></p>
           </div>
@@ -651,17 +600,14 @@ export default function Home() {
         <div className="hm-wrap">
           <Reveal className="hm-sec-head">
             <div>
-              <p className="hm-eyebrow">{t.howEyebrow}</p>
               <h2 className="hm-h2" id="hm-how-h">{t.howH}</h2>
             </div>
-            <p>{t.howP}</p>
           </Reveal>
           <Reveal as="ol" className="hm-steps">
             {t.steps.map((s) => (
               <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>
             ))}
           </Reveal>
-          <p className="hm-timing">{t.timing(customTime)}</p>
           <p className="hm-steps-foot"><Link className="hm-link" to={to('/invitations')}>{t.choose} <Arrow /></Link></p>
         </div>
       </section>
@@ -671,17 +617,15 @@ export default function Home() {
         <div className="hm-wrap">
           <Reveal className="hm-sec-head">
             <div>
-              <p className="hm-eyebrow">{t.prEyebrow}</p>
               <h2 className="hm-h2" id="hm-pr-h">{t.prH}</h2>
             </div>
-            <p>{t.prP}</p>
           </Reveal>
           <Reveal as="ul" className="hm-tiers">
             {t.tiers.map((tier, i) => (
               <li key={tier.name}>
                 <h3>{tier.name}</h3>
                 {tierPrices[i] && <p className={`hm-tier-price${i === 2 && CUSTOM_FROM == null ? ' soft' : ''}`}>{tierPrices[i]}</p>}
-                <ul>{tier.items.map((x) => <li key={x}>{x}</li>)}</ul>
+                <ul>{t.tierPoints[i].map((x) => <li key={x}>{x}</li>)}</ul>
                 {tierLinks[i].startsWith('#')
                   ? <a className="hm-link" href={tierLinks[i]}>{tier.cta} <Arrow /></a>
                   : <Link className="hm-link" to={tierLinks[i]}>{tier.cta} <Arrow /></Link>}
@@ -692,69 +636,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="hm-section hm-benefits" aria-labelledby="hm-ben-h">
-        <div className="hm-wrap">
-          <Reveal>
-            <p className="hm-eyebrow">{t.benEyebrow}</p>
-            <h2 className="hm-h2" id="hm-ben-h">{t.benH}</h2>
-            <div className="hm-lead-benefit">
-              <h3>{t.leadTitle}</h3>
-              <p>{t.leadText}</p>
-            </div>
-          </Reveal>
-          <Reveal as="ul" className="hm-benefit-grid">
-            {t.benefits.map((b) => (
-              <li key={b.title}><h3>{b.title}</h3><p>{b.text}</p></li>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="hm-section" id="services" aria-labelledby="hm-srv-h">
-        <div className="hm-wrap">
-          <Reveal className="hm-atelier-head">
-            <p className="hm-eyebrow">{t.srvEyebrow}</p>
-            <h2 className="hm-h2" id="hm-srv-h">{t.srvH}</h2>
-            <p>{t.srvP}</p>
-          </Reveal>
-          <Reveal className="hm-services">
-            {t.services.map((s, i) => (
-              <article className="hm-service" key={s.title}>
-                <span className="hm-mark" aria-hidden="true">{s.mark}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                {i === 0
-                  ? <Link className="hm-link" to={to('/invitations')}>{s.link} <Arrow /></Link>
-                  : <a className="hm-link" href={CUSTOM_HASH}>{s.link} <Arrow /></a>}
-              </article>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Philosophy + a word from the founder */}
-      <section className="hm-credo" id="about" aria-label={t.aboutLabel}>
-        <div className="hm-wrap">
-          <Pomegranate />
-          <Reveal>
-            <blockquote>{t.quote}</blockquote>
-            <p className="hm-by">{t.by}</p>
-          </Reveal>
-          <Reveal className="hm-personal">
-            {ABOUT_PHOTO && <img src={ABOUT_PHOTO} alt={t.photoAlt} loading="lazy" decoding="async" />}
-            <p>{t.personal}</p>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Reviews — only real ones (REVIEWS); hidden while there are none */}
       {REVIEWS.length > 0 && (
         <section className="hm-section hm-reviews" id="reviews" aria-labelledby="hm-rev-h">
           <div className="hm-wrap">
             <Reveal>
-              <p className="hm-eyebrow">{t.revEyebrow}</p>
               <h2 className="hm-h2" id="hm-rev-h">{t.revH}</h2>
             </Reveal>
             <Reveal as="ul" className="hm-rev-list">
@@ -773,7 +659,6 @@ export default function Home() {
       <section className="hm-section hm-faq" id="faq" aria-labelledby="hm-faq-h">
         <div className="hm-wrap">
           <div>
-            <p className="hm-eyebrow">{t.faqEyebrow}</p>
             <h2 className="hm-h2" id="hm-faq-h">{t.faqH}</h2>
           </div>
           <Faq key={lang} items={faq} />
@@ -784,11 +669,9 @@ export default function Home() {
       <section className="hm-section hm-closing hm-dark" aria-labelledby="hm-cta-h">
         <div className="hm-wrap">
           <div>
-            <p className="hm-eyebrow">{t.ctaEyebrow}</p>
             <h2 id="hm-cta-h">{t.ctaH}</h2>
           </div>
           <div>
-            <p>{t.ctaP}</p>
             <div className="hm-actions">
               <Link className="hm-btn hm-btn-solid" to={to('/invitations')}>{t.view} <Arrow /></Link>
               <a className="hm-btn hm-btn-line" href={CUSTOM_HASH}>{t.ctaCustom}</a>
