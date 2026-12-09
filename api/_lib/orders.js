@@ -60,13 +60,18 @@ export function validateOrderInput(body) {
   }
   if (body.consent !== true) fields.consent = 'Անհրաժեշտ է համաձայնել պայմաններին։'
 
-  const customization = custom ? validateCustomRequest(body.customization, fields) : validateCustomization(body.customization, fields)
+  // The names and date are not asked when ordering (Siloona agrees them with
+  // the customer afterwards); anything that is sent is still checked.
+  const customization = custom ? validateCustomRequest(body.customization, fields) : validateCustomization(body.customization, fields, { required: false })
 
   // Add-ons (src/site/addons.js): only ones this design + option can have.
+  // «Լրացուցիչ լեզու» is priced per language chosen (body.extraLanguages).
   let addons = { items: [], total: 0 }
   if (!custom && !fields.designId && !fields.option) {
     try {
-      addons = priceAddons(designId, option, Array.isArray(body.addons) ? body.addons.slice(0, 20) : [])
+      const mainLang = typeof customization.content?.lang === 'string' ? customization.content.lang : 'hy'
+      const languages = Array.isArray(body.extraLanguages) ? body.extraLanguages.slice(0, 5) : []
+      addons = priceAddons(designId, option, Array.isArray(body.addons) ? body.addons.slice(0, 20) : [], { languages, mainLang })
     } catch {
       fields.addons = 'Ընտրված հավելումներից մեկը հասանելի չէ այս դիզայնի համար։'
     }
@@ -104,9 +109,11 @@ function cleanContent(v, depth = 0) {
   return undefined
 }
 
-// What goes on the invitation. Names and date are required: they appear on
-// the shareable invitation the moment the order is paid.
-export function validateCustomization(z = {}, fields = {}) {
+// What goes on the invitation. Names and date appear on the shareable
+// invitation the moment the order is paid: required when Siloona corrects
+// an order's details (update_details), optional when the order is created
+// ({ required: false }) — then they're only checked if they're filled in.
+export function validateCustomization(z = {}, fields = {}, { required = true } = {}) {
   const c = {
     names: str(z.names, 160),
     eventDate: str(z.eventDate, 10),
@@ -126,8 +133,8 @@ export function validateCustomization(z = {}, fields = {}) {
     if (JSON.stringify(details).length > 12000) fields.details = 'Մանրամասները չափազանց երկար են։'
     else if (Object.keys(details).length) c.details = details
   }
-  if (c.names.length < 2) fields.names = 'Նշեք անունները, որոնք կերևան հրավերում։'
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(c.eventDate) || Number.isNaN(Date.parse(c.eventDate))) fields.eventDate = 'Նշեք միջոցառման ամսաթիվը։'
+  if ((required || c.names) && c.names.length < 2) fields.names = 'Նշեք անունները, որոնք կերևան հրավերում։'
+  if ((required || c.eventDate) && (!/^\d{4}-\d{2}-\d{2}$/.test(c.eventDate) || Number.isNaN(Date.parse(c.eventDate)))) fields.eventDate = 'Նշեք միջոցառման ամսաթիվը։'
   return c
 }
 

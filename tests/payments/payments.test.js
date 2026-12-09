@@ -465,10 +465,74 @@ test('shareable invitation: created on payment, public page data, RSVP, disabled
   assert.equal((await status(o)).json.invitationCode, null)
 })
 
-test('checkout requires the names and date that go on the invitation', async () => {
-  const r = await call('POST', '/api/orders', { body: orderBody({ customization: { names: '', eventDate: '' } }) })
-  assert.equal(r.status, 422)
-  assert.deepEqual(Object.keys(r.json.fields).sort(), ['eventDate', 'names'])
+test('the order request no longer asks for the names and date, but checks them when sent', async () => {
+  // the order modal sends neither (Siloona agrees them with the customer)
+  const none = await call('POST', '/api/orders', { body: orderBody({ customization: {} }) })
+  assert.equal(none.status, 201, none.text)
+  const empty = await call('POST', '/api/orders', { body: orderBody({ customization: { names: '', eventDate: '' } }) })
+  assert.equal(empty.status, 201, empty.text)
+  // filled in, they must still be right
+  const bad = await call('POST', '/api/orders', { body: orderBody({ customization: { names: 'Ա', eventDate: '14.03.2027' } }) })
+  assert.equal(bad.status, 422)
+  assert.deepEqual(Object.keys(bad.json.fields).sort(), ['eventDate', 'names'])
+})
+
+test('order modal request: contact only, price from the server, the client amount ignored', async () => {
+  const body = orderBody({
+    designId: 'wd-velvet', option: 'assisted', amount: 1, total: 1, price: 1,
+    customer: { name: 'Լիլիթ', phone: '+374 99 123456', contactVia: 'whatsapp' },
+    customization: {}, addons: ['seating', 'wishes'],
+  })
+  const r = await call('POST', '/api/orders', { body })
+  assert.equal(r.status, 201, r.text)
+  assert.equal(r.json.amount, DESIGN_PRICES['wd-velvet'].assisted + 4000 + 3000)
+  const o = await store.getOrder(r.json.orderId)
+  assert.equal(o.customer_contact, 'WhatsApp')
+  assert.equal(o.customer_email, null)
+  // contact rules unchanged: phone, channel and consent are required
+  const p = (over) => call('POST', '/api/orders', { body: { ...body, clientRef: randomUUID(), ...over } })
+  assert.equal((await p({ customer: { name: 'Լիլիթ', phone: '123', contactVia: 'viber' } })).status, 422)
+  assert.equal((await p({ customer: { name: 'Լիլիթ', phone: '+374 99 123456' } })).status, 422)
+  assert.equal((await p({ customer: { name: 'Լ', phone: '+374 99 123456', contactVia: 'viber' } })).status, 422)
+  assert.equal((await p({ consent: false })).status, 422)
+  // an add-on the design doesn't have is refused, not priced
+  assert.equal((await p({ designId: 'bd-animals', addons: ['seating'] })).status, 422)
+})
+
+test('extra language: priced once per chosen language on the server', async () => {
+  const L = (over) => newOrder({ designId: 'wd-velvet', option: 'diy', addons: ['extra_language'], ...over })
+  const two = await L({ extraLanguages: ['ru', 'en'] })
+  assert.equal(two.amount, DESIGN_PRICES['wd-velvet'].diy + 2 * 2000)
+  assert.deepEqual((await store.getOrder(two.orderId)).addons, [{ id: 'extra_language', price: 4000, langs: ['ru', 'en'] }])
+  // repeats and unknown languages don't count; the invitation's own language neither
+  const odd = await L({ extraLanguages: ['ru', 'ru', 'fr', 'hy'] })
+  assert.equal(odd.amount, DESIGN_PRICES['wd-velvet'].diy + 2000)
+  const ru = await L({ extraLanguages: ['ru', 'hy'], customization: { content: { lang: 'ru' } } })
+  assert.equal(ru.amount, DESIGN_PRICES['wd-velvet'].diy + 2000, 'Russian is the invitation’s own language')
+  // the older checkout sends no list: one language, as before
+  const old = await L({})
+  assert.equal(old.amount, DESIGN_PRICES['wd-velvet'].diy + 2000)
+  // languages without the add-on change nothing
+  const none = await newOrder({ designId: 'wd-velvet', option: 'diy', extraLanguages: ['ru', 'en'] })
+  assert.equal(none.amount, DESIGN_PRICES['wd-velvet'].diy)
+})
+
+test('Telegram: languages, the option, and whether the invitation was filled in', async () => {
+  const { orderText } = await import(pathToFileURL(path.join(ROOT, 'api/_lib/notify.js')).href)
+  const base = { order_number: 7, customer_name: 'Լիլիթ', customer_phone: '+37499123456', customer_contact: 'Telegram', design_id: 'wd-velvet', amount: 19000 }
+  const text = orderText({ ...base, design_option: 'diy', customization: {}, addons: [{ id: 'extra_language', price: 4000, langs: ['ru', 'en'] }] }, '')
+  assert.match(text, /Լրացուցիչ լեզու \(ռուսերեն, անգլերեն\) — 4\s000 ֏/)
+  assert.match(text, /wd-velvet · diy \(Ինքս կլրացնեմ\)/)
+  assert.match(text, /Հրավերը դեռ չի լրացվել/)
+  assert.match(text, /💬 Կապ՝ Telegram/)
+  assert.match(text, /📞 \+37499123456/)
+  assert.match(text, /Գումար՝ 19\s000 ֏/)
+  const edited = orderText({ ...base, design_option: 'diy', customization: { content: { hero: { title: 'x' } } }, addons: [] }, '')
+  assert.match(edited, /Կցված է հաճախորդի խմբագրած հրավերը/)
+  assert.doesNotMatch(edited, /դեռ չի լրացվել/)
+  // only the language set is not an edit
+  assert.match(orderText({ ...base, design_option: 'diy', customization: { content: { lang: 'ru' } }, addons: [] }, ''), /դեռ չի լրացվել/)
+  assert.doesNotMatch(orderText({ ...base, design_option: 'assisted', customization: {}, addons: [] }, ''), /✏️/)
 })
 
 test('manual and simulated payments also create the link', async () => {

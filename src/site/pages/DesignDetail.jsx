@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { findDesign } from '../designCatalog'
 import { CATEGORY_LABELS_I18N, designTitle } from '../designI18n'
 import { DesignThumb } from '../DesignCard'
@@ -8,6 +8,7 @@ import { addonsFor, moodsOf, MOOD_LABELS, similarDesigns } from '../designFacts'
 import { defaultsFor, invitationLang, invitationLangs } from '../invitationDefaults'
 import { LANG_NAMES_IN, formatAmount, useLang, useText } from '../i18n'
 import LivePreview from '../../dashboard/components/LivePreview'
+import OrderModal from '../order/OrderModal'
 import '../catalog.css'
 import '../designDetail.css'
 
@@ -16,7 +17,7 @@ const TEXT = {
     back: 'Բոլոր հրավիրատոմսերը', notFound: 'Այս դիզայնը չի գտնվել։',
     lead: 'Սա ցուցադրական հրավեր է օրինակ անուններով։ Անունները, ամսաթիվը, վայրերը, տեքստերը և լուսանկարները փոխարինվում են Ձերով, իսկ դիզայնը մնում է նույնը։',
     live: 'Կենդանի դեմո', liveHint: 'Թերթեք հրավերը հենց այստեղ՝ ինչպես հյուրը կտեսնի հեռախոսում։',
-    full: 'Բացել ամբողջ էկրանով', choose: 'Ընտրել այս դիզայնը', option: 'Ինչպես պատրաստել',
+    full: 'Բացել ամբողջ էկրանով', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
     langs: 'Հրավերի լեզուները', mood: 'Ոճը', included: 'Ներառված է', free: 'անվճար',
     addons: 'Կարելի է ավելացնել', addonsHint: 'Հավելումներն ընտրվում են պատվիրելիս։',
     how: 'Ինչպես է աշխատում', steps: ['Ընտրում եք տարբերակը՝ ինքնուրույն խմբագրում կամ պատվեր։', 'Լրացնում եք անունները, ամսաթիվը, վայրերը և լուսանկարները։', 'Ստանում եք հրավերի հղումը և ուղարկում հյուրերին։'],
@@ -26,7 +27,7 @@ const TEXT = {
     back: 'Все приглашения', notFound: 'Этот дизайн не найден.',
     lead: 'Это демонстрационное приглашение с примерными именами. Имена, дата, места, тексты и фотографии заменяются Вашими, а дизайн остаётся тем же.',
     live: 'Живое демо', liveHint: 'Пролистайте приглашение прямо здесь — так его увидит гость на телефоне.',
-    full: 'Открыть на весь экран', choose: 'Выбрать этот дизайн', option: 'Как подготовить',
+    full: 'Открыть на весь экран', choose: 'Заказать', option: 'Как подготовить',
     langs: 'Языки приглашения', mood: 'Стиль', included: 'Включено', free: 'бесплатно',
     addons: 'Можно добавить', addonsHint: 'Дополнения выбираются при заказе.',
     how: 'Как это работает', steps: ['Выбираете вариант: самостоятельно или под ключ.', 'Заполняете имена, дату, места и фотографии.', 'Получаете ссылку на приглашение и отправляете гостям.'],
@@ -36,7 +37,7 @@ const TEXT = {
     back: 'All invitations', notFound: 'This design was not found.',
     lead: 'This is a demo invitation with sample names. The names, date, places, texts and photos become yours; the design stays the same.',
     live: 'Live demo', liveHint: 'Scroll the invitation right here — exactly as a guest will see it on their phone.',
-    full: 'Open full screen', choose: 'Choose this design', option: 'How it’s made',
+    full: 'Open full screen', choose: 'Order', option: 'How it’s made',
     langs: 'Invitation languages', mood: 'Style', included: 'Included', free: 'free',
     addons: 'You can add', addonsHint: 'Add-ons are chosen when you order.',
     how: 'How it works', steps: ['Pick an option: do it yourself, or done for you.', 'Fill in the names, date, places and photos.', 'Get the invitation link and send it to your guests.'],
@@ -54,6 +55,22 @@ export default function DesignDetail() {
   const t = useText(TEXT)
   const design = findDesign(id)
   const [opt, setOpt] = useState('diy')
+  // The order dialog. It opens from «Պատվիրել», or straight away when the
+  // page is reached from an old /checkout link (?order=1&option=…).
+  const [params, setParams] = useSearchParams()
+  const [ordering, setOrdering] = useState(false)
+  const [preset, setPreset] = useState(null)
+  const optTouched = useRef(false)
+  const orderBtn = useRef(null)
+  useEffect(() => {
+    if (params.get('order') !== '1') return
+    const o = params.get('option')
+    setPreset(o === 'diy' || o === 'assisted' ? o : null)
+    setOrdering(true)
+    const next = new URLSearchParams(params)
+    next.delete('order'); next.delete('option')
+    setParams(next, { replace: true })
+  }, [params, setParams])
   const screen = useRef(null)
   // the invitation runs at a real phone width (390px), scaled to the frame
   useEffect(() => {
@@ -108,10 +125,10 @@ export default function DesignDetail() {
             <div className="dd-order">
               <p className="dd-label">{t.option}</p>
               <div className="sil-catalog dd-prices">
-                <PriceOptions pricing={design.pricing} selected={opt} onSelect={setOpt} />
+                <PriceOptions pricing={design.pricing} selected={opt} onSelect={(o) => { optTouched.current = true; setOpt(o) }} />
               </div>
               <div className="dd-ctas">
-                <Link className="btn btn-primary" to={to(`/checkout/${design.id}?option=${opt}`)}>{t.choose} <span className="arr" aria-hidden="true">→</span></Link>
+                <button ref={orderBtn} type="button" className="btn btn-primary" onClick={() => { setPreset(optTouched.current ? opt : null); setOrdering(true) }}>{t.choose} <span className="arr" aria-hidden="true">→</span></button>
                 {design.previewRoute && <Link className="btn btn-ghost" to={to(design.previewRoute)}>{t.full}</Link>}
               </div>
             </div>
@@ -155,6 +172,14 @@ export default function DesignDetail() {
           </ol>
         </div>
       </section>
+
+      <OrderModal
+        key={design.id}
+        design={design}
+        open={ordering}
+        initialOption={preset}
+        onClose={() => { setOrdering(false); orderBtn.current?.focus() }}
+      />
 
       {similar.length > 0 && (
         <section className="dd-similar">

@@ -32,10 +32,27 @@ export async function notify(text) {
 
 const amd = (n) => (n == null ? 'գինը ճշտվում է' : `${Number(n).toLocaleString('ru-RU')} ֏`)
 
-// The add-ons chosen at checkout (orders.addons), one per line.
+const LANG_HY = { hy: 'հայերեն', ru: 'ռուսերեն', en: 'անգլերեն' }
+const OPTION_HY = { diy: 'Ինքս կլրացնեմ', assisted: 'Siloona-ն պատրաստում է' }
+
+// The add-ons chosen at checkout (orders.addons), one per line; «Լրացուցիչ
+// լեզու» with the languages it was ordered for.
 function addonLines(addons) {
   if (!Array.isArray(addons) || !addons.length) return []
-  return ['➕ Հավելումներ՝', ...addons.map((a) => `   · ${addonName(a.id)} — ${amd(a.price)}`)]
+  return ['➕ Հավելումներ՝', ...addons.map((a) => {
+    const langs = Array.isArray(a.langs) && a.langs.length ? ` (${a.langs.map((l) => LANG_HY[l] || l).join(', ')})` : ''
+    return `   · ${addonName(a.id)}${langs} — ${amd(a.price)}`
+  })]
+}
+
+// Whether the customer's own edits came with the order (anything beyond
+// the invitation's language). A «do it yourself» order without them is
+// flagged so Siloona knows the invitation is still empty.
+function draftLine(order) {
+  const content = order.customization?.content
+  const edited = content && typeof content === 'object' && Object.keys(content).some((k) => k !== 'lang')
+  if (edited) return '✏️ Կցված է հաճախորդի խմբագրած հրավերը'
+  return order.design_option === 'diy' ? '✏️ Հրավերը դեռ չի լրացվել' : ''
 }
 
 export function orderText(order, siteUrl) {
@@ -46,10 +63,11 @@ export function orderText(order, siteUrl) {
     `📞 ${order.customer_phone}`,
     order.customer_contact ? `💬 Կապ՝ ${order.customer_contact}` : '',
     order.customer_email ? `✉️ ${order.customer_email}` : '',
-    custom ? `Միջոցառում՝ ${order.customization.eventType || '—'}` : `Դիզայն՝ ${order.design_id} · ${order.design_option}`,
+    custom ? `Միջոցառում՝ ${order.customization.eventType || '—'}` : `Դիզայն՝ ${order.design_id} · ${order.design_option}${OPTION_HY[order.design_option] ? ` (${OPTION_HY[order.design_option]})` : ''}`,
     order.customization?.names ? `Անուններ՝ ${order.customization.names}` : '',
     order.customization?.eventDate ? `Ամսաթիվ՝ ${order.customization.eventDate}` : '',
     custom && order.customization.notes ? `Գաղափարը՝ ${order.customization.notes.slice(0, 300)}` : '',
+    custom ? '' : draftLine(order),
     ...addonLines(order.addons),
     order.print_interest ? '🖨 Հետաքրքրված է տպագրով և տարոսիկներով' : '',
     `Գումար՝ ${amd(order.amount)}`,
