@@ -6,15 +6,15 @@ import { LANGS, LANG_LABELS, LANG_NAMES, rememberLang, stripLang, useLang, useTe
 
 const TEXT = {
   hy: {
-    home: 'Գլխավոր', invitations: 'Հրավիրատոմսեր', prices: 'Գներ', about: 'Մեր մասին',
+    home: 'Գլխավոր', invitations: 'Հրավիրատոմսեր', favors: 'Տարոսիկներ', prices: 'Գներ', about: 'Մեր մասին',
     login: 'Մուտք', dashboard: 'Վահանակ', open: 'Բացել ցանկը', close: 'Փակել ցանկը', lang: 'Լեզու',
   },
   ru: {
-    home: 'Главная', invitations: 'Приглашения', prices: 'Цены', about: 'О нас',
+    home: 'Главная', invitations: 'Приглашения', favors: 'Бонбоньерки', prices: 'Цены', about: 'О нас',
     login: 'Вход', dashboard: 'Панель', open: 'Открыть меню', close: 'Закрыть меню', lang: 'Язык',
   },
   en: {
-    home: 'Home', invitations: 'Invitations', prices: 'Prices', about: 'About',
+    home: 'Home', invitations: 'Invitations', favors: 'Favors', prices: 'Prices', about: 'About',
     login: 'Log in', dashboard: 'Dashboard', open: 'Open menu', close: 'Close menu', lang: 'Language',
   },
 }
@@ -55,6 +55,7 @@ export default function Header() {
   const links = [
     { to: to('/'), label: t.home, end: true },
     { to: to('/invitations'), label: t.invitations },
+    { to: to('/favors'), label: t.favors },
     { to: to('/prices'), label: t.prices },
     { to: to('/about'), label: t.about },
   ]

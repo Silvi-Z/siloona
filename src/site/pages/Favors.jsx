@@ -4,6 +4,8 @@ import { visibleFavors } from '../favors'
 import { useLang, useText } from '../i18n'
 import { formatPrice } from '../pricing'
 import FavorsRequestDialog from '../favors/FavorsRequestDialog'
+import { Arrow } from './Home'
+import '../home.css'
 import '../favors/favors.css'
 
 // «Տարոսիկներ» — handmade keepsakes for guests. The items come from
@@ -15,7 +17,7 @@ const TEXT = {
     title: 'Տարոսիկներ — Siloona',
     description: 'Ձեռագործ տարոսիկներ հյուրերի համար՝ ձեր տոնի ոճով։ Ուղարկեք հարցում, և կկապվենք Ձեզ հետ։',
     eyebrow: 'Ձեռագործ հուշանվերներ', h1: 'Տարոսիկներ', lede: 'Փոքրիկ շնորհակալություն յուրաքանչյուր հյուրին՝ ձեր տոնի ոճով։',
-    request: 'Ուղարկել հարցում', collection: 'Հավաքածու', example: 'Օրինակ', byQty: 'Գինը՝ ըստ քանակի',
+    request: 'Ուղարկել հարցում', collection: 'Հավաքածու', example: 'Օրինակ', byQty: 'Գինը՝ ըստ քանակի', from: (p) => `սկսած ${p}`,
     soon: 'Հավաքածուն շուտով կհայտնվի։ Արդեն հիմա կարող եք ուղարկել հարցում, և կպատմենք մանրամասները։',
     how: 'Ինչպես է աշխատում',
     steps: [['Ընտրեք', 'հուշանվերը, որը սազում է ձեր տոնին'], ['Գրեք', 'մոտավոր քանակը և ամսաթիվը'], ['Ստացեք', 'կկապվենք և կճշտենք մանրամասները']],
@@ -25,7 +27,7 @@ const TEXT = {
     title: 'Бонбоньерки — Siloona',
     description: 'Бонбоньерки ручной работы для гостей — в стиле вашего праздника. Отправьте запрос, и мы свяжемся с Вами.',
     eyebrow: 'Сувениры ручной работы', h1: 'Бонбоньерки', lede: 'Маленькое «спасибо» каждому гостю — в стиле вашего праздника.',
-    request: 'Отправить запрос', collection: 'Коллекция', example: 'Пример', byQty: 'Цена — по количеству',
+    request: 'Отправить запрос', collection: 'Коллекция', example: 'Пример', byQty: 'Цена — по количеству', from: (p) => `от ${p}`,
     soon: 'Коллекция скоро появится. Уже сейчас можно отправить запрос — мы расскажем подробности.',
     how: 'Как это работает',
     steps: [['Выберите', 'сувенир, который подходит вашему празднику'], ['Напишите', 'примерное количество и дату'], ['Получите', 'мы свяжемся и уточним детали']],
@@ -35,7 +37,7 @@ const TEXT = {
     title: 'Favors — Siloona',
     description: 'Handmade favors for your guests, in the style of your celebration. Send a request and we’ll get in touch.',
     eyebrow: 'Handmade keepsakes', h1: 'Favors', lede: 'A small thank-you for every guest, in the style of your celebration.',
-    request: 'Send a request', collection: 'The collection', example: 'Example', byQty: 'Price depends on quantity',
+    request: 'Send a request', collection: 'The collection', example: 'Example', byQty: 'Price depends on quantity', from: (p) => `from ${p}`,
     soon: 'The collection is coming soon. You can already send a request, and we’ll tell you the details.',
     how: 'How it works',
     steps: [['Choose', 'the keepsake that suits your celebration'], ['Write', 'the rough quantity and date'], ['Receive', 'we’ll get in touch and confirm the details']],
@@ -63,30 +65,50 @@ function Price({ item, lang, t }) {
   return <span className="fv-price">{formatPrice(item.price, lang)}{note && <small>{note}</small>}</span>
 }
 
-// `dev` is only for tests; the site uses Vite's flag (true on localhost).
-export default function Favors({ dev = import.meta.env.DEV }) {
+// `dev` and `list` are only for tests; the site uses Vite's flag (true on
+// localhost) and the list in favors.js.
+export default function Favors({ dev = import.meta.env.DEV, list }) {
   const { lang, to } = useLang()
   const t = useText(TEXT)
   useSeo(t.title, t.description)
-  const items = visibleFavors(dev)
+  const items = visibleFavors(dev, list)
   // null = closed; '' = opened without an item; an id = opened from that item
   const [asking, setAsking] = useState(null)
   const ask = (id = '') => setAsking(id)
 
+  const prices = items.map((x) => x.price).filter((v) => v != null)
+  const from = prices.length ? Math.min(...prices) : null
+  const shots = items.slice(0, 3)
+
   return (
-    <main className="fv">
-      <section className="fv-hero" aria-labelledby="fv-h1">
-        <div className="wrap">
-          <p className="fv-eyebrow">{t.eyebrow}</p>
-          <h1 id="fv-h1">{t.h1}</h1>
-          <p className="fv-lede">{t.lede}</p>
-          <button type="button" className="fv-btn" onClick={() => ask()}>{t.request}</button>
+    <main className="hm fv">
+      <section className="hm-hero fv-hero" aria-labelledby="fv-h1">
+        <div className="hm-wrap">
+          <div className="fv-hero-text">
+            <p className="hm-eyebrow">{t.eyebrow}</p>
+            <h1 id="fv-h1">{t.h1}</h1>
+            <p className="hm-lede">{t.lede}</p>
+            <div className="hm-actions">
+              <span className="hm-main-cta">
+                <button type="button" className="hm-btn hm-btn-solid" onClick={() => ask()}>{t.request} <Arrow /></button>
+                {from != null && <span className="hm-from">{t.from(formatPrice(from, lang))}</span>}
+              </span>
+            </div>
+          </div>
+          <div className={`fv-stage fv-stage-${shots.length}`} aria-hidden="true">
+            <i className="fv-arch" />
+            <i className="fv-arch-line" />
+            {shots.map((x, i) => (
+              <img key={x.id} className={`fv-pic fv-pic-${i + 1}`} src={x.image} alt="" decoding="async" />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="fv-sec" aria-labelledby="fv-col">
-        <div className="wrap">
-          <h2 className="fv-h2" id="fv-col">{t.collection}</h2>
+      <section className="hm-section fv-collection hm-dark" aria-labelledby="fv-col">
+        <div className="hm-wrap">
+          <p className="hm-eyebrow">{t.eyebrow}</p>
+          <h2 className="hm-h2" id="fv-col">{t.collection}</h2>
           {items.length ? (
             <ul className="fv-grid">
               {items.map((x) => (
@@ -106,30 +128,32 @@ export default function Favors({ dev = import.meta.env.DEV }) {
           ) : (
             <div className="fv-soon">
               <p>{t.soon}</p>
-              <button type="button" className="fv-btn" onClick={() => ask()}>{t.request}</button>
+              <button type="button" className="hm-btn hm-btn-solid" onClick={() => ask()}>{t.request} <Arrow /></button>
             </div>
           )}
         </div>
       </section>
 
-      <section className="fv-sec" aria-labelledby="fv-how">
-        <div className="wrap">
-          <h2 className="fv-h2" id="fv-how">{t.how}</h2>
-          <ol className="fv-steps">
-            {t.steps.map(([h, p], i) => (
-              <li key={h}><span className="n">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>
+      <section className="hm-section fv-how" aria-labelledby="fv-how">
+        <div className="hm-wrap">
+          <h2 className="hm-h2" id="fv-how">{t.how}</h2>
+          <ol className="hm-steps">
+            {t.steps.map(([h, p]) => (
+              <li key={h}><h3>{h}</h3><p>{p}</p></li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="fv-sec fv-close" aria-labelledby="fv-end">
-        <div className="wrap">
-          <h2 className="fv-h2" id="fv-end">{t.closeH}</h2>
-          <p>{t.closeP}</p>
-          <div className="fv-close-actions">
-            <button type="button" className="fv-btn" onClick={() => ask()}>{t.request}</button>
-            <Link className="fv-link" to={to('/invitations')}>{t.invitations} <span aria-hidden="true">→</span></Link>
+      <section className="hm-section hm-closing hm-dark" aria-labelledby="fv-end">
+        <div className="hm-wrap">
+          <div>
+            <h2 id="fv-end">{t.closeH}</h2>
+            <p className="fv-close-p">{t.closeP}</p>
+          </div>
+          <div className="hm-actions">
+            <button type="button" className="hm-btn hm-btn-solid" onClick={() => ask()}>{t.request} <Arrow /></button>
+            <Link className="hm-btn hm-btn-line" to={to('/invitations')}>{t.invitations} <Arrow /></Link>
           </div>
         </div>
       </section>

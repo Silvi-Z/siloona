@@ -3,7 +3,7 @@
 // ԻՆՉՊԵՍ ԱՎԵԼԱՑՆԵԼ ՆՈՐ ԱՊՐԱՆՔ
 // 1. Նկարը դրեք public/favors/ թղթապանակում (տե՛ս public/favors/README.md.
 //    4:5 համամասնություն, առնվազն 1200px բարձրություն, webp կամ jpg)։
-// 2. FAVORS ցուցակում ավելացրեք մեկ տող՝ ներքևի օրինակների պես.
+// 2. FAVORS ցուցակում ավելացրեք մեկ տող՝ ներքևի ապրանքների պես.
 //      id        լատինատառ, առանց բացատների, եզակի (օր.՝ 'candle-rose')
 //      name      անունը 3 լեզվով
 //      short     մեկ տող նկարագրություն 3 լեզվով
@@ -13,36 +13,40 @@
 //      priceNote ոչ պարտադիր, օր.՝ { hy: '1 հատի համար', ru: 'за 1 шт.', en: 'per piece' }
 //      hidden    true՝ կայքում չի երևում (միայն localhost-ում՝ «Օրինակ» պիտակով),
 //                false՝ երևում է բոլորին
-// 3. Ներքևի 3 ՕՐԻՆԱԿՆԵՐԸ (hidden: true) կարող եք ջնջել, երբ ավելացնեք իրականը։
+// 3. Ապրանքը ժամանակավորապես թաքցնելու համար նշեք hidden: true։
 //
 // Պարզ տվյալներ՝ առանց import-ների. էջը, հարցման ձևը և սերվերը
 // (api/_lib/orders.js՝ հարցման մեջ ընտրված ապրանքները ստուգելու համար)
 // կարդում են նույն ցուցակը։
 
 export const FAVORS = [
+  // ԳՆԵՐԸ ՆԱԽՆԱԿԱՆ ԵՆ. ստուգեք և փոխեք ըստ ձեր իրական գների։
   {
-    id: 'example-candle',
-    name: { hy: 'Մոմ', ru: 'Свеча', en: 'Candle' },
-    short: { hy: 'Օրինակ ապրանք՝ դասավորությունը տեսնելու համար', ru: 'Пример товара — чтобы увидеть раскладку', en: 'An example item, to see the layout' },
-    image: '/favors/example-candle.svg',
-    price: null,
-    hidden: true,
+    id: 'daisy-candle',
+    name: { hy: 'Մոմ «Երիցուկ»', ru: 'Свеча «Ромашка»', en: 'Daisy candle' },
+    short: { hy: 'Մոմ սպիտակ բաժակում՝ երիցուկով և անվանական պիտակով', ru: 'Свеча в белой чаше с ромашкой и именной биркой', en: 'A candle in a white cup, with a daisy and a name tag' },
+    image: '/favors/daisy-candle.webp',
+    price: 3500,
+    priceNote: { hy: '1 հատի համար', ru: 'за 1 шт.', en: 'per piece' },
+    hidden: false,
   },
   {
-    id: 'example-plaster',
-    name: { hy: 'Գիպսե զարդ', ru: 'Гипсовое украшение', en: 'Plaster ornament' },
-    short: { hy: 'Օրինակ ապրանք՝ դասավորությունը տեսնելու համար', ru: 'Пример товара — чтобы увидеть раскладку', en: 'An example item, to see the layout' },
-    image: '/favors/example-plaster.svg',
-    price: null,
-    hidden: true,
+    id: 'tulip-bouquet',
+    name: { hy: 'Կակաչների փունջ', ru: 'Букетик тюльпанов', en: 'Tulip bouquet' },
+    short: { hy: 'Սպիտակ կակաչների փոքրիկ փունջ՝ թելով և անվանական պիտակով', ru: 'Маленький букет белых тюльпанов с бечёвкой и именной биркой', en: 'A small bouquet of white tulips, tied with twine and a name tag' },
+    image: '/favors/tulip-bouquet.webp',
+    price: 2500,
+    priceNote: { hy: '1 հատի համար', ru: 'за 1 шт.', en: 'per piece' },
+    hidden: false,
   },
   {
-    id: 'example-box',
-    name: { hy: 'Տուփ', ru: 'Коробочка', en: 'Box' },
-    short: { hy: 'Օրինակ ապրանք՝ դասավորությունը տեսնելու համար', ru: 'Пример товара — чтобы увидеть раскладку', en: 'An example item, to see the layout' },
-    image: '/favors/example-box.svg',
-    price: null,
-    hidden: true,
+    id: 'shell-candle',
+    name: { hy: 'Մոմ «Խեցի»', ru: 'Свеча «Ракушка»', en: 'Seashell candle' },
+    short: { hy: 'Մոմ սպիտակ խեցու մեջ՝ մարգարիտներով, անուններով և ամսաթվով', ru: 'Свеча в белой ракушке с жемчужинами, именами и датой', en: 'A candle in a white shell, with pearls, names and the date' },
+    image: '/favors/shell-candle.webp',
+    price: 3000,
+    priceNote: { hy: '1 հատի համար', ru: 'за 1 шт.', en: 'per piece' },
+    hidden: false,
   },
 ]
 
