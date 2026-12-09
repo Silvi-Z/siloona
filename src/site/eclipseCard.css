@@ -1,0 +1,81 @@
+/* =========================================================
+   «Խավարում» — the public /invitations web catalog card (EclipseCard).
+   No box: a tinted disc + a thin ring behind one burgundy phone; on
+   hover a second phone fans out from behind when the design has a
+   second screenshot. Scoped to .ec-grid / .ec-card.
+   ========================================================= */
+.ec-grid{
+  --ec-ink:#191716; --ec-muted:#7A736B; --ec-burgundy:#8F1028;
+  --ec-serif:"Noto Serif Armenian",Georgia,serif; --ec-sans:"Noto Sans Armenian",system-ui,sans-serif;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px 28px;
+}
+.ec-card{display:block; color:var(--ec-ink); text-decoration:none}
+.ec-card span{display:block}
+
+/* ---------- stage: eclipse background + phone(s) ---------- */
+.ec-stage{position:relative; height:0; padding-bottom:106%}
+.ec-disc,.ec-ring{
+  position:absolute; width:96%; aspect-ratio:1; border-radius:50%;
+  transform:translate(-50%,-50%); pointer-events:none;
+}
+.ec-disc{left:46%; top:46%; background:var(--tint); opacity:.6}
+.ec-ring{left:56%; top:52%; border:.75px solid rgba(143,16,40,.28)}
+
+.ec-phone{
+  position:absolute; left:26%; top:0; width:48%; aspect-ratio:9/19;
+  border-radius:15%/7.2%; padding:2.6%; background:#5A0918;
+  box-shadow:inset 0 0 0 1px #3A0510, inset 0 0 0 2px #7A1A2E, inset 0 0 0 3.5px #4A0714, 0 20px 36px -22px rgba(58,5,16,.55);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s;
+}
+.ec-phone::after{content:""; position:absolute; right:-1.5px; top:23%; width:2px; height:10%; border-radius:2px; background:#3E0612}
+.ec-front{z-index:2}
+.ec-back{z-index:1; opacity:0}
+.ec-screen{
+  position:relative; width:100%; height:100%; border-radius:12.8%/6%; overflow:hidden;
+  background:#eee; box-shadow:0 0 0 1px rgba(247,243,236,.35);
+}
+.ec-screen img{display:block; width:100%; height:100%; object-fit:cover; object-position:top}
+.ec-back .ec-screen img{object-position:center}
+.ec-island{
+  position:absolute; top:2.3%; left:50%; transform:translateX(-50%);
+  width:28%; height:3%; border-radius:99px; background:#1b1a19; z-index:2;
+}
+
+/* ---------- text ---------- */
+.ec-meta{display:flex !important; align-items:center; gap:14px; margin-top:20px}
+.ec-text{min-width:0}
+.ec-cat{font-family:var(--ec-sans); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ec-muted)}
+.ec-name{font-family:var(--ec-serif); font-weight:300; font-size:21px; line-height:1.15; margin-top:3px; overflow-wrap:anywhere}
+.ec-price{font-family:var(--ec-sans); font-size:13px; color:var(--ec-muted); margin-top:2px}
+.ec-arrow{
+  margin-left:auto; flex:none; width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(143,16,40,.4); color:var(--ec-burgundy);
+  display:flex !important; align-items:center; justify-content:center; font-size:16px;
+  transition:background .25s, color .25s, border-color .25s;
+}
+.ec-card:focus-visible{outline:2px solid var(--ec-burgundy); outline-offset:6px}
+
+/* ---------- hover (desktop pointers only) ---------- */
+@media (hover:hover) and (min-width:820px){
+  .ec-card:hover .ec-front{transform:translateY(-8px)}
+  .ec-card.has-back:hover .ec-front{transform:translateX(-22%) rotate(-3deg)}
+  .ec-card.has-back:hover .ec-back{opacity:1; transform:translateX(24%) translateY(5%) rotate(5deg)}
+  .ec-card:hover .ec-arrow{background:var(--ec-burgundy); border-color:var(--ec-burgundy); color:#fff}
+}
+
+/* ---------- grid ---------- */
+@media (max-width:819px){
+  .ec-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 16px}
+  /* 19px, shrinking a little on the narrowest phones so a code such as
+     WEB-BDAY-01 stays on one line next to the arrow */
+  .ec-meta{gap:8px}
+  .ec-name{font-size:min(19px,4.6vw); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ec-arrow{width:32px; height:32px}
+  .ec-back{display:none !important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ec-phone,.ec-arrow{transition:none}
+  .ec-card:hover .ec-front,.ec-card.has-back:hover .ec-front{transform:none}
+  .ec-card.has-back:hover .ec-back{opacity:0; transform:none}
+}
