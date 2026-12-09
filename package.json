@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:payments": "node --test tests/payments/payments.test.js",
     "demo:payments": "node tests/payments/demo.js",
-    "test:seating": "node --test tests/seating/seating.test.js"
+    "test:seating": "node --test tests/seating/seating.test.js",
+    "test:qa": "node --test tests/sendkit/sendKit.test.js tests/seating/seating.test.js tests/payments/payments.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

@@ -1,49 +1,33 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import DesignCard from './DesignCard'
-import PriceOptions from './PriceOptions'
+import EclipseCard from './EclipseCard'
 import { WEB_DESIGNS } from './designCatalog'
-import { CATEGORY_LABELS_I18N } from './designI18n'
 import { useLang, useText } from './i18n'
 
 const TEXT = {
-  hy: { empty: 'Այս կատեգորիայում դիզայներ դեռ չկան։', view: 'Դիտել', buy: 'Գնել', soon: 'Շուտով' },
-  ru: { empty: 'В этой категории пока нет дизайнов.', view: 'Смотреть', buy: 'Купить', soon: 'Скоро' },
-  en: { empty: 'There are no designs in this category yet.', view: 'View', buy: 'Buy', soon: 'Coming soon' },
+  hy: { empty: 'Այս կատեգորիայում դիզայներ դեռ չկան։' },
+  ru: { empty: 'В этой категории пока нет дизайнов.' },
+  en: { empty: 'There are no designs in this category yet.' },
 }
 
 // Designs themselves live in designCatalog.js (shared with the dashboard's
-// design picker) — add new ones there, not here.
+// design picker) — add new ones there, not here. Each card links to the
+// design's page; the price option is chosen there, not on the card.
 export default function WebCatalog({ category = 'all' }) {
-  const [selOpt, setSelOpt] = useState({})
-  const { lang, to } = useLang()
+  const { to } = useLang()
   const t = useText(TEXT)
   const visible = category === 'all' ? WEB_DESIGNS : WEB_DESIGNS.filter((d) => d.category === category)
-  const optFor = (id) => selOpt[id] || 'diy'
 
   return (
     <>
       {visible.length === 0 ? (
         <p style={{ color: 'var(--muted)' }}>{t.empty}</p>
       ) : (
-        <div className="catalog-grid sil-catalog">
+        <div className="ec-grid">
           {visible.map((d) => (
-            <DesignCard
+            <EclipseCard
               key={d.id}
               design={d}
-              label={CATEGORY_LABELS_I18N[lang][d.category]}
               href={d.available ? to(`/invitations/design/${d.id}`) : undefined}
-              actions={d.available ? (
-                <>
-                  <Link className="btn btn-ghost" to={to(`/invitations/design/${d.id}`)}>{t.view}</Link>
-                  <Link className="btn btn-primary" to={to(`/checkout/${d.id}?option=${optFor(d.id)}`)}>{t.buy}</Link>
-                </>
-              ) : (
-                <span className="status soon">{t.soon}</span>
-              )}
-            >
-              <PriceOptions pricing={d.pricing} selected={optFor(d.id)} onSelect={(opt) => setSelOpt((s) => ({ ...s, [d.id]: opt }))} />
-            </DesignCard>
+            />
           ))}
         </div>
       )}

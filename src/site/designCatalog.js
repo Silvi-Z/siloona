@@ -34,6 +34,38 @@ import bdCarsThumb from './invitations/bd-cars/assets/catalog-thumb.webp'
 import bdBuildThumb from './invitations/bd-build/assets/catalog-thumb.webp'
 import bdCastleThumb from './invitations/bd-castle/assets/catalog-thumb.webp'
 import bdDotsThumb from './invitations/bd-dots/assets/catalog-thumb.webp'
+import wdVelvetThumb2 from './invitations/wd-velvet/assets/catalog-thumb2.webp'
+import wdLineThumb2 from './invitations/wd-line/assets/catalog-thumb2.webp'
+import wdSketchThumb2 from './invitations/wd-sketch/assets/catalog-thumb2.webp'
+import wdCallaThumb2 from './invitations/wd-calla/assets/catalog-thumb2.webp'
+import wdMeadowThumb2 from './invitations/wd-meadow/assets/catalog-thumb2.webp'
+import wdMonoThumb2 from './invitations/wd-mono/assets/catalog-thumb2.webp'
+import wdRougeThumb2 from './invitations/wd-rouge/assets/catalog-thumb2.webp'
+import wdCherryThumb2 from './invitations/wd-cherry/assets/catalog-thumb2.webp'
+import wdPortraitThumb2 from './invitations/wd-portrait/assets/catalog-thumb2.webp'
+import wdChateauThumb2 from './invitations/wd-chateau/assets/catalog-thumb2.webp'
+import wdNoirThumb2 from './invitations/wd-noir/assets/catalog-thumb2.webp'
+import wdNoirLiteThumb2 from './invitations/wd-noir-lite/assets/catalog-thumb2.webp'
+import bdAnimalsThumb2 from './invitations/bd-animals/assets/catalog-thumb2.webp'
+import bdPlanetThumb2 from './invitations/bd-planet/assets/catalog-thumb2.webp'
+import bdBalloonsThumb2 from './invitations/bd-balloons/assets/catalog-thumb2.webp'
+import bdStitchThumb2 from './invitations/bd-stitch/assets/catalog-thumb2.webp'
+import bdCarsThumb2 from './invitations/bd-cars/assets/catalog-thumb2.webp'
+import bdBuildThumb2 from './invitations/bd-build/assets/catalog-thumb2.webp'
+import bdCastleThumb2 from './invitations/bd-castle/assets/catalog-thumb2.webp'
+import bdDotsThumb2 from './invitations/bd-dots/assets/catalog-thumb2.webp'
+import gpBalloonsThumb2 from './invitations/gp-balloons/assets/catalog-thumb2.webp'
+import gpStorkThumb2 from './invitations/gp-stork/assets/catalog-thumb2.webp'
+import ceGarlandThumb2 from './invitations/ce-garland/assets/catalog-thumb2.webp'
+import cePineThumb2 from './invitations/ce-pine/assets/catalog-thumb2.webp'
+import ceTruckThumb2 from './invitations/ce-truck/assets/catalog-thumb2.webp'
+import ceToastThumb2 from './invitations/ce-toast/assets/catalog-thumb2.webp'
+import ceHollyThumb2 from './invitations/ce-holly/assets/catalog-thumb2.webp'
+import ceGroovyThumb2 from './invitations/ce-groovy/assets/catalog-thumb2.webp'
+import ceJingleThumb2 from './invitations/ce-jingle/assets/catalog-thumb2.webp'
+import ceSparkleThumb2 from './invitations/ce-sparkle/assets/catalog-thumb2.webp'
+import ceCozyThumb2 from './invitations/ce-cozy/assets/catalog-thumb2.webp'
+import bpBlueThumb2 from './invitations/bp-blue/assets/catalog-thumb2.webp'
 import { pricesFor } from './prices'
 
 // Single source of truth for every invitation design Siloona offers —
@@ -51,6 +83,12 @@ import { pricesFor } from './prices'
 //   previewRoute / previewSlug  designs with a full page of their own
 //               (see invitationRegistry.js) — web designs, and cards built
 //               as editable pages; only those can be edited.
+//   name        optional display name for the catalog card; until a design
+//               has one, the card shows its code. A string, or { hy, ru, en }.
+//   tint        very light tone of the design's main colour, shown behind
+//               its phone on the /invitations card (fallback #EDE4D6).
+//   image2      optional second screenshot (another section of the same
+//               invitation) for the card's back phone on hover.
 //   pricing     NOT set here — prices live in prices.js (shared with the
 //               payment server) and are attached at the bottom of this file.
 export const WEB_DESIGNS = [
@@ -105,6 +143,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-velvet',
     previewRoute: '/invitations/preview/wd-velvet',
     image: wdVelvetThumb,
+    image2: wdVelvetThumb2,
+    tint: '#EEDFE0',
   },
   {
     id: 'wd-line',
@@ -118,6 +158,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-line',
     previewRoute: '/invitations/preview/wd-line',
     image: wdLineThumb,
+    image2: wdLineThumb2,
+    tint: '#F1ECE4',
   },
   {
     id: 'wd-sketch',
@@ -131,6 +173,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-sketch',
     previewRoute: '/invitations/preview/wd-sketch',
     image: wdSketchThumb,
+    image2: wdSketchThumb2,
+    tint: '#F0E7D8',
   },
   {
     id: 'wd-calla',
@@ -144,6 +188,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-calla',
     previewRoute: '/invitations/preview/wd-calla',
     image: wdCallaThumb,
+    image2: wdCallaThumb2,
+    tint: '#E2E7DC',
   },
   {
     id: 'wd-meadow',
@@ -157,6 +203,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-meadow',
     previewRoute: '/invitations/preview/wd-meadow',
     image: wdMeadowThumb,
+    image2: wdMeadowThumb2,
+    tint: '#E6EADF',
   },
   {
     id: 'wd-mono',
@@ -170,6 +218,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-mono',
     previewRoute: '/invitations/preview/wd-mono',
     image: wdMonoThumb,
+    image2: wdMonoThumb2,
+    tint: '#E7E4E1',
   },
   {
     id: 'wd-rouge',
@@ -183,6 +233,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-rouge',
     previewRoute: '/invitations/preview/wd-rouge',
     image: wdRougeThumb,
+    image2: wdRougeThumb2,
+    tint: '#F1E0DE',
   },
   {
     id: 'wd-cherry',
@@ -196,6 +248,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-cherry',
     previewRoute: '/invitations/preview/wd-cherry',
     image: wdCherryThumb,
+    image2: wdCherryThumb2,
+    tint: '#EFDFDC',
   },
   {
     id: 'wd-portrait',
@@ -209,6 +263,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-portrait',
     previewRoute: '/invitations/preview/wd-portrait',
     image: wdPortraitThumb,
+    image2: wdPortraitThumb2,
+    tint: '#ECE6DC',
   },
   {
     id: 'wd-chateau',
@@ -222,6 +278,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-chateau',
     previewRoute: '/invitations/preview/wd-chateau',
     image: wdChateauThumb,
+    image2: wdChateauThumb2,
+    tint: '#E0E6EE',
   },
   {
     id: 'wd-noir',
@@ -235,6 +293,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-noir',
     previewRoute: '/invitations/preview/wd-noir',
     image: wdNoirThumb,
+    image2: wdNoirThumb2,
+    tint: '#E3E6DA',
   },
   {
     id: 'wd-noir-lite',
@@ -248,6 +308,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'wd-noir-lite',
     previewRoute: '/invitations/preview/wd-noir-lite',
     image: wdNoirLiteThumb,
+    image2: wdNoirLiteThumb2,
+    tint: '#E8E2D8',
   },
   {
     id: 'bd-animals',
@@ -261,6 +323,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-animals',
     previewRoute: '/invitations/preview/bd-animals',
     image: bdAnimalsThumb,
+    image2: bdAnimalsThumb2,
+    tint: '#F3E3D8',
   },
   {
     id: 'bd-planet',
@@ -274,6 +338,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-planet',
     previewRoute: '/invitations/preview/bd-planet',
     image: bdPlanetThumb,
+    image2: bdPlanetThumb2,
+    tint: '#F1E6CF',
   },
   {
     id: 'bd-balloons',
@@ -287,6 +353,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-balloons',
     previewRoute: '/invitations/preview/bd-balloons',
     image: bdBalloonsThumb,
+    image2: bdBalloonsThumb2,
+    tint: '#DFE8F1',
   },
   {
     id: 'bd-stitch',
@@ -300,6 +368,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-stitch',
     previewRoute: '/invitations/preview/bd-stitch',
     image: bdStitchThumb,
+    image2: bdStitchThumb2,
+    tint: '#F0E4C9',
   },
   {
     id: 'bd-cars',
@@ -313,6 +383,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-cars',
     previewRoute: '/invitations/preview/bd-cars',
     image: bdCarsThumb,
+    image2: bdCarsThumb2,
+    tint: '#F4E1D2',
   },
   {
     id: 'bd-build',
@@ -326,6 +398,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-build',
     previewRoute: '/invitations/preview/bd-build',
     image: bdBuildThumb,
+    image2: bdBuildThumb2,
+    tint: '#F2E8CC',
   },
   {
     id: 'bd-castle',
@@ -339,6 +413,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-castle',
     previewRoute: '/invitations/preview/bd-castle',
     image: bdCastleThumb,
+    image2: bdCastleThumb2,
+    tint: '#F3E0E3',
   },
   {
     id: 'bd-dots',
@@ -352,6 +428,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bd-dots',
     previewRoute: '/invitations/preview/bd-dots',
     image: bdDotsThumb,
+    image2: bdDotsThumb2,
+    tint: '#F2E6D6',
   },
   {
     id: 'gp-balloons',
@@ -365,6 +443,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'gp-balloons',
     previewRoute: '/invitations/preview/gp-balloons',
     image: gpBalloonsThumb,
+    image2: gpBalloonsThumb2,
+    tint: '#EEE1E8',
   },
   {
     id: 'gp-stork',
@@ -378,6 +458,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'gp-stork',
     previewRoute: '/invitations/preview/gp-stork',
     image: gpStorkThumb,
+    image2: gpStorkThumb2,
+    tint: '#E6E8EF',
   },
   {
     id: 'ce-garland',
@@ -391,6 +473,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-garland',
     previewRoute: '/invitations/preview/ce-garland',
     image: ceGarlandThumb,
+    image2: ceGarlandThumb2,
+    tint: '#E3E8DD',
   },
   {
     id: 'ce-pine',
@@ -407,6 +491,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-pine',
     previewRoute: '/invitations/preview/ce-pine',
     image: cePineThumb,
+    image2: cePineThumb2,
+    tint: '#DDE5DC',
   },
   {
     id: 'ce-truck',
@@ -422,6 +508,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-truck',
     previewRoute: '/invitations/preview/ce-truck',
     image: ceTruckThumb,
+    image2: ceTruckThumb2,
+    tint: '#F0DEDB',
   },
   {
     id: 'ce-toast',
@@ -435,6 +523,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-toast',
     previewRoute: '/invitations/preview/ce-toast',
     image: ceToastThumb,
+    image2: ceToastThumb2,
+    tint: '#F0E2DA',
   },
   {
     id: 'ce-holly',
@@ -448,6 +538,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-holly',
     previewRoute: '/invitations/preview/ce-holly',
     image: ceHollyThumb,
+    image2: ceHollyThumb2,
+    tint: '#E5E9DC',
   },
   {
     id: 'ce-groovy',
@@ -461,6 +553,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-groovy',
     previewRoute: '/invitations/preview/ce-groovy',
     image: ceGroovyThumb,
+    image2: ceGroovyThumb2,
+    tint: '#F1DFD3',
   },
   {
     id: 'ce-jingle',
@@ -474,6 +568,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-jingle',
     previewRoute: '/invitations/preview/ce-jingle',
     image: ceJingleThumb,
+    image2: ceJingleThumb2,
+    tint: '#F2E0DD',
   },
   {
     id: 'ce-sparkle',
@@ -487,6 +583,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-sparkle',
     previewRoute: '/invitations/preview/ce-sparkle',
     image: ceSparkleThumb,
+    image2: ceSparkleThumb2,
+    tint: '#DEE2EA',
   },
   {
     id: 'ce-cozy',
@@ -500,6 +598,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'ce-cozy',
     previewRoute: '/invitations/preview/ce-cozy',
     image: ceCozyThumb,
+    image2: ceCozyThumb2,
+    tint: '#EEE2D3',
   },
   {
     id: 'bp-blue',
@@ -513,6 +613,8 @@ export const WEB_DESIGNS = [
     previewSlug: 'bp-blue',
     previewRoute: '/invitations/preview/bp-blue',
     image: bpBlueThumb,
+    image2: bpBlueThumb2,
+    tint: '#E0E5F0',
   },
 ]
 
