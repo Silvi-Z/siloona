@@ -1,25 +1,17 @@
 // «Իմ պատվերները» out of the navigation, /my-orders as a fallback page, the
 // «Պահեք այս հղումը» tip on the order page, and the order page link in the
-// Telegram messages. The site's components are bundled with esbuild (it
-// comes with Vite) and rendered with react-dom/server — no browser needed.
+// Telegram messages. Components are rendered with react-dom/server
+// (tests/_lib/renderSite.js) — no browser needed.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
-import os from 'node:os'
-import fs from 'node:fs'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-import { build } from 'esbuild'
+import { pathToFileURL } from 'node:url'
+import { ROOT, bundle, fakeStorage } from '../_lib/renderSite.js'
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-
-// a localStorage the components can read in Node; `broken` makes it throw
-const store = new Map()
-let broken = false
-globalThis.localStorage = {
-  getItem: (k) => { if (broken) throw new Error('blocked'); return store.has(k) ? store.get(k) : null },
-  setItem: (k, v) => { if (broken) throw new Error('blocked'); store.set(k, String(v)) },
-  removeItem: (k) => store.delete(k),
-}
+// a localStorage the components can read in Node
+const ls = fakeStorage()
+globalThis.localStorage = ls
+const store = ls.map
 
 const ENTRY = `
 import { renderToString } from 'react-dom/server'
@@ -36,23 +28,7 @@ export const hint = (url, orderId) => at(url, <KeepLinkHint orderId={orderId} />
 `
 
 let ui
-test.before(async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'siloona-orders-'))
-  const out = path.join(dir, 'ui.mjs')
-  await build({
-    stdin: { contents: ENTRY, resolveDir: ROOT, loader: 'jsx' },
-    bundle: true, format: 'esm', platform: 'node', outfile: out, jsx: 'automatic', logLevel: 'silent',
-    loader: { '.js': 'jsx', '.css': 'empty', '.webp': 'empty', '.png': 'empty', '.jpg': 'empty', '.jpeg': 'empty', '.svg': 'empty', '.mp3': 'empty', '.woff2': 'empty' },
-    define: { 'import.meta.env': '{}' },
-    // the router's CommonJS build requires React: give the ESM bundle a require()
-    banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
-    external: ['react', 'react-dom', 'react-dom/server', '@supabase/supabase-js'],
-    nodePaths: [path.join(ROOT, 'node_modules')],
-  })
-  // externals resolve from the project's node_modules
-  fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'), 'junction')
-  ui = await import(pathToFileURL(out).href)
-})
+test.before(async () => { ui = await bundle(ENTRY) })
 
 const LANGS = [['', 'Իմ պատվերները'], ['/ru', 'Мои заказы'], ['/en', 'My orders']]
 const SAVED = JSON.stringify([{ orderId: '11111111-1111-4111-8111-111111111111', token: 'abc' }])
@@ -95,8 +71,8 @@ test('/my-orders with saved orders: the list as before (loading first), still no
 })
 
 test('/my-orders still opens when storage is blocked', () => {
-  broken = true
-  try { assert.match(ui.myOrders('/my-orders'), /Ձեր պատվերը/) } finally { broken = false }
+  ls.broken = true
+  try { assert.match(ui.myOrders('/my-orders'), /Ձեր պատվերը/) } finally { ls.broken = false }
 })
 
 test('order page tip: shown, hidden for that order once closed, shown again if storage is blocked', () => {
@@ -113,8 +89,8 @@ test('order page tip: shown, hidden for that order once closed, shown again if s
   assert.equal(ui.hint('/checkout/result', id), '')
   assert.match(ui.hint('/checkout/result', 'another-order'), /Պահեք այս հղումը/)
 
-  broken = true
-  try { assert.match(ui.hint('/checkout/result', id), /Պահեք այս հղումը/) } finally { broken = false }
+  ls.broken = true
+  try { assert.match(ui.hint('/checkout/result', id), /Պահեք այս հղումը/) } finally { ls.broken = false }
 })
 
 test('Telegram: new-order and paid messages carry the full order page link', async () => {

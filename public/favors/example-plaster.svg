@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- placeholder for the example item; replace with a real photo (see README.md) -->
+  <rect width="800" height="1000" fill="#E9E4DC"/>
+  <circle cx="400" cy="470" r="170" fill="none" stroke="#5E5650" stroke-opacity=".35" stroke-width="2"/>
+  <text x="400" y="830" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="6" fill="#5E5650" fill-opacity=".55">EXAMPLE</text>
+</svg>

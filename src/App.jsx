@@ -6,6 +6,7 @@ import SiteLayout from './site/SiteLayout'
 import Home from './site/pages/Home'
 import Invitations from './site/pages/Invitations'
 import InvitationCards from './site/pages/InvitationCards'
+import Favors from './site/pages/Favors'
 import About from './site/pages/About'
 import Prices from './site/pages/Prices'
 import Legal from './site/pages/Legal'
@@ -65,6 +66,7 @@ const SITE_PAGES = [
   ['/invitations', <Invitations />],
   ['/invitations/design/:id', <Suspense fallback={null}><DesignDetail /></Suspense>],
   ['/invitation-cards', <InvitationCards />],
+  ['/favors', <Favors />],
   ['/prices', <Prices />],
   ['/about', <About />],
   ['/terms', <Legal doc="terms" />],

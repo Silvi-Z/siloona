@@ -1,6 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { DESIGN_PRICES, PRICE_OPTIONS, pricesFor } from '../../src/site/prices.js'
 import { CUSTOM_DESIGN_ID, CUSTOM_EVENT_TYPES, CUSTOM_KINDS } from '../../src/site/customRequest.js'
+import { FAVORS_REQUEST_ID, favorById } from '../../src/site/favors.js'
 import { invitationFeatures, priceAddons } from '../../src/site/addons.js'
 import { cleanAnswers, cleanQuestions } from '../../src/site/rsvpQuestions.js'
 import { wishesView } from './wishes.js'
@@ -44,8 +45,12 @@ export function validateOrderInput(body) {
 
   // A custom-design request: always prepared by Siloona, priced later.
   const custom = designId === CUSTOM_DESIGN_ID
-  if (!custom && !Object.hasOwn(DESIGN_PRICES, designId)) fields.designId = 'Ընտրված դիզայնը չի գտնվել։'
-  if (!custom && !PRICE_OPTIONS.includes(option)) fields.option = 'Ընտրեք տարբերակը։'
+  // A «Տարոսիկներ» request (/favors): no design, no price — like custom,
+  // but it asks how to reach the customer as the checkout does.
+  const favors = designId === FAVORS_REQUEST_ID
+  const request = custom || favors
+  if (!request && !Object.hasOwn(DESIGN_PRICES, designId)) fields.designId = 'Ընտրված դիզայնը չի գտնվել։'
+  if (!request && !PRICE_OPTIONS.includes(option)) fields.option = 'Ընտրեք տարբերակը։'
   if (name.length < 2) fields.name = 'Նշեք Ձեր անունը։'
   if (!/^\+?\d{8,15}$/.test(phone)) fields.phone = 'Նշեք ճիշտ հեռախոսահամար, օրինակ՝ +374 99 123456։'
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fields.email = 'Էլ. հասցեն սխալ է։'
@@ -62,12 +67,14 @@ export function validateOrderInput(body) {
 
   // The names and date are not asked when ordering (Siloona agrees them with
   // the customer afterwards); anything that is sent is still checked.
-  const customization = custom ? validateCustomRequest(body.customization, fields) : validateCustomization(body.customization, fields, { required: false })
+  const customization = custom ? validateCustomRequest(body.customization, fields)
+    : favors ? validateFavorsRequest(body.customization, fields)
+      : validateCustomization(body.customization, fields, { required: false })
 
   // Add-ons (src/site/addons.js): only ones this design + option can have.
   // «Լրացուցիչ լեզու» is priced per language chosen (body.extraLanguages).
   let addons = { items: [], total: 0 }
-  if (!custom && !fields.designId && !fields.option) {
+  if (!request && !fields.designId && !fields.option) {
     try {
       const mainLang = typeof customization.content?.lang === 'string' ? customization.content.lang : 'hy'
       const languages = Array.isArray(body.extraLanguages) ? body.extraLanguages.slice(0, 5) : []
@@ -80,8 +87,8 @@ export function validateOrderInput(body) {
 
   const clientRef = isUuid(body.clientRef) ? body.clientRef : null
   // «Ինձ հետաքրքրում են նաև տպագիր…» — a note only, never a price
-  const printInterest = !custom && body.printInterest === true
-  return { designId, option: custom ? 'assisted' : option, name, phone, email: email || null, contact: contact || null, customization, clientRef, addons, printInterest }
+  const printInterest = !request && body.printInterest === true
+  return { designId, option: request ? 'assisted' : option, name, phone, email: email || null, contact: contact || null, customization, clientRef, addons, printInterest }
 }
 
 // The customer's own edits from the design's web editor: only the fields
@@ -156,6 +163,25 @@ export function validateCustomRequest(z = {}, fields = {}) {
   if (c.kind !== 'adapt' || !Object.hasOwn(DESIGN_PRICES, c.basedOn)) c.basedOn = ''
   if (c.eventDate && (!/^\d{4}-\d{2}-\d{2}$/.test(c.eventDate) || Number.isNaN(Date.parse(c.eventDate)))) fields.eventDate = 'Ամսաթիվը սխալ է։'
   if (c.notes.length < 10) fields.notes = 'Պատմեք մի փոքր Ձեր գաղափարի մասին։'
+  return c
+}
+
+// What a «Տարոսիկներ» request asks for — all optional: which items
+// (src/site/favors.js), roughly how many, the event date, and the language
+// the customer wrote in.
+export function validateFavorsRequest(z = {}, fields = {}) {
+  const items = Array.isArray(z.items) ? z.items.slice(0, 20).map((x) => str(x, 60)) : []
+  const qty = z.quantity == null || z.quantity === '' ? null : Number(z.quantity)
+  const c = {
+    request: 'favors',
+    items: [...new Set(items)].filter((id) => favorById(id)),
+    quantity: qty,
+    eventDate: str(z.eventDate, 10),
+    lang: ['hy', 'ru', 'en'].includes(z.lang) ? z.lang : 'hy',
+  }
+  if (items.some((id) => !favorById(id))) fields.items = 'Ընտրված ապրանքներից մեկը չի գտնվել։'
+  if (qty != null && (!Number.isInteger(qty) || qty < 1 || qty > 100000)) fields.quantity = 'Քանակը սխալ է։'
+  if (c.eventDate && (!/^\d{4}-\d{2}-\d{2}$/.test(c.eventDate) || Number.isNaN(Date.parse(c.eventDate)))) fields.eventDate = 'Ամսաթիվը սխալ է։'
   return c
 }
 

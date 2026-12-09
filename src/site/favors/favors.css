@@ -1,0 +1,93 @@
+/* =========================================================
+   «Տարոսիկներ» (/favors) — page and request dialog.
+   Siloona's palette: ivory #F7F3EC, charcoal #191716, burgundy #8F1028;
+   Noto Serif Armenian 300 headings, Noto Sans Armenian text. No cards,
+   shadows or gradients. Scoped to .fv / .fv-dialog.
+   ========================================================= */
+.fv{
+  --fv-ivory:#F7F3EC; --fv-ink:#191716; --fv-burgundy:#8F1028; --fv-muted:#7A736B; --fv-line:rgba(25,23,22,.12);
+  --fv-serif:"Noto Serif Armenian","Noto Serif",Georgia,serif; --fv-sans:"Noto Sans Armenian","Noto Sans",system-ui,sans-serif;
+  background:var(--fv-ivory); color:var(--fv-ink); font-family:var(--fv-sans);
+}
+.fv h1,.fv h2,.fv h3,.fv p{margin:0}
+.fv-sec{padding:clamp(64px,9vw,120px) 0; border-top:1px solid var(--fv-line)}
+.fv-h2{font-family:var(--fv-serif); font-weight:300; font-size:clamp(28px,3.4vw,40px); line-height:1.2}
+
+/* buttons */
+.fv-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:15px 28px; border:1px solid var(--fv-burgundy);
+  background:var(--fv-burgundy); color:var(--fv-ivory); font:inherit; font-size:14px; letter-spacing:.04em; cursor:pointer;
+  text-decoration:none; transition:background .3s, border-color .3s;
+}
+.fv .fv-btn{color:var(--fv-ivory)}
+.fv-btn:hover{background:#5A0918; border-color:#5A0918}
+.fv-link{
+  display:inline-flex; gap:8px; align-items:center; font-size:14px; letter-spacing:.04em; color:var(--fv-ink);
+  text-decoration:none; padding-bottom:4px; border-bottom:1px solid currentColor; transition:color .3s;
+}
+.fv-link:hover{color:var(--fv-burgundy)}
+.fv-btn:focus-visible,.fv-link:focus-visible,.fv-item:focus-visible{outline:2px solid var(--fv-burgundy); outline-offset:4px}
+
+/* hero */
+.fv-hero{padding:clamp(72px,11vw,150px) 0 clamp(64px,9vw,120px)}
+.fv-eyebrow{font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--fv-burgundy)}
+.fv-hero h1{font-family:var(--fv-serif); font-weight:300; font-size:clamp(44px,7vw,84px); line-height:1.05; margin-top:18px}
+.fv-lede{font-size:clamp(16px,1.6vw,19px); line-height:1.6; color:var(--fv-muted); max-width:34em; margin-top:22px!important}
+.fv-hero .fv-btn{margin-top:40px}
+
+/* collection */
+.fv-grid{list-style:none; margin:clamp(36px,4vw,56px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(40px,4vw,56px) clamp(20px,3vw,40px)}
+.fv-item{display:block; width:100%; padding:0; border:0; background:none; text-align:left; color:inherit; font:inherit; cursor:pointer}
+.fv-shot{position:relative; display:block; aspect-ratio:4/5; overflow:hidden; background:#EDE6DA}
+.fv-shot img{display:block; width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fv-item:hover .fv-shot img{transform:scale(1.03)}
+.fv-tag{position:absolute; top:12px; left:12px; padding:4px 10px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; background:var(--fv-ivory); color:var(--fv-burgundy); border:1px solid rgba(143,16,40,.3)}
+.fv-name{display:block; font-family:var(--fv-serif); font-weight:300; font-size:clamp(20px,1.9vw,24px); line-height:1.25; margin-top:18px}
+.fv-short{display:block; font-size:14px; line-height:1.55; color:var(--fv-muted); margin-top:6px}
+.fv-price{display:block; font-size:14px; margin-top:10px; color:var(--fv-burgundy)}
+.fv-price small{font-size:12.5px; color:var(--fv-muted); margin-left:6px}
+
+/* empty collection */
+.fv-soon{margin-top:clamp(28px,3vw,40px); padding:clamp(32px,4vw,48px) 0; border-top:1px solid var(--fv-burgundy); border-bottom:1px solid var(--fv-line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 40px}
+.fv-soon p{font-family:var(--fv-serif); font-weight:300; font-size:clamp(19px,2vw,24px); line-height:1.45; max-width:30em}
+
+/* how it works */
+.fv-steps{list-style:none; margin:clamp(36px,4vw,56px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px}
+.fv-steps li{border-top:1px solid var(--fv-ink); padding-top:22px}
+.fv-steps .n{display:block; font-family:var(--fv-serif); font-weight:300; font-size:14px; color:var(--fv-burgundy)}
+.fv-steps h3{font-family:var(--fv-serif); font-weight:300; font-size:clamp(24px,2.4vw,30px); margin-top:10px}
+.fv-steps p{font-size:15px; line-height:1.55; color:var(--fv-muted); margin-top:8px}
+
+/* closing */
+.fv-close{text-align:center}
+.fv-close p{font-size:16px; color:var(--fv-muted); margin-top:14px!important}
+.fv-close-actions{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:18px 32px; margin-top:36px}
+
+@media (max-width:819px){
+  .fv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 16px}
+  .fv-name{font-size:18px; margin-top:12px}
+  .fv-short{font-size:13px}
+  .fv-steps{grid-template-columns:1fr; gap:28px}
+}
+@media (hover:none){ .fv-item:hover .fv-shot img{transform:none} }
+@media (prefers-reduced-motion:reduce){
+  .fv *{transition:none!important; animation:none!important}
+  .fv-item:hover .fv-shot img{transform:none}
+}
+
+/* ---------- the request dialog (on top of orderModal.css) ---------- */
+.fv-dialog .om{max-width:520px}
+.fv-dialog .om-body{padding-top:18px}
+.fv-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:end}
+.fv-chips label span{margin-right:6px}
+.fv-opt{font-size:11.5px; color:var(--om-muted)}
+.fv-dialog .fv-date{
+  width:100%; height:48px; border:1px solid var(--om-line); border-radius:0; background:var(--om-paper);
+  padding:0 14px!important; font:inherit; font-size:15px; color:var(--om-ink);
+}
+.fv-dialog .fv-date:focus{border-color:var(--om-burgundy); outline:none}
+.fv-dialog .fv-foot{justify-content:flex-end}
+.fv-dialog .fv-foot .om-next{flex:1}
+@media (min-width:761px){ .fv-dialog .fv-foot .om-next{flex:none} }
+@media (max-width:420px){ .fv-row{grid-template-columns:1fr} }
+@media (max-width:760px){ .fv-dialog .om{max-width:none} }

@@ -1,4 +1,5 @@
 import { addonName } from '../../src/site/addons.js'
+import { favorById } from '../../src/site/favors.js'
 
 // Tells Siloona about new orders, custom-design requests and payments in
 // Telegram — optional: set TELEGRAM_BOT_TOKEN (from @BotFather) and
@@ -67,7 +68,27 @@ const orderPageLine = (order, siteUrl) => {
   return url ? `🔗 Պատվերի էջը (հաճախորդի համար)՝ ${url}` : ''
 }
 
+const LANG_NAME_HY = { hy: 'Հայերեն', ru: 'Ռուսերեն', en: 'Անգլերեն' }
+
+// «🎁 Տարոսիկների հարցում» — a request from the /favors page.
+export function favorsText(order, siteUrl) {
+  const z = order.customization || {}
+  const items = (Array.isArray(z.items) ? z.items : []).map((id) => favorById(id)?.name.hy || id)
+  return [
+    `🎁 Տարոսիկների հարցում · № ${order.order_number}`,
+    `Ապրանքներ՝ ${items.length ? items.join(', ') : '—'}`,
+    `Քանակ՝ ${z.quantity || '—'}`,
+    `Ամսաթիվ՝ ${z.eventDate || '—'}`,
+    `👤 ${order.customer_name}`,
+    `📞 ${order.customer_phone}`,
+    order.customer_contact ? `💬 Կապ՝ ${order.customer_contact}` : '',
+    `Լեզու՝ ${LANG_NAME_HY[z.lang] || LANG_NAME_HY.hy}`,
+    siteUrl ? `${siteUrl}/dashboard#orders` : '',
+  ].filter(Boolean).join('\n')
+}
+
 export function orderText(order, siteUrl) {
+  if (order.customization?.request === 'favors') return favorsText(order, siteUrl)
   const custom = order.customization?.request === 'custom'
   const lines = [
     custom ? `✳️ Նոր հայտ՝ անհատական դիզայն · № ${order.order_number}` : `🆕 Նոր պատվեր № ${order.order_number}`,

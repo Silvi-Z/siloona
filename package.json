@@ -12,7 +12,8 @@
     "test:seating": "node --test tests/seating/seating.test.js",
     "test:order": "node --test tests/order/orderFlow.test.js",
     "test:orders": "node --test tests/orders/orderReturn.test.js",
-    "test:qa": "node --test tests/order/orderFlow.test.js tests/orders/orderReturn.test.js tests/sendkit/sendKit.test.js tests/seating/seating.test.js tests/payments/payments.test.js"
+    "test:favors": "node --test tests/favors/favors.test.js",
+    "test:qa": "node --test tests/order/orderFlow.test.js tests/orders/orderReturn.test.js tests/favors/favors.test.js tests/sendkit/sendKit.test.js tests/seating/seating.test.js tests/payments/payments.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

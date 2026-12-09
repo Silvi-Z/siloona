@@ -11,6 +11,7 @@ import { findDesign } from '../../site/designCatalog';
 import { pricesFor } from '../../site/prices';
 import { addonName } from '../../site/addons';
 import { CUSTOM_DESIGN_ID, CUSTOM_DESIGN_LABEL, CUSTOM_EVENT_TYPES, CUSTOM_KINDS } from '../../site/customRequest';
+import { FAVORS_REQUEST_ID } from '../../site/favors';
 import TimeSelect from '../../site/invitations/shared/TimeSelect';
 import { detailGroups, detailValue, namesFromDetails, venueFromDetails } from '../../site/invitationDetails';
 
@@ -67,7 +68,7 @@ function dt(iso) {
   const d = new Date(iso), p = (n) => String(n).padStart(2, '0');
   return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-const designLabel = (id) => { if (id === CUSTOM_DESIGN_ID) return CUSTOM_DESIGN_LABEL; const d = findDesign(id); return d ? d.code : id; };
+const designLabel = (id) => { if (id === CUSTOM_DESIGN_ID) return CUSTOM_DESIGN_LABEL; if (id === FAVORS_REQUEST_ID) return 'Տարոսիկներ'; const d = findDesign(id); return d ? d.code : id; };
 
 async function adminCall(session, body) {
   let r;

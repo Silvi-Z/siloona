@@ -8,19 +8,19 @@ import { useLang, useText } from './i18n'
 const TEXT = {
   hy: {
     motto: 'Ամեն կարևոր պահ ունի իր պատմությունը', nav: 'Ուղղություններ', invitations: 'Հրավիրատոմսեր',
-    cards: 'Հրավերի քարտեր', prices: 'Գներ', about: 'Մեր մասին', login: 'Մուտք', dashboard: 'Վահանակ',
+    cards: 'Հրավերի քարտեր', favors: 'Տարոսիկներ', prices: 'Գներ', about: 'Մեր մասին', login: 'Մուտք', dashboard: 'Վահանակ',
     contact: 'Կապ', write: 'Գրել մեզ', made: 'Պատրաստված սիրով Հայաստանում',
     legal: 'Իրավական տեղեկատվություն', terms: 'Պայմաններ', privacy: 'Գաղտնիություն', refund: 'Վերադարձ և չեղարկում',
   },
   ru: {
     motto: 'У каждого важного момента своя история', nav: 'Разделы', invitations: 'Приглашения',
-    cards: 'Пригласительные открытки', prices: 'Цены', about: 'О нас', login: 'Вход', dashboard: 'Панель',
+    cards: 'Пригласительные открытки', favors: 'Бонбоньерки', prices: 'Цены', about: 'О нас', login: 'Вход', dashboard: 'Панель',
     contact: 'Связь', write: 'Написать нам', made: 'Сделано с любовью в Армении',
     legal: 'Правовая информация', terms: 'Условия', privacy: 'Конфиденциальность', refund: 'Возврат и отмена',
   },
   en: {
     motto: 'Every meaningful moment has its own story', nav: 'Explore', invitations: 'Invitations',
-    cards: 'Invitation cards', prices: 'Prices', about: 'About', login: 'Log in', dashboard: 'Dashboard',
+    cards: 'Invitation cards', favors: 'Favors', prices: 'Prices', about: 'About', login: 'Log in', dashboard: 'Dashboard',
     contact: 'Contact', write: 'Write to us', made: 'Made with love in Armenia',
     legal: 'Legal', terms: 'Terms', privacy: 'Privacy', refund: 'Refunds and cancellation',
   },
@@ -46,6 +46,7 @@ export default function Footer() {
           <h5>{t.nav}</h5>
           <Link to={to('/invitations')}>{t.invitations}</Link>
           <Link to={to('/invitation-cards')}>{t.cards}</Link>
+          <Link to={to('/favors')}>{t.favors}</Link>
           <Link to={to('/prices')}>{t.prices}</Link>
           <Link to={to('/about')}>{t.about}</Link>
           {CUSTOMER_DASHBOARD && (session ? <a href="/dashboard">{t.dashboard}</a> : <Link to={to('/login')}>{t.login}</Link>)}
