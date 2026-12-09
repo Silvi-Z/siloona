@@ -55,6 +55,18 @@ function draftLine(order) {
   return order.design_option === 'diy' ? '✏️ Հրավերը դեռ չի լրացվել' : ''
 }
 
+// The customer's own order page (checkout/CheckoutResult.jsx): the link
+// Siloona sends the customer in a messenger, so they can come back to the
+// order from any device. Empty when the site address isn't set.
+export function orderPageUrl(order, siteUrl) {
+  if (!siteUrl || !order?.id || !order?.access_token) return ''
+  return `${siteUrl}/checkout/result?order=${encodeURIComponent(order.id)}&t=${encodeURIComponent(order.access_token)}`
+}
+const orderPageLine = (order, siteUrl) => {
+  const url = orderPageUrl(order, siteUrl)
+  return url ? `🔗 Պատվերի էջը (հաճախորդի համար)՝ ${url}` : ''
+}
+
 export function orderText(order, siteUrl) {
   const custom = order.customization?.request === 'custom'
   const lines = [
@@ -71,13 +83,15 @@ export function orderText(order, siteUrl) {
     ...addonLines(order.addons),
     order.print_interest ? '🖨 Հետաքրքրված է տպագրով և տարոսիկներով' : '',
     `Գումար՝ ${amd(order.amount)}`,
+    orderPageLine(order, siteUrl),
     siteUrl ? `${siteUrl}/dashboard#orders` : '',
   ]
   return lines.filter(Boolean).join('\n')
 }
 
-export function paymentText(order, tx, status) {
+export function paymentText(order, tx, status, siteUrl = '') {
   const what = status === 'paid' ? '✅ Վճարված' : '↩️ Վերադարձված'
   const test = tx.provider === 'test' ? ' (թեստ, իրական գումար չկա)' : ''
-  return `${what}${test} · պատվեր № ${order.order_number}\n${order.customer_name} · ${amd(order.amount)} · ${tx.provider}`
+  const page = status === 'paid' ? orderPageLine(order, siteUrl) : ''
+  return `${what}${test} · պատվեր № ${order.order_number}\n${order.customer_name} · ${amd(order.amount)} · ${tx.provider}${page ? `\n${page}` : ''}`
 }

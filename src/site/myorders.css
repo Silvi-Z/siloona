@@ -16,6 +16,10 @@
 .mor-panel{background:var(--paper); border:1px solid var(--line); padding:clamp(20px,2.4vw,32px)}
 .mor-note{color:var(--ink-soft); border-top:3px solid var(--burgundy)}
 .mor-note a{color:var(--burgundy); border-bottom:1px solid currentColor}
+/* no orders on this device: where the order link is, and how to ask again */
+.mor-none p{margin:0; max-width:46ch; font-size:16px; line-height:1.6; color:var(--ink)}
+.mor-none-actions{display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:24px}
+.mor-none .mor-none-actions a.hm-btn{border-bottom-color:var(--burgundy)}
 .mor-alert{margin-top:16px!important}
 
 /* the orders: two per row on wide screens */
@@ -45,11 +49,6 @@
 .mor button.hm-btn-line:hover{background:var(--ink); color:var(--ivory)}
 
 /* adding an order from another device */
-.mor-add{display:grid; gap:12px; margin-top:clamp(24px,3vw,40px); font-size:15px; color:var(--ink-soft)}
-.mor-add-row{display:flex; gap:10px}
-.mor-add input{flex:1; min-width:0; font:inherit; font-size:16px; padding:12px 14px; border:1px solid var(--line); background:var(--ivory); color:var(--ink); border-radius:0}
-.mor-add input:focus{outline:none; border-color:var(--burgundy); box-shadow:0 0 0 3px rgba(74,6,17,.1)}
-.mor-add .hm-btn{padding:12px 22px}
 
 @media (max-width:900px){
   .mor-list{grid-template-columns:1fr}
@@ -59,7 +58,6 @@
   .mor-card{grid-template-columns:84px minmax(0,1fr); gap:16px}
   .mor-actions{flex-direction:column; align-items:stretch}
   .mor-actions .hm-btn{width:100%; padding-block:15px}
-  .mor-add-row{flex-direction:column}
 }
 
 /* the customer's own invitation, live (InvitationLive.jsx), in place of the catalog picture */

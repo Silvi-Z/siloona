@@ -1,21 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useSession } from '../lib/useSession'
-import { listOrders } from './checkout/checkoutApi'
 import { CUSTOMER_DASHBOARD } from './features'
 import { LANGS, LANG_LABELS, LANG_NAMES, rememberLang, stripLang, useLang, useText, withLang } from './i18n'
 
 const TEXT = {
   hy: {
-    home: 'Գլխավոր', invitations: 'Հրավիրատոմսեր', prices: 'Գներ', about: 'Մեր մասին', orders: 'Իմ պատվերները',
+    home: 'Գլխավոր', invitations: 'Հրավիրատոմսեր', prices: 'Գներ', about: 'Մեր մասին',
     login: 'Մուտք', dashboard: 'Վահանակ', open: 'Բացել ցանկը', close: 'Փակել ցանկը', lang: 'Լեզու',
   },
   ru: {
-    home: 'Главная', invitations: 'Приглашения', prices: 'Цены', about: 'О нас', orders: 'Мои заказы',
+    home: 'Главная', invitations: 'Приглашения', prices: 'Цены', about: 'О нас',
     login: 'Вход', dashboard: 'Панель', open: 'Открыть меню', close: 'Закрыть меню', lang: 'Язык',
   },
   en: {
-    home: 'Home', invitations: 'Invitations', prices: 'Prices', about: 'About', orders: 'My orders',
+    home: 'Home', invitations: 'Invitations', prices: 'Prices', about: 'About',
     login: 'Log in', dashboard: 'Dashboard', open: 'Open menu', close: 'Close menu', lang: 'Language',
   },
 }
@@ -53,14 +52,11 @@ export default function Header() {
   const session = useSession()
   const { to } = useLang()
   const t = useText(TEXT)
-  // «Իմ պատվերները» appears once this device has placed an order.
-  const hasOrders = listOrders().length > 0
   const links = [
     { to: to('/'), label: t.home, end: true },
     { to: to('/invitations'), label: t.invitations },
     { to: to('/prices'), label: t.prices },
     { to: to('/about'), label: t.about },
-    ...(hasOrders ? [{ to: to('/my-orders'), label: t.orders }] : []),
   ]
 
   useEffect(() => {

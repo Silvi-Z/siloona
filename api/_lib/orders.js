@@ -399,7 +399,9 @@ export async function applyStatus(store, txId, status, patch, source, actor = nu
     const after = await store.getTransaction(txId)
     if (after?.status === status) {
       const order = await store.getOrder(after.order_id)
-      if (order) await notify(paymentText(order, after, status))
+      let site = ''
+      try { site = siteUrl() } catch { /* not set */ }
+      if (order) await notify(paymentText(order, after, status, site))
     }
   }
   return result

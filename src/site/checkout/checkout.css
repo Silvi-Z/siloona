@@ -518,3 +518,28 @@
   .siloona-site .sk-list li{grid-template-columns:1fr}
   .siloona-site .sk-actions{justify-content:flex-start}
 }
+
+/* ---------- «Պահեք այս հղումը» under the order page's title (KeepLinkHint.jsx) ---------- */
+.siloona-site .co-keep{
+  position:relative; display:flex; align-items:center; gap:10px 16px; margin:4px auto 20px; max-width:560px;
+  padding:12px 40px 12px 16px; text-align:left; background:#F7F3EC; border:1px solid rgba(143,16,40,.22); border-radius:0;
+  font-family:"Noto Sans Armenian",system-ui,sans-serif;
+}
+.siloona-site .co-keep-text{margin:0; flex:1; min-width:0; font-size:13.5px; line-height:1.5; color:#191716}
+.siloona-site .co-keep-actions{display:flex; gap:8px; flex:none}
+.siloona-site .co-keep-btn{
+  font:inherit; font-size:13px; padding:6px 12px; background:transparent; color:#8F1028; cursor:pointer;
+  border:1px solid rgba(143,16,40,.4); border-radius:0; white-space:nowrap; transition:background .2s, color .2s;
+}
+.siloona-site .co-keep-btn:hover{background:#8F1028; color:#F7F3EC}
+.siloona-site .co-keep-btn:focus-visible,.siloona-site .co-keep-x:focus-visible{outline:2px solid #8F1028; outline-offset:2px}
+.siloona-site .co-keep-x{
+  position:absolute; top:6px; right:6px; width:28px; height:28px; display:grid; place-items:center;
+  background:none; border:0; color:#7A736B; font-size:13px; cursor:pointer;
+}
+.siloona-site .co-keep-x:hover{color:#8F1028}
+@media (max-width:640px){
+  .siloona-site .co-keep{flex-direction:column; align-items:stretch}
+  .siloona-site .co-keep-actions{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){ .siloona-site .co-keep-btn{transition:none} }

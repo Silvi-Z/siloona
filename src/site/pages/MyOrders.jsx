@@ -6,7 +6,8 @@ import { CUSTOM_DESIGN_ID, CUSTOM_DESIGN_LABEL } from '../customRequest'
 import { formatPrice } from '../pricing'
 import { useLang, useText } from '../i18n'
 import { Arrow } from './Home'
-import { getOrderStatus, listOrders, orderLink, rememberOrder } from '../checkout/checkoutApi'
+import { getOrderStatus, listOrders, orderLink } from '../checkout/checkoutApi'
+import { CONTACTS, opensTab } from '../contacts'
 import '../checkout/checkout.css'
 import '../home.css'
 import '../myorders.css'
@@ -14,11 +15,11 @@ import InvitationLive from '../checkout/InvitationLive'
 import '../checkout/invitationLive.css'
 import { PREVIEW_TEXT, useOrderContent } from '../checkout/OrderPreview'
 
-// «Իմ պատվերները» — the orders placed (or opened by their link) on this
-// device. Checkout needs no account, so the order link is the customer's
-// key; this page keeps them all in one place, with the invitation link to
-// share and how many guests have answered. An order from another device
-// is added by pasting its link.
+// /my-orders — no longer in the site's navigation, kept so old links work.
+// Checkout needs no account: the order page's link (sent to the customer in
+// a messenger) is their key. On a device that has placed or opened orders
+// they're listed here; anywhere else the page says where the link is and
+// how to ask for it again.
 
 const TONE = { paid: 'ok', pending: 'wait', unpaid: 'wait', failed: 'bad', cancelled: 'bad', refunded: 'muted' }
 
@@ -31,10 +32,11 @@ const TEXT = {
     priceTbd: 'Գինը ճշտվում է', custom: CUSTOM_DESIGN_LABEL, locale: 'hy-AM',
     answers: (n, people) => <>Պատասխաններ՝ <b>{n}</b> · կգա <b>{people}</b> հոգի</>, noAnswers: 'Պատասխաններ դեռ չկան',
     open: 'Բացել պատվերը', copied: 'Պատճենված է', copyLink: 'Պատճենել հղումը',
-    notLink: 'Սա պատվերի հղում չէ։ Այն սկսվում է …/checkout/result?order=…',
-    title: 'Իմ պատվերները', loading: 'Բեռնվում է…', empty: 'Այս սարքում պատվերներ դեռ չկան։', choose: 'Ընտրել հրավիրատոմս →',
+    title: 'Իմ պատվերները', loading: 'Բեռնվում է…',
     loadErr: 'Որոշ պատվերներ չհաջողվեց բեռնել։ Ստուգեք ինտերնետ կապը և թարմացրեք էջը։',
-    pasteLabel: 'Պատվերը կատարել եք այլ սարքից՝ տեղադրեք պատվերի հղումը', add: 'Ավելացնել',
+    noneTitle: 'Ձեր պատվերը',
+    noneText: 'Ձեր պատվերի էջի հղումը ուղարկել ենք մեսենջերով՝ Telegram, WhatsApp կամ Viber։ Չե՞ք գտնում, գրեք մեզ, և նորից կուղարկենք։',
+    write: 'Գրել մեզ', browse: 'Դիտել հրավիրատոմսերը',
   },
   ru: {
     status: {
@@ -44,10 +46,11 @@ const TEXT = {
     priceTbd: 'Цена уточняется', custom: 'Индивидуальный дизайн', locale: 'ru-RU',
     answers: (n, people) => <>Ответов: <b>{n}</b> · придут <b>{people}</b> чел.</>, noAnswers: 'Ответов пока нет',
     open: 'Открыть заказ', copied: 'Скопировано', copyLink: 'Копировать ссылку',
-    notLink: 'Это не ссылка на заказ. Она начинается с …/checkout/result?order=…',
-    title: 'Мои заказы', loading: 'Загрузка…', empty: 'На этом устройстве заказов пока нет.', choose: 'Выбрать приглашение →',
+    title: 'Мои заказы', loading: 'Загрузка…',
     loadErr: 'Некоторые заказы не удалось загрузить. Проверьте подключение к интернету и обновите страницу.',
-    pasteLabel: 'Заказ сделан с другого устройства? Вставьте ссылку на заказ', add: 'Добавить',
+    noneTitle: 'Ваш заказ',
+    noneText: 'Ссылку на страницу вашего заказа мы отправили в мессенджер — Telegram, WhatsApp или Viber. Не можете найти? Напишите нам, и мы отправим её снова.',
+    write: 'Написать нам', browse: 'Смотреть приглашения',
   },
   en: {
     status: {
@@ -57,20 +60,12 @@ const TEXT = {
     priceTbd: 'Price being confirmed', custom: 'Custom design', locale: 'en-GB',
     answers: (n, people) => <>Answers: <b>{n}</b> · <b>{people}</b> attending</>, noAnswers: 'No answers yet',
     open: 'Open the order', copied: 'Copied', copyLink: 'Copy the link',
-    notLink: 'This isn’t an order link. It starts with …/checkout/result?order=…',
-    title: 'My orders', loading: 'Loading…', empty: 'No orders on this device yet.', choose: 'Choose an invitation →',
+    title: 'My orders', loading: 'Loading…',
     loadErr: 'Some orders couldn’t be loaded. Check your internet connection and refresh the page.',
-    pasteLabel: 'Ordered from another device? Paste the order link', add: 'Add',
+    noneTitle: 'Your order',
+    noneText: 'We sent the link to your order page in a messenger: Telegram, WhatsApp or Viber. Can’t find it? Write to us and we’ll send it again.',
+    write: 'Write to us', browse: 'See the invitations',
   },
-}
-
-function parseLink(text) {
-  try {
-    const u = new URL(text.trim(), window.location.origin)
-    const orderId = u.searchParams.get('order')
-    const token = u.searchParams.get('t')
-    return orderId && token ? { orderId, token } : null
-  } catch { return null }
 }
 
 function OrderCard({ o }) {
@@ -123,35 +118,39 @@ function OrderCard({ o }) {
   )
 }
 
+// «Գրել մեզ»: the same chat as the site's other «write to us» links
+// (Telegram, or the first contact there is).
+const CHAT = CONTACTS.find((c) => c.id === 'telegram') || CONTACTS[0]
+
+// Kept out of search results: it only means something to one customer.
+function useNoIndex() {
+  useEffect(() => {
+    if (document.querySelector('meta[name="robots"]')) return undefined
+    const m = document.createElement('meta')
+    m.name = 'robots'
+    m.content = 'noindex'
+    document.head.appendChild(m)
+    return () => m.remove()
+  }, [])
+}
+
 export default function MyOrders() {
   const { to } = useLang()
   const t = useText(TEXT)
-  const [orders, setOrders] = useState(null)
-  const [paste, setPaste] = useState('')
-  const [pasteErr, setPasteErr] = useState('')
+  useNoIndex()
+  // nothing saved on this device: no need to wait for the server
+  const [orders, setOrders] = useState(() => (listOrders().length ? null : []))
 
-  const load = async () => {
+  useEffect(() => {
     const saved = listOrders()
-    const got = await Promise.all(saved.map(async (o) => {
+    if (!saved.length) return
+    Promise.all(saved.map(async (o) => {
       try { return { ...o, data: await getOrderStatus(o.orderId, o.token) } } catch (e) { return { ...o, error: e.status === 404 ? 'gone' : 'error' } }
-    }))
-    setOrders(got)
-  }
-  useEffect(() => { load() }, [])
-
-  const add = async (e) => {
-    e.preventDefault()
-    const o = parseLink(paste)
-    if (!o) { setPasteErr(t.notLink); return }
-    try {
-      await getOrderStatus(o.orderId, o.token)
-      rememberOrder(o.orderId, o.token)
-      setPaste(''); setPasteErr('')
-      load()
-    } catch (err) { setPasteErr(err.message) }
-  }
+    })).then(setOrders)
+  }, [])
 
   const shown = (orders || []).filter((o) => o.data)
+  const none = orders !== null && !shown.length
   return (
     <main className="hm mor">
       <section className="mor-top-sec" aria-labelledby="mor-h">
@@ -159,7 +158,7 @@ export default function MyOrders() {
           {/* the burgundy band hangs from this wrapper (as on the prices page) */}
           <div className="mor-band">
             <p className="hm-eyebrow">Siloona</p>
-            <h1 className="hm-h2" id="mor-h">{t.title}</h1>
+            <h1 className="hm-h2" id="mor-h">{none ? t.noneTitle : t.title}</h1>
           </div>
 
           {orders === null ? (
@@ -167,20 +166,17 @@ export default function MyOrders() {
           ) : shown.length ? (
             <ul className="mor-list">{shown.map((o) => <OrderCard key={o.orderId} o={o} />)}</ul>
           ) : (
-            <div className="mor-panel mor-note">
-              {t.empty} <Link to={to('/invitations')}>{t.choose}</Link>
+            <div className="mor-panel mor-note mor-none">
+              <p>{t.noneText}</p>
+              <div className="mor-none-actions">
+                {CHAT && (
+                  <a className="hm-btn hm-btn-solid" href={CHAT.href} {...(opensTab(CHAT.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{t.write}</a>
+                )}
+                <Link className="hm-link" to={to('/invitations')}>{t.browse} <Arrow /></Link>
+              </div>
             </div>
           )}
           {orders?.some((o) => o.error === 'error') && <p className="co-alert mor-alert">{t.loadErr}</p>}
-
-          <form className="mor-panel mor-add" onSubmit={add}>
-            <label htmlFor="mo-paste">{t.pasteLabel}</label>
-            <div className="mor-add-row">
-              <input id="mo-paste" value={paste} onChange={(e) => { setPaste(e.target.value); setPasteErr('') }} placeholder="https://…/checkout/result?order=…" />
-              <button type="submit" className="hm-btn hm-btn-line">{t.add}</button>
-            </div>
-            {pasteErr && <p className="co-err">{pasteErr}</p>}
-          </form>
         </div>
       </section>
     </main>

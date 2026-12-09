@@ -6,6 +6,7 @@ import { formatPrice } from '../pricing'
 import { useLang, useText } from '../i18n'
 import PaymentMethods, { SecureNote } from './PaymentMethods'
 import OrderPreview from './OrderPreview'
+import KeepLinkHint from './KeepLinkHint'
 import { CONTACTS, opensTab } from '../contacts'
 import ContactIcon from '../ContactIcon'
 import RsvpQuestions from './RsvpQuestions'
@@ -390,6 +391,7 @@ export default function CheckoutResult() {
           </div>
           <p className="eyebrow">{copy.eyebrow}</p>
           <h1>{copy.title}</h1>
+          <KeepLinkHint orderId={id} />
           <p className="co-lede">{copy.text}</p>
           {data.provider === 'test' && data.paymentStatus !== 'unpaid' && <p className="co-test-note">{t.testNote}</p>}
           {data.lastError && ['failed', 'cancelled'].includes(data.paymentStatus) && (
