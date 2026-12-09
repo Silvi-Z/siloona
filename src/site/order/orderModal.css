@@ -1,0 +1,147 @@
+/* =========================================================
+   Order modal (OrderModal.jsx) — values from the approved reference
+   (siloona-order-modal.html). Scoped to .om-overlay; carries its own
+   tokens so it looks the same wherever it opens.
+   ========================================================= */
+.om-overlay{
+  --om-ivory:#F7F3EC; --om-paper:#FFFDF9; --om-ink:#191716; --om-burgundy:#8F1028; --om-wine:#5A0918;
+  --om-muted:#7A736B; --om-line:rgba(25,23,22,.10);
+  --om-serif:"Noto Serif Armenian","Noto Serif",Georgia,serif; --om-sans:"Noto Sans Armenian","Noto Sans",system-ui,sans-serif;
+  position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:24px;
+  background:rgba(25,23,22,.38); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  font-family:var(--om-sans); font-weight:300; color:var(--om-ink); line-height:1.5;
+  animation:om-fade .3s ease both;
+}
+.om-overlay *,.om-overlay *::before,.om-overlay *::after{box-sizing:border-box}
+.om-overlay p,.om-overlay h2,.om-overlay fieldset{margin:0; padding:0; border:0}
+.om-overlay button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; margin:0}
+.om-overlay a{color:var(--om-burgundy)}
+.om-overlay :focus-visible{outline:2px solid var(--om-burgundy); outline-offset:2px}
+
+.om{
+  width:100%; max-width:560px; max-height:min(760px,calc(100vh - 48px)); background:var(--om-paper);
+  display:flex; flex-direction:column; box-shadow:0 30px 80px -30px rgba(25,23,22,.45);
+  animation:om-rise .35s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes om-fade{from{opacity:0}to{opacity:1}}
+@keyframes om-rise{from{transform:translateY(14px)}to{transform:none}}
+
+/* head */
+.om-head{display:flex; align-items:center; gap:14px; padding:18px 22px; border-bottom:1px solid var(--om-line)}
+.om-thumb{width:34px; aspect-ratio:9/19; border-radius:7px; background:var(--om-wine); padding:2px; flex:none; display:block}
+.om-thumb img{display:block; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:5px}
+.om-title{font-family:var(--om-serif); font-size:16px}
+.om-sub{font-size:12px; color:var(--om-muted); margin-top:2px!important}
+.om-x{margin-left:auto!important; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--om-muted)!important; flex:none}
+.om-x:hover{background:var(--om-ivory)!important}
+
+/* progress */
+.om-progress{display:flex; gap:6px; padding:16px 22px 0}
+.om-progress i{flex:1; height:2px; background:var(--om-line); transition:background .3s}
+.om-progress i.on{background:var(--om-burgundy)}
+.om-step{padding:10px 22px 0!important; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--om-muted)}
+
+/* body */
+.om-body{padding:8px 22px 24px; overflow-y:auto; flex:1; overscroll-behavior:contain}
+.om-q-title{font-family:var(--om-serif); font-weight:300; font-size:27px; line-height:1.25; margin:6px 0!important; color:var(--om-ink)}
+.om-hint{font-size:13.5px; color:var(--om-muted); line-height:1.6; margin-bottom:18px!important}
+.om-gap{height:12px}
+
+/* step 1: option cards */
+.om-opts{display:grid; gap:10px}
+.om-opt{display:flex; gap:14px; align-items:flex-start; padding:16px; border:1px solid var(--om-line); cursor:pointer; transition:border-color .2s,background .2s}
+.om-opt:hover{border-color:rgba(143,16,40,.35)}
+.om-opt.sel{border-color:var(--om-burgundy); background:rgba(143,16,40,.035)}
+.om-opt input,.om-chips input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.om-opt:focus-within{outline:2px solid var(--om-burgundy); outline-offset:2px}
+.om-radio{width:18px; height:18px; border-radius:50%; border:1px solid rgba(143,16,40,.45); flex:none; margin-top:3px; position:relative}
+.om-opt.sel .om-radio::after{content:""; position:absolute; inset:3.5px; border-radius:50%; background:var(--om-burgundy)}
+.om-opt-t b{display:block; font-weight:400; font-size:15px}
+.om-opt-t span{display:block; font-size:13px; color:var(--om-muted); margin-top:3px; line-height:1.5}
+.om-pr{margin-left:auto; font-family:var(--om-serif); font-size:16px; white-space:nowrap}
+.om-draft{font-size:12.5px; color:var(--om-muted); margin:8px 2px 2px!important; line-height:1.5}
+.om-draft a{white-space:nowrap}
+
+/* steps 2–4: yes / no questions */
+.om-qs{display:grid; gap:12px}
+.om-q{padding:16px 0; border-top:1px solid var(--om-line)}
+.om-q:first-child{border-top:0; padding-top:4px}
+.om-q-row{display:flex; gap:16px; align-items:flex-start}
+.om-q-text{flex:1}
+.om-q-text b{font-weight:400; font-size:15.5px; line-height:1.45; display:block}
+.om-q-text p{font-size:13px; color:var(--om-muted); line-height:1.55; margin-top:4px!important}
+.om-q-text p.om-price-tag{font-size:12px; color:var(--om-burgundy); margin-top:6px!important}
+.om-yn{display:flex; gap:6px; flex:none; margin-top:2px}
+.om-yn button{min-width:58px; height:36px; padding:0 14px; border:1px solid var(--om-line)!important; font-size:13px; border-radius:99px; transition:all .2s}
+.om-yn button:hover{border-color:rgba(143,16,40,.35)!important}
+.om-yn button.yes.on{background:var(--om-burgundy); border-color:var(--om-burgundy)!important; color:#fff}
+.om-yn button.no.on{background:var(--om-ink); border-color:var(--om-ink)!important; color:#fff}
+.om-sub-choice{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.om-sub-choice button{height:32px; padding:0 14px; border:1px solid var(--om-line)!important; border-radius:99px; font-size:12.5px}
+.om-sub-choice button.on{border-color:var(--om-burgundy)!important; color:var(--om-burgundy); background:rgba(143,16,40,.05)}
+
+/* step 5: contact */
+.om-fields{display:grid; gap:14px}
+.om-field label,.om-field legend{display:block; font-size:12.5px; color:var(--om-muted); margin-bottom:6px; padding:0}
+.om-field input{width:100%; height:48px; border:1px solid var(--om-line); border-radius:0; background:var(--om-paper); padding:0 14px; font:inherit; font-size:15px; color:var(--om-ink); outline:none; transition:border-color .2s}
+.om-field input:focus{border-color:var(--om-burgundy)}
+.om-field input[aria-invalid="true"]{border-color:var(--om-burgundy)}
+.om-chips{display:flex; gap:6px; flex-wrap:wrap}
+.om-chips label{position:relative; display:inline-flex; align-items:center; height:40px; padding:0 16px; margin:0; border:1px solid var(--om-line); border-radius:99px; font-size:13.5px; color:var(--om-ink); cursor:pointer}
+.om-chips label.on{border-color:var(--om-burgundy); background:var(--om-burgundy); color:#fff}
+.om-chips label:focus-within{outline:2px solid var(--om-burgundy); outline-offset:2px}
+.om-consent{display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:var(--om-muted); line-height:1.5; margin-top:4px; cursor:pointer}
+.om-consent input{accent-color:var(--om-burgundy); margin-top:3px; flex:none}
+.om-err{font-size:12px; color:var(--om-burgundy); margin-top:6px!important}
+.om-alert{font-size:13px; margin:0!important; padding:10px 22px!important; border-top:1px solid var(--om-line)!important; background:var(--om-paper)}
+.om-retry{text-decoration:underline; color:var(--om-burgundy)!important; font-size:13px}
+.om-hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+
+/* summary */
+.om-summary{margin-top:20px; padding:14px 16px; background:var(--om-ivory); font-size:13px; line-height:1.7}
+.om-summary .row{display:flex; justify-content:space-between; gap:10px}
+.om-summary .row span:last-child{white-space:nowrap}
+.om-summary summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:10px; color:var(--om-ink)}
+.om-summary summary::-webkit-details-marker{display:none}
+.om-summary summary::after{content:"▾"; margin-left:8px; color:var(--om-muted)}
+.om-summary[open] summary{margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--om-line)}
+.om-summary summary span{margin-left:auto; font-weight:400; white-space:nowrap}
+
+/* done */
+.om-done{text-align:center; padding:28px 6px 10px}
+.om-seal{width:64px; height:64px; border-radius:50%; margin:0 auto 22px; background:var(--om-burgundy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; position:relative}
+.om-seal::after{content:""; position:absolute; inset:-9px; border-radius:50%; border:.75px solid rgba(143,16,40,.35)}
+.om-done .om-q-title{font-size:30px}
+.om-done .om-hint{max-width:360px; margin:8px auto 0!important}
+.om-cta{display:inline-flex; align-items:center; gap:10px; margin-top:26px!important; background:var(--om-burgundy)!important; color:#fff!important; padding:15px 28px!important; font-size:14px; letter-spacing:.02em; transition:background .2s}
+.om-cta:hover{background:var(--om-wine)!important}
+
+/* sticky foot */
+.om-foot{display:flex; align-items:center; gap:12px; padding:14px 22px; border-top:1px solid var(--om-line); background:var(--om-paper)}
+.om-total{font-size:12px; color:var(--om-muted)}
+.om-total b{display:block; font-family:var(--om-serif); font-weight:400; font-size:20px; color:var(--om-ink); transition:color .3s; white-space:nowrap}
+.om-total b.bump{color:var(--om-burgundy)}
+.om-back{margin-left:auto!important; height:46px; padding:0 16px!important; font-size:14px; color:var(--om-muted)!important; white-space:nowrap}
+.om-back:hover{color:var(--om-ink)!important}
+.om-back.hide{visibility:hidden}
+.om-next{height:46px; padding:0 26px!important; background:var(--om-burgundy)!important; color:#fff!important; font-size:14px; transition:background .2s,opacity .2s; white-space:nowrap}
+.om-next:hover{background:var(--om-wine)!important}
+.om-next[disabled]{opacity:.35; cursor:not-allowed}
+
+/* phones: a bottom sheet */
+@media (max-width:760px){
+  .om-overlay{padding:0; align-items:flex-end}
+  .om{max-width:none; max-height:92vh; border-radius:18px 18px 0 0; animation-name:om-sheet}
+  .om-q-title{font-size:23px}
+  .om-q-row{flex-direction:column; gap:10px}
+  .om-foot{gap:8px; padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .om-next{padding:0 16px!important; font-size:13.5px}
+  .om-back{padding:0 8px!important; font-size:13.5px}
+  .om-alert{padding:10px 16px!important}
+}
+@keyframes om-sheet{from{transform:translateY(40px)}to{transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .om-overlay,.om{animation:none}
+  .om-overlay *{transition:none!important}
+}

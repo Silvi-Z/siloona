@@ -1,0 +1,115 @@
+// The order modal's rules (src/site/order/orderFlow.js): steps, «Ոչ» by
+// default, add-ons a design can't have, the extra-language price, the
+// contact checks and where old /checkout links go.
+// Run: npm run test:order
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  PRINT_INTEREST, canContinue, chosenAddons, contactErrors, defaultLanguages, languageChoices,
+  legacyCheckoutTarget, orderPayload, orderTotal, questionGroups, stepsFor, toggleLanguage,
+} from '../../src/site/order/orderFlow.js'
+import { ADDON_PRICES, DESIGN_PRICES } from '../../src/site/prices.js'
+import { SEATING_DESIGNS } from '../../src/site/addons.js'
+
+const design = (id, kind = 'web') => ({ id, kind, available: true, pricing: DESIGN_PRICES[id] || { diy: null, assisted: null } })
+const ids = (g) => g.questions.map((q) => q.id)
+
+test('steps: option → the three question groups → contact', () => {
+  assert.deepEqual(stepsFor('wd-velvet', 'diy'), ['option', 'guests', 'day', 'last', 'contact'])
+  assert.equal(stepsFor('bd-animals', 'assisted').length, 5)
+})
+
+test('you can only go on from the first step once an option is chosen', () => {
+  assert.equal(canContinue('option', { option: null }), false)
+  assert.equal(canContinue('option', { option: 'diy' }), true)
+  assert.equal(canContinue('option', { option: 'assisted' }), true)
+  assert.equal(canContinue('option', { option: 'bogus' }), false)
+})
+
+test('add-on questions are optional: an unanswered question is «Ոչ»', () => {
+  for (const g of ['guests', 'day', 'last']) assert.equal(canContinue(g, {}), true)
+  assert.deepEqual(chosenAddons('wd-velvet', 'diy', {}), [])
+  assert.deepEqual(chosenAddons('wd-velvet', 'diy', { seating: false, wishes: true }), ['wishes'])
+  assert.equal(orderTotal(design('wd-velvet'), 'diy', {}, []), DESIGN_PRICES['wd-velvet'].diy)
+})
+
+test('a design without «Ձեր սեղանը» is not asked about it; wishes only for weddings', () => {
+  assert.ok(!SEATING_DESIGNS.includes('bd-animals'))
+  const groups = questionGroups('bd-animals', 'diy')
+  assert.deepEqual(ids(groups.find((g) => g.id === 'guests')), ['personal_greeting', 'extra_rsvp_question'])
+  assert.ok(!ids(groups.find((g) => g.id === 'day')).includes('wishes'))
+  assert.ok(ids(questionGroups('wd-velvet', 'diy').find((g) => g.id === 'guests')).includes('seating'))
+  // an answer to a question the design doesn't get is never counted
+  assert.deepEqual(chosenAddons('bd-animals', 'diy', { seating: true }), [])
+})
+
+test('rush is only asked with «Siloona-ն թող պատրաստի»; print interest is always asked, never priced', () => {
+  assert.ok(!ids(questionGroups('wd-velvet', 'diy').find((g) => g.id === 'last')).includes('rush'))
+  assert.ok(ids(questionGroups('wd-velvet', 'assisted').find((g) => g.id === 'last')).includes('rush'))
+  const last = questionGroups('bd-animals', 'diy').find((g) => g.id === 'last')
+  assert.equal(last.questions.find((q) => q.id === PRINT_INTEREST).price, 0)
+  assert.equal(orderTotal(design('bd-animals'), 'diy', { [PRINT_INTEREST]: true }, []), DESIGN_PRICES['bd-animals'].diy)
+})
+
+test('a group left with no question is skipped and the step count follows', () => {
+  // a card design gets no feature add-ons, only print adaptation + print interest
+  const steps = stepsFor('card-mouse', 'diy')
+  assert.deepEqual(steps, ['option', 'last', 'contact'])
+})
+
+test('prices come from prices.js; an option without a price counts as 0', () => {
+  const d = design('wd-velvet')
+  const answers = { seating: true, live_schedule: true }
+  assert.equal(orderTotal(d, 'assisted', answers, []), DESIGN_PRICES['wd-velvet'].assisted + ADDON_PRICES.seating + ADDON_PRICES.live_schedule)
+  assert.equal(orderTotal(design('wd-sketch'), 'diy', {}, []), 0)
+  assert.equal(orderTotal(design('wd-sketch'), 'diy', { wishes: true }, []), ADDON_PRICES.wishes)
+})
+
+test('extra language: several languages, priced per language, the last one stays', () => {
+  assert.deepEqual(languageChoices('hy'), ['ru', 'en'])
+  assert.deepEqual(languageChoices('ru'), ['hy', 'en'])
+  assert.deepEqual(defaultLanguages('hy'), ['ru'])
+  assert.deepEqual(defaultLanguages('ru'), ['hy'])
+  assert.deepEqual(toggleLanguage(['ru'], 'en'), ['ru', 'en'])
+  assert.deepEqual(toggleLanguage(['ru', 'en'], 'ru'), ['en'])
+  assert.deepEqual(toggleLanguage(['en'], 'en'), ['en'], 'the last language can not be removed')
+  const d = design('wd-velvet')
+  assert.equal(orderTotal(d, 'diy', { extra_language: true }, ['ru', 'en']), DESIGN_PRICES['wd-velvet'].diy + 2 * ADDON_PRICES.extra_language)
+})
+
+test('contact: name ≥ 2, the server phone rule, a channel and consent are all required', () => {
+  const ok = { name: 'Լիլիթ', phone: '+374 99 123456', channel: 'viber', consent: true }
+  assert.deepEqual(contactErrors(ok), {})
+  assert.equal(canContinue('contact', ok), true)
+  assert.ok(contactErrors({ ...ok, name: 'Լ' }).name)
+  assert.ok(contactErrors({ ...ok, phone: '12345' }).phone)
+  assert.ok(contactErrors({ ...ok, phone: '+374 99 12' }).phone)
+  assert.ok(contactErrors({ ...ok, channel: '' }).channel)
+  assert.ok(contactErrors({ ...ok, channel: 'email' }).channel)
+  assert.ok(contactErrors({ ...ok, consent: false }).consent)
+  assert.equal(canContinue('contact', { ...ok, consent: false }), false)
+})
+
+test('the request carries no amount; languages only with the extra-language add-on', () => {
+  const contact = { name: ' Լիլիթ ', phone: '+374 99 123456', channel: 'call', consent: true }
+  const p = orderPayload({ design: design('wd-velvet'), option: 'diy', answers: { wishes: true, [PRINT_INTEREST]: true }, languages: ['ru'], contact })
+  assert.equal(p.amount, undefined)
+  assert.deepEqual(p.addons, ['wishes'])
+  assert.equal(p.extraLanguages, undefined)
+  assert.equal(p.printInterest, true)
+  assert.deepEqual(p.customer, { name: 'Լիլիթ', phone: '+374 99 123456', contactVia: 'call' })
+  const q = orderPayload({ design: design('wd-velvet'), option: 'diy', answers: { extra_language: true }, languages: ['ru', 'en'], contact })
+  assert.deepEqual(q.extraLanguages, ['ru', 'en'])
+})
+
+test('old /checkout links open the design page with the dialog and the option', () => {
+  const d = design('wd-velvet')
+  assert.equal(legacyCheckoutTarget(d, ''), '/invitations/design/wd-velvet?order=1')
+  assert.equal(legacyCheckoutTarget(d, '?option=diy'), '/invitations/design/wd-velvet?order=1&option=diy')
+  assert.equal(legacyCheckoutTarget(d, '?option=assisted'), '/invitations/design/wd-velvet?order=1&option=assisted')
+  assert.equal(legacyCheckoutTarget(d, '?option=order'), '/invitations/design/wd-velvet?order=1&option=assisted')
+  assert.equal(legacyCheckoutTarget(d, '?option=xyz'), '/invitations/design/wd-velvet?order=1')
+  // card designs and unknown ones keep the old checkout
+  assert.equal(legacyCheckoutTarget(design('card-mouse', 'card'), '?option=diy'), null)
+  assert.equal(legacyCheckoutTarget(null, ''), null)
+})

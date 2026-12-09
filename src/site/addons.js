@@ -94,14 +94,32 @@ export const orderableAddons = (designId, option) =>
 // The prices page: everything switched on.
 export const offeredAddons = () => ADDONS.filter((a) => a.enabled && addonPrice(a.id) != null)
 
+// «Լրացուցիչ լեզու» can be ordered for one or more languages: its price is
+// counted once per language. These are the languages an invitation can be in.
+export const EXTRA_LANGUAGES = ['hy', 'ru', 'en']
+
+// The languages chosen for «Լրացուցիչ լեզու»: known ones only, no repeats,
+// never the invitation's own language. An empty list means "one language,
+// not named" (the older checkout sends no list).
+export function cleanExtraLanguages(langs, mainLang = 'hy') {
+  if (!Array.isArray(langs)) return []
+  return [...new Set(langs.map(String))].filter((l) => EXTRA_LANGUAGES.includes(l) && l !== mainLang)
+}
+
 // The chosen add-ons with their prices, as the order stores them. Throws
 // on anything that can't be ordered with this design and option.
-export function priceAddons(designId, option, ids) {
+// opts.languages / opts.mainLang: see cleanExtraLanguages.
+export function priceAddons(designId, option, ids, opts = {}) {
   const list = Array.isArray(ids) ? [...new Set(ids.map(String))] : []
   const allowed = new Set(orderableAddons(designId, option).map((a) => a.id))
   const bad = list.filter((id) => !allowed.has(id))
   if (bad.length) { const e = new Error('addon_unavailable'); e.ids = bad; throw e }
-  const items = ADDONS.filter((a) => list.includes(a.id)).map((a) => ({ id: a.id, price: addonPrice(a.id) }))
+  const langs = cleanExtraLanguages(opts.languages, opts.mainLang)
+  const items = ADDONS.filter((a) => list.includes(a.id)).map((a) => (
+    a.id === 'extra_language' && langs.length
+      ? { id: a.id, price: addonPrice(a.id) * langs.length, langs }
+      : { id: a.id, price: addonPrice(a.id) }
+  ))
   return { items, total: items.reduce((s, x) => s + x.price, 0) }
 }
 
