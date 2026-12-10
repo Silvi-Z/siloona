@@ -2,9 +2,9 @@ import portraitImg from './assets/portrait.webp'
 import detailImg from './assets/detail.webp'
 
 // All guest-facing text, dates and photos for the "wd-chapter" wedding
-// invitation: black-and-white editorial — the couple's initials set as a
-// huge serif monogram, a drawn calla lily, torn black paper and fine ink
-// lines on warm white paper, then a full-bleed black-and-white portrait.
+// invitation: light editorial — the couple's initials set as a large
+// serif monogram, a fresh calla lily, torn sage paper and fine lines on
+// warm ivory paper, then a full-bleed portrait.
 // Same shape as the other designs' data.js; components read it through
 // the shared editing context.
 //
@@ -51,10 +51,10 @@ export const wdChapterDefaultData = {
   mapButton: 'Ինչպես հասնել',
   dressCode: {
     title: 'Հագուստի ոճ',
-    intro: 'Ուրախ կլինենք, եթե աջակցեք մեր սև-սպիտակ գեղագիտությանը։',
-    colors: ['#141414', '#4a4a4a', '#bdbab3', '#f4f1eb'],
+    intro: 'Ուրախ կլինենք, եթե ընտրեք բաց և բնական երանգներ։',
+    colors: ['#FAF6EE', '#E6D6B8', '#C5CCB4', '#8E9A7C'],
     // Hover label of each swatch, by index.
-    colorNames: ['Սև', 'Գրաֆիտ', 'Մոխրագույն', 'Կաթնագույն'],
+    colorNames: ['Կաթնագույն', 'Շամպայն', 'Բաց սաղարթ', 'Սաղարթ'],
     photo: detailImg,
   },
   rsvp: {

@@ -1,20 +1,21 @@
 /* =========================================================
-   "wd-chapter" — black-and-white editorial wedding invitation.
-   Warm white paper, near-black ink: a huge serif monogram of the
-   couple's initials, a drawn calla, torn black paper and fine ink
-   lines; a full-bleed black-and-white portrait; then the day set
+   "wd-chapter" — light editorial wedding invitation.
+   Warm ivory paper, soft warm ink: a large serif monogram of the
+   couple's initials with a golden ampersand, a fresh calla, torn sage
+   paper and fine lines; a full-bleed portrait; then the day set
    like a magazine page. Sizes are cqw of the sheet (≤ 500px), so
    it keeps its composition on every phone. Scoped under .wcp.
    ========================================================= */
 .wcp{
-  --paper:#f3f1ec; --ink:#161514; --mute:#6b6761; --hair:rgba(22,21,20,.18);
+  --paper:#FAF6EE; --ink:#2E2925; --mute:#7D736A; --hair:rgba(46,41,37,.16);
+  --leaf:#8E9A7C; --gold:#B8924A;
   --arm:"Noto Serif Armenian","Sylfaen",Georgia,serif;
   --sans:"Noto Sans Armenian","Segoe UI",system-ui,sans-serif;
   --lat:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
   --ease:cubic-bezier(.22,.8,.24,1);
   min-height:100vh; color:var(--ink); overflow-x:hidden;
   font:300 1rem/1.8 var(--sans); -webkit-font-smoothing:antialiased;
-  background:#dcd9d3;
+  background:#EFE9DE;
 }
 .wcp,.wcp *{box-sizing:border-box; margin:0; padding:0}
 /* the site's own heading/label colours must not reach the invitation */
@@ -28,7 +29,7 @@
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .53  0 0 0 0 .5  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 .wcp .sheet>*{position:relative; z-index:1}
-@media (min-width:700px){.wcp .sheet{margin:40px auto; box-shadow:0 1px 3px rgba(0,0,0,.06),0 30px 80px -30px rgba(0,0,0,.35)}}
+@media (min-width:700px){.wcp .sheet{margin:40px auto; box-shadow:0 1px 3px rgba(0,0,0,.06),0 30px 80px -30px rgba(90,70,40,.22)}}
 
 /* ---------- type ---------- */
 .wcp .caps{font:400 max(10px,2.4cqw)/1.8 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--mute)}
@@ -48,14 +49,14 @@
 
 /* ---------- cover ---------- */
 .wcp .cover{height:212cqw; padding:0; overflow:hidden}
-.wcp .cover .lines{position:absolute; inset:0; width:100%; height:100%; opacity:.75}
+.wcp .cover .lines{position:absolute; inset:0; width:100%; height:100%; opacity:.6}
 .wcp .side{position:absolute; right:9cqw; top:14cqw; width:min-content; font:400 max(9px,2.2cqw)/2 var(--sans); letter-spacing:.34em; text-transform:uppercase; color:var(--ink)}
-.wcp .mono{position:absolute; inset:0; pointer-events:none; color:var(--ink); font-family:var(--arm); font-weight:300; line-height:.8}
+.wcp .mono{position:absolute; inset:0; pointer-events:none; color:#4A423B; font-family:var(--arm); font-weight:300; line-height:.8}
 .wcp .mono .m1,.wcp .mono .m2,.wcp .mono .m-amp{position:absolute; display:block; animation:wcpIn 1.8s var(--ease) both}
-.wcp .mono .m1{left:6cqw; top:13cqw; font-size:66cqw; letter-spacing:-.02em}
-.wcp .mono .m-amp{left:27cqw; top:63cqw; font:300 italic 15cqw/1 var(--lat); animation-delay:.25s}
-.wcp .mono .m2{left:40cqw; top:50cqw; font-size:62cqw; animation-delay:.45s}
-.wcp .calla{position:absolute; left:6cqw; top:62cqw; width:38cqw; height:auto; z-index:2; transform:rotate(-5deg); transform-origin:70% 30%; filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.14)); animation:wcpIn 2.2s .6s var(--ease) both}
+.wcp .mono .m1{left:8cqw; top:15cqw; font-size:58cqw; letter-spacing:-.02em}
+.wcp .mono .m-amp{left:30cqw; top:58cqw; font:400 italic 19cqw/1 var(--lat); color:var(--gold); animation-delay:.25s}
+.wcp .mono .m2{left:44cqw; top:46cqw; font-size:56cqw; animation-delay:.45s}
+.wcp .calla{position:absolute; left:6cqw; top:62cqw; width:38cqw; height:auto; z-index:2; transform:rotate(9deg); transform-origin:70% 30%; filter:drop-shadow(0 2cqw 3cqw rgba(80,90,50,.16)); animation:wcpIn 2.2s .6s var(--ease) both}
 .wcp .cover .torn{position:absolute; left:-8cqw; width:116cqw; top:122cqw; height:38cqw; z-index:3; transform:rotate(-10deg)}
 .wcp .story{position:absolute; left:60cqw; top:101cqw; z-index:4}
 .wcp .story p{width:min-content; font:400 max(9px,2.2cqw)/2 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--ink)}
@@ -63,17 +64,17 @@
 .wcp .foot{position:absolute; left:9cqw; right:9cqw; bottom:10cqw; z-index:4}
 .wcp .names{font:300 max(26px,9.6cqw)/1.04 var(--arm); text-transform:uppercase; letter-spacing:.04em}
 .wcp .names>span{display:block}
-.wcp .names .amp{display:block; font-size:.6em; line-height:1; margin:.4cqw 0 .8cqw 1.2cqw}
+.wcp .names .amp{display:block; color:var(--gold); font-size:.6em; line-height:1; margin:.4cqw 0 .8cqw 1.2cqw}
 .wcp .cdate{margin-top:6cqw; font:400 max(9.5px,2.3cqw)/1.9 var(--sans); letter-spacing:.3em; text-transform:uppercase}
 
 /* ---------- photo ---------- */
-.wcp .photo{height:160cqw; padding:0; background:#0d0d0c; color:#f3f1ec; overflow:hidden}
+.wcp .photo{height:160cqw; padding:0; background:#2E2925; color:#FAF6EE; overflow:hidden}
 .wcp .photo .ph{position:absolute!important; inset:0}
-.wcp .photo .ph-img{display:block; width:100%; height:100%; object-fit:cover; object-position:42% 30%; filter:grayscale(1) contrast(1.05)}
-.wcp .ph-shade{position:absolute; inset:0; pointer-events:none; background:linear-gradient(rgba(0,0,0,.42),transparent 30%,transparent 62%,rgba(0,0,0,.55))}
+.wcp .photo .ph-img{display:block; width:100%; height:100%; object-fit:cover; object-position:42% 30%; filter:saturate(.8) sepia(.08) brightness(1.04)}
+.wcp .ph-shade{position:absolute; inset:0; pointer-events:none; background:linear-gradient(rgba(40,30,20,.26),transparent 28%,transparent 64%,rgba(40,30,20,.38))}
 .wcp .words{position:absolute; right:9cqw; top:9cqw; display:flex; flex-direction:column; align-items:flex-end; font:400 max(9.5px,2.3cqw)/2.1 var(--sans); letter-spacing:.34em; text-transform:uppercase}
 .wcp .vline{position:absolute; right:15cqw; top:40cqw; width:1px; height:14cqw; background:rgba(243,241,236,.7)}
-.wcp .script{position:absolute; right:8cqw; bottom:12cqw; width:52cqw; text-align:right; font:300 italic max(17px,5.6cqw)/1.35 var(--arm); transform:rotate(-7deg); transform-origin:100% 100%; text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.wcp .script{position:absolute; right:8cqw; bottom:12cqw; width:52cqw; text-align:right; font:300 italic max(17px,5.6cqw)/1.35 var(--arm); transform:rotate(-7deg); transform-origin:100% 100%; text-shadow:0 1px 12px rgba(40,30,20,.35)}
 
 /* ---------- welcome ---------- */
 .wcp .welcome{text-align:center; padding-top:17cqw}
@@ -99,7 +100,7 @@
 .wcp .tl{list-style:none; position:relative; margin:9cqw auto 0; width:max-content; max-width:100%; padding-left:9cqw}
 .wcp .tl::before{content:""; position:absolute; left:0; top:2cqw; bottom:2cqw; width:1px; background:var(--ink); opacity:.6}
 .wcp .tl li{position:relative; display:grid; gap:.6cqw; padding:3.4cqw 0}
-.wcp .tl li::before{content:""; position:absolute; left:-9cqw; top:6.2cqw; width:2.2cqw; height:2.2cqw; min-width:8px; min-height:8px; border-radius:50%; background:var(--ink); translate:-50% 0}
+.wcp .tl li::before{content:""; position:absolute; left:-9cqw; top:6.2cqw; width:2.2cqw; height:2.2cqw; min-width:8px; min-height:8px; border-radius:50%; background:var(--ink); translate:-50% 0; background:var(--leaf)}
 .wcp .tl time{font:300 max(24px,8.6cqw)/1 var(--arm); font-variant-numeric:lining-nums}
 .wcp .tl li>span{font:400 max(10.5px,2.6cqw)/1.6 var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--mute)}
 
@@ -116,7 +117,7 @@
 .wcp .dress .hd{text-align:left}
 .wcp .dress .hd::after{margin-left:0}
 .wcp .dress-ph{aspect-ratio:3/3.6; overflow:hidden}
-.wcp .dress-img{display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1)}
+.wcp .dress-img{display:block; width:100%; height:100%; object-fit:cover; filter:sepia(.1)}
 .wcp .sw{display:flex; gap:3cqw; margin-top:6cqw}
 .wcp .sw-i{display:block; width:8cqw; aspect-ratio:1; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .wcp .sw-edit{width:8cqw; height:8cqw; min-width:30px; min-height:30px; border:1px solid var(--ink); border-radius:50%; padding:0; background:none; cursor:pointer; overflow:hidden}
@@ -137,7 +138,7 @@
 .wcp .field input,.wcp .field select,.wcp .field textarea,.wcp .send,.wcp .btn{border-radius:0}
 .wcp .choice label:has(input:focus-visible){outline:1px solid var(--ink); outline-offset:3px}
 .wcp .send{justify-self:stretch; margin-top:2cqw; padding:3.8cqw 6cqw; border:0; background:var(--ink); color:var(--paper); font:400 max(11px,2.6cqw)/1.4 var(--sans); letter-spacing:.3em; text-transform:uppercase; cursor:pointer; transition:background .3s}
-.wcp .send:hover{background:#3a3835}
+.wcp .send:hover{background:#4A423B}
 .wcp .thanks{margin-top:8cqw; font:300 max(18px,5.4cqw)/1.6 var(--arm); animation:wcpFade 1s both}
 
 /* ---------- closing ---------- */
@@ -149,13 +150,13 @@
 .wcp .sign{margin-top:9cqw; font:400 max(10px,2.4cqw)/1.6 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--mute)}
 .wcp .names-end{margin-top:2cqw; font:300 max(20px,6.4cqw)/1.3 var(--arm); text-transform:uppercase; letter-spacing:.06em}
 .wcp .mono-end{margin-top:7cqw; font:300 16cqw/1 var(--arm); letter-spacing:-.02em; opacity:.9}
-.wcp .mono-end i{font:300 italic .4em/1 var(--lat); margin:0 .05em; vertical-align:.4em}
+.wcp .mono-end i{font:300 italic .4em/1 var(--lat); color:var(--gold); margin:0 .05em; vertical-align:.4em}
 .wcp .siloona-credit{margin-top:0; padding-bottom:9cqw}
 
 /* ---------- live editing ---------- */
 .wcp .wdb-editable{outline:1px dashed transparent; outline-offset:3px; border-radius:2px; transition:outline-color .2s}
 .wcp .wdb-editable:hover,.wcp .wdb-editable:focus{outline-color:var(--ink)}
-.wcp .photo .wdb-editable:hover,.wcp .photo .wdb-editable:focus{outline-color:#f3f1ec}
+.wcp .photo .wdb-editable:hover,.wcp .photo .wdb-editable:focus{outline-color:#FAF6EE}
 .wcp .wdb-edit-input{font:400 15px var(--sans); color:var(--ink); background:#fbf9f4; border:1px dashed var(--ink); border-radius:4px; padding:6px 8px; margin:3cqw 0}
 .wcp.editing .r{opacity:1; transform:none; transition:none}
 .wcp.editing .names,.wcp.editing .story,.wcp.editing .side{pointer-events:auto}
@@ -174,7 +175,7 @@
 .wcp .seat-again{margin-top:3cqw; padding:1cqw 0; border:0; background:none; color:var(--mute); font:300 max(13px,3.3cqw) var(--sans); text-decoration:underline; text-underline-offset:.25em; cursor:pointer}
 @keyframes wcp-seat{from{opacity:0; transform:translateY(3cqw)}}
 .wcp-seat{
-  --sd-paper:#f3f1ec; --sd-ink:#161514; --sd-muted:#6b6761; --sd-accent:#161514; --sd-on-accent:#f3f1ec; --sd-err:#9b3b2e;
+  --sd-paper:#FAF6EE; --sd-ink:#2E2925; --sd-muted:#7D736A; --sd-accent:#2E2925; --sd-on-accent:#FAF6EE; --sd-err:#9b3b2e;
   --sd-font:"Noto Sans Armenian","Segoe UI",system-ui,sans-serif; --sd-title:"Noto Serif Armenian","Sylfaen",Georgia,serif; --sd-num:"Noto Serif Armenian","Sylfaen",Georgia,serif;
   --sd-title-size:25px; --sd-title-weight:300; --sd-radius:0; --sd-btn-radius:0; --sd-backdrop:rgba(22,21,20,.5);
 }

@@ -206,7 +206,7 @@ export const WEB_DESIGNS = [
     previewRoute: '/invitations/preview/wd-chapter',
     image: wdChapterThumb,
     image2: wdChapterThumb2,
-    tint: '#ECEAE6',
+    tint: '#EFE9DE',
   },
   {
     id: 'wd-meadow',

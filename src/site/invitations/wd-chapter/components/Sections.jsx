@@ -41,7 +41,7 @@ function Head({ path, i = 0 }) {
 }
 
 // The cover — the first strip of the reference: the couple's initials as a
-// huge serif monogram, a calla crossing it, a band of torn black paper and
+// large serif monogram, a calla crossing it, a band of torn sage paper and
 // fine ink lines; the names and the date at the foot.
 export function Cover() {
   const { data } = useInvitationContent()
@@ -337,7 +337,7 @@ export function Closing() {
       <Torn className="torn-end" />
       <Lines className="lines" variant="end" />
       <p className="cline r"><Editable path="closing.line" /></p>
-      <svg className="heart r" style={{ '--i': 1 }} viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C 6 22 2 15 4 9 C 6 3 14 2 20 10 C 26 2 34 3 36 9 C 38 15 34 22 20 33 Z" fill="none" stroke="#161514" strokeWidth="1.2" /></svg>
+      <svg className="heart r" style={{ '--i': 1 }} viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C 6 22 2 15 4 9 C 6 3 14 2 20 10 C 26 2 34 3 36 9 C 38 15 34 22 20 33 Z" fill="none" stroke="#B8924A" strokeWidth="1.2" /></svg>
       <p className="sign r" style={{ '--i': 2 }}><Editable path="closing.sign" /></p>
       <p className="names-end r" style={{ '--i': 3 }}>
         <Editable path="couple.first" /> <i className="amp">&amp;</i> <Editable path="couple.second" />
