@@ -117,3 +117,8 @@ ul.ec-grid{list-style:none; margin:0; padding:0}
   .ec-card:hover .ec-front,.ec-card.has-back:hover .ec-front{transform:none}
   .ec-card.has-back:hover .ec-back{opacity:0; transform:none}
 }
+
+/* the catalog's «Պատվիրել» under each card: light, so a grid of them stays calm */
+.siloona-site .ec-actions .ec-order{flex:0 0 auto; padding:10px 26px; font-size:13.5px; background:transparent}
+.siloona-site .ec-actions .ec-order:hover{border-color:var(--violet); color:var(--violet)}
+@media (max-width:560px){.siloona-site .ec-actions .ec-order{flex:1 1 0; padding:10px 12px; font-size:13px}}
