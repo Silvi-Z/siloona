@@ -1,0 +1,73 @@
+/* «Սեղաններ» — the seating plan (pages/Seating.jsx). */
+.siloona-dashboard .st-sum{margin:-8px 0 14px}
+.siloona-dashboard .st-warn{color:var(--red)}
+.siloona-dashboard .st-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+
+/* the floor plan */
+.siloona-dashboard .st-hall-wrap{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.siloona-dashboard .st-hall{
+  position:relative;min-width:720px;aspect-ratio:16/10;border:1px solid var(--line);border-radius:var(--r);
+  background-color:var(--surface);background-image:radial-gradient(circle,var(--line-2) 1px,transparent 1.4px);background-size:24px 24px;
+  overflow:hidden;touch-action:pan-x pan-y
+}
+.siloona-dashboard .st-hint{margin-top:8px}
+.siloona-dashboard .st-empty{position:absolute;inset:0;display:grid;place-items:center}
+.siloona-dashboard .st-empty .btn{margin-top:12px}
+
+/* a table: centred on its x / y */
+.siloona-dashboard .st-table{
+  position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:4px 8px;border:1.5px solid var(--ink-2);background:var(--surface-2);color:var(--ink);cursor:grab;touch-action:none;user-select:none;
+  font:inherit;transition:border-color .2s,box-shadow .2s,background .2s
+}
+.siloona-dashboard .st-table.round{border-radius:50%}
+.siloona-dashboard .st-table.rect{border-radius:6px}
+.siloona-dashboard .st-table.drag{cursor:grabbing;z-index:5;box-shadow:0 14px 30px -14px rgba(40,20,10,.45)}
+.siloona-dashboard .st-table.sel{border-color:var(--wine);background:var(--wine-tint);z-index:4}
+.siloona-dashboard .st-table.hot{border-color:var(--sage);background:var(--sage-t);box-shadow:0 0 0 4px rgba(107,138,114,.18)}
+.siloona-dashboard .st-table.over{border-color:var(--red)}
+.siloona-dashboard .st-table:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.siloona-dashboard .st-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--serif);font-size:13.5px;line-height:1.2}
+.siloona-dashboard .st-count{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.siloona-dashboard .st-count b{color:var(--red);font-weight:500}
+.siloona-dashboard .st-seat{
+  position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;
+  border:1.5px solid var(--line-2);background:var(--surface);pointer-events:none
+}
+.siloona-dashboard .st-seat.on{border-color:var(--wine);background:var(--wine)}
+.siloona-dashboard .st-table.over .st-seat.on{border-color:var(--red);background:var(--red)}
+
+/* the side panel */
+.siloona-dashboard .st-panel{position:sticky;top:16px}
+.siloona-dashboard .st-panel-in{display:flex;flex-direction:column;gap:12px;padding:16px}
+.siloona-dashboard .st-panel-h{display:flex;align-items:center;gap:8px}
+.siloona-dashboard .st-panel-h h3{font-family:var(--serif);font-weight:400;font-size:17px;margin:0}
+.siloona-dashboard .st-title{flex:1;font-family:var(--serif);font-size:16px}
+.siloona-dashboard .st-row .seg{width:100%}
+.siloona-dashboard .st-row .seg button{flex:1}
+.siloona-dashboard .st-seats{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.siloona-dashboard .st-step{display:flex;align-items:center;gap:6px}
+.siloona-dashboard .st-step .input{width:58px;text-align:center;padding:0 4px}
+.siloona-dashboard .st-step .icon-btn{font-size:16px;line-height:1}
+.siloona-dashboard .st-fill{margin:0;font-size:12.5px;color:var(--muted)}
+.siloona-dashboard .st-fill.over{color:var(--red)}
+.siloona-dashboard .st-only{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.siloona-dashboard .st-list{list-style:none;margin:0;padding:0;max-height:min(56vh,520px);overflow-y:auto;border-top:1px solid var(--line);border-radius:4px;transition:background .2s}
+.siloona-dashboard .st-list.hot{background:var(--sage-t)}
+.siloona-dashboard .st-guest{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line);cursor:grab}
+.siloona-dashboard .st-guest.pending .st-g-name>span{color:var(--ink-2)}
+.siloona-dashboard .st-g-name{display:flex;flex-direction:column;flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.siloona-dashboard .st-g-name>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.siloona-dashboard .st-g-name small{font-size:11.5px;color:var(--muted)}
+.siloona-dashboard .st-pick{width:112px;height:32px;font-size:12.5px;padding:0 6px}
+.siloona-dashboard .st-none{padding:16px 2px;font-size:13px;color:var(--muted)}
+.siloona-dashboard .st-add{width:100%}
+.siloona-dashboard .st-del{align-self:flex-start;color:var(--red)}
+
+@media (max-width:1080px){
+  .siloona-dashboard .st-layout{grid-template-columns:1fr}
+  .siloona-dashboard .st-panel{position:static}
+}
+@media (prefers-reduced-motion:reduce){
+  .siloona-dashboard .st-table{transition:none}
+}

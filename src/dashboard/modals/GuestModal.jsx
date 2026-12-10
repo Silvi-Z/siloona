@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ModalHeader } from '../components/Overlays';
-import { RSVP, ATT, GENDER, CHANNELS, INVITE_ST, GUEST_SIDE } from '../data/constants';
+import { RSVP, ATT, CHANNELS, INVITE_ST, GUEST_SIDE } from '../data/constants';
+import { tablesOf, seatedAt, seatGuest } from '../data/seating';
 import { grp, fullName, ppl, guestInviteUrl } from '../data/selectors';
 import { relTime, initials, dayDiff } from '../utils/format';
 import { TODAY } from '../utils/format';
@@ -13,7 +14,6 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
   const existing = guestId ? ev.guests.find(g => g.id === guestId) : null;
   const [first, setFirst] = useState(existing?.first || '');
   const [last, setLast] = useState(existing?.last || '');
-  const [gender, setGender] = useState(existing?.gender || 'n');
   const [side, setSide] = useState(existing?.side || '');
   const [group, setGroup] = useState(existing?.group || presetGroup || ev.groups[0]?.id || '');
   const [newGroup, setNewGroup] = useState('');
@@ -31,7 +31,8 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
   const attDisabled = dayDiff(ev.date, TODAY) > 0;
 
   const save = () => {
-    const form = { first, last, gender, group, newGroup, family, phone, email, channel, companions, rsvp, att: attDisabled ? undefined : att, notes, side };
+    // (gender is no longer asked; an old value is kept as it was)
+    const form = { first, last, gender: existing?.gender || 'n', group, newGroup, family, phone, email, channel, companions, rsvp, att: attDisabled ? undefined : att, notes, side };
     const res = actions.saveGuest(ev, guestId, form);
     if (res.error) { setErr(res.error); return; }
     dash.bump();
@@ -53,11 +54,6 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
         <div className="form">
           <label>Անուն *<input className="input" value={first} onChange={e => setFirst(e.target.value)} placeholder="Օրինակ՝ Մարիամ" /></label>
           <label>Ազգանուն<input className="input" value={last} onChange={e => setLast(e.target.value)} placeholder="Օրինակ՝ Գրիգորյան" /></label>
-          <div className="full fl">Սեռ
-            <div className="seg3">
-              {Object.entries(GENDER).map(([k, v]) => <button type="button" key={k} className={gender === k ? 'on' : ''} onClick={() => setGender(k)}>{v}</button>)}
-            </div>
-          </div>
           {ev.type === 'wedding' && (
             <label>Կողմ
               <select className="input" value={side} onChange={e => setSide(e.target.value)}>
@@ -156,9 +152,15 @@ function GuestDrawerBody({ dash, ev, guestId }) {
         <div className="dr-sec">
           <h4>Տվյալներ</h4>
           <dl className="kv">
-            <dt>Անուն</dt><dd>{g.first}</dd><dt>Ազգանուն</dt><dd>{g.last || '—'}</dd><dt>Սեռ</dt><dd>{GENDER[g.gender]}</dd>
+            <dt>Անուն</dt><dd>{g.first}</dd><dt>Ազգանուն</dt><dd>{g.last || '—'}</dd>
             {ev.type === 'wedding' && <><dt>Կողմ</dt><dd>{g.side ? GUEST_SIDE[g.side] : '—'}</dd></>}
-            <dt>Խումբ</dt><dd><button className="link plain" onClick={() => { dash.closeDrawer(); dash.patchUi('g', { rsvp: 'all', gender: 'all', group: gr.id, q: '', att: 'all', page: 1, view: 'table' }); dash.go('guests'); }}><span className="gdot" style={{ background: gr.color }} />{gr.name}</button></dd>
+            <dt>Խումբ</dt><dd><button className="link plain" onClick={() => { dash.closeDrawer(); dash.patchUi('g', { rsvp: 'all', group: gr.id, q: '', att: 'all', page: 1, view: 'table' }); dash.go('guests'); }}><span className="gdot" style={{ background: gr.color }} />{gr.name}</button></dd>
+            <dt>Սեղան</dt><dd>{tablesOf(ev).length
+              ? <select className="input" style={{ height: 32 }} value={tablesOf(ev).some(t => t.id === g.table) ? g.table : ''} onChange={e => { seatGuest(ev, g.id, e.target.value || null); dash.bump(); }} aria-label="Սեղան">
+                  <option value="">Առանց սեղանի</option>
+                  {tablesOf(ev).map(t => <option key={t.id} value={t.id}>{t.name} · {seatedAt(ev, t.id)}/{t.seats}</option>)}
+                </select>
+              : <button className="link plain" onClick={() => { dash.closeDrawer(); dash.go('seating'); }}>Ստեղծել սեղաններ</button>}</dd>
             <dt>Ընտանիք</dt><dd>{g.family || '—'}</dd>
             <dt>Հեռախոս</dt><dd>{g.phone
               ? <div className="url"><span>{g.phone}</span><button className="icon-btn sm bare" onClick={() => navigator.clipboard?.writeText(g.phone).then(() => dash.toast('Պատճենվեց'))} aria-label="Պատճենել"><Icon name="copy" /></button></div>
@@ -185,7 +187,7 @@ function GuestDrawerBody({ dash, ev, guestId }) {
             <h4>Ընտանիքի անդամներ · {fam.length + 1}</h4>
             {fam.map(x => (
               <div className="list-row" style={{ padding: '10px 0' }} key={x.id} onClick={() => openGuestDrawer(dash, ev, x.id)}>
-                <div className="cell-2" style={{ flex: 1 }}><span>{fullName(x)}</span><small>{GENDER[x.gender]}</small></div>
+                <div className="cell-2" style={{ flex: 1 }}><span>{fullName(x)}</span><small>{ppl(x)} մարդ</small></div>
                 <span className={`badge ${RSVP[x.rsvp].c}`}><i /> {RSVP[x.rsvp].l}</span>
               </div>
             ))}

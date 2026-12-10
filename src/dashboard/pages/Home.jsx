@@ -5,7 +5,8 @@ import { MenuItem } from '../components/Overlays';
 import EventTitle from '../components/EventTitle';
 import { useDashboard } from '../state/DashboardContext';
 import { stats, grp, fullName, ppl, evDateTime, invUrl } from '../data/selectors';
-import { RSVP, CHANNELS, INVITE_ST, GENDER, ATT, GUEST_SIDE, TYPES } from '../data/constants';
+import { RSVP, CHANNELS, INVITE_ST, ATT, GUEST_SIDE, TYPES } from '../data/constants';
+import { tableById } from '../data/seating';
 import { TODAY, dayDiff, fmtDay, num, relTime, nowX } from '../utils/format';
 import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
@@ -52,8 +53,8 @@ const csvOf = rows => rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,
 function guestCsv(ev, list) {
   const wed = ev.type === 'wedding';
   return csvOf([
-    ['Անուն', 'Ազգանուն', ...(wed ? ['Կողմ'] : []), 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Պատասխան', 'Մարդ', 'Ուղեկցողներ', 'Հրավերի ալիք', 'Հրավերի կարգավիճակ', 'Ներկայություն', 'Սեռ', 'Նշումներ'],
-    ...list.map(g => [g.first, g.last, ...(wed ? [g.side ? GUEST_SIDE[g.side] : ''] : []), grp(ev, g.group).name, g.family, g.phone, g.email, RSVP[g.rsvp].l, ppl(g), g.companions, CHANNELS[g.channel]?.l, INVITE_ST[g.inviteStatus]?.l, ATT[g.att]?.l, GENDER[g.gender], g.notes]),
+    ['Անուն', 'Ազգանուն', ...(wed ? ['Կողմ'] : []), 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Պատասխան', 'Մարդ', 'Ուղեկցողներ', 'Հրավերի ալիք', 'Հրավերի կարգավիճակ', 'Ներկայություն', 'Սեղան', 'Նշումներ'],
+    ...list.map(g => [g.first, g.last, ...(wed ? [g.side ? GUEST_SIDE[g.side] : ''] : []), grp(ev, g.group).name, g.family, g.phone, g.email, RSVP[g.rsvp].l, ppl(g), g.companions, CHANNELS[g.channel]?.l, INVITE_ST[g.inviteStatus]?.l, ATT[g.att]?.l, tableById(ev, g.table)?.name || '', g.notes]),
   ]);
 }
 function downloadCsv(name, text) {

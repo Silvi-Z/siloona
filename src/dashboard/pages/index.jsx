@@ -13,9 +13,11 @@ export const PAGES = {
   home: { component: Home },
   designs: { component: Designs },
   invitation: { component: Invitation },
-  // one page, two tabs: the guest list (#guests) and the answers (#rsvp)
+  // one page, three tabs: the guest list (#guests), the answers (#rsvp)
+  // and the seating plan (#seating)
   guests: { component: GuestsRsvp },
   rsvp: { component: GuestsRsvp },
+  seating: { component: GuestsRsvp },
   details: { component: Details },
   calendar: { component: Calendar },
   events: { component: Events },

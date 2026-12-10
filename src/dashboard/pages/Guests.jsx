@@ -7,25 +7,26 @@ import RsvpBar from '../components/RsvpBar';
 import EmptyState from '../components/EmptyState';
 import { useDashboard } from '../state/DashboardContext';
 import { stats, grp, fullName, ppl } from '../data/selectors';
-import { RSVP, ATT, GENDER, CHANNELS, INVITE_ST, GUEST_SIDE } from '../data/constants';
+import { RSVP, ATT, CHANNELS, INVITE_ST, GUEST_SIDE } from '../data/constants';
+import { tablesOf, tableById, seatingStats } from '../data/seating';
 import { TODAY, dayDiff, num, sum } from '../utils/format';
 import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
 
 const GETTERS = (ev) => ({
-  name: g => fullName(g).toLowerCase(), gender: g => g.gender, group: g => grp(ev, g.group).name,
+  name: g => fullName(g).toLowerCase(), table: g => tableById(ev, g.table)?.name || '\uffff', group: g => grp(ev, g.group).name,
   rsvp: g => ['confirmed', 'pending', 'declined'].indexOf(g.rsvp), att: g => g.att, plus: g => +g.companions,
   at: g => g.at || new Date(0), family: g => g.family || 'zzz',
 });
 function sortBy(rows, getters, key, dir) { const get = getters[key] || (x => x[key]); return rows.slice().sort((a, b) => { const va = get(a), vb = get(b); return (va > vb ? 1 : va < vb ? -1 : 0) * dir; }); }
 function guestRows(ev, f) {
   const q = f.q.trim().toLowerCase(), qd = q.replace(/[\s+]/g, '');
-  return ev.guests.filter(g => (f.rsvp === 'all' || g.rsvp === f.rsvp) && (f.gender === 'all' || g.gender === f.gender) && (f.group === 'all' || g.group === f.group) && (f.att === 'all' || g.att === f.att) && (f.channel === 'all' || g.channel === f.channel) && (f.side === 'all' || g.side === f.side) &&
+  return ev.guests.filter(g => (f.rsvp === 'all' || g.rsvp === f.rsvp) && (f.group === 'all' || g.group === f.group) && (f.att === 'all' || g.att === f.att) && (f.channel === 'all' || g.channel === f.channel) && (f.side === 'all' || g.side === f.side) &&
     (!q || `${fullName(g)} ${g.family} ${g.notes}`.toLowerCase().includes(q) || (qd.length > 2 && /^\d+$/.test(qd) && g.phone.replace(/[\s+]/g, '').includes(qd))));
 }
 const csv = rows => rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-const guestCsv = (ev, list) => csv([['Անուն', 'Ազգանուն', 'Սեռ', 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Ալիք', 'RSVP', 'Ներկայություն', 'Հրավերի կարգավիճակ', 'Ուղեկցողներ', 'Նշումներ'], ...list.map(g => [g.first, g.last, GENDER[g.gender], grp(ev, g.group).name, g.family, g.phone, g.email, CHANNELS[g.channel].l, RSVP[g.rsvp].l, ATT[g.att].l, INVITE_ST[g.inviteStatus].l, g.companions, g.notes])]);
+const guestCsv = (ev, list) => csv([['Անուն', 'Ազգանուն', 'Սեղան', 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Ալիք', 'RSVP', 'Ներկայություն', 'Հրավերի կարգավիճակ', 'Ուղեկցողներ', 'Նշումներ'], ...list.map(g => [g.first, g.last, tableById(ev, g.table)?.name || '', grp(ev, g.group).name, g.family, g.phone, g.email, CHANNELS[g.channel].l, RSVP[g.rsvp].l, ATT[g.att].l, INVITE_ST[g.inviteStatus].l, g.companions, g.notes])]);
 function copyText(dash, text, msg) { navigator.clipboard?.writeText(text).then(() => dash.toast(msg)); }
 
 export default function Guests() {
@@ -33,12 +34,13 @@ export default function Guests() {
   const ev = dash.ctx();
   const f = dash.ui.g;
   const s = stats(ev);
+  const seat = seatingStats(ev);
   const d = dayDiff(ev.date, TODAY);
   const base = guestRows(ev, f);
   const allForTabs = guestRows(ev, { ...f, rsvp: 'all' });
   const tabCount = st => allForTabs.filter(g => st === 'all' || g.rsvp === st).length;
   const rows = sortBy(base, GETTERS(ev), f.sort, f.dir);
-  const filtered = f.gender !== 'all' || f.group !== 'all' || f.att !== 'all' || f.channel !== 'all' || f.side !== 'all' || f.q;
+  const filtered = f.group !== 'all' || f.att !== 'all' || f.channel !== 'all' || f.side !== 'all' || f.q;
 
   const guestMenu = (anchorEl, g) => {
     const past = d <= 0;
@@ -62,7 +64,7 @@ export default function Guests() {
     dash.toast(ids.length > 1 ? `${ids.length} հյուր ջնջվեց` : 'Հյուրը ջնջվեց', () => { actions.undoDeleteGuests(ev, removed); dash.bump(); dash.toast('Վերականգնվեց'); });
   });
   const checkin = (g) => { actions.checkin(ev, g.id); dash.bump(); dash.toast(`${fullName(g)} · ժամանեց`, () => { actions.undoCheckin(g); dash.bump(); }); };
-  const clearFilters = () => dash.patchUi('g', { q: '', gender: 'all', group: 'all', att: 'all', channel: 'all', side: 'all', rsvp: 'all', page: 1 });
+  const clearFilters = () => dash.patchUi('g', { q: '', group: 'all', att: 'all', channel: 'all', side: 'all', rsvp: 'all', page: 1 });
 
   return (
     <>
@@ -80,21 +82,20 @@ export default function Guests() {
         <Kpi label="Կգան" value={num(s.confirmed)} detail={`${s.cR} հրավեր`} onClick={() => dash.setPath('g.rsvp', 'confirmed')} tone="sage" icon="check" />
         <Kpi label="Չեն գա" value={num(s.declined)} detail={`${s.dR} հրավեր`} onClick={() => dash.setPath('g.rsvp', 'declined')} tone="rose" icon="close" />
         <Kpi label="Չեն պատասխանել" value={num(s.pending)} detail={`${s.pR} հրավեր`} onClick={() => dash.setPath('g.rsvp', 'pending')} tone="terracotta" icon="clock" />
-        <Kpi label="Տղամարդիկ" value={s.m} detail={`${s.records ? Math.round(s.m / s.records * 100) : 0}%`} onClick={() => dash.setPath('g.gender', 'm')} />
-        <Kpi label="Կանայք" value={s.f} detail={`${s.records ? Math.round(s.f / s.records * 100) : 0}% · ${s.n} նշված չէ`} onClick={() => dash.setPath('g.gender', 'f')} />
+        <Kpi label="Սեղանների շուրջ" value={num(seat.seated)} detail={seat.tables ? `${seat.tables} սեղան · ${seat.seats} տեղ` : 'սեղաններ դեռ չկան'} onClick={() => dash.go('seating')} />
+        <Kpi label="Առանց սեղանի" value={num(seat.waiting)} detail="մարդ, ովքեր չեն մերժել" onClick={() => dash.go('seating')} />
       </div>
 
       <Tabs value={f.rsvp} onChange={v => dash.setPath('g.rsvp', v)} items={[['all', 'Բոլորը', tabCount('all')], ['confirmed', 'Կգան', tabCount('confirmed')], ['declined', 'Չեն գա', tabCount('declined')], ['pending', 'Չեն պատասխանել', tabCount('pending')]]} />
 
       <div className="filters">
-        <SelectField value={f.gender} onChange={v => dash.setPath('g.gender', v)} options={[['all', 'Բոլոր սեռերը'], ...Object.entries(GENDER)]} ariaLabel="Սեռ" />
         <SelectField value={f.group} onChange={v => dash.setPath('g.group', v)} options={[['all', 'Բոլոր խմբերը'], ...ev.groups.map(g => [g.id, `${g.name} (${ev.guests.filter(x => x.group === g.id).length})`])]} ariaLabel="Խումբ" />
         {d <= 0 && <SelectField value={f.att} onChange={v => dash.setPath('g.att', v)} options={[['all', 'Ներկայություն՝ բոլորը'], ...Object.entries(ATT).map(([k, v]) => [k, v.l])]} ariaLabel="Ներկայություն" />}
         <SelectField value={f.channel} onChange={v => dash.setPath('g.channel', v)} options={[['all', 'Բոլոր ալիքները'], ...Object.entries(CHANNELS).map(([k, v]) => [k, v.l])]} ariaLabel="Ալիք" />
         {ev.type === 'wedding' && <SelectField value={f.side} onChange={v => dash.setPath('g.side', v)} options={[['all', 'Բոլոր կողմերը'], ...Object.entries(GUEST_SIDE)]} ariaLabel="Կողմ" />}
         {filtered && <button className="link" onClick={clearFilters}>Մաքրել ֆիլտրերը</button>}
         <span className="spacer" />
-        {f.view === 'grouped' && <Seg value={f.by} onChange={v => dash.setPath('g.by', v)} items={[['group', 'Խմբեր'], ['family', 'Ընտանիքներ'], ['gender', 'Սեռ'], ['rsvp', 'RSVP']]} />}
+        {f.view === 'grouped' && <Seg value={f.by} onChange={v => dash.setPath('g.by', v)} items={[['group', 'Խմբեր'], ['family', 'Ընտանիքներ'], ['table', 'Սեղաններ'], ['rsvp', 'RSVP']]} />}
         <Seg value={f.view} onChange={v => dash.setPath('g.view', v)} items={[['table', <>{<Icon name="table" />} Աղյուսակ</>], ['grouped', <>{<Icon name="layers" />} Խմբավորված</>]]} />
       </div>
       <div className="small muted" style={{ margin: '-4px 0 10px' }}>{rows.length} հրավեր · {num(sum(rows, ppl))} մարդ{(filtered || f.rsvp !== 'all') ? ' (ֆիլտրված)' : ''}</div>
@@ -143,7 +144,7 @@ function GuestTable({ dash, ev, rows, d, onOpenMenu, onCheckin }) {
             <tr>
               <th className="cb"><input type="checkbox" className="cbx" checked={allSel} onChange={e => { view.forEach(g => e.target.checked ? f.sel.add(g.id) : f.sel.delete(g.id)); dash.bump(); }} aria-label="Ընտրել էջը" /></th>
               <Th dash={dash} ns="g" field="name" label="Հյուր" />
-              <Th dash={dash} ns="g" field="gender" label="Սեռ" cls="c-sm" />
+              <Th dash={dash} ns="g" field="table" label="Սեղան" cls="c-sm" />
               <Th dash={dash} ns="g" field="group" label="Խումբ" cls="c-sm" />
               {ev.type === 'wedding' && <Th dash={dash} ns="g" field="side" label="Կողմ" cls="c-sm" />}
               <th className="c-sm">Հեռախոս</th>
@@ -160,7 +161,7 @@ function GuestTable({ dash, ev, rows, d, onOpenMenu, onCheckin }) {
               <tr key={g.id} className={f.sel.has(g.id) ? 'sel' : ''} onClick={() => openGuestDrawer(dash, ev, g.id)}>
                 <td className="cb" onClick={e => e.stopPropagation()}><input type="checkbox" className="cbx" checked={f.sel.has(g.id)} onChange={e => { e.target.checked ? f.sel.add(g.id) : f.sel.delete(g.id); dash.bump(); }} aria-label="Ընտրել" /></td>
                 <td><div className="cell-2"><span className="strong">{fullName(g)}</span><small>{g.family || <span style={{ opacity: .6 }}>Անհատական հրավեր</span>}</small></div></td>
-                <td className="c-sm muted">{GENDER[g.gender]}</td>
+                <td className="c-sm muted">{tableById(ev, g.table)?.name || '—'}</td>
                 <td className="c-sm"><span className="gdot" style={{ background: gr.color }} />{gr.name}</td>
                 {ev.type === 'wedding' && <td className="c-sm muted">{g.side ? GUEST_SIDE[g.side] : '—'}</td>}
                 <td className="c-sm nowrap">{g.phone || <span className="muted">—</span>}</td>
@@ -174,7 +175,7 @@ function GuestTable({ dash, ev, rows, d, onOpenMenu, onCheckin }) {
             ); })}
           </tbody>
         </table>
-        {!rows.length && <EmptyState title="Հյուրեր չեն գտնվել" sub="Փոխեք որոնումը կամ ֆիլտրերը"><button className="btn sm" onClick={() => dash.patchUi('g', { q: '', gender: 'all', group: 'all', att: 'all', rsvp: 'all' })}>Մաքրել ֆիլտրերը</button></EmptyState>}
+        {!rows.length && <EmptyState title="Հյուրեր չեն գտնվել" sub="Փոխեք որոնումը կամ ֆիլտրերը"><button className="btn sm" onClick={() => dash.patchUi('g', { q: '', group: 'all', att: 'all', rsvp: 'all' })}>Մաքրել ֆիլտրերը</button></EmptyState>}
       </div>
       <div className="pager">
         <span>{rows.length ? `${(f.page - 1) * per + 1}–${Math.min(f.page * per, rows.length)} / ${rows.length}` : '0'}</span>
@@ -189,14 +190,16 @@ function GuestTable({ dash, ev, rows, d, onOpenMenu, onCheckin }) {
   );
 }
 
-const GENDER_PL = { m: 'Տղամարդիկ', f: 'Կանայք', n: 'Սեռը նշված չէ' };
 const RSVP_PL = { confirmed: 'Կգան', declined: 'Չեն գա', pending: 'Չեն պատասխանել' };
 
 function GuestGrouped({ dash, ev, rows, onOpenMenu }) {
   const f = dash.ui.g, by = f.by;
   let secs;
   if (by === 'group') secs = ev.groups.map(g => ({ key: g.id, title: g.name, color: g.color, items: rows.filter(x => x.group === g.id), add: g.id }));
-  else if (by === 'gender') secs = Object.keys(GENDER).map(k => ({ key: k, title: GENDER_PL[k], items: rows.filter(x => x.gender === k) }));
+  else if (by === 'table') {
+    secs = tablesOf(ev).map(t => ({ key: t.id, title: t.name, items: rows.filter(x => x.table === t.id), sub: `${t.seats} տեղ` }));
+    secs.push({ key: '__none', title: 'Առանց սեղանի', items: rows.filter(x => !tableById(ev, x.table)) });
+  }
   else if (by === 'rsvp') secs = ['confirmed', 'pending', 'declined'].map(k => ({ key: k, title: RSVP_PL[k], items: rows.filter(x => x.rsvp === k) }));
   else {
     const m = new Map();
@@ -231,8 +234,8 @@ function GuestGrouped({ dash, ev, rows, onOpenMenu }) {
             <div className="gsec-b">
               {sec.items.map(g => (
                 <div className="gl" key={g.id} onClick={() => openGuestDrawer(dash, ev, g.id)}>
-                  <div className="cell-2"><span className="strong">{fullName(g)}</span><small>{by === 'family' ? GENDER[g.gender] : (g.family || grp(ev, g.group).name)}{ev.type === 'wedding' && g.side ? ` · ${GUEST_SIDE[g.side]}` : ''}</small></div>
-                  <span className="c-sm muted">{by === 'group' ? GENDER[g.gender] : grp(ev, g.group).name}</span>
+                  <div className="cell-2"><span className="strong">{fullName(g)}</span><small>{by === 'family' ? grp(ev, g.group).name : (g.family || grp(ev, g.group).name)}{ev.type === 'wedding' && g.side ? ` · ${GUEST_SIDE[g.side]}` : ''}</small></div>
+                  <span className="c-sm muted">{by === 'table' ? grp(ev, g.group).name : (tableById(ev, g.table)?.name || '—')}</span>
                   <span><Badge map={RSVP} value={g.rsvp} /></span>
                   <span className="c-sm muted">{+g.companions ? '+' + g.companions : ''}</span>
                   <span className="c-sm muted nowrap">{g.phone}</span>

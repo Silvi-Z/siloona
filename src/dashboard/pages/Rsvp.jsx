@@ -94,36 +94,23 @@ export default function Rsvp() {
         </section>
       </div>
 
-      <div className="grid g-21">
-        <section className="panel">
-          <div className="panel-h"><h3>Ըստ խմբերի</h3></div>
-          <div className="table-wrap">
-            <table className="t">
-              <thead><tr><th>Խումբ</th><th className="num">Հրավիրված</th><th className="num">Կգան</th><th className="num">Չեն գա</th><th className="num">Սպասվող</th><th style={{ width: '30%' }}>Պատասխանի տոկոս</th></tr></thead>
-              <tbody>
-                {byGroup.map(({ g, s: gs }) => (
-                  <tr key={g.id} onClick={() => dash.patchUi('g', { rsvp: 'all', gender: 'all', group: g.id, q: '', att: 'all', page: 1, view: 'table' }) || dash.go('guests')}>
-                    <td><span className="gdot" style={{ background: g.color }} />{g.name}</td>
-                    <td className="num">{gs.people}</td><td className="num">{gs.confirmed}</td><td className="num">{gs.declined}</td><td className="num">{gs.pending}</td>
-                    <td><div style={{ display: 'flex', gap: 10, alignItems: 'center' }}><RsvpBar stats={gs} /><span className="small muted" style={{ width: 34 }}>{gs.rate}%</span></div></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <section className="panel">
-          <div className="panel-h"><h3>Ըստ սեռի</h3></div>
-          <div className="panel-b">
-            {['m', 'f', 'n'].map(k => { const gs = stats(ev, ev.guests.filter(x => x.gender === k)); const GL = { m: 'Տղամարդիկ', f: 'Կանայք', n: 'Սեռը նշված չէ' }; return (
-              <div key={k} style={{ padding: '10px 0', borderTop: '1px solid var(--line)', cursor: 'pointer' }} onClick={() => dash.patchUi('g', { rsvp: 'all', gender: k, group: 'all', q: '', att: 'all', page: 1, view: 'table' }) || dash.go('guests')}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 6 }}><span>{GL[k]}</span><span className="muted small">{gs.cR} կգա · {gs.dR} չի գա · {gs.pR} սպասվող</span></div>
-                <RsvpBar stats={{ confirmed: gs.cR, declined: gs.dR, pending: gs.pR }} />
-              </div>
-            ); })}
-          </div>
-        </section>
-      </div>
+      <section className="panel">
+        <div className="panel-h"><h3>Ըստ խմբերի</h3></div>
+        <div className="table-wrap">
+          <table className="t">
+            <thead><tr><th>Խումբ</th><th className="num">Հրավիրված</th><th className="num">Կգան</th><th className="num">Չեն գա</th><th className="num">Սպասվող</th><th style={{ width: '30%' }}>Պատասխանի տոկոս</th></tr></thead>
+            <tbody>
+              {byGroup.map(({ g, s: gs }) => (
+                <tr key={g.id} onClick={() => dash.patchUi('g', { rsvp: 'all', group: g.id, q: '', att: 'all', page: 1, view: 'table' }) || dash.go('guests')}>
+                  <td><span className="gdot" style={{ background: g.color }} />{g.name}</td>
+                  <td className="num">{gs.people}</td><td className="num">{gs.confirmed}</td><td className="num">{gs.declined}</td><td className="num">{gs.pending}</td>
+                  <td><div style={{ display: 'flex', gap: 10, alignItems: 'center' }}><RsvpBar stats={gs} /><span className="small muted" style={{ width: 34 }}>{gs.rate}%</span></div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className="panel">
         <div className="panel-h" style={{ paddingBottom: 0, borderBottom: 0 }}>
