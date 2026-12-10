@@ -19,7 +19,8 @@ export default function GuestsRsvp() {
       <Tabs
         value={tab}
         onChange={(v) => { if (v !== tab) dash.go(v); }}
-        items={[['guests', 'Հյուրերի ցուցակ', s.records], ['rsvp', 'RSVP պատասխաններ', s.responded], ['seating', 'Սեղաններ', tablesOf(ev).length]]}
+        // short names: all three fit on a phone
+        items={[['guests', 'Ցուցակ', s.records], ['rsvp', 'RSVP', s.responded], ['seating', 'Սեղաններ', tablesOf(ev).length]]}
       />
       {tab === 'rsvp' ? <Rsvp /> : tab === 'seating' ? <Seating /> : <Guests />}
     </>

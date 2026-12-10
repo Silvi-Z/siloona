@@ -14,6 +14,7 @@ import '../myorders.css'
 import InvitationLive from '../checkout/InvitationLive'
 import '../checkout/invitationLive.css'
 import { PREVIEW_TEXT, useOrderContent } from '../checkout/OrderPreview'
+import useSeo from '../useSeo'
 
 // /my-orders — no longer in the site's navigation, kept so old links work.
 // Checkout needs no account: the order page's link (sent to the customer in
@@ -137,6 +138,7 @@ function useNoIndex() {
 export default function MyOrders() {
   const { to } = useLang()
   const t = useText(TEXT)
+  useSeo(`${t.title} — Siloona`)
   useNoIndex()
   // nothing saved on this device: no need to wait for the server
   const [orders, setOrders] = useState(() => (listOrders().length ? null : []))

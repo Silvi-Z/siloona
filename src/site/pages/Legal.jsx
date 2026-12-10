@@ -1,5 +1,6 @@
 import { useLang, useText } from '../i18n'
 import { LEGAL_DOCS } from '../legal'
+import useSeo from '../useSeo'
 
 // /terms, /privacy, /refund — Siloona's legal pages. The texts live in
 // ../legal/, one file per page; this only lays them out.
@@ -31,6 +32,7 @@ export default function Legal({ doc }) {
   const t = useText(TEXT)
   const d = LEGAL_DOCS[doc]
   const page = d[lang] || d.hy
+  useSeo(`${page.title} — Siloona`)
   return (
     <>
       <section className="page-hero">

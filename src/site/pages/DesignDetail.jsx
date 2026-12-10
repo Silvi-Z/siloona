@@ -12,6 +12,7 @@ import LivePreview from '../../dashboard/components/LivePreview'
 import OrderModal from '../order/OrderModal'
 import '../catalog.css'
 import '../designDetail.css'
+import useSeo from '../useSeo'
 
 const TEXT = {
   hy: {
@@ -55,6 +56,7 @@ export default function DesignDetail() {
   const { lang, to } = useLang()
   const t = useText(TEXT)
   const design = findDesign(id)
+  useSeo(design ? `${designTitle(design, lang)} — Siloona` : null)
   const [opt, setOpt] = useState('diy')
   // The order dialog. It opens from «Պատվիրել», or straight away when the
   // page is reached from an old /checkout link (?order=1&option=…).

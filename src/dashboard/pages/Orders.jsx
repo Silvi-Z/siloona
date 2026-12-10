@@ -63,6 +63,33 @@ const EVENT_KIND = {
 const SOURCE = { init: 'Համակարգ', return: 'Վերադարձ բանկից', callback: 'Ծանուցում', verify: 'Ստուգում', admin: 'Ադմին', precheck: 'Idram' };
 
 const amd = (v) => v == null ? '—' : `${Number(v).toLocaleString('en-US').replace(/,/g, ' ')} ֏`;
+// Which orders a tab shows. «Նոր» — requests nobody has taken up yet;
+// failed and cancelled payments share one tab (both mean «call the client»).
+const TAB_MATCH = {
+  all: () => true,
+  new: o => o.order_status === 'new' && o.payment_status !== 'cancelled',
+  failed: o => o.payment_status === 'failed' || o.payment_status === 'cancelled',
+};
+const inTab = (o, tab) => (TAB_MATCH[tab] ? TAB_MATCH[tab](o) : o.payment_status === tab);
+
+// One-tap chats with the client from the phone they left. The channel they
+// asked for (customer_contact, e.g. «Telegram») is shown first.
+function chatLinks(phone, preferred = '') {
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length < 8) return [];
+  // «Telegram · @anna»: open the chat by username, not by number
+  const tg = String(preferred).match(/@([A-Za-z0-9_]{4,32})/)?.[1];
+  const all = [
+    { id: 'telegram', l: 'Telegram', href: tg ? `https://t.me/${tg}` : `https://t.me/+${digits}` },
+    { id: 'whatsapp', l: 'WhatsApp', href: `https://wa.me/${digits}` },
+    { id: 'viber', l: 'Viber', href: `viber://chat?number=%2B${digits}` },
+    { id: 'call', l: 'Զանգ', href: `tel:+${digits}` },
+  ];
+  const pref = String(preferred).toLowerCase();
+  const first = all.find(c => pref.includes(c.id) || (c.id === 'call' && pref.includes('զանգ')));
+  return first ? [first, ...all.filter(c => c !== first)] : all;
+}
+
 function dt(iso) {
   if (!iso) return '—';
   const d = new Date(iso), p = (n) => String(n).padStart(2, '0');
@@ -99,8 +126,13 @@ export default function Orders() {
   useEffect(() => { load(); }, [load]);
 
   const counts = useMemo(() => {
-    const c = { all: 0 };
-    for (const o of orders || []) { c.all++; c[o.payment_status] = (c[o.payment_status] || 0) + 1; }
+    const c = { all: 0, new: 0, failed: 0 };
+    for (const o of orders || []) {
+      c.all++;
+      if (o.payment_status !== 'failed') c[o.payment_status] = (c[o.payment_status] || 0) + 1;
+      if (TAB_MATCH.new(o)) c.new++;
+      if (TAB_MATCH.failed(o)) c.failed++;
+    }
     return c;
   }, [orders]);
 
@@ -108,7 +140,7 @@ export default function Orders() {
   if (!orders) return <p className="muted">Բեռնվում է…</p>;
 
   const needle = q.trim().toLowerCase();
-  const rows = orders.filter(o => (tab === 'all' || o.payment_status === tab) && (!needle ||
+  const rows = orders.filter(o => inTab(o, tab) && (!needle ||
     [String(o.order_number), o.customer_name, o.customer_phone, o.customer_email, o.transaction_id, designLabel(o.design_id)]
       .some(v => v && String(v).toLowerCase().includes(needle))));
   const paid = orders.filter(o => o.payment_status === 'paid');
@@ -124,7 +156,7 @@ export default function Orders() {
         <Kpi label="Վճարված պատվերներ" value={paid.length} detail={testPaid ? `${amd(revenue)} · ${testPaid} թեստային` : amd(revenue)} tone="sage" icon="check" onClick={() => setTab('paid')} />
         <Kpi label="Չվճարված" value={counts.unpaid || 0} detail="Ներառյալ գնի հայտերը" onClick={() => setTab('unpaid')} />
         <Kpi label="Սպասման մեջ" value={counts.pending || 0} detail="Վճարումը դեռ ընթացքում է" onClick={() => setTab('pending')} />
-        <Kpi label="Ձախողված / չեղարկված" value={(counts.failed || 0) + (counts.cancelled || 0)} detail="Կապվեք հաճախորդի հետ" onClick={() => setTab('failed')} />
+        <Kpi label="Ձախողված / չեղարկված" value={counts.failed} detail="Կապվեք հաճախորդի հետ" onClick={() => setTab('failed')} />
       </div>
 
       <div className="toolbar">
@@ -133,9 +165,9 @@ export default function Orders() {
         <button className="btn sm" onClick={load}>Թարմացնել</button>
       </div>
       <Tabs value={tab} onChange={setTab} items={[
-        ['all', 'Բոլորը', counts.all], ['paid', 'Վճարված', counts.paid || 0], ['unpaid', 'Չվճարված', counts.unpaid || 0],
-        ['pending', 'Սպասման մեջ', counts.pending || 0], ['failed', 'Ձախողված', counts.failed || 0],
-        ['cancelled', 'Չեղարկված', counts.cancelled || 0], ['refunded', 'Վերադարձված', counts.refunded || 0],
+        ['all', 'Բոլորը', counts.all], ['new', 'Նոր', counts.new], ['paid', 'Վճարված', counts.paid || 0], ['unpaid', 'Չվճարված', counts.unpaid || 0],
+        ['pending', 'Սպասման մեջ', counts.pending || 0], ['failed', 'Ձախողված / չեղարկված', counts.failed],
+        ['refunded', 'Վերադարձված', counts.refunded || 0],
       ]} />
 
       <div className="panel" style={{ marginTop: 14 }}>
@@ -251,9 +283,16 @@ function OrderDrawer({ orderId, onChanged }) {
           <dl className="kv">
             <dt>Հեռախոս</dt><dd><a href={`tel:${o.customer_phone}`}>{o.customer_phone}</a></dd>
             <dt>Էլ. փոստ</dt><dd>{o.customer_email ? <a href={`mailto:${o.customer_email}`}>{o.customer_email}</a> : '—'}</dd>
-            <dt>Telegram / Instagram</dt><dd>{o.customer_contact || '—'}</dd>
+            <dt>Նախընտրած կապ</dt><dd>{o.customer_contact || '—'}</dd>
             <dt>Հաշիվ</dt><dd>{o.owner_id ? 'Մուտք գործած օգտատեր' : 'Առանց հաշվի'}</dd>
           </dl>
+          {chatLinks(o.customer_phone, o.customer_contact).length > 0 && (
+            <div className="ord-chat">
+              {chatLinks(o.customer_phone, o.customer_contact).map((c, i) => (
+                <a key={c.id} className={`btn sm${i === 0 ? ' primary' : ''}`} href={c.href} {...(c.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>{i > 0 ? c.l : c.id === 'call' ? 'Զանգել' : `Գրել ${c.l}-ով`}</a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="dr-sec">

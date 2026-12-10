@@ -933,3 +933,6 @@ html:has(.siloona-dashboard){scrollbar-width:thin;scrollbar-color:#CFC5BB #F3F1E
 /* white workspace: the few warm fills (empty states, link boxes) go neutral too */
 .siloona-dashboard .preview-stage,.siloona-dashboard .pub-url,.siloona-dashboard .send-note,.siloona-dashboard .pz-preview{background:var(--surface-2)}
 html:has(.siloona-dashboard){scrollbar-color:#D6D1CA #F8F7F5}
+
+/* admin order drawer: one-tap chats with the client */
+.siloona-dashboard .ord-chat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}

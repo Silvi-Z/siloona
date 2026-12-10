@@ -11,7 +11,9 @@ const TEXT = {
 }
 
 // «Գրել մեզ» — fixed to the bottom-right corner of every site page; opens
-// the list of chats (contacts.js).
+// the list of chats (contacts.js). It steps aside while the footer is on
+// screen: the footer has the same chats, and the button would cover its
+// links and the closing call-to-action above it.
 export default function ContactButton() {
   const t = useText(TEXT)
   const [open, setOpen] = useState(false)
@@ -19,8 +21,16 @@ export default function ContactButton() {
   const btn = useRef(null)
   const listId = useId()
   const { pathname } = useLocation()
+  const [away, setAway] = useState(false)
 
   useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    const foot = document.querySelector('.site-footer')
+    if (!foot || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setAway(e.isIntersecting), { rootMargin: '0px 0px -40px 0px' })
+    io.observe(foot)
+    return () => io.disconnect()
+  }, [pathname])
   useEffect(() => {
     if (!open) return
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus() } }
@@ -32,7 +42,7 @@ export default function ContactButton() {
 
   if (!CONTACTS.length) return null
   return (
-    <div className={`cb${open ? ' open' : ''}`} ref={box}>
+    <div className={`cb${open ? ' open' : ''}${away && !open ? ' away' : ''}`} ref={box} aria-hidden={away && !open ? true : undefined}>
       {open && (
         <div className="cb-panel" id={listId}>
           <p className="cb-note">{t.note}</p>
@@ -49,6 +59,7 @@ export default function ContactButton() {
         ref={btn}
         type="button"
         className="cb-btn"
+        tabIndex={away && !open ? -1 : undefined}
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         onClick={() => setOpen((v) => !v)}

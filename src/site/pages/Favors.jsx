@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { visibleFavors } from '../favors'
 import { useLang, useText } from '../i18n'
@@ -7,6 +7,7 @@ import FavorsRequestDialog from '../favors/FavorsRequestDialog'
 import { Arrow } from './Home'
 import '../home.css'
 import '../favors/favors.css'
+import useSeo from '../useSeo'
 
 // «Տարոսիկներ» — handmade keepsakes for guests. The items come from
 // src/site/favors.js only; nothing on this page invents a product, price,
@@ -45,19 +46,6 @@ const TEXT = {
   },
 }
 
-// <title> and the meta description while this page is open (as on /prices).
-function useSeo(title, description) {
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="description"]')
-    const before = { title: document.title, description: meta?.getAttribute('content') }
-    document.title = title
-    meta?.setAttribute('content', description)
-    return () => {
-      document.title = before.title
-      if (meta && before.description != null) meta.setAttribute('content', before.description)
-    }
-  }, [title, description])
-}
 
 function Price({ item, lang, t }) {
   if (item.price == null) return <span className="fv-price">{t.byQty}</span>

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Reveal from '../Reveal'
 import '../home.css'
@@ -7,6 +7,7 @@ import { useLang, useText } from '../i18n'
 import { CONTACTS, opensTab } from '../contacts'
 import { ASSISTED_FROM, Arrow, CUSTOM_HASH, DIY_FROM, TEXT as HOME, amt } from './Home'
 import { addonName, addonPrice, addonText, offeredAddons } from '../addons'
+import useSeo from '../useSeo'
 
 const CustomRequestDialog = lazy(() => import('../custom/CustomRequestDialog'))
 
@@ -80,20 +81,6 @@ const TEXT = {
 // The questions about money: cost, payment, changes, how long the link lasts.
 const PRICE_FAQ = 4
 
-// <title> and the meta description while this page is open; the previous
-// ones come back on leaving (SiteLayout sets the title only once per language).
-function useSeo(title, description) {
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="description"]')
-    const before = { title: document.title, description: meta?.getAttribute('content') }
-    document.title = title
-    meta?.setAttribute('content', description)
-    return () => {
-      document.title = before.title
-      if (meta && before.description != null) meta.setAttribute('content', before.description)
-    }
-  }, [title, description])
-}
 
 function ContactLinks() {
   return CONTACTS.map((c) => (

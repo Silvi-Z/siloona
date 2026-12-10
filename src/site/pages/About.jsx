@@ -2,6 +2,7 @@ import Reveal from '../Reveal'
 import '../home.css'
 import '../about.css'
 import { useText } from '../i18n'
+import useSeo from '../useSeo'
 
 const TEXT = {
   hy: {
@@ -41,6 +42,7 @@ const TEXT = {
 // plus about.css). The texts are unchanged.
 export default function About() {
   const t = useText(TEXT)
+  useSeo(t.h1.includes('Siloona') ? t.h1 : `${t.h1} — Siloona`)
   return (
     <main className="hm ab">
       <section className="ab-top" aria-labelledby="ab-h">

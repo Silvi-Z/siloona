@@ -2,6 +2,7 @@ import Reveal from '../Reveal'
 import CardCatalog from '../CardCatalog'
 import { CONTACTS } from '../contacts'
 import { useText } from '../i18n'
+import useSeo from '../useSeo'
 
 const TEXT = {
   hy: {
@@ -25,6 +26,7 @@ const CHAT = CONTACTS.find((c) => c.id === 'telegram') || CONTACTS[0]
 
 export default function InvitationCards() {
   const t = useText(TEXT)
+  useSeo(`${t.h1} — Siloona`)
   return (
     <>
       <section className="page-hero">
