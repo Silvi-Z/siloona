@@ -26,6 +26,7 @@ import wdVelvetThumb from './invitations/wd-velvet/assets/catalog-thumb.webp'
 import wdLineThumb from './invitations/wd-line/assets/catalog-thumb.webp'
 import wdSketchThumb from './invitations/wd-sketch/assets/catalog-thumb.webp'
 import wdCallaThumb from './invitations/wd-calla/assets/catalog-thumb.webp'
+import wdChapterThumb from './invitations/wd-chapter/assets/catalog-thumb.webp'
 import wdMeadowThumb from './invitations/wd-meadow/assets/catalog-thumb.webp'
 import bdPlanetThumb from './invitations/bd-planet/assets/catalog-thumb.webp'
 import bdBalloonsThumb from './invitations/bd-balloons/assets/catalog-thumb.webp'
@@ -38,6 +39,7 @@ import wdVelvetThumb2 from './invitations/wd-velvet/assets/catalog-thumb2.webp'
 import wdLineThumb2 from './invitations/wd-line/assets/catalog-thumb2.webp'
 import wdSketchThumb2 from './invitations/wd-sketch/assets/catalog-thumb2.webp'
 import wdCallaThumb2 from './invitations/wd-calla/assets/catalog-thumb2.webp'
+import wdChapterThumb2 from './invitations/wd-chapter/assets/catalog-thumb2.webp'
 import wdMeadowThumb2 from './invitations/wd-meadow/assets/catalog-thumb2.webp'
 import wdMonoThumb2 from './invitations/wd-mono/assets/catalog-thumb2.webp'
 import wdRougeThumb2 from './invitations/wd-rouge/assets/catalog-thumb2.webp'
@@ -190,6 +192,21 @@ export const WEB_DESIGNS = [
     image: wdCallaThumb,
     image2: wdCallaThumb2,
     tint: '#E2E7DC',
+  },
+  {
+    id: 'wd-chapter',
+    kind: 'web',
+    title: 'Արթուր & Վերա',
+    code: 'WEB-WED-20',
+    type: 'Հարսանիք',
+    category: 'wedding',
+    eventTypes: ['wedding'],
+    available: true,
+    previewSlug: 'wd-chapter',
+    previewRoute: '/invitations/preview/wd-chapter',
+    image: wdChapterThumb,
+    image2: wdChapterThumb2,
+    tint: '#ECEAE6',
   },
   {
     id: 'wd-meadow',

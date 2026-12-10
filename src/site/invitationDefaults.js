@@ -26,6 +26,8 @@ import { wdSketchDefaultData } from './invitations/wd-sketch/data'
 import { wdSketchSections } from './invitations/wd-sketch/sections'
 import { wdCallaDefaultData } from './invitations/wd-calla/data'
 import { wdCallaSections } from './invitations/wd-calla/sections'
+import { wdChapterDefaultData } from './invitations/wd-chapter/data'
+import { wdChapterSections } from './invitations/wd-chapter/sections'
 import { wdMeadowDefaultData } from './invitations/wd-meadow/data'
 import { wdMeadowSections } from './invitations/wd-meadow/sections'
 import { bdPlanetDefaultData } from './invitations/bd-planet/data'
@@ -100,6 +102,7 @@ export const INVITATION_DEFAULTS = {
   'wd-line': wdLineDefaultData,
   'wd-sketch': wdSketchDefaultData,
   'wd-calla': wdCallaDefaultData,
+  'wd-chapter': wdChapterDefaultData,
   'wd-meadow': wdMeadowDefaultData,
   'bd-planet': bdPlanetDefaultData,
   'bd-balloons': bdBalloonsDefaultData,
@@ -139,6 +142,7 @@ export const INVITATION_SECTIONS = {
   'wd-line': wdLineSections,
   'wd-sketch': wdSketchSections,
   'wd-calla': wdCallaSections,
+  'wd-chapter': wdChapterSections,
   'wd-meadow': wdMeadowSections,
   'bd-planet': bdPlanetSections,
   'bd-balloons': bdBalloonsSections,

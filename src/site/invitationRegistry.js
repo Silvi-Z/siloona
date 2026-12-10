@@ -13,6 +13,7 @@ import WdVelvetInvitation from './invitations/wd-velvet/WdVelvetInvitation'
 import WdLineInvitation from './invitations/wd-line/WdLineInvitation'
 import WdSketchInvitation from './invitations/wd-sketch/WdSketchInvitation'
 import WdCallaInvitation from './invitations/wd-calla/WdCallaInvitation'
+import WdChapterInvitation from './invitations/wd-chapter/WdChapterInvitation'
 import WdMeadowInvitation from './invitations/wd-meadow/WdMeadowInvitation'
 import BdPlanetInvitation from './invitations/bd-planet/BdPlanetInvitation'
 import BdBalloonsInvitation from './invitations/bd-balloons/BdBalloonsInvitation'
@@ -58,6 +59,7 @@ export const INVITATION_PREVIEWS = {
   'wd-line': { component: WdLineInvitation, title: 'Էրիկ & Սոնա', defaultData: INVITATION_DEFAULTS['wd-line'] },
   'wd-sketch': { component: WdSketchInvitation, title: 'Գոռ & Մարիամ', defaultData: INVITATION_DEFAULTS['wd-sketch'] },
   'wd-calla': { component: WdCallaInvitation, title: 'Ռուբեն & Էլեն', defaultData: INVITATION_DEFAULTS['wd-calla'] },
+  'wd-chapter': { component: WdChapterInvitation, title: 'Արթուր & Վերա', defaultData: INVITATION_DEFAULTS['wd-chapter'] },
   'wd-meadow': { component: WdMeadowInvitation, title: 'Արեն & Նանե', defaultData: INVITATION_DEFAULTS['wd-meadow'] },
   'bd-planet': { component: BdPlanetInvitation, title: 'Արսենի 5 տարեկանը', defaultData: INVITATION_DEFAULTS['bd-planet'] },
   'bd-balloons': { component: BdBalloonsInvitation, title: 'Լեոնի 3 տարեկանը', defaultData: INVITATION_DEFAULTS['bd-balloons'] },
