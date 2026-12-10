@@ -10,6 +10,7 @@ import Favors from './site/pages/Favors'
 import About from './site/pages/About'
 import Prices from './site/pages/Prices'
 import Legal from './site/pages/Legal'
+import NotFound from './site/pages/NotFound'
 import { CUSTOMER_DASHBOARD } from './site/features'
 
 // Lazy-loaded: each invitation design can be its own heavy, self-styled
@@ -120,7 +121,7 @@ export default function App() {
           {PREFIXES.flatMap((p) => SITE_PAGES.map(([path, element]) => (
             <Route key={p + path} path={p + (path === '/' && p ? '' : path)} element={element} />
           )))}
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

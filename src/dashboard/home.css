@@ -1,0 +1,125 @@
+/* =========================================================
+   «Գլխավոր» (pages/Home.jsx) — the guest-first home screen.
+   Scoped to .gh so it cannot change any other dashboard page.
+   Deep burgundy + champagne, like the sidebar.
+   ========================================================= */
+.siloona-dashboard .gh{--gh-deep:#3E0612;--gh-wine:#4A0714;--gh-champ:#E8C9A0;--gh-yes:#2F4321;--gh-yes-t:#DDEACF;--gh-no:#6B0D1F;--gh-no-t:#F4D3DA;--gh-wait:#734A0A;--gh-wait-t:#F8E6C4;
+  max-width:1180px}
+
+.siloona-dashboard .gh-top{display:flex;align-items:flex-end;gap:20px;margin:4px 0 22px;flex-wrap:wrap}
+.siloona-dashboard .gh-eyebrow{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7A3A46;font-weight:500}
+.siloona-dashboard .gh-title{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.15;margin:6px 0 0;color:var(--ink)}
+.siloona-dashboard .gh-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.siloona-dashboard .gh .btn.primary{background:var(--gh-wine);border-color:var(--gh-wine)}
+.siloona-dashboard .gh .btn.primary:hover{background:var(--gh-deep)}
+
+/* summary strip */
+.siloona-dashboard .gh-strip{background:var(--gh-wine);color:#F7F3EC;padding:28px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;margin-bottom:20px}
+.siloona-dashboard .gh-label{margin:0 0 8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gh-champ);font-weight:500}
+.siloona-dashboard .gh-cd{display:flex;align-items:flex-start}
+.siloona-dashboard .gh-cd-unit{display:flex;align-items:flex-start}
+.siloona-dashboard .gh-cd-unit>div{text-align:center;min-width:52px}
+.siloona-dashboard .gh-cd-unit:first-child>div{min-width:66px}
+.siloona-dashboard .gh-cd b{display:block;font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.siloona-dashboard .gh-cd small{display:block;font-size:11px;color:rgba(247,243,236,.78);margin-top:6px}
+.siloona-dashboard .gh-cd i{font-style:normal;font-family:var(--serif);font-size:30px;line-height:1.2;color:rgba(232,201,160,.6);padding:0 4px}
+.siloona-dashboard .gh-today{display:flex;align-items:baseline;gap:8px}
+.siloona-dashboard .gh-today b{font-family:var(--serif);font-weight:300;font-size:44px;color:#fff;line-height:1}
+.siloona-dashboard .gh-today span{color:rgba(247,243,236,.8)}
+.siloona-dashboard .gh-stats{display:flex;gap:26px;flex-wrap:wrap}
+.siloona-dashboard .gh-stats button{background:none;border:0;padding:0;text-align:left;color:inherit;white-space:nowrap}
+.siloona-dashboard .gh-stats b{display:flex;align-items:center;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:#fff}
+.siloona-dashboard .gh-stats span{display:block;font-size:12px;color:rgba(247,243,236,.82);margin-top:6px}
+.siloona-dashboard .gh-stats .yes b::before,.siloona-dashboard .gh-stats .no b::before,.siloona-dashboard .gh-stats .wait b::before{content:"";width:8px;height:8px;border-radius:50%;margin-right:8px}
+.siloona-dashboard .gh-stats .yes b::before{background:#A9C98B}
+.siloona-dashboard .gh-stats .no b::before{background:#F0A3B2}
+.siloona-dashboard .gh-stats .wait b::before{background:#E8C27A}
+.siloona-dashboard .gh-stats button:hover span{color:#fff}
+.siloona-dashboard .gh-link{display:flex;width:260px;border:1px solid rgba(232,201,160,.35);background:rgba(0,0,0,.18)}
+.siloona-dashboard .gh-link input{flex:1;min-width:0;border:0;background:none;color:#F7F3EC;padding:0 12px;height:40px;font-size:12.5px;outline:none}
+.siloona-dashboard .gh-link button{border:0;border-left:1px solid rgba(232,201,160,.35);background:none;color:var(--gh-champ);padding:0 14px;font-weight:500;font-size:12.5px}
+.siloona-dashboard .gh-link button:hover{color:#fff}
+
+/* nudge */
+.siloona-dashboard .gh-nudge{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;background:#FBEFDC;border-left:3px solid #C8861F;margin-bottom:20px;font-size:13.5px;color:var(--ink)}
+.siloona-dashboard .gh-nudge b{font-weight:600}
+.siloona-dashboard .gh-nudge .link{margin-left:auto;color:#7A4E0C;font-weight:500;text-decoration:none}
+
+/* guest list block */
+.siloona-dashboard .gh-list{background:#fff;border:1px solid var(--line)}
+.siloona-dashboard .gh-list-h{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.siloona-dashboard .gh-list-h h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 auto 0 0}
+.siloona-dashboard .gh-search{flex:0 1 300px;min-width:180px;height:38px;border:1px solid var(--line);background:#fff;padding:0 12px;outline:none;border-radius:2px}
+.siloona-dashboard .gh-search:focus{border-color:var(--gh-wine)}
+.siloona-dashboard .gh .btn.gh-acc{border-color:var(--gh-wine);color:var(--gh-wine);background:#fff;font-weight:500}
+.siloona-dashboard .gh .btn.gh-acc:hover{background:#FBF4F2}
+.siloona-dashboard .gh-filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);background:#FBF7F5}
+.siloona-dashboard .gh-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.siloona-dashboard .gh-tabs button{height:34px;padding:0 15px;border:1px solid var(--line);border-radius:99px;background:#fff;font-weight:500;color:#4A433E;display:flex;align-items:center;gap:6px}
+.siloona-dashboard .gh-tabs button span{font-size:11.5px;font-weight:400;color:var(--muted)}
+.siloona-dashboard .gh-tabs button.on{background:var(--gh-wine);border-color:var(--gh-wine);color:#fff}
+.siloona-dashboard .gh-tabs button.on span{color:rgba(255,255,255,.72)}
+.siloona-dashboard .gh-side{margin-left:auto;display:flex;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px}
+.siloona-dashboard .gh-side button{height:30px;padding:0 13px;border:0;border-radius:99px;background:none;font-size:12.5px;font-weight:500;color:#4A433E;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.siloona-dashboard .gh-side button span{font-size:11px;font-weight:400;color:var(--muted)}
+.siloona-dashboard .gh-side button.on{background:#F4E9E7;color:var(--gh-wine)}
+.siloona-dashboard .gh .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.siloona-dashboard .gh .dot.bride{background:#E59AAA}
+.siloona-dashboard .gh .dot.groom{background:#9FBF82}
+
+.siloona-dashboard .gh-table-wrap{overflow-x:auto}
+.siloona-dashboard .gh-table{width:100%;border-collapse:collapse}
+.siloona-dashboard .gh-table th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gh-wine);background:#F4E9E7;padding:12px;border-bottom:1px solid rgba(143,16,40,.12)}
+.siloona-dashboard .gh-table td{padding:13px 12px;border-bottom:1px solid #EFE8E3;vertical-align:middle;color:var(--ink)}
+.siloona-dashboard .gh-table th:first-child,.siloona-dashboard .gh-table td:first-child{padding-left:20px}
+.siloona-dashboard .gh-table tbody tr{cursor:pointer}
+.siloona-dashboard .gh-table tbody tr:hover td{background:#FDF6F6}
+.siloona-dashboard .gh-table tbody tr:focus-visible{outline:2px solid var(--gh-wine);outline-offset:-2px}
+.siloona-dashboard .gh-name{display:flex;align-items:center;gap:12px;min-width:0}
+.siloona-dashboard .gh-av{width:34px;height:34px;border-radius:50%;background:#EFE7DA;color:var(--gh-wine);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;font-weight:500;flex:none}
+.siloona-dashboard .gh-av.bride{background:var(--gh-no-t);color:var(--gh-no)}
+.siloona-dashboard .gh-av.groom{background:var(--gh-yes-t);color:var(--gh-yes)}
+.siloona-dashboard .gh-nt{min-width:0}
+.siloona-dashboard .gh-nt b,.siloona-dashboard .gh-nt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.siloona-dashboard .gh-nt b{font-weight:600;font-size:14px}
+.siloona-dashboard .gh-nt small,.siloona-dashboard .gh-sub{font-size:12px;color:var(--muted)}
+.siloona-dashboard .gh-sub{display:block;margin-top:3px}
+.siloona-dashboard .gh-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.siloona-dashboard .gh-pill.confirmed{background:var(--gh-yes-t);color:var(--gh-yes)}
+.siloona-dashboard .gh-pill.declined{background:var(--gh-no-t);color:var(--gh-no)}
+.siloona-dashboard .gh-pill.pending{background:var(--gh-wait-t);color:var(--gh-wait)}
+.siloona-dashboard .gh-inv{font-size:12.5px;color:var(--muted)}
+.siloona-dashboard .gh-none,.siloona-dashboard .gh-empty{padding:28px 20px;color:var(--muted);margin:0}
+.siloona-dashboard .gh-empty p{margin:0 0 14px}
+.siloona-dashboard .gh-more{display:flex;align-items:center;gap:14px;padding:14px 20px}
+.siloona-dashboard .gh-hint{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+
+@media (max-width:1200px){
+  .siloona-dashboard .gh-strip{grid-template-columns:auto 1fr}
+  .siloona-dashboard .gh-link{grid-column:1/-1;width:100%}
+}
+@media (max-width:900px){
+  .siloona-dashboard .gh-title{font-size:28px}
+  .siloona-dashboard .gh-actions{margin-left:0;width:100%}
+  .siloona-dashboard .gh-actions .btn{flex:1;justify-content:center}
+  .siloona-dashboard .gh-strip{grid-template-columns:1fr;gap:20px;padding:22px 20px}
+  .siloona-dashboard .gh-cd b,.siloona-dashboard .gh-today b{font-size:34px}
+  .siloona-dashboard .gh-cd-unit>div{min-width:40px}
+  .siloona-dashboard .gh-cd-unit:first-child>div{min-width:52px}
+  .siloona-dashboard .gh-cd i{font-size:24px}
+  .siloona-dashboard .gh-stats{gap:14px 22px}
+  .siloona-dashboard .gh-list-h{padding:14px}
+  .siloona-dashboard .gh-search{flex:1 1 100%}
+  .siloona-dashboard .gh-filters{padding:12px 14px}
+  .siloona-dashboard .gh-side{margin-left:0;width:100%}
+  .siloona-dashboard .gh-side button{flex:1;justify-content:center;padding:0 6px;font-size:12px}
+  .siloona-dashboard .gh-side button span{display:none}
+  .siloona-dashboard .gh-table .c-sm{display:none}
+  .siloona-dashboard .gh-table{table-layout:fixed}
+  .siloona-dashboard .gh-table th:first-child{width:56%}
+  .siloona-dashboard .gh-table td{padding:12px 8px}
+  .siloona-dashboard .gh-table th:first-child,.siloona-dashboard .gh-table td:first-child{padding-left:14px}
+  .siloona-dashboard .gh-av{width:30px;height:30px;font-size:12px}
+  .siloona-dashboard .gh-pill{font-size:11px;padding:0 8px}
+}
+@media (prefers-reduced-motion:reduce){.siloona-dashboard .gh *{transition:none!important}}

@@ -1,3 +1,4 @@
+import Home from './Home';
 import EventDashboard from './EventDashboard';
 import Invitation from './Invitation';
 import Designs from './Designs';
@@ -17,6 +18,7 @@ function EventPage() {
 }
 
 export const PAGES = {
+  home: { component: Home },
   event: { component: EventPage },
   designs: { component: Designs },
   invitation: { component: Invitation },

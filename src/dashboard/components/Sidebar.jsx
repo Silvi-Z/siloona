@@ -32,7 +32,7 @@ export default function Sidebar() {
     const evs = myEvents().sort((a, b) => a.date - b.date);
     const upcoming = evs.filter(e => evStatus(e) !== 'done');
     const archived = evs.filter(e => evStatus(e) === 'done').reverse();
-    const pick = (id) => { setEventId(id); go(SCOPED.includes(page) ? page : 'event'); closeMenu(); };
+    const pick = (id) => { setEventId(id); go(SCOPED.includes(page) ? page : 'home'); closeMenu(); };
     const section = (title, list) => list.length > 0 && (
       <div key={title}>
         <div className="mh">{title}</div>
@@ -54,7 +54,7 @@ export default function Sidebar() {
 
   return (
     <aside className={`sidebar ${sidebarOpen ? 'on' : ''}`} id="sidebar" aria-label="Նավիգացիա">
-      <a className="brand" href="#event" onClick={e => { e.preventDefault(); go('event'); }}><span className="word">Siloona</span></a>
+      <a className="brand" href="#home" onClick={e => { e.preventDefault(); go('home'); }}><span className="word">Siloona</span></a>
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
         <nav className="nav">
           {NAV.map((g, i) => {

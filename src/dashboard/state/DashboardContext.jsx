@@ -19,7 +19,7 @@ export const useDashboard = () => useContext(DashboardCtx);
 export function DashboardProvider({ children }) {
   const [rev, setRev] = useState(0);
 
-  const [page, setPage] = useState('event');
+  const [page, setPage] = useState('home');
   // The current event: the next one coming up (else the latest). An account
   // with no events yet has none — ctx() is then undefined and the Shell
   // shows its «no invitations yet» page instead of the event pages.

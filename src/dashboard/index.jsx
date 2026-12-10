@@ -50,7 +50,7 @@ function Shell() {
 
   useEffect(() => {
     const initial = location.hash.slice(1);
-    go(PAGES[initial] ? initial : 'event');
+    go(PAGES[initial] ? initial : 'home');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

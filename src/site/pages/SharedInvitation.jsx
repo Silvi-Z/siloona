@@ -7,6 +7,7 @@ import { findDesign } from '../designCatalog'
 import { prefillFromEvent } from '../invitationPrefill'
 import { orderInvitationContent } from '../orderContent'
 import ThankYouHost from '../invitations/shared/ThankYou'
+import { savedLang } from '../i18n'
 
 // The invitation guests open — /i/:code[/:token]. Two kinds, the server
 // tells which (GET /api/invitations):
@@ -18,6 +19,21 @@ import ThankYouHost from '../invitations/shared/ThankYou'
 // Full page, no site chrome.
 
 const noop = () => {}
+
+// The messages a guest sees when the invitation can't open. The invitation's
+// own language isn't known yet then, so they follow the language the guest
+// chose on the site before, else their phone's language, else Armenian.
+const MESSAGES = {
+  hy: { gone: 'Հրավերն այլևս հասանելի չէ', busyT: 'Մի պահ', busy: 'Շատ հարցումներ ստացանք։ Թարմացրեք էջը մեկ րոպեից։', errorT: 'Չհաջողվեց բացել հրավերը', error: 'Ստուգեք ինտերնետ կապը և թարմացրեք էջը։', missingT: 'Հրավերը չի գտնվել', missing: 'Ստուգեք հղումը։', soonT: 'Հրավերը պատրաստվում է', soon: 'Շուտով այն հասանելի կլինի այս հղումով։' },
+  ru: { gone: 'Приглашение больше недоступно', busyT: 'Минутку', busy: 'Слишком много запросов. Обновите страницу через минуту.', errorT: 'Не удалось открыть приглашение', error: 'Проверьте подключение к интернету и обновите страницу.', missingT: 'Приглашение не найдено', missing: 'Проверьте ссылку.', soonT: 'Приглашение готовится', soon: 'Скоро оно будет доступно по этой ссылке.' },
+  en: { gone: 'This invitation is no longer available', busyT: 'One moment', busy: 'We received too many requests. Refresh the page in a minute.', errorT: 'The invitation could not be opened', error: 'Check your internet connection and refresh the page.', missingT: 'Invitation not found', missing: 'Please check the link.', soonT: 'The invitation is being prepared', soon: 'It will be available at this link soon.' },
+}
+function guestLang() {
+  const saved = savedLang()
+  if (saved) return saved
+  const nav = (typeof navigator !== 'undefined' && (navigator.languages?.[0] || navigator.language)) || ''
+  return /^ru/i.test(nav) ? 'ru' : /^en/i.test(nav) ? 'en' : 'hy'
+}
 
 function Message({ title, text }) {
   return (
@@ -148,11 +164,13 @@ export default function SharedInvitation() {
   }, [data])
 
   if (state.status === 'loading') return <div style={{ minHeight: '100vh', background: '#FBF7F0' }} />
-  if (state.status === 'gone') return <Message title="Հրավերն այլևս հասանելի չէ" text={state.message} />
-  if (state.status === 'busy') return <Message title="Մի պահ" text="Շատ հարցումներ ստացանք։ Թարմացրեք էջը մեկ րոպեից։" />
-  if (state.status === 'error') return <Message title="Չհաջողվեց բացել հրավերը" text="Ստուգեք ինտերնետ կապը և թարմացրեք էջը։" />
-  if (state.status === 'missing') return <Message title="Հրավերը չի գտնվել" text="Ստուգեք հղումը։" />
-  if (!entry) return <Message title="Հրավերը պատրաստվում է" text="Շուտով այն հասանելի կլինի այս հղումով։" />
+  const m = MESSAGES[data ? invLangOf(data) : guestLang()] || MESSAGES.hy
+  // (the server's own text for «gone» is Armenian: shown only to Armenian readers)
+  if (state.status === 'gone') return <Message title={m.gone} text={m === MESSAGES.hy ? state.message : undefined} />
+  if (state.status === 'busy') return <Message title={m.busyT} text={m.busy} />
+  if (state.status === 'error') return <Message title={m.errorT} text={m.error} />
+  if (state.status === 'missing') return <Message title={m.missingT} text={m.missing} />
+  if (!entry) return <Message title={m.soonT} text={m.soon} />
 
   const Invitation = entry.component
   const isEvent = data.kind === 'event'

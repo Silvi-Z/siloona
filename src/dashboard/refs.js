@@ -7,7 +7,7 @@ import { openMilestoneModal } from './modals/DetailsModals';
 export function openRef(dash, ref) {
   const [k, a, b] = ref.split(':');
   if (k === 'page') return dash.go(a);
-  if (k === 'event') { dash.setEventId(a); return dash.go('event'); }
+  if (k === 'event') { dash.setEventId(a); return dash.go('home'); }
   if (k === 'guest') {
     if (dash.eventId !== a) dash.setEventId(a);
     return openGuestDrawer(dash, EV(a), b);
