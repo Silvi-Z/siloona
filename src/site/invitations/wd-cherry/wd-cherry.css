@@ -190,3 +190,10 @@
 /* «Թողեք մաղթանք» (the wishes book) */
 .wch .wish .btn-wine{margin-top:0}
 .wch .wf-again.btn-wine{margin-top:2cqw}
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+.wch{background:#FBF6EE}
+.wch .sheet{margin-block:0; box-shadow:none}

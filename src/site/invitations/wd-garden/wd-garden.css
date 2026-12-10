@@ -146,3 +146,11 @@
 .wgd .wdb-editable:hover,.wgd .wdb-editable:focus{outline-color:var(--gold)}
 .wgd .wdb-edit-input{font:inherit;color:var(--ink);background:#fff;border:1.5px dashed var(--gold);border-radius:8px;padding:2px 6px;max-width:100%}
 .wgd .date .wdb-edit-input{font-size:.5em;text-shadow:none}
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+.wgd{background:var(--cream)}
+.wgd .bg{display:none}
+.wgd .ribbon{box-shadow:none}

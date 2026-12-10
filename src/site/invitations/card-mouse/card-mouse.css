@@ -55,3 +55,12 @@
 .cmo-card .wdb-editable:hover,.cmo-card .wdb-editable:focus{outline-color:var(--rust)}
 .cmo-card .wdb-edit-dt{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:max-content;background:#fff;padding:4px 6px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);font:400 max(12px,2.8cqw) var(--sans);color:var(--ink)}
 .cmo-card .wdb-edit-input{font:400 max(12px,2.8cqw) var(--sans);color:var(--ink);background:#fff;border:1.5px dashed var(--rust);border-radius:6px;padding:2px 4px}
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+/* the printed card sits on its own paper colour, edge to edge on a phone */
+.cmo{background:#fffdfb; padding:0 0 24px}
+.cmo-sheet{box-shadow:none}
+@media (min-width:700px){.cmo{padding:24px 16px}}

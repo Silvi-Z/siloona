@@ -138,3 +138,10 @@
   .bbd *,.bbd *::before,.bbd *::after{animation:none!important; transition:none!important}
   .bbd .r{opacity:1; transform:none}
 }
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+.bbd{background:#FFFDF8}
+.bbd .sheet{margin-block:0; box-shadow:none}

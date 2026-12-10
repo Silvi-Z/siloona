@@ -156,3 +156,10 @@
 /* «Թողեք մաղթանք» (the wishes book) */
 .wrg .wish{text-align:center}
 .wrg .wish .btn-line{background:none; cursor:pointer}
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+.wrg{background:#F8F4EE}
+.wrg .sheet{margin-block:0; box-shadow:none}

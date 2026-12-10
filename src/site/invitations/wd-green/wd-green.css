@@ -161,3 +161,10 @@
 /* «Ավելացնել օրացույցում» under the countdown — the RSVP button's outline */
 .wgr .cal-add{text-align:center}
 .wgr .cal-add .btn{display:inline-block;text-decoration:none}
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+.wgr{background:var(--ivory)}
+.wgr .sheet{box-shadow:none}

@@ -170,3 +170,13 @@
 .wcl .wish .wf{margin:0}
 .wcl .wish .wf-lead,.wcl .wish .wf-thanks{text-align:left}
 .wcl .wish .wf button[type=submit],.wcl .wish .wf-done{justify-self:start; justify-items:start}
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+/* the sheet's own paper, so its edge disappears */
+.wcl{
+  background:var(--paper) url("./assets/paper.webp") 0 0/260px auto repeat
+}
+.wcl .sheet{margin-block:0; box-shadow:none}

@@ -212,3 +212,10 @@
 /* «Թողեք մաղթանք» (the wishes book) */
 .wpt .wish{text-align:center}
 .wpt .wish .wish-txt{font:italic 500 4.4cqw/1.5 var(--serif); color:var(--ink)}
+
+/* ---------- full bleed ----------
+   No separate backdrop around the invitation on any screen: the page
+   takes the sheet's own colour, and the sheet loses its frame (margin,
+   shadow), so on a phone, a tablet or a computer it reads as one page. */
+.wpt{background:#EDE9E0}
+.wpt .sheet{margin-block:0; box-shadow:none}
