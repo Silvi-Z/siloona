@@ -9,6 +9,7 @@ import { SeatDialog, SeatForm, useSeatFinder } from '../../shared/Seating'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
 import WishForm, { useWishBook, useWishWords } from '../../shared/WishForm'
+import Illustration, { ScheduleIllustration, pickIllustration } from '../../shared/Illustration'
 import { formatEventDate } from '../lib/date'
 import { CoverFlowers, EndFlowers, Fl } from './Flowers'
 
@@ -139,7 +140,8 @@ export function DateBlock() {
   )
 }
 
-// The day as centred lines: the time, a short rule, the moment.
+// The day as centred lines: a small drawing of the moment (from the
+// shared illustrations, picked from its label), the time, the moment.
 export function Program() {
   const { data } = useInvitationContent()
   const live = useLiveSchedule()
@@ -148,8 +150,9 @@ export function Program() {
       <Fl art="bud" className="a-program" />
       <Head path="scheduleTitle" />
       <ol className="tl">
-        {data.schedule.map((_, i) => (
+        {data.schedule.map((s, i) => (
           <li key={i} className={live.cls(i, 'r')} style={{ '--i': i + 1 }}>
+            <ScheduleIllustration path={`schedule.${i}.art`} label={s.label} i={i} size={46} className="ill" />
             <Editable as="time" path={`schedule.${i}.time`} />
             <Editable path={`schedule.${i}.label`} />
             <LiveStep live={live} i={i} />
@@ -172,6 +175,7 @@ export function Venue() {
       <Head path="venueTitle" />
       {data.places.map((p, i) => (
         <div className="place r" key={i} style={{ '--i': i + 1 }}>
+          <Illustration name={pickIllustration(`${p.label} ${p.name}`, i ? 3 : 0)} size={58} className="ill" />
           <p className="caps"><Editable path={`places.${i}.label`} /> · <Editable path={`places.${i}.time`} /></p>
           <p className="pname"><Editable path={`places.${i}.name`} /></p>
           <p className="paddr"><Editable path={`places.${i}.address`} /></p>

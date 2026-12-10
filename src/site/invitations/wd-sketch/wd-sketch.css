@@ -136,6 +136,13 @@
 .wsk .tl{list-style:none; max-width:74cqw; margin:8cqw auto 0}
 .wsk .tl li{display:grid; grid-template-columns:22cqw 1fr; align-items:baseline; gap:5cqw; padding:3.4cqw 0; text-align:left; border-top:1px dashed var(--line)}
 .wsk .tl li:last-child{border-bottom:1px dashed var(--line)}
+/* a small drawing of each moment (shared illustrations) at the row's end */
+.wsk .tl:has(.ill){max-width:86cqw}
+.wsk .tl li{position:relative; padding-right:11cqw}
+.wsk .tl .ill{position:absolute; right:0; top:2.2cqw; color:var(--sage-d)}
+/* editing: the drawing (tap to change it) steps aside for the row's × */
+.wsk.editing .tl li{padding-right:20cqw}
+.wsk.editing .tl .ill{right:26px; top:50%; translate:0 -50%}
 .wsk .tl time{text-align:right; font:500 max(20px,5.8cqw)/1 var(--lat); color:var(--sage-d); font-variant-numeric:lining-nums}
 .wsk .tl li>span{font:400 max(15px,3.9cqw)/1.4 var(--arm); color:var(--ink)}
 

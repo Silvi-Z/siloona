@@ -1,0 +1,6 @@
+/* Shared hand-drawn illustrations (Illustration.jsx): the drawing is a
+   mask, painted in the surrounding text colour. */
+.siloona-ill{display:inline-block; flex:none; vertical-align:middle; background-color:currentColor;
+  -webkit-mask:var(--ill) center/contain no-repeat; mask:var(--ill) center/contain no-repeat}
+.siloona-ill-pick{display:inline-flex; padding:4px; border:1px dashed currentColor; border-radius:6px; background:none; color:inherit; cursor:pointer; opacity:.85}
+.siloona-ill-pick:hover{opacity:1}

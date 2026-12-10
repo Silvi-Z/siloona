@@ -5,6 +5,7 @@ import GuestGreeting, { fillName } from '../../shared/GuestGreeting'
 import Section, { useSectionHidden } from '../../shared/Section'
 import { useInvitationContent } from '../../shared/EditableContext'
 import { formatEventDate } from '../lib/date'
+import { ScheduleIllustration } from '../../shared/Illustration'
 import AddToCalendar from '../../shared/AddToCalendar'
 import { SeatDialog, SeatForm, useSeatFinder } from '../../shared/Seating'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
@@ -179,10 +180,11 @@ export function Program() {
       <Heart className="mark" />
       <h2 className="title r"><Editable path="scheduleTitle" /></h2>
       <ol className="tl">
-        {data.schedule.map((_, i) => (
+        {data.schedule.map((s, i) => (
           <li key={i} className={live.cls(i, 'r')} style={{ '--i': i + 1 }}>
             <Editable as="time" path={`schedule.${i}.time`} />
             <Editable path={`schedule.${i}.label`} />
+            <ScheduleIllustration path={`schedule.${i}.art`} label={s.label} i={i} size={34} className="ill" />
             <LiveStep live={live} i={i} />
             <RowRemove list="schedule" index={i} />
           </li>
