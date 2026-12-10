@@ -11,6 +11,7 @@ const TITLES = {
   'wd-sketch': { ru: 'Гор и Мариам', en: 'Gor & Mariam' },
   'wd-calla': { ru: 'Рубен и Элен', en: 'Ruben & Elen' },
   'wd-chapter': { ru: 'Артур и Вера', en: 'Artur & Vera' },
+  'wd-wildflower': { ru: 'Эрик и Мари', en: 'Erik & Mari' },
   'wd-meadow': { ru: 'Арен и Нане', en: 'Aren & Nane' },
   'wd-mono': { ru: 'Лиана и Айк', en: 'Liana & Hayk' },
   'wd-rouge': { ru: 'Тигран и Ани', en: 'Tigran & Ani' },

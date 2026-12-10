@@ -1,0 +1,204 @@
+/* =========================================================
+   "wd-wildflower" — wild flowers on white.
+   A clean white page, hand-painted blooms, buds and sprigs around the
+   edges, widely tracked capitals and the couple's names as one light,
+   slanted line with a handwritten ampersand. Sizes are cqw of the
+   sheet (≤ 500px), so it keeps its composition on every phone.
+   The flowers may reach past the sheet: on a phone the screen edge
+   crops them, on a computer they rest on the same white page.
+   Scoped under .wwf.
+   ========================================================= */
+.wwf{
+  --paper:#FFFFFF; --ink:#1F1E1B; --mute:#6E6A63; --hair:rgba(31,30,27,.14);
+  --blush:#B98E80; --leaf:#59653F; --violet:#4B3F78;
+  --serif:"Noto Serif Armenian","Sylfaen",Georgia,serif;
+  --sans:"Noto Sans Armenian","Segoe UI",system-ui,sans-serif;
+  --hand:"Mrs Saint Delafield","Noto Serif Armenian",cursive;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  min-height:100vh; color:var(--ink); overflow-x:hidden; overflow-x:clip;
+  font:300 1rem/1.8 var(--sans); -webkit-font-smoothing:antialiased;
+  background:var(--paper);
+}
+.wwf,.wwf *{box-sizing:border-box; margin:0; padding:0}
+/* the site's own heading/label colours must not reach the invitation */
+.wwf h1,.wwf h2,.wwf h3,.wwf p,.wwf label,.wwf li,.wwf time{color:inherit}
+.wwf :focus-visible{outline:1px solid var(--ink); outline-offset:4px}
+.wwf .sheet{position:relative; width:min(100%,500px); margin:0 auto; container-type:inline-size; background:var(--paper); color:var(--ink)}
+
+/* ---------- type ---------- */
+.wwf .caps{font:400 max(10px,2.4cqw)/1.8 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--mute)}
+.wwf .body{font:300 max(14px,3.7cqw)/1.9 var(--sans); color:var(--mute); margin-top:5cqw; text-wrap:pretty}
+.wwf .hd{font:400 max(11px,2.8cqw)/1.7 var(--serif); letter-spacing:.42em; text-transform:uppercase; color:var(--ink); text-align:center}
+.wwf .names{font:200 italic max(30px,10.4cqw)/1.2 var(--serif); letter-spacing:.01em; text-wrap:balance}
+.wwf .names .amp{display:inline-block; font:400 normal 1.55em/0 var(--hand); color:var(--ink); margin:0 .3em 0 .22em; vertical-align:-.12em}
+
+/* reveal */
+.wwf .r{opacity:0; transform:translateY(14px); transition:opacity 1.1s var(--ease),transform 1.1s var(--ease); transition-delay:calc(var(--i,0)*.12s)}
+.wwf .in .r{opacity:1; transform:none}
+@keyframes wwfFade{from{opacity:0}}
+
+.wwf .blk{position:relative; padding:15cqw 12cqw}
+
+/* ---------- flowers ----------
+   .fl places and turns a flower; the image sways around the point where
+   its stem leaves the page (--o: top for hanging ones, bottom for the
+   ones that grow up). */
+.wwf .flowers{position:absolute; inset:0; pointer-events:none}
+.wwf .fl{position:absolute; display:block; width:var(--w,24cqw); pointer-events:none; z-index:0; opacity:0; transition:opacity 1.6s var(--ease); transition-delay:calc(var(--d,0)*.09s + .1s)}
+.wwf .in .fl,.wwf .in>.flowers .fl{opacity:1}
+.wwf .fl img{display:block; width:100%; height:auto; user-select:none; transform-origin:var(--o,50% 0); animation:wwfSway 7s ease-in-out infinite alternate; animation-delay:calc(var(--d,0)*-1.7s)}
+@keyframes wwfSway{from{transform:rotate(-1.6deg)} to{transform:rotate(1.8deg)}}
+/* each painting's stems are cut off at the edge of the image: fade them */
+.wwf .fl[data-art=bloom],.wwf .fl[data-art=bells]{-webkit-mask-image:linear-gradient(to top,transparent,#000 24%); mask-image:linear-gradient(to top,transparent,#000 24%)}
+.wwf .fl[data-art=bud],.wwf .fl[data-art=hang]{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%); mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+.wwf .fl[data-art=leaves],.wwf .fl[data-art=stem]{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20%),linear-gradient(to right,transparent,#000 20%); mask-image:linear-gradient(to bottom,transparent,#000 20%),linear-gradient(to right,transparent,#000 20%); -webkit-mask-composite:source-in; mask-composite:intersect}
+.wwf .fl[data-art=sprig]{-webkit-mask-image:linear-gradient(to left,transparent,#000 22%),linear-gradient(to top,transparent,#000 22%); mask-image:linear-gradient(to left,transparent,#000 22%),linear-gradient(to top,transparent,#000 22%); -webkit-mask-composite:source-in; mask-composite:intersect}
+/* hanging from the top edge */
+.wwf .c-stem{left:-4%; top:-3cqw; --w:36cqw; --o:0 0}
+.wwf .c-leaves{left:27%; top:-6cqw; --w:28cqw; rotate:18deg; --o:0 0}
+.wwf .c-hang{left:50%; top:-2cqw; --w:33cqw}
+.wwf .c-bud{right:-1%; top:-1cqw; --w:24cqw}
+.wwf .c-leaves2{right:-9%; top:22cqw; --w:26cqw; scale:-1 1; rotate:-24deg; --o:0 0}
+/* reaching in from the sides */
+.wwf .c-side-l{left:-13%; top:29%; --w:30cqw; rotate:58deg; --o:50% 100%}
+.wwf .c-side-r{right:-7%; top:63%; --w:27cqw; --o:100% 100%}
+.wwf .c-leaves-l{left:-9%; bottom:36cqw; --w:24cqw; rotate:-12deg; --o:0 0}
+/* growing up from the bottom edge */
+.wwf .c-sprig-b{left:-4%; bottom:-8cqw; --w:30cqw; scale:-1 1; --o:100% 100%}
+.wwf .c-bud-b{left:24%; bottom:-1cqw; --w:20cqw; rotate:180deg}
+.wwf .c-bloom-b{left:41%; bottom:-3cqw; --w:33cqw; --o:50% 100%}
+.wwf .c-bells-b{right:-3%; bottom:-2cqw; --w:37cqw; --o:50% 100%}
+.wwf .c-hang-r{right:-4%; top:36cqw; --w:21cqw; rotate:-100deg; --o:50% 0}
+/* one flower at the edge of each section */
+.wwf .a-welcome{right:-5cqw; top:-6cqw; --w:22cqw}
+.wwf .a-date{left:-10cqw; top:6cqw; --w:21cqw; rotate:56deg; --o:50% 100%}
+.wwf .a-program{right:2cqw; top:-4cqw; --w:15cqw}
+.wwf .a-venue{left:-4cqw; top:-4cqw; --w:22cqw; --o:0 0}
+.wwf .a-dress{right:-4cqw; bottom:-3cqw; --w:24cqw; --o:50% 100%}
+.wwf .a-rsvp{left:-5cqw; top:-5cqw; --w:21cqw; --o:0 0}
+/* the closing's foot */
+.wwf .e-sprig{left:-3cqw; bottom:-6cqw; --w:22cqw; scale:-1 1; --o:100% 100%}
+.wwf .e-bloom{left:24cqw; bottom:-2cqw; --w:24cqw; --o:50% 100%}
+.wwf .e-bud{left:56cqw; bottom:-1cqw; --w:14cqw; rotate:180deg}
+.wwf .e-bells{right:-2cqw; bottom:-2cqw; --w:27cqw; --o:50% 100%}
+
+/* ---------- cover: the "save the date" card ---------- */
+.wwf .cover{display:flex; flex-direction:column; justify-content:center; min-height:max(100svh,168cqw); padding:46cqw 13cqw; text-align:center; overflow:visible}
+.wwf .cover-in{position:relative; z-index:1}
+.wwf .nums{display:flex; justify-content:center; gap:1.5em; font:600 max(14px,3.8cqw)/1 var(--sans); letter-spacing:.32em; font-variant-numeric:lining-nums tabular-nums}
+.wwf .nums span{margin-right:-.32em}
+.wwf .kick{margin-top:10cqw; font:400 max(11px,2.9cqw)/1.6 var(--serif); letter-spacing:.44em; text-transform:uppercase; margin-right:-.44em}
+.wwf .names-cover{margin-top:8cqw}
+.wwf .cline-cover{margin:10cqw auto 0; max-width:30em; font:400 max(10px,2.45cqw)/2 var(--serif); letter-spacing:.38em; text-transform:uppercase; text-wrap:balance}
+.wwf .scroll-cue{position:absolute; left:50%; bottom:31cqw; width:1px; height:9cqw; background:linear-gradient(var(--ink),transparent); opacity:.35; animation:wwfCue 2.6s ease-in-out 2s infinite}
+@keyframes wwfCue{0%{transform:scaleY(0); transform-origin:top} 45%{transform:scaleY(1); transform-origin:top} 55%{transform:scaleY(1); transform-origin:bottom} 100%{transform:scaleY(0); transform-origin:bottom}}
+
+/* a computer: the cover is the whole screen, a wide card like the
+   reference, the flowers a little larger along its edges */
+@media (min-width:760px){
+  .wwf .cover{width:100vw; margin-inline:calc(50% - 50vw); min-height:max(100svh,640px)}
+  .wwf .cover .fl{width:calc(var(--w) * 1.3)}
+  .wwf .c-side-l{left:-3%; top:42%}
+  .wwf .c-side-r{right:-1.5%; top:50%}
+  .wwf .c-leaves2{right:-2%; top:16cqw}
+  .wwf .c-leaves{left:30%}
+  .wwf .c-bud-b{left:27%}
+  .wwf .c-leaves-l,.wwf .c-hang-r{display:none}
+}
+
+/* ---------- welcome ---------- */
+.wwf .welcome{text-align:center; padding-top:22cqw}
+.wwf .greet{font:200 italic max(24px,7.4cqw)/1.3 var(--serif); text-wrap:balance}
+
+/* ---------- date ---------- */
+.wwf .date{text-align:center; padding-top:18cqw}
+.wwf .kicker{width:70%; margin:0 auto; font:400 max(10.5px,2.6cqw)/2 var(--serif); letter-spacing:.36em; text-transform:uppercase; text-wrap:balance}
+.wwf .big{display:flex; flex-direction:column; align-items:center; margin-top:8cqw}
+.wwf .big>b{font:200 30cqw/.9 var(--serif); font-variant-numeric:lining-nums; letter-spacing:-.02em}
+.wwf .big .month{margin-top:3cqw; font:200 italic max(22px,7cqw)/1.2 var(--serif)}
+.wwf .big .year{margin-top:3cqw; font:400 max(10px,2.4cqw)/1.6 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--mute)}
+.wwf .cd{margin-top:11cqw}
+.wwf .cells{display:flex; justify-content:center; gap:6cqw; margin-top:2cqw}
+.wwf .cells span{display:flex; flex-direction:column; min-width:11cqw; font:400 max(10px,2.3cqw)/1.5 var(--sans); letter-spacing:.14em; color:var(--mute)}
+.wwf .cells b{font:200 max(26px,8.6cqw)/1.15 var(--serif); letter-spacing:0; color:var(--ink); font-variant-numeric:lining-nums tabular-nums}
+.wwf .btn{display:inline-block; margin-top:8cqw; padding:3.2cqw 7cqw; border:1px solid var(--ink); border-radius:0; color:var(--ink); background:none; font:400 max(10px,2.4cqw)/1.6 var(--sans); letter-spacing:.28em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:background .35s,color .35s}
+.wwf .btn:hover{background:var(--ink); color:var(--paper)}
+
+/* ---------- program: centred lines ---------- */
+.wwf .program{text-align:center}
+.wwf .tl{list-style:none; margin:8cqw auto 0}
+.wwf .tl li{position:relative; display:grid; justify-items:center; gap:1cqw; padding:4cqw 0}
+.wwf .tl li+li::before{content:""; position:absolute; left:50%; top:-1.5cqw; width:1.6cqw; height:1.6cqw; min-width:6px; min-height:6px; border-radius:50%; translate:-50% 0; background:var(--blush); opacity:.75}
+.wwf .tl time{font:200 max(26px,8.8cqw)/1 var(--serif); font-variant-numeric:lining-nums}
+.wwf .tl li>span{font:400 max(10.5px,2.6cqw)/1.6 var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--mute)}
+
+/* ---------- venue ---------- */
+.wwf .venue{text-align:center}
+.wwf .place{margin-top:10cqw}
+.wwf .place+.place{padding-top:10cqw; border-top:1px solid var(--hair)}
+.wwf .pname{margin-top:2cqw; font:200 italic max(23px,7.4cqw)/1.2 var(--serif); text-wrap:balance}
+.wwf .paddr{margin-top:2cqw; font:400 max(10px,2.4cqw)/1.8 var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--mute)}
+.wwf .place .btn{margin-top:6cqw}
+
+/* ---------- dress code: the palette as painted dots ---------- */
+.wwf .dress{text-align:center; padding-bottom:30cqw}
+.wwf .sw{display:flex; justify-content:center; gap:4cqw; margin-top:7cqw}
+.wwf .sw-i{display:block; width:10cqw; aspect-ratio:1; background:var(--c); border-radius:52% 48% 50% 50% / 48% 54% 46% 52%; rotate:calc(var(--k,0)*37deg); box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.wwf .sw-edit{width:10cqw; height:10cqw; min-width:32px; min-height:32px; border:1px solid var(--ink); border-radius:50%; padding:0; background:none; cursor:pointer; overflow:hidden}
+
+/* ---------- rsvp ---------- */
+.wwf .rsvp{text-align:center; padding-top:22cqw}
+.wwf .form{display:grid; gap:6cqw; margin-top:8cqw; text-align:left}
+.wwf .field{display:grid; gap:1cqw}
+.wwf .field input,.wwf .field select,.wwf .field textarea{width:100%; font:300 16px/1.5 var(--sans); color:var(--ink); background:transparent; border:0; border-bottom:1px solid rgba(31,30,27,.4); padding:8px 2px; border-radius:0; resize:vertical}
+.wwf .field select{appearance:none; background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 6px center/6px 6px no-repeat}
+.wwf .field input:focus,.wwf .field select:focus,.wwf .field textarea:focus{outline:0; border-color:var(--ink)}
+.wwf .field input[aria-invalid]{border-color:#9b3b2e}
+.wwf .err{font-size:13px; color:#9b3b2e}
+.wwf .choice{display:grid; grid-template-columns:1fr 1fr; gap:3cqw}
+.wwf .choice label{position:relative; display:flex; align-items:center; justify-content:center; text-align:center; min-height:46px; padding:2.4cqw 2cqw; border:1px solid var(--ink); border-radius:0; color:var(--ink); font:400 max(12.5px,3.1cqw)/1.35 var(--sans); cursor:pointer; transition:background .3s,color .3s}
+.wwf .choice input{position:absolute; opacity:0; pointer-events:none}
+.wwf .choice label.on{background:var(--ink); color:var(--paper)}
+.wwf .choice label:has(input:focus-visible){outline:1px solid var(--ink); outline-offset:3px}
+.wwf .send{justify-self:stretch; margin-top:2cqw; padding:3.8cqw 6cqw; border:0; border-radius:0; background:var(--ink); color:var(--paper); font:400 max(11px,2.6cqw)/1.4 var(--sans); letter-spacing:.3em; text-transform:uppercase; cursor:pointer; transition:background .3s}
+.wwf .send:hover{background:#45423C}
+.wwf .thanks{margin-top:8cqw; font:200 italic max(19px,5.6cqw)/1.6 var(--serif); animation:wwfFade 1s both}
+
+/* ---------- closing ---------- */
+.wwf .closing{text-align:center; padding-top:16cqw; padding-bottom:58cqw}
+.wwf .end-line{font:200 italic max(21px,6.6cqw)/1.4 var(--serif); text-wrap:balance}
+.wwf .sign{margin-top:10cqw; font:400 max(10px,2.4cqw)/1.6 var(--serif); letter-spacing:.4em; text-transform:uppercase; color:var(--mute)}
+.wwf .names-end{margin-top:3cqw; font-size:max(28px,9cqw)}
+.wwf .siloona-credit{margin-top:0; padding-bottom:9cqw}
+
+/* ---------- live editing ---------- */
+.wwf .wdb-editable{outline:1px dashed transparent; outline-offset:3px; border-radius:2px; transition:outline-color .2s}
+.wwf .wdb-editable:hover,.wwf .wdb-editable:focus{outline-color:var(--ink)}
+.wwf .wdb-edit-input{font:400 15px var(--sans); color:var(--ink); background:#fbfaf7; border:1px dashed var(--ink); border-radius:4px; padding:6px 8px; margin:3cqw 0}
+.wwf.editing .r{opacity:1; transform:none; transition:none}
+.wwf.editing .fl{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .wwf *,.wwf *::before,.wwf *::after{animation:none!important; transition:none!important}
+  .wwf .r,.wwf .fl{opacity:1; transform:none}
+}
+
+/* ---------- «Ձեր սեղանը» (only on invitations with seating) ---------- */
+.wwf .seat{text-align:center}
+.wwf .seat-card{max-width:none; margin:0}
+.wwf .seat-card:focus{outline:none}
+.wwf .seat-res{display:grid; justify-items:center; margin-top:5cqw}
+.wwf .seat-res .seat-table{font:200 24cqw/1.05 var(--serif); overflow-wrap:anywhere; animation:wwf-seat .9s cubic-bezier(.2,.7,.2,1) both}
+.wwf .seat-res .seat-table.long{font-size:9cqw; line-height:1.25}
+.wwf .seat-again{margin-top:3cqw; padding:1cqw 0; border:0; background:none; color:var(--mute); font:300 max(13px,3.3cqw) var(--sans); text-decoration:underline; text-underline-offset:.25em; cursor:pointer}
+@keyframes wwf-seat{from{opacity:0; transform:translateY(3cqw)}}
+.wwf-seat{
+  --sd-paper:#FFFFFF; --sd-ink:#1F1E1B; --sd-muted:#6E6A63; --sd-accent:#1F1E1B; --sd-on-accent:#FFFFFF; --sd-err:#9b3b2e;
+  --sd-font:"Noto Sans Armenian","Segoe UI",system-ui,sans-serif; --sd-title:"Noto Serif Armenian","Sylfaen",Georgia,serif; --sd-num:"Noto Serif Armenian","Sylfaen",Georgia,serif;
+  --sd-title-size:25px; --sd-title-weight:300; --sd-radius:0; --sd-btn-radius:0; --sd-backdrop:rgba(31,30,27,.45);
+}
+.wwf-seat .seat-go,.wwf-seat .seat-ok{font-size:12.5px; letter-spacing:.24em; text-transform:uppercase}
+
+/* «Թողեք մաղթանք» (the wishes book) */
+.wwf .wish{text-align:center}
+.wwf .wish-in{margin-top:6cqw}
+.wwf .wish .wf{margin:0}

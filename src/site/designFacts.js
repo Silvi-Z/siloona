@@ -25,6 +25,7 @@ export const MOODS = {
   'wd-sketch': ['playful', 'minimal'],
   'wd-calla': ['floral', 'minimal'],
   'wd-chapter': ['minimal', 'photo'],
+  'wd-wildflower': ['floral', 'minimal'],
   'wd-meadow': ['floral'],
   'wd-mono': ['photo', 'cinematic'],
   'wd-rouge': ['minimal'],

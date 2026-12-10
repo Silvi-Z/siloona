@@ -320,6 +320,21 @@ export const PREFILL = {
       schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
     };
   },
+  'wd-wildflower': (ev) => {
+    // Two places: [0] the ceremony, [1] the celebration.
+    const places = (ev.locations || []).slice(0, 2).map((l) => compact({ time: l.time, name: l.name, address: l.address }));
+    const defaults = INVITATION_DEFAULTS['wd-wildflower'].places;
+    const first = places[0];
+    return {
+      // Groom first, as on the cover (person1 is the bride).
+      couple: { first: ev.person2?.first?.trim(), second: ev.person1?.first?.trim() },
+      eventDate: eventDateTime(ev),
+      // The cover's place line follows the first place.
+      cover: first?.name ? { line: [first.name, first.address].filter(Boolean).join(' | ') } : undefined,
+      places: places.length ? defaults.map((d, i) => ({ ...d, ...places[i] })) : undefined,
+      schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
+    };
+  },
   'wd-meadow': (ev) => {
     // Two places: [0] the ceremony, [1] the celebration.
     const places = (ev.locations || []).slice(0, 2).map((l) => compact({ time: l.time, name: l.name, address: l.address }));

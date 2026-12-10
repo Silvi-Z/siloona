@@ -22,6 +22,7 @@ export const DESIGN_PRICES = {
   'wd-calla': { diy: 15000, assisted: 20000 },
   // new (Dec 2026), not confirmed yet: the catalog says so, orders come in as requests
   'wd-chapter': { diy: null, assisted: null },
+  'wd-wildflower': { diy: null, assisted: null },
   'wd-meadow': { diy: 15000, assisted: 20000 },
   'wd-mono': { diy: 15000, assisted: 20000 },
   'wd-rouge': { diy: 15000, assisted: 20000 },

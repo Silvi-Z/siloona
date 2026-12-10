@@ -20,7 +20,7 @@ const web = (id) => !isCard(id)
 const wedding = (id) => id.startsWith('wd-')
 // Designs with the «Ձեր սեղանը» section built in.
 export const SEATING_DESIGNS = [
-  'wd-portrait', 'wd-noir', 'wd-noir-lite', 'wd-calla', 'wd-chateau', 'wd-cherry', 'wd-line', 'wd-meadow', 'wd-mono', 'wd-rouge', 'wd-velvet', 'wd-sketch', 'wd-chapter',
+  'wd-portrait', 'wd-noir', 'wd-noir-lite', 'wd-calla', 'wd-chateau', 'wd-cherry', 'wd-line', 'wd-meadow', 'wd-mono', 'wd-rouge', 'wd-velvet', 'wd-sketch', 'wd-chapter', 'wd-wildflower',
   'ce-sparkle', 'ce-cozy',
 ]
 
