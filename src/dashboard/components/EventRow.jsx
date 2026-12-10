@@ -11,7 +11,7 @@ export default function EventRow({ ev }) {
   const s = stats(ev), st = evStatus(ev);
   const dash = useDashboard();
   const { go, setEventId } = dash;
-  const open = () => { setEventId(ev.id); go('event'); };
+  const open = () => { setEventId(ev.id); go('home'); };
   return (
     <div className="evr" onClick={open}>
       <div className="dblk"><div className="d">{ev.date.getDate()}</div><div className="m">{MONTHS_S[ev.date.getMonth()]} {String(ev.date.getFullYear()).slice(2)}</div></div>

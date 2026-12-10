@@ -83,9 +83,9 @@ export default function TopBar() {
       <div>
         <div className="crumbs">
           <button onClick={() => go('events')}>Իմ միջոցառումները</button>
-          {showScoped && page !== 'event' && <><span>/</span><button onClick={() => go('event')}>{ev.title}</button></>}
+          {showScoped && page !== 'home' && <><span>/</span><button onClick={() => go('home')}>{ev.title}</button></>}
         </div>
-        <h1 className="page-title">{page === 'event' && ev ? ev.title : TITLES[page]}</h1>
+        <h1 className="page-title">{TITLES[page]}</h1>
       </div>
       <div className="spacer-m" />
       <div className="top-search">

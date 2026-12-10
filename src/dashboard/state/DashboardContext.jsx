@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useCallback, useRef, useEffect } f
 import { EV, myEvents } from '../data/selectors';
 import { schedulePersist } from '../data/sync';
 import { syncReplies } from '../data/replies';
+import { PAGE_ALIASES } from '../navConfig';
 import Icon from '../utils/icons';
 import { TODAY } from '../utils/format';
 
@@ -53,7 +54,8 @@ export function DashboardProvider({ children }) {
   }, [bump]);
   const patchUi = useCallback((ns, patch) => { Object.assign(uiRef.current[ns], patch); bump(); }, [bump]);
 
-  const go = useCallback((p) => {
+  const go = useCallback((to) => {
+    const p = PAGE_ALIASES[to] || to;
     setPage(p);
     try { if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); } catch { /* no-op */ }
     window.scrollTo(0, 0);
@@ -72,7 +74,7 @@ export function DashboardProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    const onHash = () => { const h = location.hash.slice(1); if (h) setPage(h); };
+    const onHash = () => { const h = location.hash.slice(1); if (h) setPage(PAGE_ALIASES[h] || h); };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);

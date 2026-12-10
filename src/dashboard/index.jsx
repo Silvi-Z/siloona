@@ -40,12 +40,12 @@ function Shell() {
   const dash = useDashboard();
   const { isAdmin } = useAuth();
   const { page, go, ctx, sidebarOpen, setSidebarOpen, drawer, closeDrawer } = dash;
-  const def = PAGES[page] && (!PAGES[page].admin || isAdmin) ? PAGES[page] : PAGES.event;
+  const def = PAGES[page] && (!PAGES[page].admin || isAdmin) ? PAGES[page] : PAGES.home;
   const Page = def.component;
   const ev = ctx();
   // No event yet (no order brought in): the event pages have nothing to
   // show, so they make way for the «no invitations yet» page.
-  const noEvent = !ev && SCOPED.includes(PAGES[page] ? page : 'event');
+  const noEvent = !ev && SCOPED.includes(PAGES[page] ? page : 'home');
   useOrderClaim(dash);
 
   useEffect(() => {

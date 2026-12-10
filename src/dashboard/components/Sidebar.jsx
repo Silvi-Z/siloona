@@ -7,7 +7,7 @@ import { stats, evStatus, myEvents } from '../data/selectors';
 import { SETTINGS } from '../data/mockMeta';
 import { EV_ST } from '../data/constants';
 import { fmtD } from '../utils/format';
-import { NAV, SCOPED } from '../navConfig';
+import { NAV, NAV_PARENT, SCOPED } from '../navConfig';
 
 export default function Sidebar() {
   const { page, go, eventId, setEventId, ctx, sidebarOpen, openMenu, closeMenu } = useDashboard();
@@ -17,10 +17,12 @@ export default function Sidebar() {
   const count = myEvents().length;
 
   const navLink = (key, label) => {
-    const n = key === 'rsvp' && s ? s.pR : 0;
+    // guests who haven't answered yet, on «Հյուրեր և RSVP»
+    const n = key === 'guests' && s ? s.pR : 0;
     const showCount = ev && n && ev.inv.status === 'published' && evStatus(ev) !== 'done';
+    const active = page === key || NAV_PARENT[page] === key;
     return (
-      <a key={key} href={`#${key}`} className={page === key ? 'active' : ''}
+      <a key={key} href={`#${key}`} className={active ? 'active' : ''}
         onClick={e => { e.preventDefault(); go(key); }}>
         <span className="nav-ic"><Icon name={key} /></span><span>{label}</span>
         {showCount ? <span className="count">{n}</span> : null}

@@ -16,8 +16,8 @@ import '../home.css';
 // «Գլխավոր» — the customer's first screen: how many days are left, who is
 // coming, and the whole guest list with everything known about each guest
 // (row → the existing guest drawer). Built on the same event data and
-// actions as the other pages; nothing here replaces them — the full
-// «Հյուրեր» table, RSVP, «Վահանակ» etc. stay as they were.
+// actions as the other pages; the full «Հյուրեր և RSVP» page stays as it
+// was. It also took the place of the old «Վահանակ» (#event opens it).
 
 const PER = 30;
 
