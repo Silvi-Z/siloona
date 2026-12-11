@@ -64,6 +64,8 @@ import { wdChateauDefaultData } from './invitations/wd-chateau/data'
 import { wdChateauSections } from './invitations/wd-chateau/sections'
 import { wdSageDefaultData } from './invitations/wd-sage/data'
 import { wdSageSections } from './invitations/wd-sage/sections'
+import { wdGroveDefaultData } from './invitations/wd-grove/data'
+import { wdGroveSections } from './invitations/wd-grove/sections'
 import { wdNoirDefaultData } from './invitations/wd-noir/data'
 import { wdNoirSections } from './invitations/wd-noir/sections'
 import { wdNoirLiteDefaultData } from './invitations/wd-noir-lite/data'
@@ -128,6 +130,7 @@ export const INVITATION_DEFAULTS = {
   'ce-holly': ceHollyDefaultData,
   'wd-chateau': wdChateauDefaultData,
   'wd-sage': wdSageDefaultData,
+  'wd-grove': wdGroveDefaultData,
   'wd-noir': wdNoirDefaultData,
   'wd-noir-lite': wdNoirLiteDefaultData,
   'ce-groovy': ceGroovyDefaultData,
@@ -171,6 +174,7 @@ export const INVITATION_SECTIONS = {
   'ce-holly': ceHollySections,
   'wd-chateau': wdChateauSections,
   'wd-sage': wdSageSections,
+  'wd-grove': wdGroveSections,
   'wd-noir': wdNoirSections,
   'wd-noir-lite': wdNoirLiteSections,
   'ce-groovy': ceGroovySections,

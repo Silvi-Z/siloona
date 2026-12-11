@@ -29,6 +29,7 @@ import wdSketchThumb from './invitations/wd-sketch/assets/catalog-thumb.webp'
 import wdCallaThumb from './invitations/wd-calla/assets/catalog-thumb.webp'
 import wdChapterThumb from './invitations/wd-chapter/assets/catalog-thumb.webp'
 import wdWildflowerThumb from './invitations/wd-wildflower/assets/catalog-thumb.webp'
+import wdGroveThumb from './invitations/wd-grove/assets/catalog-thumb.webp'
 import wdMeadowThumb from './invitations/wd-meadow/assets/catalog-thumb.webp'
 import bdPlanetThumb from './invitations/bd-planet/assets/catalog-thumb.webp'
 import bdBalloonsThumb from './invitations/bd-balloons/assets/catalog-thumb.webp'
@@ -44,6 +45,7 @@ import wdSketchThumb2 from './invitations/wd-sketch/assets/catalog-thumb2.webp'
 import wdCallaThumb2 from './invitations/wd-calla/assets/catalog-thumb2.webp'
 import wdChapterThumb2 from './invitations/wd-chapter/assets/catalog-thumb2.webp'
 import wdWildflowerThumb2 from './invitations/wd-wildflower/assets/catalog-thumb2.webp'
+import wdGroveThumb2 from './invitations/wd-grove/assets/catalog-thumb2.webp'
 import wdMeadowThumb2 from './invitations/wd-meadow/assets/catalog-thumb2.webp'
 import wdMonoThumb2 from './invitations/wd-mono/assets/catalog-thumb2.webp'
 import wdRougeThumb2 from './invitations/wd-rouge/assets/catalog-thumb2.webp'
@@ -243,6 +245,21 @@ export const WEB_DESIGNS = [
     image: wdSageThumb,
     image2: wdSageThumb2,
     tint: '#E4E4D6',
+  },
+  {
+    id: 'wd-grove',
+    kind: 'web',
+    title: 'Դավիթ & Անի',
+    code: 'WEB-WED-23',
+    type: 'Հարսանիք',
+    category: 'wedding',
+    eventTypes: ['wedding'],
+    available: true,
+    previewSlug: 'wd-grove',
+    previewRoute: '/invitations/preview/wd-grove',
+    image: wdGroveThumb,
+    image2: wdGroveThumb2,
+    tint: '#D9D8CB',
   },
   {
     id: 'wd-meadow',

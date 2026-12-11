@@ -19,6 +19,7 @@ const TITLES = {
   'wd-portrait': { ru: 'Лилит и Арман', en: 'Lilit & Arman' },
   'wd-chateau': { ru: 'Давид и Мариам', en: 'Davit & Mariam' },
   'wd-sage': { ru: 'Артур и Натали', en: 'Artur & Natali' },
+  'wd-grove': { ru: 'Давид и Ани', en: 'Davit & Ani' },
   'wd-noir': { ru: 'Ален и Милена', en: 'Alen & Milena' },
   'wd-noir-lite': { ru: 'Эдгар и Алиса', en: 'Edgar & Alisa' },
   'bd-animals': { ru: 'Наре 1 год', en: 'Nare turns 1' },
