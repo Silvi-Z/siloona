@@ -46,6 +46,7 @@ export const DESIGN_PRICES = {
   'wd-chateau': { diy: 15000, assisted: 20000 },
   'wd-sage': { diy: null, assisted: null },
   'wd-grove': { diy: null, assisted: null },
+  'wd-linen': { diy: null, assisted: null },
   'wd-noir': { diy: 35000, assisted: 45000 }, // temporary, the owner will set the final price
   'wd-noir-lite': { diy: 15000, assisted: 20000 }, // temporary, the owner will set the final price
   'ce-groovy': { diy: 15000, assisted: 20000 },
