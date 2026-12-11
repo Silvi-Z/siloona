@@ -1,4 +1,4 @@
-import coverPhoto from './assets/cover.webp'
+import coverPhoto from './assets/couple.webp'
 import venuePhoto from './assets/venue.webp'
 
 // All guest-facing text, dates and colours for the "wd-sage" wedding

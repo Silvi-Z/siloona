@@ -21,6 +21,52 @@ const WORDS = {
 }
 const useWords = () => pick(WORDS, useInvLang())
 
+// Countdown units; Russian and English take the plural form the number needs.
+const ruForm = (n, [one, few, many]) => {
+  const t = n % 10, h = n % 100
+  if (t === 1 && h !== 11) return one
+  if (t >= 2 && t <= 4 && (h < 12 || h > 14)) return few
+  return many
+}
+const UNITS = {
+  hy: { label: 'Մինչև մեր օրը', unit: (k) => ({ d: 'օր', h: 'ժամ', m: 'րոպե', s: 'վայրկյան' }[k]) },
+  ru: {
+    label: 'До нашего дня',
+    unit: (k, n) => ruForm(n, { d: ['день', 'дня', 'дней'], h: ['час', 'часа', 'часов'], m: ['минута', 'минуты', 'минут'], s: ['секунда', 'секунды', 'секунд'] }[k]),
+  },
+  en: { label: 'Until our day', unit: (k, n) => ({ d: 'day', h: 'hour', m: 'minute', s: 'second' }[k] + (n === 1 ? '' : 's')) },
+}
+
+function useCountdown(iso) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(id)
+  }, [])
+  const diff = new Date(iso).getTime() - now
+  if (Number.isNaN(diff) || diff <= 0) return null
+  return { d: Math.floor(diff / 864e5), h: Math.floor(diff / 36e5) % 24, m: Math.floor(diff / 6e4) % 60, s: Math.floor(diff / 1e3) % 60 }
+}
+
+// The frosted countdown strip at the foot of the cover (gone once the day has come).
+function Countdown() {
+  const { data } = useInvitationContent()
+  const u = pick(UNITS, useInvLang())
+  const cd = useCountdown(data.eventDate)
+  if (!cd) return null
+  const pad = (n) => String(n).padStart(2, '0')
+  return (
+    <div className="cd r" style={{ '--i': 2 }} role="timer" aria-label={u.label}>
+      {['d', 'h', 'm', 's'].map((k) => (
+        <span key={k} className="cd-u">
+          <b>{k === 'd' ? cd[k] : pad(cd[k])}</b>
+          <small>{u.unit(k, cd[k])}</small>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 // A page section that gets `.in` once it scrolls into view; its `.r`
 // children reveal from that, staggered by --i.
 function Block({ className = '', id, label, children }) {
@@ -69,6 +115,7 @@ export function Cover() {
             <Editable path="couple.first" /> <span className="amp">&amp;</span> <Editable path="couple.second" />
           </h1>
         </div>
+        <Countdown />
       </EditablePhoto>
     </Block>
   )
@@ -94,10 +141,10 @@ function Corner({ className }) {
   return (
     <svg className={`cc ${className}`} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
       <g fill="none" stroke="currentColor" strokeLinecap="round">
-        <path strokeWidth="2.4" d="M4 4 H 58 M60 4 V 60" />
-        <path strokeWidth="1.6" d="M10 10 C 22 8, 34 12, 40 20 C 46 28, 56 30, 54 42 M14 4 C 16 12, 24 16, 32 14 M60 30 C 52 32, 48 40, 50 48" />
-        <path strokeWidth="1.4" d="M40 20 C 36 14, 28 18, 32 24 C 35 28, 40 24 38 22 M54 42 C 58 48, 52 56, 46 52 C 42 49, 46 44, 49 46" />
-        <path strokeWidth="1.2" d="M22 10 C 20 18, 28 22, 30 16 M60 18 C 52 18, 50 26, 56 28" />
+        <path pathLength="1" strokeWidth="2.4" d="M4 4 H 58 M60 4 V 60" />
+        <path pathLength="1" strokeWidth="1.6" d="M10 10 C 22 8, 34 12, 40 20 C 46 28, 56 30, 54 42 M14 4 C 16 12, 24 16, 32 14 M60 30 C 52 32, 48 40, 50 48" />
+        <path pathLength="1" strokeWidth="1.4" d="M40 20 C 36 14, 28 18, 32 24 C 35 28, 40 24 38 22 M54 42 C 58 48, 52 56, 46 52 C 42 49, 46 44, 49 46" />
+        <path pathLength="1" strokeWidth="1.2" d="M22 10 C 20 18, 28 22, 30 16 M60 18 C 52 18, 50 26, 56 28" />
       </g>
       <circle cx="58" cy="6" r="3.4" fill="currentColor" />
     </svg>
@@ -121,7 +168,7 @@ export function Calendar() {
         <div className="cal-g" role="grid" aria-label={`${d.month} ${d.year}`}>
           {d.weekHeads.map((x) => <span key={x} className="cal-wd">{x}</span>)}
           {d.cells.map((n, i) => (
-            <span key={i} className={n === d.day ? 'cal-day on' : 'cal-day'} aria-current={n === d.day ? 'date' : undefined}>
+            <span key={i} className={n === d.day ? 'cal-day on' : 'cal-day'} style={{ '--d': i }} aria-current={n === d.day ? 'date' : undefined}>
               {n === d.day && <svg viewBox="0 0 32 30" aria-hidden="true" focusable="false"><path d={HEART} /></svg>}
               <b>{n || ''}</b>
             </span>
@@ -217,7 +264,7 @@ export function DressCode() {
           editing ? (
             <input key={i} type="color" className="sw-edit" value={c} aria-label={`${w.color} ${i + 1}`} onChange={(e) => setField(`dressCode.colors.${i}`, e.target.value)} />
           ) : (
-            <span key={i} className="sw-i" style={{ '--c': c }} />
+            <span key={i} className="sw-i" style={{ '--c': c, '--k': i }} />
           )
         ))}
       </div>
@@ -230,10 +277,10 @@ function Bow() {
   return (
     <svg className="bow r" style={{ '--i': 2 }} viewBox="0 0 200 30" aria-hidden="true" focusable="false">
       <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
-        <path d="M84 15 C 66 15, 56 8, 44 10 C 34 12, 34 22, 42 21 C 48 20, 46 13, 40 15 M44 10 C 30 6, 16 16, 4 13" />
-        <path d="M116 15 C 134 15, 144 8, 156 10 C 166 12, 166 22, 158 21 C 152 20, 154 13, 160 15 M156 10 C 170 6, 184 16, 196 13" />
-        <path d="M96 15 C 88 6, 80 6, 80 15 C 80 24, 88 24, 96 15 Z M104 15 C 112 6, 120 6, 120 15 C 120 24, 112 24, 104 15 Z" />
-        <path d="M97 17 L 92 27 M103 17 L 108 27" />
+        <path pathLength="1" d="M84 15 C 66 15, 56 8, 44 10 C 34 12, 34 22, 42 21 C 48 20, 46 13, 40 15 M44 10 C 30 6, 16 16, 4 13" />
+        <path pathLength="1" d="M116 15 C 134 15, 144 8, 156 10 C 166 12, 166 22, 158 21 C 152 20, 154 13, 160 15 M156 10 C 170 6, 184 16, 196 13" />
+        <path pathLength="1" d="M96 15 C 88 6, 80 6, 80 15 C 80 24, 88 24, 96 15 Z M104 15 C 112 6, 120 6, 120 15 C 120 24, 112 24, 104 15 Z" />
+        <path pathLength="1" d="M97 17 L 92 27 M103 17 L 108 27" />
         <rect x="96" y="12" width="8" height="6" rx="2" />
       </g>
     </svg>
