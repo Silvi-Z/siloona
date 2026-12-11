@@ -30,6 +30,7 @@ import CeTruckInvitation from './invitations/ce-truck/CeTruckInvitation'
 import CeToastInvitation from './invitations/ce-toast/CeToastInvitation'
 import CeHollyInvitation from './invitations/ce-holly/CeHollyInvitation'
 import WdChateauInvitation from './invitations/wd-chateau/WdChateauInvitation'
+import WdSageInvitation from './invitations/wd-sage/WdSageInvitation'
 import WdNoirInvitation from './invitations/wd-noir/WdNoirInvitation'
 import WdNoirLiteInvitation from './invitations/wd-noir-lite/WdNoirLiteInvitation'
 import CeGroovyInvitation from './invitations/ce-groovy/CeGroovyInvitation'
@@ -74,6 +75,7 @@ export const INVITATION_PREVIEWS = {
   'bd-teddy': { component: BdTeddyInvitation, title: 'Արամի առաջին տարեդարձը', defaultData: INVITATION_DEFAULTS['bd-teddy'] },
   'bd-dots': { component: BdDotsInvitation, title: 'Սոնայի 6-րդ ծննդյան տոնը', defaultData: INVITATION_DEFAULTS['bd-dots'] },
   'ce-pine': { component: CePineInvitation, title: 'Ամանորյա երեկույթ', defaultData: INVITATION_DEFAULTS['ce-pine'] },
+  'wd-sage': { component: WdSageInvitation, title: 'Արթուր & Նատալի', defaultData: INVITATION_DEFAULTS['wd-sage'] },
   'wd-chateau': { component: WdChateauInvitation, title: 'Դավիթ & Մարիամ', defaultData: INVITATION_DEFAULTS['wd-chateau'] },
   'wd-noir': { component: WdNoirInvitation, title: 'Ալեն & Միլենա', defaultData: INVITATION_DEFAULTS['wd-noir'] },
   'wd-noir-lite': { component: WdNoirLiteInvitation, title: 'Էդգար & Ալիսա', defaultData: INVITATION_DEFAULTS['wd-noir-lite'] },

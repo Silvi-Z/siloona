@@ -230,6 +230,16 @@ export const PREFILL = {
       schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
     };
   },
+  'wd-sage': (ev) => {
+    const l = ev.locations?.[0];
+    return {
+      // Groom first, as on the cover (person1 is the bride).
+      couple: { first: ev.person2?.first?.trim(), second: ev.person1?.first?.trim() },
+      eventDate: eventDateTime(ev),
+      venue: l ? { name: l.name, address: l.address } : undefined,
+      schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
+    };
+  },
   'wd-noir': (ev) => noirPrefill(ev, INVITATION_DEFAULTS['wd-noir'].places),
   'wd-noir-lite': (ev) => noirPrefill(ev, INVITATION_DEFAULTS['wd-noir-lite'].places),
   'wd-portrait': (ev) => {

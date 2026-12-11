@@ -62,6 +62,8 @@ import { ceHollyDefaultData } from './invitations/ce-holly/data'
 import { ceHollySections } from './invitations/ce-holly/sections'
 import { wdChateauDefaultData } from './invitations/wd-chateau/data'
 import { wdChateauSections } from './invitations/wd-chateau/sections'
+import { wdSageDefaultData } from './invitations/wd-sage/data'
+import { wdSageSections } from './invitations/wd-sage/sections'
 import { wdNoirDefaultData } from './invitations/wd-noir/data'
 import { wdNoirSections } from './invitations/wd-noir/sections'
 import { wdNoirLiteDefaultData } from './invitations/wd-noir-lite/data'
@@ -83,6 +85,7 @@ import { ceTruckRu, ceTruckEn } from './invitations/ce-truck/data.i18n'
 import { ceToastRu, ceToastEn } from './invitations/ce-toast/data.i18n'
 import { ceHollyRu, ceHollyEn } from './invitations/ce-holly/data.i18n'
 import { wdChateauRu, wdChateauEn } from './invitations/wd-chateau/data.i18n'
+import { wdSageRu, wdSageEn } from './invitations/wd-sage/data.i18n'
 import { ceGroovyRu, ceGroovyEn } from './invitations/ce-groovy/data.i18n'
 import { ceJingleRu, ceJingleEn } from './invitations/ce-jingle/data.i18n'
 
@@ -124,6 +127,7 @@ export const INVITATION_DEFAULTS = {
   'ce-toast': ceToastDefaultData,
   'ce-holly': ceHollyDefaultData,
   'wd-chateau': wdChateauDefaultData,
+  'wd-sage': wdSageDefaultData,
   'wd-noir': wdNoirDefaultData,
   'wd-noir-lite': wdNoirLiteDefaultData,
   'ce-groovy': ceGroovyDefaultData,
@@ -166,6 +170,7 @@ export const INVITATION_SECTIONS = {
   'ce-toast': ceToastSections,
   'ce-holly': ceHollySections,
   'wd-chateau': wdChateauSections,
+  'wd-sage': wdSageSections,
   'wd-noir': wdNoirSections,
   'wd-noir-lite': wdNoirLiteSections,
   'ce-groovy': ceGroovySections,
@@ -189,6 +194,7 @@ export const INVITATION_DEFAULTS_I18N = {
   'ce-toast': { ru: ceToastRu, en: ceToastEn },
   'ce-holly': { ru: ceHollyRu, en: ceHollyEn },
   'wd-chateau': { ru: wdChateauRu, en: wdChateauEn },
+  'wd-sage': { ru: wdSageRu, en: wdSageEn },
   'ce-groovy': { ru: ceGroovyRu, en: ceGroovyEn },
   'ce-jingle': { ru: ceJingleRu, en: ceJingleEn },
 }

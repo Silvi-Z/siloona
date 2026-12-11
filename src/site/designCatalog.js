@@ -19,6 +19,7 @@ import wdMonoThumb from './invitations/wd-mono/assets/catalog-thumb.webp'
 import wdRougeThumb from './invitations/wd-rouge/assets/catalog-thumb.webp'
 import wdCherryThumb from './invitations/wd-cherry/assets/catalog-thumb.webp'
 import wdChateauThumb from './invitations/wd-chateau/assets/catalog-thumb.webp'
+import wdSageThumb from './invitations/wd-sage/assets/catalog-thumb.webp'
 import wdPortraitThumb from './invitations/wd-portrait/assets/catalog-thumb.webp'
 import wdNoirThumb from './invitations/wd-noir/assets/catalog-thumb.webp'
 import wdNoirLiteThumb from './invitations/wd-noir-lite/assets/catalog-thumb.webp'
@@ -49,6 +50,7 @@ import wdRougeThumb2 from './invitations/wd-rouge/assets/catalog-thumb2.webp'
 import wdCherryThumb2 from './invitations/wd-cherry/assets/catalog-thumb2.webp'
 import wdPortraitThumb2 from './invitations/wd-portrait/assets/catalog-thumb2.webp'
 import wdChateauThumb2 from './invitations/wd-chateau/assets/catalog-thumb2.webp'
+import wdSageThumb2 from './invitations/wd-sage/assets/catalog-thumb2.webp'
 import wdNoirThumb2 from './invitations/wd-noir/assets/catalog-thumb2.webp'
 import wdNoirLiteThumb2 from './invitations/wd-noir-lite/assets/catalog-thumb2.webp'
 import bdAnimalsThumb2 from './invitations/bd-animals/assets/catalog-thumb2.webp'
@@ -226,6 +228,21 @@ export const WEB_DESIGNS = [
     image: wdWildflowerThumb,
     image2: wdWildflowerThumb2,
     tint: '#F4EFEA',
+  },
+  {
+    id: 'wd-sage',
+    kind: 'web',
+    title: 'Արթուր & Նատալի',
+    code: 'WEB-WED-22',
+    type: 'Հարսանիք',
+    category: 'wedding',
+    eventTypes: ['wedding'],
+    available: true,
+    previewSlug: 'wd-sage',
+    previewRoute: '/invitations/preview/wd-sage',
+    image: wdSageThumb,
+    image2: wdSageThumb2,
+    tint: '#E4E4D6',
   },
   {
     id: 'wd-meadow',
