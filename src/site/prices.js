@@ -36,6 +36,7 @@ export const DESIGN_PRICES = {
   'bd-build': { diy: 15000, assisted: 20000 },
   'bd-castle': { diy: 15000, assisted: 20000 },
   'bd-dots': { diy: 15000, assisted: 20000 },
+  'bd-teddy': { diy: null, assisted: null },
   'gp-balloons': { diy: 15000, assisted: 20000 },
   'gp-stork': { diy: 15000, assisted: 20000 },
   'ce-pine': { diy: 15000, assisted: 20000 },

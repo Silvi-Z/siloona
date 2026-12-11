@@ -51,6 +51,8 @@ function noirPrefill(ev, defaults) {
   };
 }
 
+const TEDDY_NTH = { 1: 'Առաջին', 2: 'Երկրորդ', 3: 'Երրորդ', 4: 'Չորրորդ', 5: 'Հինգերորդ', 6: 'Վեցերորդ', 7: 'Յոթերորդ', 8: 'Ութերորդ', 9: 'Իններորդ', 10: 'Տասներորդ' };
+
 function venue(ev) {
   const l = ev.locations?.[0];
   return l ? { name: l.name, address: l.address } : {};
@@ -128,6 +130,24 @@ export const PREFILL = {
     return {
       child: { name, age: ev.celebrant?.age ? String(ev.celebrant.age) : undefined },
       hero: { title: name ? `${withArticle(name)} դառնում է` : undefined },
+      eventDate: eventDateTime(ev),
+      venue: venue(ev),
+      closing: { signature: name ? `${genitive(name)} ընտանիք` : undefined },
+      schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
+    };
+  },
+  // bd-teddy: the script line is the name (genitive), the capitals under
+  // it say which birthday — «Առաջին տարեդարձը» … «Տասներորդ տարեդարձը».
+  'bd-teddy': (ev) => {
+    const name = ev.celebrant?.first?.trim();
+    const age = Number(ev.celebrant?.age);
+    const nth = TEDDY_NTH[age];
+    return {
+      child: { name, age: ev.celebrant?.age ? String(ev.celebrant.age) : undefined },
+      hero: {
+        owner: name ? genitive(name) : undefined,
+        title: nth ? `${nth} տարեդարձը` : age > 0 ? `${age} տարեկանը` : undefined,
+      },
       eventDate: eventDateTime(ev),
       venue: venue(ev),
       closing: { signature: name ? `${genitive(name)} ընտանիք` : undefined },

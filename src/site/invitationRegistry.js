@@ -19,6 +19,7 @@ import WdMeadowInvitation from './invitations/wd-meadow/WdMeadowInvitation'
 import BdPlanetInvitation from './invitations/bd-planet/BdPlanetInvitation'
 import BdBalloonsInvitation from './invitations/bd-balloons/BdBalloonsInvitation'
 import BdStitchInvitation from './invitations/bd-stitch/BdStitchInvitation'
+import BdTeddyInvitation from './invitations/bd-teddy/BdTeddyInvitation'
 import BdCarsInvitation from './invitations/bd-cars/BdCarsInvitation'
 import BdBuildInvitation from './invitations/bd-build/BdBuildInvitation'
 import BdCastleInvitation from './invitations/bd-castle/BdCastleInvitation'
@@ -70,6 +71,7 @@ export const INVITATION_PREVIEWS = {
   'bd-build': { component: BdBuildInvitation, title: 'Հայկի 2 տարեկանը', defaultData: INVITATION_DEFAULTS['bd-build'] },
   'bd-castle': { component: BdCastleInvitation, title: 'Էլենի 4 տարեկանը', defaultData: INVITATION_DEFAULTS['bd-castle'] },
   'ce-garland': { component: CeGarlandInvitation, title: 'Սուրբ Ծննդյան երեկո', defaultData: INVITATION_DEFAULTS['ce-garland'] },
+  'bd-teddy': { component: BdTeddyInvitation, title: 'Արամի առաջին տարեդարձը', defaultData: INVITATION_DEFAULTS['bd-teddy'] },
   'bd-dots': { component: BdDotsInvitation, title: 'Սոնայի 6-րդ ծննդյան տոնը', defaultData: INVITATION_DEFAULTS['bd-dots'] },
   'ce-pine': { component: CePineInvitation, title: 'Ամանորյա երեկույթ', defaultData: INVITATION_DEFAULTS['ce-pine'] },
   'wd-chateau': { component: WdChateauInvitation, title: 'Դավիթ & Մարիամ', defaultData: INVITATION_DEFAULTS['wd-chateau'] },

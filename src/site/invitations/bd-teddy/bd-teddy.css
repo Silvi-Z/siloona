@@ -1,0 +1,134 @@
+/* =========================================================
+   "bd-teddy" — a watercolour teddy bear on an oval paper card,
+   over a pale blue harlequin with gold sparkles (the supplied
+   reference). The other sections are paper capsules on the same
+   harlequin. Sizes are cqw of the sheet. Scoped under .bth.
+   ========================================================= */
+.bth{
+  --paper:#fbf8f3; --line:#a8794f; --brown:#6e4728; --ink:#5a3b22; --mute:#866a55;
+  --blue:#c6dbe9; --cream:#f7f2ea; --gold:#d8b25c;
+  --serif:"Noto Serif Armenian","Sylfaen",Georgia,serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  min-height:100vh; color:var(--ink); text-align:center; overflow-x:clip;
+  font:400 1rem/1.7 var(--serif); -webkit-font-smoothing:antialiased;
+  /* the harlequin: a blue diamond per tile leaves cream ones between, and
+     a gold sparkle where the side points meet */
+  background:var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='196'><path d='M60 0L120 98L60 196L0 98Z' fill='%23c6dbe9'/><g fill='%23d8b25c'><path id='s' d='M0 88C.6 95 3 97.4 10 98C3 98.6 .6 101 0 108C-.6 101 -3 98.6 -10 98C-3 97.4 -.6 95 0 88Z'/><use href='%23s' x='120'/></g></svg>") 0 0/116px 190px;
+}
+.bth,.bth *{box-sizing:border-box; margin:0; padding:0}
+.bth :focus-visible{outline:2px solid var(--line); outline-offset:4px}
+@media (min-width:700px){.bth{background-size:150px 245px}}
+
+.bth .sheet{position:relative; width:min(100%,500px); margin:0 auto; container-type:inline-size}
+.bth .blk{position:relative; padding:5cqw 4cqw}
+
+/* paper with a faint watercolour grain */
+.bth .oval,.bth .card{
+  position:relative; background-color:var(--paper);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .34 0 0 0 .22 -.06'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  border:max(2px,.6cqw) solid var(--line);
+  box-shadow:0 2.4cqw 6cqw -3cqw rgba(60,90,120,.35);
+}
+.bth .oval{border-radius:50%}
+.bth .card{border-radius:50% / 16cqw; padding:13cqw 10cqw 14cqw}
+
+/* reveal: .r children appear once their section is in view */
+.bth .r{opacity:0; transform:translateY(14px); transition:opacity 1s var(--ease),transform 1s var(--ease); transition-delay:calc(var(--i,0)*.12s)}
+.bth .in .r{opacity:1; transform:none}
+
+/* ---------- sparkles ---------- */
+.bth .spark{position:absolute; width:var(--s,7cqw); fill:var(--gold); filter:drop-shadow(0 0 1.4cqw rgba(255,226,150,.8)); animation:bth-twinkle 3.4s ease-in-out var(--d) infinite; pointer-events:none; z-index:1}
+@keyframes bth-twinkle{0%,100%{opacity:.35; scale:.6; rotate:0deg} 50%{opacity:1; scale:1; rotate:20deg}}
+.bth .hero .s1{left:2cqw; top:6cqw}
+.bth .hero .s2{right:1cqw; top:46cqw; --s:5.5cqw}
+.bth .hero .s3{left:0; top:118cqw; --s:5cqw}
+.bth .hero .s4{right:3cqw; bottom:10cqw}
+
+/* ---------- the bear ---------- */
+.bth .bear{display:block; width:39cqw; margin:0 auto; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.bth .bear img{display:block; width:100%; height:auto; transform-origin:50% 92%; animation:bth-sway 6s ease-in-out infinite}
+.bth .bear.hop{animation:bth-hop .8s var(--ease)}
+@keyframes bth-sway{0%,100%{rotate:-1.6deg} 50%{rotate:1.6deg}}
+@keyframes bth-hop{30%{translate:0 -6cqw} 55%{translate:0 0} 70%{translate:0 -1.6cqw} 85%{translate:0 0}}
+
+/* ---------- cover ---------- */
+.bth .hero{padding-top:7cqw; padding-bottom:7cqw}
+.bth .hero .oval{padding:6cqw 9cqw 19cqw}
+.bth .kick{display:block; width:72cqw; margin:0 auto -3cqw; overflow:visible}
+.bth .kick text{font:500 15px var(--serif); letter-spacing:.22em; text-transform:uppercase; fill:var(--brown)}
+.bth .kick-edit{max-width:56cqw; font:500 max(12px,3.4cqw)/1.6 var(--serif); letter-spacing:.2em; text-transform:uppercase; color:var(--brown); margin:12cqw auto 2cqw}
+.bth .hero .bear{margin-top:1cqw}
+.bth .hero h1{margin:2cqw -5cqw 0; font-weight:400}
+.bth .owner{display:block; font:italic 400 max(40px,14.5cqw)/1.1 var(--serif); font-stretch:87.5%; letter-spacing:-.01em; color:#7a4e2b}
+.bth .htitle{display:block; margin-top:1cqw; font:400 max(26px,8.6cqw)/1.08 var(--serif); font-stretch:62.5%; letter-spacing:-.005em; text-transform:uppercase; color:var(--brown); text-wrap:balance}
+.bth .when{margin-top:6cqw}
+.bth .hdate{font:700 max(15px,4.6cqw)/1.35 var(--serif); font-stretch:62.5%; text-transform:uppercase; letter-spacing:.02em; color:var(--ink)}
+.bth .htime{margin-top:.6cqw; font:700 max(13px,3.8cqw)/1.4 var(--serif); font-stretch:62.5%; color:var(--ink)}
+.bth .hwhere{max-width:62cqw; margin:4.5cqw auto 0; font:700 max(13px,3.8cqw)/1.35 var(--serif); font-stretch:62.5%; color:var(--ink); text-wrap:balance}
+.bth .hnote{max-width:52cqw; margin:4.5cqw auto 0; font:400 max(13px,3.9cqw)/1.35 var(--serif); font-stretch:75%; color:var(--brown); text-wrap:balance}
+
+/* ---------- shared type ---------- */
+.bth .head{font:400 max(24px,8.4cqw)/1.15 var(--serif); font-stretch:62.5%; text-transform:uppercase; letter-spacing:.01em; color:var(--brown); text-wrap:balance}
+.bth .head::after{content:""; display:block; width:10cqw; height:max(1px,.3cqw); margin:3.6cqw auto 0; background:var(--line); opacity:.7}
+.bth .body{font:400 max(15px,4.1cqw)/1.75 var(--serif); color:var(--mute); max-width:30em; margin:4.5cqw auto 0; text-wrap:pretty}
+
+.bth .btn{
+  display:inline-block; margin-top:7cqw; padding:3cqw 7cqw; border-radius:999px; border:0;
+  background:var(--brown); color:var(--paper); text-decoration:none; cursor:pointer;
+  font:600 max(13px,3.5cqw)/1.3 var(--serif); font-stretch:75%; letter-spacing:.12em; text-transform:uppercase;
+  box-shadow:0 1.2cqw 2.4cqw -1.4cqw rgba(70,40,15,.6); transition:transform .3s var(--ease),background .3s;
+}
+.bth .btn:hover{transform:translateY(-2px); background:var(--ink)}
+
+/* ---------- countdown: four little ovals ---------- */
+.bth .cells{display:flex; justify-content:center; gap:2.6cqw; margin-top:7cqw}
+.bth .cells span{display:flex; flex-direction:column; align-items:center; justify-content:center; width:15cqw; aspect-ratio:.78; border-radius:50%; border:max(1px,.35cqw) solid var(--line); background:#fffdf9; font:400 max(10px,2.6cqw)/1.3 var(--serif); color:var(--mute)}
+.bth .cells b{font:600 max(20px,6.4cqw)/1.1 var(--serif); font-stretch:62.5%; color:var(--brown); font-variant-numeric:tabular-nums}
+
+/* ---------- program ---------- */
+.bth .tl{list-style:none; margin:6cqw auto 0; text-align:left}
+.bth .tl li{position:relative; display:grid; grid-template-columns:15cqw 1fr; align-items:baseline; gap:3cqw; padding:3cqw 0; border-bottom:max(1px,.3cqw) dotted rgba(168,121,79,.55)}
+.bth .tl li:last-child{border-bottom:0}
+.bth .tl time{font:700 max(15px,4.4cqw)/1.3 var(--serif); font-stretch:62.5%; color:var(--brown)}
+.bth .tl li>span{font:400 max(15px,4.2cqw)/1.4 var(--serif)}
+.bth.editing .tl li{padding-right:6cqw}
+
+/* ---------- venue ---------- */
+.bth .vname{margin-top:5cqw; font:500 max(18px,5.6cqw)/1.3 var(--serif); color:var(--ink); text-wrap:balance}
+.bth .vaddr{margin-top:1.4cqw; font:400 max(14px,3.9cqw)/1.55 var(--serif); color:var(--mute)}
+
+/* ---------- rsvp ---------- */
+.bth .rsvp .card{padding-inline:9cqw}
+.bth .form{display:grid; gap:5cqw; margin-top:7cqw; text-align:left}
+.bth .field{display:grid; gap:1.4cqw; font:500 max(13px,3.4cqw)/1.4 var(--serif); color:var(--brown)}
+.bth .field input,.bth .field select{width:100%; font:400 16px/1.5 var(--serif); color:var(--ink); background:#fffdf9; border:1px solid rgba(168,121,79,.55); border-radius:999px; padding:10px 18px; transition:border-color .3s}
+.bth .field select{appearance:none; background:#fffdf9 linear-gradient(45deg,transparent 50%,var(--line) 50%) right 18px center/7px 7px no-repeat}
+.bth .field input:focus,.bth .field select:focus{outline:0; border-color:var(--brown)}
+.bth .field input[aria-invalid]{border-color:#b24a3a}
+.bth .err{font-weight:400; color:#b24a3a}
+.bth .choice{display:grid; grid-template-columns:1fr 1fr; gap:3cqw}
+.bth .choice label{position:relative; display:flex; align-items:center; justify-content:center; min-height:46px; padding:2cqw; border-radius:999px; background:#fffdf9; border:1px solid rgba(168,121,79,.55); font:500 max(13px,3.6cqw)/1.3 var(--serif); cursor:pointer; transition:background .3s,color .3s}
+.bth .choice input{position:absolute; opacity:0; pointer-events:none}
+.bth .choice label.on{background:var(--brown); border-color:var(--brown); color:var(--paper)}
+.bth .choice label:has(input:focus-visible){outline:2px solid var(--line); outline-offset:3px}
+.bth .send{justify-self:center; min-width:60%; margin-top:2cqw}
+.bth .thanks{margin-top:7cqw; font:500 max(17px,5cqw)/1.6 var(--serif); color:var(--brown); animation:bth-pop .6s var(--ease) both}
+@keyframes bth-pop{from{opacity:0; transform:scale(.94)}}
+
+/* ---------- closing ---------- */
+.bth .closing{padding-bottom:10cqw}
+.bth .closing .oval{width:74cqw; margin:0 auto; padding:9cqw 9cqw 17cqw}
+.bth .bear.mini{width:24cqw}
+.bth .cline{margin-top:3cqw; font:400 max(20px,6.6cqw)/1.15 var(--serif); font-stretch:62.5%; text-transform:uppercase; color:var(--brown); text-wrap:balance}
+.bth .sig{margin-top:2cqw; font:italic 400 max(18px,5.6cqw)/1.3 var(--serif); color:#7a4e2b}
+
+/* ---------- live editing ---------- */
+.bth .wdb-editable{outline:1px dashed transparent; outline-offset:3px; border-radius:2px; transition:outline-color .2s}
+.bth .wdb-editable:hover,.bth .wdb-editable:focus{outline-color:var(--line)}
+.bth .wdb-edit-input{font:400 15px var(--serif); color:var(--ink); background:#fffdf9; border:1px dashed var(--line); border-radius:4px; padding:6px 8px; margin:2cqw 0}
+.bth.editing .r{opacity:1; transform:none; transition:none}
+
+@media (prefers-reduced-motion:reduce){
+  .bth *,.bth *::before,.bth *::after{animation:none!important; transition:none!important}
+  .bth .r{opacity:1; transform:none}
+}

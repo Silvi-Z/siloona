@@ -28,6 +28,7 @@ const TITLES = {
   'bd-build': { ru: 'Айку 2 года', en: 'Hayk turns 2' },
   'bd-castle': { ru: 'Элен 4 года', en: 'Elen turns 4' },
   'bd-dots': { ru: 'Соне 6 лет', en: 'Sona’s 6th birthday' },
+  'bd-teddy': { ru: 'Араму 1 год', en: 'Aram’s first birthday' },
   'gp-balloons': { ru: 'Мальчик или девочка?', en: 'Boy or girl?' },
   'gp-stork': { ru: 'Мальчик или девочка? · аист', en: 'Boy or girl? · stork' },
   'ce-garland': { ru: 'Рождественский вечер', en: 'Christmas evening' },
