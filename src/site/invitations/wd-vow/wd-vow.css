@@ -174,18 +174,14 @@
 @keyframes wvw-eq{from{height:3px}to{height:12px}}
 
 /* ---------- wide screens: text to the left, the faces free on the right ---------- */
+/* ---------- wide screens: everything stays centred; the photo shows the
+   faces near the top and darkens towards the bottom, where the cover's
+   names sit, and evenly behind the sections that scroll over it ---------- */
 @media (min-aspect-ratio:1/1){
   .wvw .bg img{object-position:50% 24%}
-  .wvw .bg::after{background:linear-gradient(90deg,rgba(24,16,10,.55),rgba(24,16,10,.25) 50%,rgba(24,16,10,.15))}
-  .wvw .hero{text-align:left}
-  .wvw .hero-ph{justify-items:start; padding-left:7vw}
-  .wvw .rule{margin-left:0}
-  .wvw .sec{text-align:left}
-  .wvw .sec .wrap{margin-left:calc(7vw - 28px)}
-  .wvw .big,.wvw .form,.wvw .btns,.wvw .dress,.wvw .cd,.wvw .intro-text,.wvw .tl,.wvw .seat-in,.wvw .wish-in{margin-left:0}
-  .wvw .btns,.wvw .dress,.wvw .cd{justify-content:flex-start}
-  .wvw .seat-res{justify-items:start}
-  .wvw .window{justify-items:start; padding-left:7vw; text-align:left}
+  .wvw .bg::after{background:radial-gradient(ellipse 60% 75% at 50% 55%,rgba(24,16,10,.38),rgba(24,16,10,0) 100%),linear-gradient(180deg,rgba(24,16,10,.34),rgba(24,16,10,.2) 30%,rgba(24,16,10,.42) 65%,rgba(24,16,10,.72))}
+  .wvw .hero-ph{padding-bottom:9svh}
+  .wvw .names{font-size:clamp(56px,7.4vw,104px)}
 }
 
 /* ---------- live editing ---------- */
