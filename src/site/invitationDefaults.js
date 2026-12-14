@@ -52,6 +52,8 @@ import { bdDotsDefaultData } from './invitations/bd-dots/data'
 import { bdDotsSections } from './invitations/bd-dots/sections'
 import { gpStorkDefaultData } from './invitations/gp-stork/data'
 import { gpStorkSections } from './invitations/gp-stork/sections'
+import { gpBowsDefaultData } from './invitations/gp-bows/data'
+import { gpBowsSections } from './invitations/gp-bows/sections'
 import { ceGarlandDefaultData } from './invitations/ce-garland/data'
 import { ceGarlandSections } from './invitations/ce-garland/sections'
 import { cePineDefaultData } from './invitations/ce-pine/data'
@@ -125,6 +127,7 @@ export const INVITATION_DEFAULTS = {
   'bd-build': bdBuildDefaultData,
   'bd-castle': bdCastleDefaultData,
   'gp-stork': gpStorkDefaultData,
+  'gp-bows': gpBowsDefaultData,
   'ce-garland': ceGarlandDefaultData,
   'ce-pine': cePineDefaultData,
   'bd-dots': bdDotsDefaultData,
@@ -171,6 +174,7 @@ export const INVITATION_SECTIONS = {
   'bd-build': bdBuildSections,
   'bd-castle': bdCastleSections,
   'gp-stork': gpStorkSections,
+  'gp-bows': gpBowsSections,
   'ce-garland': ceGarlandSections,
   'ce-pine': cePineSections,
   'bd-dots': bdDotsSections,

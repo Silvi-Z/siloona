@@ -450,6 +450,17 @@ export const PREFILL = {
       schedule: ev.schedule?.length ? [...ev.schedule].sort((x, y) => (x.time || '').localeCompare(y.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
     };
   },
+  // gp-bows: the parents' names on the cover; no programme in this design.
+  'gp-bows': (ev) => {
+    const a = ev.person1?.first?.trim();
+    const b = ev.person2?.first?.trim();
+    return {
+      parents: { first: a, second: b },
+      eventDate: eventDateTime(ev),
+      venue: venue(ev),
+      closing: { signature: a && b ? `${a} և ${b}` : undefined },
+    };
+  },
   'ce-garland': (ev) => {
     const company = ev.company?.trim();
     return {

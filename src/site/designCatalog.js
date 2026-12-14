@@ -3,6 +3,7 @@ import wdBeigeThumb from './assets/wd-beige-catalog.png'
 import bdAnimalsThumb from './invitations/bd-animals/assets/catalog-thumb.webp'
 import gpBalloonsThumb from './invitations/gp-balloons/assets/catalog-thumb.webp'
 import gpStorkThumb from './invitations/gp-stork/assets/catalog-thumb.webp'
+import gpBowsThumb from './invitations/gp-bows/assets/catalog-thumb.webp'
 import ceGarlandThumb from './invitations/ce-garland/assets/catalog-thumb.webp'
 import cePineThumb from './invitations/ce-pine/assets/catalog-thumb.webp'
 import ceTruckThumb from './invitations/ce-truck/assets/catalog-thumb.webp'
@@ -70,6 +71,7 @@ import bdCastleThumb2 from './invitations/bd-castle/assets/catalog-thumb2.webp'
 import bdDotsThumb2 from './invitations/bd-dots/assets/catalog-thumb2.webp'
 import gpBalloonsThumb2 from './invitations/gp-balloons/assets/catalog-thumb2.webp'
 import gpStorkThumb2 from './invitations/gp-stork/assets/catalog-thumb2.webp'
+import gpBowsThumb2 from './invitations/gp-bows/assets/catalog-thumb2.webp'
 import ceGarlandThumb2 from './invitations/ce-garland/assets/catalog-thumb2.webp'
 import cePineThumb2 from './invitations/ce-pine/assets/catalog-thumb2.webp'
 import ceTruckThumb2 from './invitations/ce-truck/assets/catalog-thumb2.webp'
@@ -579,6 +581,21 @@ export const WEB_DESIGNS = [
     image: gpStorkThumb,
     image2: gpStorkThumb2,
     tint: '#E6E8EF',
+  },
+  {
+    id: 'gp-bows',
+    kind: 'web',
+    title: 'Տղա՞, թե՞ աղջիկ · ժապավեններ',
+    code: 'WEB-BAP-04',
+    type: 'Գենդերի բացահայտում',
+    category: 'genderReveal',
+    eventTypes: ['genderReveal'],
+    available: true,
+    previewSlug: 'gp-bows',
+    previewRoute: '/invitations/preview/gp-bows',
+    image: gpBowsThumb,
+    image2: gpBowsThumb2,
+    tint: '#F2E9EE',
   },
   {
     id: 'ce-garland',

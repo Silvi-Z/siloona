@@ -2,6 +2,7 @@ import WdBeigeInvitation from './invitations/wd-beige/WdBeigeInvitation'
 import BdAnimalsInvitation from './invitations/bd-animals/BdAnimalsInvitation'
 import GpBalloonsInvitation from './invitations/gp-balloons/GpBalloonsInvitation'
 import GpStorkInvitation from './invitations/gp-stork/GpStorkInvitation'
+import GpBowsInvitation from './invitations/gp-bows/GpBowsInvitation'
 import BpBlueInvitation from './invitations/bp-blue/BpBlueInvitation'
 import WdGreenInvitation from './invitations/wd-green/WdGreenInvitation'
 import WdGardenInvitation from './invitations/wd-garden/WdGardenInvitation'
@@ -54,6 +55,7 @@ export const INVITATION_PREVIEWS = {
   'bd-animals': { component: BdAnimalsInvitation, title: 'Նարեի 1 տարեկանը', defaultData: INVITATION_DEFAULTS['bd-animals'] },
   'gp-balloons': { component: GpBalloonsInvitation, title: 'Տղա՞, թե՞ Աղջիկ', defaultData: INVITATION_DEFAULTS['gp-balloons'] },
   'gp-stork': { component: GpStorkInvitation, title: 'Տղա՞, թե՞ աղջի՞կ · արագիլ', defaultData: INVITATION_DEFAULTS['gp-stork'] },
+  'gp-bows': { component: GpBowsInvitation, title: 'Տղա՞, թե՞ աղջիկ · ժապավեններ', defaultData: INVITATION_DEFAULTS['gp-bows'] },
   'bp-blue': { component: BpBlueInvitation, title: 'Սամվելի մկրտությունը', defaultData: INVITATION_DEFAULTS['bp-blue'] },
   'wd-green': { component: WdGreenInvitation, title: 'Նարե և Արամ', defaultData: INVITATION_DEFAULTS['wd-green'] },
   'wd-garden': { component: WdGardenInvitation, title: 'Նարե և Արամ', defaultData: INVITATION_DEFAULTS['wd-garden'] },
