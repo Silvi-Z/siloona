@@ -93,9 +93,12 @@ test('the header and the footer link /favors, in all 3 languages', () => {
   }
 })
 
-test('the form: item chips (the one it opened from chosen), no chips without items, send disabled until required fields', async () => {
+test('the form: item select (the one it opened from chosen), no select without items, send disabled until required fields', async () => {
   const html = ui.dialog('/favors', LIST.slice(0, 2), 'by-qty')
-  assert.equal((html.match(/type="checkbox" checked=""/g) || []).length, 1, 'only the item it opened from is ticked')
+  // the select starts closed, showing the item it opened from
+  assert.match(html, /class="fv-select-btn" aria-expanded="false"/)
+  assert.doesNotMatch(html, /fv-count/, 'one item chosen: no count badge')
+  assert.match(ui.dialog('/favors', LIST.slice(0, 2), null), /class="fv-select-btn empty"/, 'nothing chosen: the placeholder')
   assert.match(html, /<button type="button" class="om-next" disabled=""/)
   assert.doesNotMatch(ui.dialog('/favors', [], null), /Ապրանք</)
 
