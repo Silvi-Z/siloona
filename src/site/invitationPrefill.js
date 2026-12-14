@@ -185,6 +185,20 @@ export const PREFILL = {
       closing: { signature: name ? `Սիրով՝ ${g} ընտանիք` : undefined },
     };
   },
+  // bd-rip: the name in the title, the calendar entry and the signature;
+  // the age drives the numbers ({age} and {old} stay in the texts).
+  'bd-rip': (ev) => {
+    const name = ev.celebrant?.first?.trim();
+    const age = ev.celebrant?.age ? String(ev.celebrant.age) : undefined;
+    return {
+      person: { name, age },
+      hero: { title: name ? `${withArticle(name)} դառնում է` : undefined },
+      eventDate: eventDateTime(ev),
+      venue: venue(ev),
+      details: { calendarTitle: name ? `${genitive(name)} {age}-ամյակը` : undefined },
+      closing: { signature: name ? `Սիրով՝ ${name} ({age}, զինված տորթով)` : undefined },
+    };
+  },
   'bd-cars': (ev) => {
     const name = ev.celebrant?.first?.trim();
     return {
