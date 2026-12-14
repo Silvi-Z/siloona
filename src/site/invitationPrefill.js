@@ -154,6 +154,21 @@ export const PREFILL = {
       schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
     };
   },
+  // bd-space: the cover shows the name and the age apart («Լևոն» / «4
+  // տարեկան»); the signature is «Լևոնը և ծնողները».
+  'bd-space': (ev) => {
+    const name = ev.celebrant?.first?.trim();
+    const age = ev.celebrant?.age ? String(ev.celebrant.age) : undefined;
+    return {
+      child: { name, age },
+      hero: { name, age },
+      eventDate: eventDateTime(ev),
+      venue: venue(ev),
+      closing: { signature: name ? `${withArticle(name)} և ծնողները` : undefined },
+      rsvp: { thanksNo: name ? `Շնորհակալություն, {name}։ Կկարոտենք ձեզ, և ${withArticle(name)} ձեզ համար մի աստղ կպահի։` : undefined },
+      schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
+    };
+  },
   'bd-cars': (ev) => {
     const name = ev.celebrant?.first?.trim();
     return {

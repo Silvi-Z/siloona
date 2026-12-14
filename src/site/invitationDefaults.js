@@ -40,6 +40,8 @@ import { bdStitchDefaultData } from './invitations/bd-stitch/data'
 import { bdStitchSections } from './invitations/bd-stitch/sections'
 import { bdTeddyDefaultData } from './invitations/bd-teddy/data'
 import { bdTeddySections } from './invitations/bd-teddy/sections'
+import { bdSpaceDefaultData } from './invitations/bd-space/data'
+import { bdSpaceSections } from './invitations/bd-space/sections'
 import { bdCarsDefaultData } from './invitations/bd-cars/data'
 import { bdCarsSections } from './invitations/bd-cars/sections'
 import { bdBuildDefaultData } from './invitations/bd-build/data'
@@ -127,6 +129,7 @@ export const INVITATION_DEFAULTS = {
   'ce-pine': cePineDefaultData,
   'bd-dots': bdDotsDefaultData,
   'bd-teddy': bdTeddyDefaultData,
+  'bd-space': bdSpaceDefaultData,
   'ce-truck': ceTruckDefaultData,
   'ce-toast': ceToastDefaultData,
   'ce-holly': ceHollyDefaultData,
@@ -172,6 +175,7 @@ export const INVITATION_SECTIONS = {
   'ce-pine': cePineSections,
   'bd-dots': bdDotsSections,
   'bd-teddy': bdTeddySections,
+  'bd-space': bdSpaceSections,
   'ce-truck': ceTruckSections,
   'ce-toast': ceToastSections,
   'ce-holly': ceHollySections,
