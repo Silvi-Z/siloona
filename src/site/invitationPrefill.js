@@ -420,6 +420,18 @@ export const PREFILL = {
       schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
     };
   },
+  'wd-nur': (ev) => {
+    // Two places: [0] the ceremony, [1] the celebration.
+    const places = (ev.locations || []).slice(0, 2).map((l) => compact({ time: l.time, name: l.name, address: l.address }));
+    const defaults = INVITATION_DEFAULTS['wd-nur'].places;
+    return {
+      // Bride first, as on the cover (person1 is the bride).
+      couple: { bride: ev.person1?.first?.trim(), groom: ev.person2?.first?.trim() },
+      eventDate: eventDateTime(ev),
+      places: places.length ? defaults.map((d, i) => ({ ...d, ...places[i] })) : undefined,
+      schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title, note: '' })) : undefined,
+    };
+  },
   'wd-meadow': (ev) => {
     // Two places: [0] the ceremony, [1] the celebration.
     const places = (ev.locations || []).slice(0, 2).map((l) => compact({ time: l.time, name: l.name, address: l.address }));
