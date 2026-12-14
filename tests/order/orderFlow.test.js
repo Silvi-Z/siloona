@@ -15,8 +15,13 @@ const design = (id, kind = 'web') => ({ id, kind, available: true, pricing: DESI
 const ids = (g) => g.questions.map((q) => q.id)
 
 test('steps: option → the three question groups → contact', () => {
-  assert.deepEqual(stepsFor('wd-velvet', 'diy'), ['option', 'guests', 'day', 'last', 'contact'])
-  assert.equal(stepsFor('bd-animals', 'assisted').length, 5)
+  assert.deepEqual(stepsFor('wd-velvet', 'diy', true), ['option', 'extras', 'guests', 'day', 'last', 'contact'])
+  assert.equal(stepsFor('bd-animals', 'assisted', true).length, 6)
+  // «Ոչ» or not answered yet: straight from the question to the contact details
+  assert.deepEqual(stepsFor('wd-velvet', 'diy', false), ['option', 'extras', 'contact'])
+  assert.deepEqual(stepsFor('wd-velvet', 'diy'), ['option', 'extras', 'contact'])
+  assert.equal(canContinue('extras', { wantAddons: null }), false)
+  assert.equal(canContinue('extras', { wantAddons: false }), true)
 })
 
 test('you can only go on from the first step once an option is chosen', () => {
@@ -53,8 +58,8 @@ test('rush is only asked with «Siloona-ն թող պատրաստի»; print inte
 
 test('a group left with no question is skipped and the step count follows', () => {
   // a card design gets no feature add-ons, only print adaptation + print interest
-  const steps = stepsFor('card-mouse', 'diy')
-  assert.deepEqual(steps, ['option', 'last', 'contact'])
+  const steps = stepsFor('card-mouse', 'diy', true)
+  assert.deepEqual(steps, ['option', 'extras', 'last', 'contact'])
 })
 
 test('prices come from prices.js; an option without a price counts as 0', () => {

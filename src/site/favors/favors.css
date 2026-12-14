@@ -73,7 +73,6 @@
 .fv-dialog .om{max-width:520px}
 .fv-dialog .om-body{padding-top:18px}
 .fv-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:end}
-.fv-chips label span{margin-right:6px}
 .fv-opt{font-size:11.5px; color:var(--om-muted)}
 .fv-dialog .fv-date{
   width:100%; height:48px; border:1px solid var(--om-line); border-radius:0; background:var(--om-paper);
@@ -85,3 +84,30 @@
 @media (min-width:761px){ .fv-dialog .fv-foot .om-next{flex:none} }
 @media (max-width:420px){ .fv-row{grid-template-columns:1fr} }
 @media (max-width:760px){ .fv-dialog .om{max-width:none} }
+
+/* «Ապրանք»: a select that takes several items (FavorsSelect.jsx) */
+.fv-dialog .fv-label{display:block; font-size:12.5px; color:var(--om-muted); margin-bottom:6px}
+.fv-select-btn{display:flex; align-items:center; gap:10px; width:100%; height:48px; padding:0 14px; border:1px solid var(--om-line); border-radius:0; background:var(--om-paper); font:inherit; font-size:15px; color:var(--om-ink); text-align:left; cursor:pointer; transition:border-color .2s}
+.fv-select-btn>span:first-child{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.fv-select-btn.empty>span:first-child{color:var(--om-muted)}
+.fv-select-btn svg{width:12px; height:8px; flex:none; fill:none; stroke:currentColor; stroke-width:1.4; transition:transform .25s}
+.fv-select.open .fv-select-btn{border-color:var(--om-burgundy)}
+.fv-select.open .fv-select-btn svg{transform:rotate(180deg)}
+.fv-count{flex:none; min-width:22px; height:22px; padding:0 6px; border-radius:11px; background:var(--om-burgundy); color:#fff; font-size:12px; line-height:22px; text-align:center}
+.fv-panel{border:1px solid var(--om-burgundy); border-top:0; background:var(--om-paper); animation:fv-drop .2s ease}
+@keyframes fv-drop{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
+.fv-search{display:block; width:100%; height:42px; padding:0 14px; border:0; border-bottom:1px solid var(--om-line); background:var(--om-ivory); font:inherit; font-size:14px; color:var(--om-ink); outline:none}
+.fv-panel ul{list-style:none; margin:0; padding:4px 0; max-height:264px; overflow-y:auto; overscroll-behavior:contain}
+.fv-panel li label{display:flex; align-items:center; gap:12px; min-height:52px; padding:6px 14px; cursor:pointer; transition:background .15s}
+.fv-panel li label:hover{background:var(--om-ivory)}
+.fv-panel li input{position:absolute; opacity:0; pointer-events:none}
+.fv-tick{flex:none; width:18px; height:18px; border:1px solid rgba(25,23,22,.3); position:relative; transition:background .15s,border-color .15s}
+.fv-panel li label.on .fv-tick{background:var(--om-burgundy); border-color:var(--om-burgundy)}
+.fv-panel li label.on .fv-tick::after{content:""; position:absolute; left:5px; top:1px; width:5px; height:10px; border:solid #fff; border-width:0 1.6px 1.6px 0; transform:rotate(45deg)}
+.fv-panel li input:focus-visible+.fv-tick{outline:2px solid var(--om-burgundy); outline-offset:2px}
+.fv-panel li img{flex:none; width:32px; height:40px; object-fit:cover; background:var(--om-ivory)}
+.fv-name{flex:1; min-width:0; font-size:14.5px}
+.fv-price{flex:none; font-size:12.5px; color:var(--om-muted)}
+.fv-none{padding:14px; font-size:13.5px; color:var(--om-muted)}
+.fv-done{display:block; width:100%; height:44px; border:0; border-top:1px solid var(--om-line); background:none; font:inherit; font-size:13px; letter-spacing:.08em; color:var(--om-burgundy); cursor:pointer}
+.fv-done:hover{background:var(--om-ivory)}

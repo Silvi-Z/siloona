@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import EclipseCard from './EclipseCard'
 import { WEB_DESIGNS } from './designCatalog'
+import { newestFirst } from './designDates'
 import { useLang, useText } from './i18n'
 import OrderModal from './order/OrderModal'
 
@@ -18,7 +19,7 @@ const TEXT = {
 export default function WebCatalog({ category = 'all' }) {
   const { to } = useLang()
   const t = useText(TEXT)
-  const visible = category === 'all' ? WEB_DESIGNS : WEB_DESIGNS.filter((d) => d.category === category)
+  const visible = newestFirst(category === 'all' ? WEB_DESIGNS : WEB_DESIGNS.filter((d) => d.category === category))
   // the design being ordered; it stays mounted after closing, so the dialog
   // can close smoothly and keeps what was already filled in
   const [order, setOrder] = useState({ design: null, open: false })

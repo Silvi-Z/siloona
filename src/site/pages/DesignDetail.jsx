@@ -17,7 +17,6 @@ import useSeo from '../useSeo'
 const TEXT = {
   hy: {
     back: 'Բոլոր հրավիրատոմսերը', notFound: 'Այս դիզայնը չի գտնվել։',
-    lead: 'Սա ցուցադրական հրավեր է օրինակ անուններով։ Անունները, ամսաթիվը, վայրերը, տեքստերը և լուսանկարները փոխարինվում են Ձերով, իսկ դիզայնը մնում է նույնը։',
     live: 'Կենդանի դեմո', liveHint: 'Թերթեք հրավերը հենց այստեղ՝ ինչպես հյուրը կտեսնի հեռախոսում։',
     full: 'Բացել ամբողջ էկրանով', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
     langs: 'Հրավերի լեզուները', mood: 'Ոճը', included: 'Ներառված է', free: 'անվճար',
@@ -27,7 +26,6 @@ const TEXT = {
   },
   ru: {
     back: 'Все приглашения', notFound: 'Этот дизайн не найден.',
-    lead: 'Это демонстрационное приглашение с примерными именами. Имена, дата, места, тексты и фотографии заменяются Вашими, а дизайн остаётся тем же.',
     live: 'Живое демо', liveHint: 'Пролистайте приглашение прямо здесь — так его увидит гость на телефоне.',
     full: 'Открыть на весь экран', choose: 'Заказать', option: 'Как подготовить',
     langs: 'Языки приглашения', mood: 'Стиль', included: 'Включено', free: 'бесплатно',
@@ -37,7 +35,6 @@ const TEXT = {
   },
   en: {
     back: 'All invitations', notFound: 'This design was not found.',
-    lead: 'This is a demo invitation with sample names. The names, date, places, texts and photos become yours; the design stays the same.',
     live: 'Live demo', liveHint: 'Scroll the invitation right here — exactly as a guest will see it on their phone.',
     full: 'Open full screen', choose: 'Order', option: 'How it’s made',
     langs: 'Invitation languages', mood: 'Style', included: 'Included', free: 'free',
@@ -107,6 +104,8 @@ export default function DesignDetail() {
       <section className="dd-hero">
         <div className="wrap dd-grid">
           <div className="dd-stage">
+            {/* on a phone the invitation comes first, so the way back sits over it */}
+            <Link className="dd-back dd-back-m" to={to('/invitations')}>← {t.back}</Link>
             <div className="dd-phone" aria-label={t.live}>
               <div className="dd-phone-screen" ref={screen}>
                 {slug ? (
@@ -120,10 +119,9 @@ export default function DesignDetail() {
           </div>
 
           <div className="dd-info">
-            <Link className="dd-back" to={to('/invitations')}>← {t.back}</Link>
+            <Link className="dd-back dd-back-d" to={to('/invitations')}>← {t.back}</Link>
             <p className="eyebrow">{CATEGORY_LABELS_I18N[lang][design.category]} · {design.code}</p>
             <h1>{title}</h1>
-            <p className="dd-lead">{t.lead}</p>
 
             <div className="dd-order">
               <p className="dd-label">{t.option}</p>
@@ -138,7 +136,7 @@ export default function DesignDetail() {
 
             <dl className="dd-facts">
               <div><dt>{t.langs}</dt><dd>{langs.map((l) => LANG_NAMES_IN[lang][l]).join(' · ')}</dd></div>
-              {moods.length > 0 && <div><dt>{t.mood}</dt><dd>{moods.map((m) => MOOD_LABELS[lang][m]).join(' · ')}</dd></div>}
+              {/* {moods.length > 0 && <div><dt>{t.mood}</dt><dd>{moods.map((m) => MOOD_LABELS[lang][m]).join(' · ')}</dd></div>} */}
               {included.length > 0 && <div><dt>{t.included}</dt><dd>{included.map((a) => a.name[lang] || a.name.hy).join(' · ')}</dd></div>}
             </dl>
           </div>

@@ -5,6 +5,7 @@ import { DateField } from '../invitations/shared/ArmenianDate'
 import { CHANNELS, contactErrors } from '../order/orderFlow'
 import { ORDER_TEXT } from '../order/orderText'
 import { FAVORS_REQUEST_ID } from '../favors'
+import FavorsSelect from './FavorsSelect'
 import { useLang, useText } from '../i18n'
 import '../order/orderModal.css'
 import './favors.css'
@@ -125,8 +126,6 @@ export default function FavorsRequestDialog({ favors, initial, onClose }) {
     }
   }
 
-  const toggle = (id) => set((x) => ({ items: x.items.includes(id) ? x.items.filter((i) => i !== id) : [...x.items, id] }))
-
   return (
     <div className="om-overlay fv-dialog" onMouseDown={(e) => { if (e.target === e.currentTarget) closeRef.current() }}>
       <div className="om" ref={box} role="dialog" aria-modal="true" aria-labelledby={titleId}>
@@ -148,20 +147,10 @@ export default function FavorsRequestDialog({ favors, initial, onClose }) {
             <form noValidate onSubmit={(e) => { e.preventDefault(); send() }}>
               <div className="om-fields">
                 {favors.length > 0 && (
-                  <fieldset className="om-field">
-                    <legend>{t.items}</legend>
-                    <div className="om-chips fv-chips">
-                      {favors.map((x) => {
-                        const on = f.items.includes(x.id)
-                        return (
-                          <label key={x.id} className={on ? 'on' : ''}>
-                            <input type="checkbox" checked={on} onChange={() => toggle(x.id)} />
-                            {on && <span aria-hidden="true">✓ </span>}{x.name[lang] || x.name.hy}
-                          </label>
-                        )
-                      })}
-                    </div>
-                  </fieldset>
+                  <div className="om-field">
+                    <span className="fv-label" id="fv-items">{t.items}</span>
+                    <FavorsSelect favors={favors} value={f.items} onChange={(items) => set({ items })} labelId="fv-items" />
+                  </div>
                 )}
                 <div className="fv-row">
                   <div className="om-field">

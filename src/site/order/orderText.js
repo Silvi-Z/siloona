@@ -14,6 +14,10 @@ export const ORDER_TEXT = {
     priceLater: 'Գինը կճշտենք',
     demoNote: 'Հրավերում դեռ օրինակ տեքստեր են։', editOnSite: 'Խմբագրել կայքում →',
     editedNote: 'Ձեր խմբագրած տարբերակը կկցվի հայտին։', continueEdit: 'Շարունակել խմբագրումը →',
+    extrasTitle: 'Ավելացնե՞լ հավելումներ',
+    extrasHint: 'Հրավերն ամբողջական է և առանց դրանց։ Հավելումները լրացուցիչ հնարավորություններ են հյուրերի համար։',
+    extrasNo: { name: 'Ոչ, առանց հավելումների', text: 'Անմիջապես կանցնենք Ձեր կոնտակտային տվյալներին։' },
+    extrasYes: { name: 'Այո, ցույց տալ հավելումները', text: (list, more) => `${list}${more ? ` և ևս ${more}` : ''}` },
     groups: {
       guests: { title: 'Ինչպե՞ս ուզում եք դիմավորել հյուրերին', hint: 'Պատասխանեք «Այո» կամ «Ոչ»։ Ամեն ինչ կարող եք փոխել նաև հետո։' },
       day: { title: 'Իսկ տոնի օրը և դրանից հետո՞', hint: 'Հրավերը կարող է աշխատել նաև միջոցառման ընթացքում։' },
@@ -60,6 +64,10 @@ export const ORDER_TEXT = {
     priceLater: 'Цену уточним',
     demoNote: 'В приглашении пока примерные тексты.', editOnSite: 'Редактировать на сайте →',
     editedNote: 'Ваша отредактированная версия будет приложена к заявке.', continueEdit: 'Продолжить редактирование →',
+    extrasTitle: 'Добавить дополнения?',
+    extrasHint: 'Приглашение полноценно и без них. Дополнения — это дополнительные возможности для гостей.',
+    extrasNo: { name: 'Нет, без дополнений', text: 'Сразу перейдём к Вашим контактным данным.' },
+    extrasYes: { name: 'Да, показать дополнения', text: (list, more) => `${list}${more ? ` и ещё ${more}` : ''}` },
     groups: {
       guests: { title: 'Как Вы хотите встретить гостей?', hint: 'Ответьте «Да» или «Нет». Всё можно изменить и позже.' },
       day: { title: 'А в день праздника и после?', hint: 'Приглашение может работать и во время события.' },
@@ -105,6 +113,10 @@ export const ORDER_TEXT = {
     priceLater: 'Price to be confirmed',
     demoNote: 'The invitation still has sample texts.', editOnSite: 'Edit on the site →',
     editedNote: 'Your edited version will be attached to the request.', continueEdit: 'Continue editing →',
+    extrasTitle: 'Add any extras?',
+    extrasHint: 'The invitation is complete without them. Extras are additional features for your guests.',
+    extrasNo: { name: 'No, no extras', text: 'We’ll go straight to your contact details.' },
+    extrasYes: { name: 'Yes, show the extras', text: (list, more) => `${list}${more ? ` and ${more} more` : ''}` },
     groups: {
       guests: { title: 'How would you like to welcome your guests?', hint: 'Answer “Yes” or “No”. You can change anything later too.' },
       day: { title: 'And on the day, and after?', hint: 'The invitation can keep working during the event.' },

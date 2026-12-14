@@ -24,7 +24,7 @@ import './orderModal.css'
 // localStorage), so closing and reopening the dialog keeps them.
 const memory = new Map()
 const fresh = (option) => ({
-  step: 0, option: option || null, answers: {}, languages: null,
+  step: 0, option: option || null, wantAddons: null, answers: {}, languages: null,
   name: '', phone: '', channel: '', consent: false, website: '', touched: {},
 })
 
@@ -103,7 +103,7 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
     return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', onKey) }
   }, [open, done]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const steps = stepsFor(design.id, s.option || 'diy')
+  const steps = stepsFor(design.id, s.option || 'diy', s.wantAddons)
   const step = done ? 'done' : steps[Math.min(s.step, steps.length - 1)]
   const groups = useMemo(() => questionGroups(design.id, s.option || 'diy'), [design.id, s.option])
   const languages = s.languages || defaultLanguages(mainLang)
@@ -130,6 +130,13 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
   closeRef.current = close
 
   const go = (d) => { setError(''); update((x) => ({ step: Math.max(0, Math.min(steps.length - 1, x.step + d)) })) }
+  // «Ավելացնե՞լ հավելումներ»: the answer moves on at once — «Ոչ» to the
+  // contact details (any add-ons answered before are dropped), «Այո» to the
+  // first add-on question.
+  const chooseExtras = (v) => {
+    setError('')
+    update((x) => ({ wantAddons: v, answers: v ? x.answers : {}, step: x.step + 1 }))
+  }
   const answer = (id, v) => update((x) => {
     const patch = { answers: { ...x.answers, [id]: v } }
     if (id === 'extra_language' && v && !x.languages) patch.languages = defaultLanguages(mainLang)
@@ -225,6 +232,26 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
               </div>
             </>
           )}
+
+          {step === 'extras' && (() => {
+            const ids = groups.flatMap((g) => g.questions.map((q) => q.id)).filter((id) => id !== PRINT_INTEREST)
+            const names = ids.slice(0, 3).map((id) => addonName(id, lang)).join(', ')
+            return (
+              <>
+                <h2 className="om-q-title" id={titleId}>{t.extrasTitle}</h2>
+                <p className="om-hint">{t.extrasHint}</p>
+                <div className="om-opts" role="group" aria-labelledby={titleId}>
+                  {[[false, t.extrasNo.name, t.extrasNo.text], [true, t.extrasYes.name, t.extrasYes.text(names, Math.max(0, ids.length - 3))]].map(([v, name, text]) => (
+                    <button key={String(v)} type="button" className={`om-opt om-opt-btn ${s.wantAddons === v ? 'sel' : ''}`} aria-pressed={s.wantAddons === v} onClick={() => chooseExtras(v)}>
+                      <span className="om-radio" aria-hidden="true" />
+                      <span className="om-opt-t"><b>{name}</b><span>{text}</span></span>
+                      <span className="om-go" aria-hidden="true">→</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )
+          })()}
 
           {groups.map((g) => step === g.id && (
             <div key={g.id}>

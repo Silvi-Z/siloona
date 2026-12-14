@@ -59,6 +59,10 @@
 .om-opt-t b{display:block; font-weight:400; font-size:15px}
 .om-opt-t span{display:block; font-size:13px; color:var(--om-muted); margin-top:3px; line-height:1.5}
 .om-pr{margin-left:auto; font-family:var(--om-serif); font-size:16px; white-space:nowrap}
+.om-opt-btn{width:100%; background:var(--om-paper); font:inherit; color:inherit; text-align:left}
+.om-opt-btn:focus-visible{outline:2px solid var(--om-burgundy); outline-offset:2px}
+.om-go{margin-left:auto; align-self:center; font-size:18px; color:var(--om-burgundy); transition:transform .2s}
+.om-opt-btn:hover .om-go{transform:translateX(3px)}
 .om-draft{font-size:12.5px; color:var(--om-muted); margin:8px 2px 2px!important; line-height:1.5}
 .om-draft a{white-space:nowrap}
 

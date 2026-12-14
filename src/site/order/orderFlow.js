@@ -31,8 +31,15 @@ export function questionGroups(designId, option) {
   }).filter((g) => g.questions.length)
 }
 
-export function stepsFor(designId, option) {
-  return ['option', ...questionGroups(designId, option).map((g) => g.id), 'contact']
+// After the option comes one question, «Ավելացնե՞լ հավելումներ» ('extras'):
+// «Ոչ» (wantAddons false) goes straight to the contact details, «Այո»
+// (true) asks the add-on groups first. Not answered yet (null): the steps
+// end at the contact details, so the progress shows the short way. A
+// design with nothing to add skips the question.
+export function stepsFor(designId, option, wantAddons = null) {
+  const groups = questionGroups(designId, option).map((g) => g.id)
+  if (!groups.length) return ['option', 'contact']
+  return ['option', 'extras', ...(wantAddons === true ? groups : []), 'contact']
 }
 
 // «Լրացուցիչ լեզու»: the languages offered — every invitation language
@@ -82,6 +89,7 @@ export function contactErrors({ name = '', phone = '', channel = '', consent = f
 // Whether «Շարունակել» / «Ուղարկել հայտը» can be pressed on a step.
 export function canContinue(step, state) {
   if (step === 'option') return state.option === 'diy' || state.option === 'assisted'
+  if (step === 'extras') return state.wantAddons === true || state.wantAddons === false
   if (step === 'contact') return Object.keys(contactErrors(state)).length === 0
   return true // add-on questions are optional
 }
