@@ -38,6 +38,7 @@ import bdBalloonsThumb from './invitations/bd-balloons/assets/catalog-thumb.webp
 import bdStitchThumb from './invitations/bd-stitch/assets/catalog-thumb.webp'
 import bdTeddyThumb from './invitations/bd-teddy/assets/catalog-thumb.webp'
 import bdSpaceThumb from './invitations/bd-space/assets/catalog-thumb.webp'
+import bdToothThumb from './invitations/bd-tooth/assets/catalog-thumb.webp'
 import bdCarsThumb from './invitations/bd-cars/assets/catalog-thumb.webp'
 import bdBuildThumb from './invitations/bd-build/assets/catalog-thumb.webp'
 import bdCastleThumb from './invitations/bd-castle/assets/catalog-thumb.webp'
@@ -65,6 +66,7 @@ import bdBalloonsThumb2 from './invitations/bd-balloons/assets/catalog-thumb2.we
 import bdStitchThumb2 from './invitations/bd-stitch/assets/catalog-thumb2.webp'
 import bdTeddyThumb2 from './invitations/bd-teddy/assets/catalog-thumb2.webp'
 import bdSpaceThumb2 from './invitations/bd-space/assets/catalog-thumb2.webp'
+import bdToothThumb2 from './invitations/bd-tooth/assets/catalog-thumb2.webp'
 import bdCarsThumb2 from './invitations/bd-cars/assets/catalog-thumb2.webp'
 import bdBuildThumb2 from './invitations/bd-build/assets/catalog-thumb2.webp'
 import bdCastleThumb2 from './invitations/bd-castle/assets/catalog-thumb2.webp'
@@ -551,6 +553,21 @@ export const WEB_DESIGNS = [
     image: bdSpaceThumb,
     image2: bdSpaceThumb2,
     tint: '#E3EAF2',
+  },
+  {
+    id: 'bd-tooth',
+    kind: 'web',
+    title: 'Միլայի առաջին ատամը',
+    code: 'WEB-BDAY-12',
+    type: 'Ատամհատիկ',
+    category: 'birthday',
+    eventTypes: ['birthday', 'kids'],
+    available: true,
+    previewSlug: 'bd-tooth',
+    previewRoute: '/invitations/preview/bd-tooth',
+    image: bdToothThumb,
+    image2: bdToothThumb2,
+    tint: '#E9EEF2',
   },
   {
     id: 'gp-balloons',

@@ -49,6 +49,7 @@ export const MOODS = {
   'bd-dots': ['playful'],
   'bd-teddy': ['playful', 'minimal'],
   'bd-space': ['playful'],
+  'bd-tooth': ['playful'],
   'gp-balloons': ['playful', 'minimal'],
   'gp-stork': ['minimal'],
   'gp-bows': ['playful'],

@@ -169,6 +169,22 @@ export const PREFILL = {
       schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
     };
   },
+  // bd-tooth: the baby's name runs through the cover, the story, the tray
+  // game and the signature («Միլայի առաջին ատամը», «Ի՞նչ կընտրի Միլան»).
+  'bd-tooth': (ev) => {
+    const name = (ev.celebrant?.first || ev.child?.first)?.trim();
+    const g = genitive(name), the = withArticle(name);
+    return {
+      child: { name },
+      hero: { title: name ? `${g} առաջին ատամը` : undefined },
+      eventDate: eventDateTime(ev),
+      venue: venue(ev),
+      story: { text: name ? `Մեր փոքրիկ ${the} ունի իր առաջին ատամիկը, և հայկական ավանդույթի համաձայն մենք կազմակերպում ենք ատամհատիկ։ Կլինի քաղցր հատիկ, մի սկուտեղ փոքրիկ գանձերով, որոնցից ${the} կընտրի մեկը, և շատ ժպիտներ (այս անգամ՝ ատամով)։` : undefined },
+      details: { calendarTitle: name ? `${g} ատամհատիկը` : undefined },
+      guess: name ? { title: `Ի՞նչ կընտրի ${the}`, picked: `Ձեր կարծիքով՝ ${the} կդառնա {pick}։ Կտեսնենք տոնի օրը։` } : undefined,
+      closing: { signature: name ? `Սիրով՝ ${g} ընտանիք` : undefined },
+    };
+  },
   'bd-cars': (ev) => {
     const name = ev.celebrant?.first?.trim();
     return {
