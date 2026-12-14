@@ -590,6 +590,13 @@ export const PREFILL = {
     eventDate: eventDateTime(ev),
     venue: venue(ev),
   }),
+  // The event's title (if any) is the tag's title.
+  'ce-bauble': (ev) => ({
+    hero: { title: ev.title?.trim() },
+    eventDate: eventDateTime(ev),
+    venue: venue(ev),
+    schedule: ev.schedule?.length ? [...ev.schedule].sort((x, y) => (x.time || '').localeCompare(y.time || '')).map(x => ({ time: x.time, label: x.title, note: '' })) : undefined,
+  }),
   'ce-toast': (ev) => ({
     company: ev.company?.trim(),
     eventDate: eventDateTime(ev),

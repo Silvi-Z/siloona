@@ -47,6 +47,7 @@ import CeJingleInvitation from './invitations/ce-jingle/CeJingleInvitation'
 import CeSparkleInvitation from './invitations/ce-sparkle/CeSparkleInvitation'
 import CeCozyInvitation from './invitations/ce-cozy/CeCozyInvitation'
 import CeOrnamentInvitation from './invitations/ce-ornament/CeOrnamentInvitation'
+import CeBaubleInvitation from './invitations/ce-bauble/CeBaubleInvitation'
 import CardMouseInvitation from './invitations/card-mouse/CardMouse'
 import { INVITATION_DEFAULTS } from './invitationDefaults'
 
@@ -102,6 +103,7 @@ export const INVITATION_PREVIEWS = {
   'ce-sparkle': { component: CeSparkleInvitation, title: 'Կայծերի երեկո', defaultData: INVITATION_DEFAULTS['ce-sparkle'] },
   'ce-cozy': { component: CeCozyInvitation, title: 'Ձմեռային տոն', defaultData: INVITATION_DEFAULTS['ce-cozy'] },
   'ce-ornament': { component: CeOrnamentInvitation, title: 'Սուրբ Ծննդյան խաղալիքներ', defaultData: INVITATION_DEFAULTS['ce-ornament'] },
+  'ce-bauble': { component: CeBaubleInvitation, title: 'Սուրբ Ծննդյան պիտակ', defaultData: INVITATION_DEFAULTS['ce-bauble'] },
   'ce-groovy': { component: CeGroovyInvitation, title: 'Զնգ-զնգ ու պար', defaultData: INVITATION_DEFAULTS['ce-groovy'] },
   'ce-holly': { component: CeHollyInvitation, title: 'Ամանորյա երեկույթ · ընկերություն', defaultData: INVITATION_DEFAULTS['ce-holly'] },
   'ce-toast': { component: CeToastInvitation, title: 'Ձմեռ Պապի կենացը', defaultData: INVITATION_DEFAULTS['ce-toast'] },
