@@ -41,6 +41,7 @@ const TITLES = {
   'gp-balloons': { ru: 'Мальчик или девочка?', en: 'Boy or girl?' },
   'gp-stork': { ru: 'Мальчик или девочка? · аист', en: 'Boy or girl? · stork' },
   'gp-bows': { ru: 'Мальчик или девочка? · банты', en: 'Boy or girl? · bows' },
+  'gp-tiny': { ru: 'Мальчик или девочка? · пинетки', en: 'Boy or girl? · booties' },
   'ce-garland': { ru: 'Рождественский вечер', en: 'Christmas evening' },
   'ce-pine': { ru: 'Новогодняя вечеринка', en: 'Holiday party' },
   'ce-truck': { ru: 'Маленькая новогодняя вечеринка', en: 'Merry little Christmas party' },

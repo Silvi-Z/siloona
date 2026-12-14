@@ -57,6 +57,7 @@ export const MOODS = {
   'gp-balloons': ['playful', 'minimal'],
   'gp-stork': ['minimal'],
   'gp-bows': ['playful'],
+  'gp-tiny': ['photo', 'minimal'],
   'bp-blue': ['floral', 'minimal'],
   'ce-garland': ['minimal', 'floral'],
   'ce-pine': ['cinematic'],

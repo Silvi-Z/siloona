@@ -1,0 +1,138 @@
+/* "gp-tiny" — a minimal, monochrome gender party: one black-and-white
+   photo on white paper, thin ink-black serif, square edges and hairlines.
+   Colour appears only in the title's two question marks (blue, pink) and
+   in the hairlines once the guest has made a guess. Scoped under .gpt. */
+.gpt{
+  --paper:#F8F8F7;--ink:#1E1E1D;--soft:#8A8A86;--line:#D5D5D1;
+  --boy:#7FA2C2;--girl:#D48C9B;
+  --serif:'Noto Serif Armenian',Georgia,serif;--sans:'Noto Sans Armenian',system-ui,sans-serif;--num:'Cormorant Garamond','Noto Serif Armenian',Georgia,serif;
+  position:relative;background:var(--paper);color:var(--ink);font:300 16px/1.7 var(--sans);overflow-x:clip;min-height:100vh;
+}
+.gpt.boy{--line:#A9C0D6}
+.gpt.girl{--line:#E4BAC2}
+.gpt *{box-sizing:border-box;min-width:0}
+.gpt button{font:inherit;color:inherit;cursor:pointer}
+.gpt button:focus-visible,.gpt a:focus-visible,.gpt input:focus-visible,.gpt textarea:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.gpt .cap{margin:0;font:400 11.5px/1.6 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+.gpt .lead{margin:22px auto 0;max-width:30em;font:300 clamp(17px,4.4vw,19px)/1.8 var(--serif);color:var(--ink)}
+.gpt .lead.sm{font-size:16px;color:#4A4A47}
+.gpt .sub{margin:10px 0 0;font:300 15px var(--sans);color:var(--soft)}
+@keyframes gpt-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* reveals: a block gets .in on scroll, its .r children follow one by one */
+.gpt .r{opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * .12s)}
+.gpt .in .r{opacity:1;transform:none}
+
+/* ===== cover ===== */
+.gpt .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--paper)}
+.gpt .ph-wrap{position:absolute!important;inset:0;overflow:hidden}
+.gpt .ph-wrap .ph{position:absolute;top:0;left:50%;height:84%;width:auto;aspect-ratio:736/1104;min-width:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1);transform:translateX(-50%);scale:1.06;animation:gpt-settle 3.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes gpt-settle{to{scale:1}}
+.gpt .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,248,247,0) 46%,rgba(248,248,247,.9) 72%,var(--paper) 84%);pointer-events:none}
+/* wider than the photo: a column in the middle, its sides fading to paper */
+@media (min-aspect-ratio:736/1104){
+  .gpt .ph-wrap .ph{min-width:0;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+}
+.gpt .hero-in{position:absolute;left:0;right:0;bottom:0;padding:0 24px max(6svh,34px);text-align:center;z-index:2}
+.gpt .hero-in>*{opacity:0;animation:gpt-up 1.3s cubic-bezier(.2,.8,.2,1) forwards}
+.gpt .hero .k{animation-delay:.6s}
+.gpt .ttl{margin:12px 0 0;font:200 clamp(44px,13vw,80px)/1.02 var(--serif);letter-spacing:-.01em;animation-delay:.9s}
+.gpt .ttl>span{display:block}
+.gpt .ttl .w2{margin:4px 0 2px;font-size:.36em;font-weight:300;letter-spacing:.06em;color:var(--soft)}
+.gpt .q.boy{color:var(--boy)}
+.gpt .q.girl{color:var(--girl)}
+.gpt .split{display:flex;justify-content:center;width:72px;height:1px;margin:22px auto 0;animation-delay:1.4s}
+.gpt .split b{flex:1;background:var(--boy);transform:scaleX(0);transform-origin:100% 50%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.gpt .split b+b{background:var(--girl);transform-origin:0 50%}
+.gpt .hero .split b{animation:gpt-draw 1.4s 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+.gpt .split.on b{transform:none}
+@keyframes gpt-draw{to{transform:none}}
+.gpt .who{margin:18px 0 0;font:300 18px var(--serif);animation-delay:1.7s}
+.gpt .when{margin:6px 0 0;font:300 19px var(--num);letter-spacing:.22em;color:var(--soft);animation-delay:1.9s}
+
+/* ===== the page ===== */
+.gpt .page{max-width:560px;margin:0 auto;padding:0 24px}
+.gpt .blk{position:relative;padding:72px 0;text-align:center}
+/* a short hairline between parts, in the guessed colour once there is one */
+.gpt .page .blk::before{content:"";position:absolute;top:0;left:50%;width:40px;height:1px;margin-left:-20px;background:var(--line);transition:background .8s}
+.gpt .welcome{padding-top:40px}
+.gpt .welcome::before{display:none}
+
+.gpt .big{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px}
+.gpt .big .n{font:300 clamp(96px,28vw,132px)/.9 var(--num);letter-spacing:-.02em}
+.gpt .big .mid{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-left:22px;border-left:1px solid var(--line);transition:border-color .8s}
+.gpt .big .mid span:first-child{font:300 20px var(--serif)}
+.gpt .big .mid span:last-child{font:300 20px var(--num);letter-spacing:.2em;color:var(--soft)}
+.gpt .date-edit{margin-top:14px;font:400 13px var(--sans)}
+.gpt .lnk{display:inline-block;margin-top:26px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;font:400 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:border-color .8s}
+.gpt .lnk:hover{border-color:var(--ink)}
+
+.gpt .cells{display:grid;grid-template-columns:repeat(4,1fr);max-width:400px;margin:22px auto 0}
+.gpt .cells span{display:flex;flex-direction:column;align-items:center}
+.gpt .cells span+span{border-left:1px solid var(--line);transition:border-color .8s}
+.gpt .cells b{font:300 clamp(36px,10vw,46px)/1.1 var(--num);font-variant-numeric:tabular-nums}
+.gpt .cells small{font:400 11px var(--sans);letter-spacing:.14em;color:var(--soft)}
+
+.gpt .tl{max-width:400px;margin:26px auto 0;padding:0;list-style:none;text-align:left}
+.gpt .ev{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);transition:border-color .8s,opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:0s,calc(var(--i,0) * .12s),calc(var(--i,0) * .12s)}
+.gpt .ev:last-child{border-bottom:1px solid var(--line)}
+.gpt .ev time{font:300 22px var(--num);letter-spacing:.06em}
+.gpt .ev div{font:300 17px/1.5 var(--serif)}
+
+.gpt .venue .name{margin:20px 0 0;font:200 clamp(26px,7vw,32px)/1.3 var(--serif)}
+
+.gpt .sw{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.gpt .sw-i{width:30px;height:30px;border-radius:50%;background:var(--c)}
+.gpt .sw-edit{width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer}
+
+/* ===== RSVP ===== */
+.gpt .form{display:grid;gap:22px;max-width:400px;margin:30px auto 0;text-align:left}
+.gpt .field{display:block}
+.gpt .lbl{display:block;margin-bottom:8px;font:400 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.gpt .form input,.gpt .form textarea{display:block;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:300 17px var(--serif);color:var(--ink);resize:vertical;transition:border-color .3s}
+.gpt .form input:focus,.gpt .form textarea:focus{outline:none;border-color:var(--ink)}
+.gpt .form input[aria-invalid]{border-color:#A3322B}
+.gpt .err{display:block;margin-top:6px;font-size:13px;color:#A3322B}
+.gpt .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gpt .seg button{min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:0;background:transparent;font:300 15px var(--sans);transition:background .3s,border-color .3s,color .3s}
+.gpt .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.gpt .guess button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.gpt .guess i{width:9px;height:9px;border-radius:50%}
+.gpt .guess .boy i{background:var(--boy)}
+.gpt .guess .girl i{background:var(--girl)}
+.gpt .guess .boy[aria-pressed=true]{border-color:var(--boy);background:rgba(127,162,194,.12);color:var(--ink)}
+.gpt .guess .girl[aria-pressed=true]{border-color:var(--girl);background:rgba(212,140,155,.12);color:var(--ink)}
+.gpt .send{min-height:54px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--paper);font:400 13px var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:opacity .3s}
+.gpt .send:hover{opacity:.86}
+.gpt .done{margin-top:30px;animation:gpt-up 1s ease both}
+.gpt .done .split{margin-top:0}
+
+/* ===== the end ===== */
+.gpt .foot{display:flex;flex-direction:column;align-items:center;padding:72px 24px 40px;text-align:center;border-top:1px solid var(--line);transition:border-color .8s}
+.gpt .detail{width:200px;aspect-ratio:4/5;overflow:hidden;background:#EEE}
+.gpt .detail img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transform:scale(2.4);transform-origin:57% 57%;transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.gpt .foot:not(.in) .detail img{transform:scale(2.7)}
+.gpt .end{margin:34px 0 0;font:200 clamp(26px,7vw,34px)/1.3 var(--serif)}
+.gpt .sig{margin:10px 0 0;font:300 18px var(--serif);color:var(--soft)}
+.gpt .foot .cap{margin-top:26px}
+.gpt .siloona-credit{color:var(--soft)}
+
+/* music box switch: three thin bars that move while it plays */
+.gpt .music{position:fixed;right:14px;top:14px;z-index:30;display:flex;align-items:flex-end;justify-content:center;gap:3px;width:40px;height:40px;padding:0 0 13px;border:1px solid var(--line);border-radius:50%;background:rgba(248,248,247,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gpt .music i{width:2px;height:6px;background:var(--ink);transition:height .3s}
+.gpt .music.on i{animation:gpt-bar 1.1s ease-in-out infinite alternate}
+.gpt .music.on i:nth-child(2){animation-delay:-.4s}
+.gpt .music.on i:nth-child(3){animation-delay:-.8s}
+@keyframes gpt-bar{from{height:4px}to{height:14px}}
+
+/* ---------- live editing: everything in place ---------- */
+.gpt.editing .r,.gpt.editing .hero-in>*{opacity:1;transform:none;transition:none;animation:none}
+.gpt.editing .ph-wrap .ph{animation:none;scale:1}
+.gpt.editing .hero .split b{animation:none;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .gpt *,.gpt *::before,.gpt *::after{animation:none!important;transition:none!important}
+  .gpt .r,.gpt .hero-in>*{opacity:1;transform:none}
+  .gpt .ph-wrap .ph{scale:1}
+  .gpt .split b{transform:none}
+}
