@@ -36,6 +36,7 @@ export const MOODS = {
   'wd-grove': ['photo', 'cinematic'],
   'wd-linen': ['photo', 'minimal'],
   'wd-nur': ['cinematic', 'playful'],
+  'wd-vow': ['photo', 'cinematic'],
   'wd-noir': ['photo', 'minimal'],
   'wd-noir-lite': ['photo', 'cinematic'],
   'wd-green': ['floral'],

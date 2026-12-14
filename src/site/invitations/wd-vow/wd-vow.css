@@ -1,0 +1,209 @@
+/* wd-vow — light type straight over one photo, no panels. Everything is
+   scoped to .wvw. Cormorant Garamond / Jost first for Latin letters and
+   digits, then Noto Serif / Sans Armenian for the Armenian letters. */
+.wvw{
+  --ink:#FAF6EF; --mute:rgba(250,246,239,.74); --line:rgba(250,246,239,.32); --dark:#1E150E; --accent:#E6D3B3;
+  --serif:'Cormorant Garamond','Noto Serif Armenian',Georgia,serif; --sans:'Jost','Noto Sans Armenian',system-ui,sans-serif;
+  position:relative; z-index:0; min-height:100vh; background:var(--dark); color:var(--ink); font:300 16px/1.75 var(--sans); overflow-x:clip; -webkit-font-smoothing:antialiased;
+}
+.wvw *{box-sizing:border-box; min-width:0}
+.wvw p,.wvw h1,.wvw h3,.wvw ol{margin:0; padding:0}
+.wvw button{font:inherit; color:inherit; cursor:pointer}
+.wvw a{color:inherit}
+.wvw main,.wvw .foot{position:relative; z-index:1; text-shadow:0 1px 18px rgba(16,10,6,.55),0 0 2px rgba(16,10,6,.25)}
+.wvw .cap{font:400 11px/1.9 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:rgba(250,246,239,.8)}
+.wvw .wrap{max-width:640px; margin:0 auto; padding:0 28px}
+.wvw .sec{padding:120px 0; text-align:center}
+.wvw .sec + .sec{padding-top:40px}
+
+.wvw .rv{opacity:0; transform:translateY(22px); transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.wvw .in .rv,.wvw .rv.in{opacity:1; transform:none}
+.wvw .d1{transition-delay:.15s} .wvw .d2{transition-delay:.3s} .wvw .d3{transition-delay:.45s}
+@keyframes wvw-draw{to{stroke-dashoffset:0}}
+@keyframes wvw-fade{from{opacity:0; transform:translateY(8px); filter:blur(4px)}to{opacity:1; transform:none; filter:none}}
+
+/* ---------- the photo behind everything ---------- */
+.wvw .bg{position:fixed; inset:0; z-index:0; background:#2A1E14}
+.wvw .bg img{width:100%; height:100%; display:block; object-fit:cover; object-position:50% 42%; transform:scale(1.12); transition:transform 3.5s cubic-bezier(.2,.8,.2,1)}
+.wvw.go .bg img{transform:scale(1)}
+.wvw .bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(24,16,10,.42),rgba(24,16,10,.22) 35%,rgba(24,16,10,.34) 65%,rgba(24,16,10,.66))}
+.wvw .prog{position:fixed; left:0; top:0; z-index:41; width:100%; height:1px; background:var(--ink); transform:scaleX(0); transform-origin:left}
+
+/* ---------- opening ---------- */
+.wvw .intro{position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:rgba(24,16,10,.5); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); transition:opacity 1.2s ease,visibility 1.2s}
+.wvw .intro.gone{opacity:0; visibility:hidden}
+.wvw .seal{position:relative; display:grid; place-items:center; width:min(230px,58vw); aspect-ratio:1; padding:0; border:0; background:none; color:var(--ink)}
+.wvw .seal svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.wvw .seal circle{fill:none; stroke:var(--ink); stroke-width:.6; stroke-dasharray:1; stroke-dashoffset:1; animation:wvw-draw 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+.wvw .seal circle.o{stroke:rgba(250,246,239,.35); animation-delay:.6s}
+.wvw .seal:hover circle:not(.o){stroke-width:.9}
+.wvw .seal:focus-visible{outline:1px solid var(--ink); outline-offset:10px; border-radius:50%}
+.wvw .mono{display:flex; align-items:center; gap:.18em; font:300 clamp(40px,11vw,58px)/1 var(--serif); letter-spacing:.04em}
+.wvw .seal .mono>span{opacity:0; animation:wvw-fade 1.4s forwards}
+.wvw .seal .mono>span:nth-child(1){animation-delay:1.4s}
+.wvw .seal .mono>span:nth-child(3){animation-delay:2.2s}
+.wvw .mono>span:nth-child(2){font-style:italic; font-size:.6em; color:var(--accent)}
+.wvw .seal .mono>span:nth-child(2){animation-delay:1.8s}
+.wvw .open{position:absolute; bottom:12svh; left:0; right:0; text-align:center; opacity:0; animation:wvw-fade 1.2s 3s forwards}
+.wvw .open small{display:block; width:1px; height:38px; margin:14px auto 0; background:linear-gradient(var(--ink),transparent); transform-origin:top; animation:wvw-pulse 2s ease-in-out infinite}
+@keyframes wvw-pulse{50%{transform:scaleY(.5)}}
+
+/* ---------- cover ---------- */
+.wvw .hero{position:relative; min-height:100svh; display:grid; text-align:center}
+.wvw .hero-ph{display:grid; align-items:end; justify-items:center; min-height:100svh; padding:80px 20px 13svh}
+.wvw .hero-src{display:none}
+.wvw .hero .k{opacity:0; transition:opacity 1.4s .2s}
+.wvw .names{margin-top:28px; font:300 clamp(46px,12.5vw,104px)/.95 var(--serif); letter-spacing:-.01em; text-shadow:0 2px 30px rgba(20,12,6,.35)}
+.wvw .names .w{display:block; overflow:hidden; padding-bottom:.06em}
+.wvw .names .w i{display:inline-block; font-style:normal; transform:translateY(105%); transition:transform 1.5s cubic-bezier(.2,.8,.2,1)}
+.wvw .names .amp{display:block; font:italic 300 .42em/1.6 var(--serif); color:var(--accent); opacity:0; transition:opacity 1.4s .7s}
+.wvw.go .names .w i{transform:none}
+.wvw.go .names .w:nth-of-type(3) i{transition-delay:.35s}
+.wvw.go .names .amp,.wvw.go .hero .k{opacity:1}
+.wvw .rule{width:0; height:1px; margin:26px auto; background:var(--ink); transition:width 1.6s 1s cubic-bezier(.6,0,.2,1)}
+.wvw.go .rule{width:64px}
+.wvw .when{opacity:0; transition:opacity 1.4s 1.5s}
+.wvw.go .when{opacity:1}
+.wvw .when b{display:block; font:300 clamp(22px,5vw,28px)/1.4 var(--serif); letter-spacing:.12em}
+.wvw .scroll{position:absolute; bottom:34px; left:50%; width:1px; height:46px; background:rgba(250,246,239,.3); overflow:hidden}
+.wvw .scroll::after{content:""; position:absolute; left:0; top:-50%; width:1px; height:50%; background:var(--ink); animation:wvw-drip 2.2s ease-in-out infinite}
+@keyframes wvw-drip{to{top:100%}}
+
+/* ---------- the big date ---------- */
+.wvw .greet{margin-top:22px; font:italic 300 clamp(22px,5vw,28px)/1.4 var(--serif); color:var(--accent)}
+.wvw .intro-text{max-width:24em; margin:30px auto 0; font:300 clamp(20px,4.6vw,26px)/1.6 var(--serif)}
+.wvw .greet + .intro-text,.wvw .save [data-sec] + [data-sec] .intro-text{margin-top:14px}
+.wvw .big{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:clamp(10px,4vw,30px); max-width:460px; margin:46px auto 0}
+.wvw .big-c{display:contents}
+.wvw .big .num{display:block; font:300 clamp(48px,14vw,84px)/1 var(--serif); font-variant-numeric:lining-nums}
+.wvw .big small{display:block; margin-top:12px; letter-spacing:.22em}
+.wvw .big i{width:1px; height:70px; background:var(--line); transform:scaleY(0); transition:transform 1.2s .6s}
+.wvw .in .big i{transform:none}
+
+/* ---------- the day ---------- */
+.wvw .tl{position:relative; display:grid; gap:54px; max-width:420px; margin:56px auto 0; list-style:none}
+.wvw .tl::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line); transform:scaleY(var(--p,0)); transform-origin:top}
+.wvw .ev{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start; transition-delay:calc(var(--k)*.1s)}
+.wvw .ev::after{content:""; position:absolute; left:50%; top:14px; width:7px; height:7px; margin-left:-3.5px; border-radius:50%; background:var(--ink); border:1px solid var(--ink); transform:scale(0); transition:transform .7s .3s cubic-bezier(.3,1.6,.5,1)}
+.wvw .in .ev::after{transform:none}
+.wvw .ev time{text-align:right; font:300 30px/1.2 var(--serif); font-variant-numeric:lining-nums}
+.wvw .ev>div{text-align:left}
+.wvw .ev b{display:block; font:400 13px/1.6 var(--sans); letter-spacing:.2em; text-transform:uppercase; overflow-wrap:anywhere}
+@media (max-width:480px){
+  .wvw .ev{gap:32px}
+  .wvw .ev b{font-size:12px; letter-spacing:.1em}
+}
+.wvw .ev .ev-note{display:block; color:var(--mute); font-size:15px}
+.wvw .ev .ls-now,.wvw .ev .ls-next,.wvw .ev .ls-acts{margin-top:6px}
+
+/* ---------- the quote window ---------- */
+.wvw .window{height:70svh; display:grid; place-items:end center; padding:0 28px 9svh; text-align:center}
+.wvw .window .q{max-width:15em; font:italic 300 clamp(26px,6.4vw,40px)/1.35 var(--serif); text-shadow:0 2px 24px rgba(20,12,6,.5)}
+.wvw .window .cap{margin-top:18px; color:rgba(250,246,239,.85)}
+
+/* ---------- venue ---------- */
+.wvw .venue{margin:26px 0 8px; font:300 clamp(30px,7vw,44px)/1.2 var(--serif)}
+.wvw .addr{color:var(--mute)}
+.wvw .btns{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:34px}
+.wvw .btn{position:relative; z-index:0; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 26px; border:1px solid var(--ink); background:rgba(24,16,10,.18); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); text-decoration:none; font:400 11px/1.4 var(--sans); letter-spacing:.26em; text-transform:uppercase; transition:color .5s}
+.wvw .btn::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--ink); transform:scaleX(0); transform-origin:right; transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.wvw .btn:hover,.wvw .btn:focus-visible{color:var(--dark); text-shadow:none; outline:none}
+.wvw .btn:hover::before,.wvw .btn:focus-visible::before{transform:scaleX(1); transform-origin:left}
+.wvw .btn.ghost{border-color:var(--line)}
+.wvw .dress-b.gap{margin-top:70px}
+.wvw .dress{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:26px}
+.wvw .dress i{width:34px; height:34px; border-radius:50%; border:1px solid rgba(250,246,239,.5); transform:scale(0); transition:transform .8s calc(.2s + var(--k)*.12s) cubic-bezier(.3,1.5,.5,1)}
+.wvw .in .dress i{transform:none}
+.wvw .sw-edit{width:40px; height:40px; padding:0; border:1px solid rgba(250,246,239,.5); border-radius:50%; background:none; cursor:pointer}
+
+/* ---------- countdown ---------- */
+.wvw .cd{display:flex; justify-content:center; gap:clamp(20px,7vw,56px); margin-top:42px}
+.wvw .cd>div{min-width:56px}
+.wvw .cd b{display:block; font:300 clamp(40px,10vw,60px)/1 var(--serif); font-variant-numeric:lining-nums tabular-nums; animation:wvw-tick .6s ease}
+@keyframes wvw-tick{from{opacity:.15; transform:translateY(-6px)}}
+.wvw .cd small{display:block; margin-top:10px; font-size:10px; letter-spacing:.2em}
+
+/* ---------- rsvp, seating, wishes ---------- */
+.wvw .rsvp .venue{margin-top:18px}
+.wvw .form{display:grid; gap:26px; max-width:420px; margin:44px auto 0; text-align:left}
+.wvw .field{display:block}
+.wvw .lab{display:block}
+.wvw input[type=text]{width:100%; margin-top:6px; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:transparent; font:300 18px var(--serif); color:var(--ink); border-radius:0; transition:border-color .4s}
+.wvw input[type=text]:focus{outline:none; border-color:var(--ink)}
+.wvw .seg{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.wvw .seg button{min-height:46px; border:1px solid var(--line); background:rgba(24,16,10,.18); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); font:300 15px var(--sans); transition:background .4s,color .4s,border-color .4s}
+.wvw .seg button[aria-pressed=true]{background:var(--ink); color:var(--dark); border-color:var(--ink); text-shadow:none}
+.wvw .seg button:focus-visible,.wvw .link:focus-visible{outline:1px solid var(--ink); outline-offset:3px}
+.wvw .err{display:block; margin-top:6px; color:#F2C3B0; font-size:14px}
+.wvw .form .btn{width:100%}
+.wvw .done{margin-top:40px}
+.wvw .done svg{width:64px; height:64px}
+.wvw .done svg *{fill:none; stroke:var(--ink); stroke-width:1; stroke-dasharray:1; stroke-dashoffset:1}
+.wvw .done svg circle{animation:wvw-draw 1.2s forwards}
+.wvw .done svg path{animation:wvw-draw .8s .9s forwards}
+.wvw .done h3{margin:18px 0 6px; font:300 34px/1.2 var(--serif)}
+.wvw .done h3,.wvw .done p,.wvw .done .link{opacity:0; animation:wvw-fade 1s 1.2s forwards}
+.wvw .link{min-height:44px; margin-top:10px; border:0; background:none; color:var(--mute); font-size:14px; text-decoration:underline; text-underline-offset:4px}
+.wvw .seat-in,.wvw .wish-in{max-width:420px; margin:30px auto 0}
+.wvw .seat-cta{margin-top:24px}
+.wvw .seat-res{display:grid; justify-items:center}
+.wvw .seat-table{font:300 clamp(72px,22vw,110px)/1 var(--serif)}
+.wvw .seat-table.long{font-size:clamp(30px,8vw,44px); line-height:1.2}
+.wvw .wish-in{text-align:left}
+.wvw-seat{
+  --sd-paper:#FAF8F4; --sd-ink:#1E1D1B; --sd-muted:#8A857C; --sd-accent:#1E1D1B; --sd-on-accent:#FAF8F4; --sd-err:#9A4A3A;
+  --sd-font:"Jost","Noto Sans Armenian",system-ui,sans-serif; --sd-title:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif; --sd-num:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
+  --sd-title-size:28px; --sd-title-weight:300; --sd-radius:0; --sd-btn-radius:0; --sd-backdrop:rgba(24,16,10,.55);
+}
+
+/* ---------- the end ---------- */
+.wvw .foot{padding:28svh 24px 8svh; text-align:center}
+.wvw .foot .mono{justify-content:center; font-size:44px}
+.wvw .foot .cap{margin-top:18px; color:rgba(250,246,239,.85)}
+.wvw .foot .siloona-credit{margin-top:10svh; color:var(--mute); text-shadow:none}
+
+.wvw .music{position:fixed; right:18px; top:18px; z-index:40; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(250,246,239,.4); background:rgba(24,16,10,.3); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:var(--ink); opacity:0; transition:opacity 1s,border-color .3s}
+.wvw.go .music{opacity:1}
+.wvw .music:hover{border-color:var(--ink)}
+.wvw .music:focus-visible{outline:1px solid var(--ink); outline-offset:3px}
+.wvw .bars{display:flex; align-items:flex-end; gap:2px; height:12px}
+.wvw .bars i{width:1.5px; height:3px; background:var(--ink); transition:height .3s}
+.wvw .music.on .bars i{animation:wvw-eq 1s ease-in-out infinite alternate}
+.wvw .music.on .bars i:nth-child(2){animation-delay:-.4s}
+.wvw .music.on .bars i:nth-child(3){animation-delay:-.7s}
+@keyframes wvw-eq{from{height:3px}to{height:12px}}
+
+/* ---------- wide screens: text to the left, the faces free on the right ---------- */
+@media (min-aspect-ratio:1/1){
+  .wvw .bg img{object-position:50% 24%}
+  .wvw .bg::after{background:linear-gradient(90deg,rgba(24,16,10,.55),rgba(24,16,10,.25) 50%,rgba(24,16,10,.15))}
+  .wvw .hero{text-align:left}
+  .wvw .hero-ph{justify-items:start; padding-left:7vw}
+  .wvw .rule{margin-left:0}
+  .wvw .sec{text-align:left}
+  .wvw .sec .wrap{margin-left:calc(7vw - 28px)}
+  .wvw .big,.wvw .form,.wvw .btns,.wvw .dress,.wvw .cd,.wvw .intro-text,.wvw .tl,.wvw .seat-in,.wvw .wish-in{margin-left:0}
+  .wvw .btns,.wvw .dress,.wvw .cd{justify-content:flex-start}
+  .wvw .seat-res{justify-items:start}
+  .wvw .window{justify-items:start; padding-left:7vw; text-align:left}
+}
+
+/* ---------- live editing ---------- */
+.wvw .wdb-editable{outline:1px dashed transparent; outline-offset:3px; border-radius:2px; transition:outline-color .2s}
+.wvw .wdb-editable:hover,.wvw .wdb-editable:focus{outline-color:var(--ink)}
+.wvw .wdb-edit-input{font:400 15px var(--sans); color:#1E1D1B; background:#FAF8F4; border:1px dashed #1E1D1B; border-radius:4px; padding:6px 8px; text-shadow:none}
+.wvw.editing .rv,.wvw.editing .names .w i,.wvw.editing .names .amp,.wvw.editing .hero .k,.wvw.editing .when{opacity:1; transform:none; transition:none}
+.wvw.editing .rule{width:64px; transition:none}
+.wvw.editing .big i,.wvw.editing .ev::after,.wvw.editing .dress i{transform:none; transition:none}
+.wvw.editing .bg img{transform:none; transition:none}
+.wvw.editing .ev>div{padding-right:28px}
+.wvw.editing .hero-ph{padding-bottom:calc(13svh + 50px)}
+
+@media (prefers-reduced-motion:reduce){
+  .wvw *,.wvw *::before,.wvw *::after{animation:none!important; transition:none!important}
+  .wvw .rv,.wvw .names .w i,.wvw .names .amp,.wvw .hero .k,.wvw .when,.wvw .seal .mono>span,.wvw .open,.wvw .done h3,.wvw .done p,.wvw .done .link{opacity:1; transform:none}
+  .wvw .seal circle,.wvw .done svg *{stroke-dashoffset:0}
+  .wvw .big i,.wvw .ev::after,.wvw .dress i,.wvw .bg img{transform:none}
+  .wvw.go .rule{width:64px}
+  .wvw .tl::before{transform:none}
+}
