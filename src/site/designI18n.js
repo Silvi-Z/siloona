@@ -38,6 +38,7 @@ const TITLES = {
   'bd-space': { ru: 'Левону 4 года', en: 'Levon turns 4' },
   'bd-tooth': { ru: 'Первый зубик Милы', en: 'Mila’s first tooth' },
   'bd-rip': { ru: 'RIP 29', en: 'RIP 29' },
+  'bd-plush': { ru: 'Бархатный конверт', en: 'Plush envelope' },
   'gp-balloons': { ru: 'Мальчик или девочка?', en: 'Boy or girl?' },
   'gp-stork': { ru: 'Мальчик или девочка? · аист', en: 'Boy or girl? · stork' },
   'gp-bows': { ru: 'Мальчик или девочка? · банты', en: 'Boy or girl? · bows' },

@@ -25,6 +25,7 @@ import BdTeddyInvitation from './invitations/bd-teddy/BdTeddyInvitation'
 import BdSpaceInvitation from './invitations/bd-space/BdSpaceInvitation'
 import BdToothInvitation from './invitations/bd-tooth/BdToothInvitation'
 import BdRipInvitation from './invitations/bd-rip/BdRipInvitation'
+import BdPlushInvitation from './invitations/bd-plush/BdPlushInvitation'
 import BdCarsInvitation from './invitations/bd-cars/BdCarsInvitation'
 import BdBuildInvitation from './invitations/bd-build/BdBuildInvitation'
 import BdCastleInvitation from './invitations/bd-castle/BdCastleInvitation'
@@ -90,6 +91,7 @@ export const INVITATION_PREVIEWS = {
   'bd-space': { component: BdSpaceInvitation, title: 'Լևոնը 4 տարեկան է', defaultData: INVITATION_DEFAULTS['bd-space'] },
   'bd-tooth': { component: BdToothInvitation, title: 'Միլայի առաջին ատամը', defaultData: INVITATION_DEFAULTS['bd-tooth'] },
   'bd-rip': { component: BdRipInvitation, title: 'RIP 29', defaultData: INVITATION_DEFAULTS['bd-rip'] },
+  'bd-plush': { component: BdPlushInvitation, title: 'Թավշյա ծրար', defaultData: INVITATION_DEFAULTS['bd-plush'] },
   'bd-dots': { component: BdDotsInvitation, title: 'Սոնայի 6-րդ ծննդյան տոնը', defaultData: INVITATION_DEFAULTS['bd-dots'] },
   'ce-pine': { component: CePineInvitation, title: 'Ամանորյա երեկույթ', defaultData: INVITATION_DEFAULTS['ce-pine'] },
   'wd-sage': { component: WdSageInvitation, title: 'Արթուր & Նատալի', defaultData: INVITATION_DEFAULTS['wd-sage'] },

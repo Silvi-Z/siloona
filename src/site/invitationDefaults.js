@@ -46,6 +46,8 @@ import { bdToothDefaultData } from './invitations/bd-tooth/data'
 import { bdToothSections } from './invitations/bd-tooth/sections'
 import { bdRipDefaultData } from './invitations/bd-rip/data'
 import { bdRipSections } from './invitations/bd-rip/sections'
+import { bdPlushDefaultData } from './invitations/bd-plush/data'
+import { bdPlushSections } from './invitations/bd-plush/sections'
 import { bdCarsDefaultData } from './invitations/bd-cars/data'
 import { bdCarsSections } from './invitations/bd-cars/sections'
 import { bdBuildDefaultData } from './invitations/bd-build/data'
@@ -152,6 +154,7 @@ export const INVITATION_DEFAULTS = {
   'bd-space': bdSpaceDefaultData,
   'bd-tooth': bdToothDefaultData,
   'bd-rip': bdRipDefaultData,
+  'bd-plush': bdPlushDefaultData,
   'ce-truck': ceTruckDefaultData,
   'ce-toast': ceToastDefaultData,
   'ce-holly': ceHollyDefaultData,
@@ -207,6 +210,7 @@ export const INVITATION_SECTIONS = {
   'bd-space': bdSpaceSections,
   'bd-tooth': bdToothSections,
   'bd-rip': bdRipSections,
+  'bd-plush': bdPlushSections,
   'ce-truck': ceTruckSections,
   'ce-toast': ceToastSections,
   'ce-holly': ceHollySections,

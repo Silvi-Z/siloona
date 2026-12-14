@@ -54,6 +54,7 @@ export const MOODS = {
   'bd-space': ['playful'],
   'bd-tooth': ['playful'],
   'bd-rip': ['playful'],
+  'bd-plush': ['cinematic', 'minimal'],
   'gp-balloons': ['playful', 'minimal'],
   'gp-stork': ['minimal'],
   'gp-bows': ['playful'],

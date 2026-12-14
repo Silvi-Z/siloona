@@ -1,0 +1,162 @@
+/* "bd-plush" — a grown-up birthday in a plush envelope: wine-red faux fur
+   (SVG filters, see components/Plush.jsx) on soft white, then the cream
+   card as the page — thin taupe serif, wine-red details, a band of plush.
+   Every move is slow and eased. Scoped under .bdp. */
+.bdp{
+  --white:#F6F4F1;--cream:#F3EEE4;--wine:#6B0F1C;--taupe:#8C8478;--ink:#3D3531;--soft:#8C8478;--line:#DCD2C4;
+  --serif:'Noto Serif Armenian',Georgia,serif;--sans:'Noto Sans Armenian',system-ui,sans-serif;--num:'Cormorant Garamond','Noto Serif Armenian',Georgia,serif;
+  --soft-ease:cubic-bezier(.45,.05,.25,1);
+  position:relative;background:var(--cream);color:var(--ink);font:300 16px/1.7 var(--sans);overflow-x:clip;min-height:100vh;
+}
+.bdp *{box-sizing:border-box;min-width:0}
+.bdp button{font:inherit;color:inherit;cursor:pointer}
+.bdp button:focus-visible,.bdp a:focus-visible,.bdp input:focus-visible,.bdp [role=button]:focus-visible{outline:1px solid var(--wine);outline-offset:4px}
+.bdp .cap{margin:0;font:400 11.5px/1.6 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--wine)}
+.bdp .lead{margin:22px auto 0;max-width:30em;font:300 clamp(17px,4.4vw,19px)/1.85 var(--serif);color:var(--ink)}
+.bdp .lead.sm{font-size:16px;color:#5A514B}
+.bdp .sub{margin:10px 0 0;font:300 15px var(--sans);color:var(--soft)}
+@keyframes bdp-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* reveals: a block gets .in on scroll, its .r children follow one by one */
+.bdp .r{opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s var(--soft-ease);transition-delay:calc(var(--i,0) * .14s)}
+.bdp .in .r{opacity:1;transform:none}
+
+/* ===== the envelope ===== */
+.bdp .env{position:relative;aspect-ratio:540/400;perspective:1400px;filter:drop-shadow(0 22px 26px rgba(60,10,15,.16));transition:filter 1.6s ease,transform 2s var(--soft-ease)}
+.bdp .env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity 1.6s ease .3s}
+.bdp .e-back{z-index:1}
+.bdp .e-pocket{z-index:3}
+.bdp .e-pocket .crease{fill:none;stroke:#3E0710;stroke-opacity:.42;stroke-width:5;filter:blur(3px)}
+.bdp .e-flap{z-index:4;transform-origin:50% 0}
+.bdp .e-card{position:absolute;z-index:2;left:11.5%;width:77%;top:10%;height:85%;container-type:inline-size;background:linear-gradient(170deg,#F7F3EA,#EFE8DC);box-shadow:0 -3px 14px rgba(60,20,20,.12);opacity:0;transition:transform 2s var(--soft-ease),box-shadow 1.6s ease}
+.bdp .e-card .face{padding-top:12cqw;font-size:14cqw;text-align:center}
+
+/* the card's words and the cover's share one look, sized by font-size */
+.bdp .face .k{margin:0;font:400 .2em/1.5 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--wine)}
+.bdp .face .nm{margin:.14em 0 0;font:200 1em/1.1 var(--serif);color:var(--taupe);letter-spacing:-.005em}
+
+/* ===== the opening scene ===== */
+.bdp .intro{position:fixed;inset:0;z-index:50;background:var(--white);transition:background-color 2.4s ease,opacity 1.1s ease}
+.bdp .intro .stage{position:absolute;left:50%;top:50%;width:min(78vw,440px);translate:-50% -56%;transform-origin:0 0;transition:transform 2.4s cubic-bezier(.6,0,.2,1)}
+.bdp .env-btn{cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;animation:bdp-arrive 1.8s .2s var(--soft-ease) forwards,bdp-breathe 5.5s 2s ease-in-out infinite}
+@keyframes bdp-arrive{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bdp-breathe{0%,100%{transform:none}50%{transform:translateY(-5px) scale(1.012)}}
+.bdp .intro .hint{position:absolute;left:0;right:0;bottom:max(12svh,56px);margin:0;text-align:center;font:400 11.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--taupe);opacity:0;animation:bdp-hint 1.6s 1.6s ease forwards;transition:opacity .8s ease}
+@keyframes bdp-hint{to{opacity:1}}
+/* 1 · the flap folds back (behind the card halfway through) */
+.bdp .intro:not(.p0) .env-btn{animation-play-state:paused;cursor:default}
+.bdp .intro:not(.p0) .hint{animation:none;opacity:0}
+.bdp .intro:not(.p0) .e-card{opacity:1}
+.bdp .intro:not(.p0) .e-flap{animation:bdp-flap 1.8s cubic-bezier(.45,.05,.55,.95) forwards}
+@keyframes bdp-flap{
+  0%{transform:rotateX(0);z-index:4;filter:none}
+  50%{z-index:4}
+  50.1%{z-index:1}
+  100%{transform:rotateX(180deg);z-index:1;filter:brightness(.8)}
+}
+/* 2 · the card rises out, the envelope settles a little lower */
+.bdp .intro.p2 .env,.bdp .intro.p3 .env,.bdp .intro.p4 .env{transform:translateY(14%)}
+.bdp .intro.p2 .e-card,.bdp .intro.p3 .e-card,.bdp .intro.p4 .e-card{transform:translateY(-46%)}
+/* 3 · the view glides in (Intro sets the stage's transform); the envelope
+   melts away and the white turns into the card's cream */
+.bdp .intro.p3,.bdp .intro.p4{background-color:var(--cream)}
+.bdp .intro.p3 .env svg,.bdp .intro.p4 .env svg{opacity:0}
+.bdp .intro.p3 .env,.bdp .intro.p4 .env{filter:drop-shadow(0 22px 26px rgba(60,10,15,0))}
+.bdp .intro.p3 .e-card,.bdp .intro.p4 .e-card{box-shadow:0 0 0 rgba(0,0,0,0);background:var(--cream)}
+/* 4 · the scene dissolves into the page */
+.bdp .intro.p4{opacity:0;pointer-events:none}
+
+/* ===== cover: the card's words, now the page ===== */
+.bdp .hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:0 20px;background:var(--cream)}
+.bdp .hero-c{position:relative;text-align:center;translate:0 -6svh}
+.bdp .hero .face{font-size:clamp(48px,14vw,88px)}
+.bdp .rest{position:absolute;left:50%;top:100%;width:min(88vw,520px);transform:translateX(-50%);padding-top:26px}
+.bdp .rest .rule{display:block;width:44px;height:1px;margin:0 auto;background:var(--wine)}
+.bdp .rest .age{margin:14px 0 0;font:300 clamp(72px,20vw,120px)/1 var(--num);color:var(--wine)}
+.bdp .rest .cap{margin-top:10px}
+.bdp .rest .when{margin:10px 0 0;font:300 19px var(--num);letter-spacing:.22em;color:var(--taupe)}
+.bdp .rest>*{opacity:0}
+.bdp.go .rest>*{animation:bdp-up 1.6s var(--soft-ease) forwards}
+.bdp.go .rest>:nth-child(2){animation-delay:.2s}
+.bdp.go .rest>:nth-child(3){animation-delay:.4s}
+.bdp.go .rest>:nth-child(4){animation-delay:.6s}
+.bdp .date-edit{margin-top:14px;font:400 13px var(--sans)}
+
+/* ===== the page ===== */
+.bdp .page{max-width:560px;margin:0 auto;padding:0 24px}
+.bdp .blk{position:relative;padding:76px 0;text-align:center}
+.bdp .page .blk::before{content:"";position:absolute;top:0;left:50%;width:40px;height:1px;margin-left:-20px;background:var(--line)}
+.bdp .welcome{padding-top:30px}
+.bdp .welcome::before,.bdp .page+.page>[data-sec]:first-child .blk::before{display:none}
+
+.bdp .big{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px}
+.bdp .big .n{font:300 clamp(96px,28vw,132px)/.9 var(--num);color:var(--wine)}
+.bdp .big .mid{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-left:22px;border-left:1px solid var(--line)}
+.bdp .big .mid span:first-child{font:300 20px var(--serif)}
+.bdp .big .mid span:last-child{font:300 20px var(--num);letter-spacing:.2em;color:var(--soft)}
+.bdp .lnk{display:inline-block;margin-top:26px;padding:4px 0;border:0;border-bottom:1px solid currentColor;background:none;font:400 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine);text-decoration:none}
+
+.bdp .cells{display:grid;grid-template-columns:repeat(4,1fr);max-width:400px;margin:22px auto 0}
+.bdp .cells span{display:flex;flex-direction:column;align-items:center}
+.bdp .cells span+span{border-left:1px solid var(--line)}
+.bdp .cells b{font:300 clamp(36px,10vw,46px)/1.1 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
+.bdp .cells small{font:400 11px var(--sans);letter-spacing:.14em;color:var(--soft)}
+
+.bdp .tl{max-width:420px;margin:26px auto 0;padding:0;list-style:none;text-align:left}
+.bdp .ev{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
+.bdp .ev:last-child{border-bottom:1px solid var(--line)}
+.bdp .ev time{font:300 23px var(--num);letter-spacing:.06em;color:var(--wine)}
+.bdp .ev b{display:block;font:300 17px/1.5 var(--serif)}
+.bdp .ev small{display:block;font-size:14px;color:var(--soft)}
+
+/* the plush band: place and dress code */
+.bdp .band{position:relative;margin:36px 0;padding:96px 24px;text-align:center;color:#F4E7E1}
+.bdp .band-bg{position:absolute;top:0;left:-40px;width:calc(100% + 80px);height:100%;overflow:visible;z-index:0}
+.bdp .band-in{position:relative;z-index:1;max-width:520px;margin:0 auto}
+.bdp .band .cap{color:rgba(244,231,225,.72)}
+.bdp .band .name{margin:20px 0 0;font:200 clamp(26px,7vw,34px)/1.3 var(--serif);color:#FBF3EE}
+.bdp .band .sub{color:rgba(244,231,225,.78)}
+.bdp .band .lnk{color:#FBF3EE}
+.bdp .band .lead{color:#F4E7E1}
+.bdp .band .dress.gap{margin-top:64px}
+
+/* ===== RSVP ===== */
+.bdp .form{display:grid;gap:22px;max-width:420px;margin:30px auto 0;text-align:left}
+.bdp .field{display:block}
+.bdp .lbl{display:block;margin-bottom:8px;font:400 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.bdp .form input{display:block;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:300 17px var(--serif);color:var(--ink);transition:border-color .4s}
+.bdp .form input:focus{outline:none;border-color:var(--wine)}
+.bdp .form input[aria-invalid]{border-color:#A3322B}
+.bdp .err{display:block;margin-top:6px;font-size:13px;color:#A3322B}
+.bdp .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bdp .seg button{min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:0;background:transparent;font:300 15px var(--sans);transition:background .5s,border-color .5s,color .5s}
+.bdp .seg button[aria-pressed=true]{border-color:var(--wine);background:var(--wine);color:#FBF3EE}
+.bdp .send{width:100%;min-height:54px;border:1px solid var(--wine);border-radius:0;background:var(--wine);color:#FBF3EE;font:400 13px var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s}
+.bdp .send:hover{opacity:.88}
+.bdp .done{margin-top:30px;animation:bdp-up 1.2s var(--soft-ease) both}
+.bdp .done h3{margin:0;font:200 clamp(30px,8vw,40px)/1.2 var(--serif);color:var(--wine)}
+
+/* ===== the end ===== */
+.bdp .foot{display:flex;flex-direction:column;align-items:center;padding:80px 24px 40px;text-align:center}
+.bdp .env.mini{width:150px}
+.bdp .end{margin:38px 0 0;font:200 clamp(28px,7.5vw,36px)/1.3 var(--serif);color:var(--taupe)}
+.bdp .sig{margin:8px 0 0;font:300 17px var(--serif);color:var(--ink)}
+.bdp .foot .cap{margin-top:26px;color:var(--soft)}
+.bdp .siloona-credit{color:var(--soft)}
+
+/* music switch: three thin bars that move while it plays */
+.bdp .music{position:fixed;right:14px;top:14px;z-index:30;display:flex;align-items:flex-end;justify-content:center;gap:3px;width:40px;height:40px;padding:0 0 13px;border:1px solid var(--line);border-radius:50%;background:rgba(243,238,228,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:bdp-up 1s ease both}
+.bdp .music i{width:2px;height:6px;background:var(--wine)}
+.bdp .music.on i{animation:bdp-bar 1.2s ease-in-out infinite alternate}
+.bdp .music.on i:nth-child(2){animation-delay:-.4s}
+.bdp .music.on i:nth-child(3){animation-delay:-.8s}
+@keyframes bdp-bar{from{height:4px}to{height:14px}}
+
+/* ---------- live editing: everything in place ---------- */
+.bdp.editing .r,.bdp.editing .rest>*{opacity:1;transform:none;transition:none;animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  .bdp *,.bdp *::before,.bdp *::after{animation:none!important;transition:none!important}
+  .bdp .r,.bdp .rest>*,.bdp .env-btn{opacity:1;transform:none}
+  .bdp .intro .hint{opacity:1}
+}

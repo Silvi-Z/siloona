@@ -199,6 +199,17 @@ export const PREFILL = {
       closing: { signature: name ? `Սիրով՝ ${name} ({age}, զինված տորթով)` : undefined },
     };
   },
+  // bd-plush: the name on the card and the cover, the age under it.
+  'bd-plush': (ev) => {
+    const name = ev.celebrant?.first?.trim();
+    return {
+      person: { name, age: ev.celebrant?.age ? String(ev.celebrant.age) : undefined },
+      eventDate: eventDateTime(ev),
+      venue: venue(ev),
+      closing: { signature: name ? `Սիրով՝ ${name}` : undefined },
+      schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title, note: '' })) : undefined,
+    };
+  },
   'bd-cars': (ev) => {
     const name = ev.celebrant?.first?.trim();
     return {
