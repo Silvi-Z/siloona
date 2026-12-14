@@ -544,6 +544,12 @@ export const PREFILL = {
     venue: venue(ev),
     schedule: ev.schedule?.length ? [...ev.schedule].sort((x, y) => (x.time || '').localeCompare(y.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
   }),
+  // The event's title (if any) is the cover and card title.
+  'ce-ornament': (ev) => ({
+    hero: { title: ev.title?.trim() },
+    eventDate: eventDateTime(ev),
+    venue: venue(ev),
+  }),
   'ce-toast': (ev) => ({
     company: ev.company?.trim(),
     eventDate: eventDateTime(ev),

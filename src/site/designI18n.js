@@ -46,6 +46,7 @@ const TITLES = {
   'ce-jingle': { ru: 'Звон и веселье', en: 'Jingle & Mingle · watercolour' },
   'ce-sparkle': { ru: 'Вечер бенгальских огней', en: 'An evening of sparklers' },
   'ce-cozy': { ru: 'Зимний праздник', en: 'A winter celebration' },
+  'ce-ornament': { ru: 'Рождественские игрушки', en: 'Christmas ornaments' },
   'bp-blue': { ru: 'Крещение Самвела', en: 'Samvel’s christening' },
   'card-mouse': { ru: 'Эрику 1 год', en: 'Erik turns 1' },
 }

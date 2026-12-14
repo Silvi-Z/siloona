@@ -56,6 +56,7 @@ export const DESIGN_PRICES = {
   'ce-jingle': { diy: 15000, assisted: 20000 },
   'ce-sparkle': { diy: 15000, assisted: 20000 }, // temporary, the owner will set the final price
   'ce-cozy': { diy: 15000, assisted: 20000 }, // temporary, the owner will set the final price
+  'ce-ornament': { diy: null, assisted: null },
   'bp-blue': { diy: 15000, assisted: 20000 },
   'card-mouse': { diy: 15000, assisted: 20000 },
 }

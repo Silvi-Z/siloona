@@ -13,6 +13,7 @@ import ceGroovyThumb from './invitations/ce-groovy/assets/catalog-thumb.webp'
 import ceJingleThumb from './invitations/ce-jingle/assets/catalog-thumb.webp'
 import ceSparkleThumb from './invitations/ce-sparkle/assets/catalog-thumb.webp'
 import ceCozyThumb from './invitations/ce-cozy/assets/catalog-thumb.webp'
+import ceOrnamentThumb from './invitations/ce-ornament/assets/catalog-thumb.webp'
 import bpBlueThumb from './invitations/bp-blue/assets/catalog-thumb.webp'
 import wdGreenThumb from './invitations/wd-green/assets/catalog-thumb.webp'
 import wdGardenThumb from './invitations/wd-garden/assets/catalog-thumb.webp'
@@ -83,6 +84,7 @@ import ceGroovyThumb2 from './invitations/ce-groovy/assets/catalog-thumb2.webp'
 import ceJingleThumb2 from './invitations/ce-jingle/assets/catalog-thumb2.webp'
 import ceSparkleThumb2 from './invitations/ce-sparkle/assets/catalog-thumb2.webp'
 import ceCozyThumb2 from './invitations/ce-cozy/assets/catalog-thumb2.webp'
+import ceOrnamentThumb2 from './invitations/ce-ornament/assets/catalog-thumb2.webp'
 import bpBlueThumb2 from './invitations/bp-blue/assets/catalog-thumb2.webp'
 import { pricesFor } from './prices'
 
@@ -753,6 +755,24 @@ export const WEB_DESIGNS = [
     image: ceCozyThumb,
     image2: ceCozyThumb2,
     tint: '#EEE2D3',
+  },
+  {
+    id: 'ce-ornament',
+    kind: 'web',
+    title: 'Սուրբ Ծննդյան խաղալիքներ',
+    code: 'WEB-CORP-11',
+    type: 'Կորպորատիվ միջոցառում',
+    // A Christmas evening with family or friends as much as with
+    // colleagues: with the holiday designs in the catalog, offered for
+    // "other" events in the dashboard too.
+    category: 'corporate',
+    eventTypes: ['corporate', 'other'],
+    available: true,
+    previewSlug: 'ce-ornament',
+    previewRoute: '/invitations/preview/ce-ornament',
+    image: ceOrnamentThumb,
+    image2: ceOrnamentThumb2,
+    tint: '#E2E7DC',
   },
   {
     id: 'bp-blue',

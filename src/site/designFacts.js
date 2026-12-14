@@ -63,6 +63,7 @@ export const MOODS = {
   'ce-jingle': ['playful'],
   'ce-sparkle': ['cinematic'],
   'ce-cozy': ['cinematic'],
+  'ce-ornament': ['cinematic', 'playful'],
 }
 
 export const moodsOf = (id) => MOODS[id] || []
