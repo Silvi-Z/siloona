@@ -434,6 +434,13 @@ export const PREFILL = {
       schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title })) : undefined,
     };
   },
+  'wd-sky': (ev) => ({
+    // Bride first, as on the cover (person1 is the bride).
+    couple: { bride: ev.person1?.first?.trim(), groom: ev.person2?.first?.trim() },
+    eventDate: eventDateTime(ev),
+    venue: venue(ev),
+    schedule: ev.schedule?.length ? [...ev.schedule].sort((a, b) => (a.time || '').localeCompare(b.time || '')).map(x => ({ time: x.time, label: x.title, note: '' })) : undefined,
+  }),
   'wd-vow': (ev) => ({
     // Bride first, as on the cover (person1 is the bride).
     couple: { bride: ev.person1?.first?.trim(), groom: ev.person2?.first?.trim() },

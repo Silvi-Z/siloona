@@ -80,6 +80,8 @@ import { wdNurDefaultData } from './invitations/wd-nur/data'
 import { wdNurSections } from './invitations/wd-nur/sections'
 import { wdVowDefaultData } from './invitations/wd-vow/data'
 import { wdVowSections } from './invitations/wd-vow/sections'
+import { wdSkyDefaultData } from './invitations/wd-sky/data'
+import { wdSkySections } from './invitations/wd-sky/sections'
 import { wdNoirDefaultData } from './invitations/wd-noir/data'
 import { wdNoirSections } from './invitations/wd-noir/sections'
 import { wdNoirLiteDefaultData } from './invitations/wd-noir-lite/data'
@@ -154,6 +156,7 @@ export const INVITATION_DEFAULTS = {
   'wd-linen': wdLinenDefaultData,
   'wd-nur': wdNurDefaultData,
   'wd-vow': wdVowDefaultData,
+  'wd-sky': wdSkyDefaultData,
   'wd-noir': wdNoirDefaultData,
   'wd-noir-lite': wdNoirLiteDefaultData,
   'ce-groovy': ceGroovyDefaultData,
@@ -206,6 +209,7 @@ export const INVITATION_SECTIONS = {
   'wd-linen': wdLinenSections,
   'wd-nur': wdNurSections,
   'wd-vow': wdVowSections,
+  'wd-sky': wdSkySections,
   'wd-noir': wdNoirSections,
   'wd-noir-lite': wdNoirLiteSections,
   'ce-groovy': ceGroovySections,

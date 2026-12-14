@@ -1,0 +1,211 @@
+/* wd-sky — quiet ink on cream. One photo of the couple against the sky
+   stays still behind the page; the cover's names float in the sky above
+   their faces, the content scrolls over it on frosted cream panels, with a
+   window of bare photo for the quote. Everything is scoped to .wsy.
+   Cormorant Garamond / Jost first for Latin letters and digits, then Noto
+   Serif / Sans Armenian for the Armenian letters. */
+.wsy{
+  --bg:#FAF8F4; --ink:#1E1D1B; --mute:#8A857C; --line:#DCD6CC; --accent:#A08C6E;
+  --serif:'Cormorant Garamond','Noto Serif Armenian',Georgia,serif; --sans:'Jost','Noto Sans Armenian',system-ui,sans-serif;
+  position:relative; z-index:0; min-height:100vh; background:var(--bg); color:var(--ink); font:300 16px/1.75 var(--sans); overflow-x:clip; -webkit-font-smoothing:antialiased;
+}
+.wsy *{box-sizing:border-box; min-width:0}
+.wsy p,.wsy h1,.wsy h3,.wsy ol{margin:0; padding:0}
+.wsy button{font:inherit; color:inherit; cursor:pointer}
+.wsy a{color:inherit}
+.wsy main,.wsy .foot{position:relative; z-index:1}
+.wsy .cap{font:400 11px/1.9 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--mute)}
+.wsy .wrap{max-width:640px; margin:0 auto; padding:0 28px}
+.wsy .sec{padding:120px 0; text-align:center}
+.wsy .sec + .sec{padding-top:40px}
+
+.wsy .rv{opacity:0; transform:translateY(22px); transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.wsy .in .rv,.wsy .rv.in{opacity:1; transform:none}
+.wsy .d1{transition-delay:.15s} .wsy .d2{transition-delay:.3s} .wsy .d3{transition-delay:.45s}
+@keyframes wsy-draw{to{stroke-dashoffset:0}}
+@keyframes wsy-fade{from{opacity:0; transform:translateY(8px); filter:blur(4px)}to{opacity:1; transform:none; filter:none}}
+
+/* ---------- the photo behind everything ----------
+   Full height, centred: on a phone its sides are cut, on a wide screen it
+   stands as a column over a blurred copy of itself (the photo is never
+   stretched past its own width). */
+.wsy .bg{position:fixed; inset:0; z-index:0; overflow:hidden; background:var(--bg)}
+.wsy .bg img{display:block}
+.wsy .bg .bl{position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px); object-fit:cover; filter:blur(40px) saturate(.7); opacity:.42}
+.wsy .bg .ph{position:absolute; top:0; left:50%; height:100%; width:auto; max-width:none; transform:translateX(-50%) scale(1.12); transform-origin:50% 45%; transition:transform 3.5s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.wsy.go .bg .ph{transform:translateX(-50%)}
+/* a little cream at the top and the bottom, where the cover's words sit */
+.wsy .bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(250,248,244,.5),rgba(250,248,244,0) 34%,rgba(250,248,244,0) 80%,rgba(250,248,244,.6))}
+.wsy .prog{position:fixed; left:0; top:0; z-index:41; width:100%; height:1px; background:var(--ink); transform:scaleX(0); transform-origin:left}
+
+/* the parts that sit straight on the photo */
+.wsy .hero,.wsy .window,.wsy .foot{text-shadow:0 0 22px rgba(250,248,244,.9),0 0 3px rgba(250,248,244,.6)}
+
+/* ---------- opening ---------- */
+.wsy .intro{position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:var(--bg); transition:opacity 1.2s ease,visibility 1.2s}
+.wsy .intro.gone{opacity:0; visibility:hidden}
+.wsy .seal{position:relative; display:grid; place-items:center; width:min(230px,58vw); aspect-ratio:1; padding:0; border:0; background:none; color:var(--ink)}
+.wsy .seal svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.wsy .seal circle{fill:none; stroke:var(--ink); stroke-width:.6; stroke-dasharray:1; stroke-dashoffset:1; animation:wsy-draw 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+.wsy .seal circle.o{stroke:var(--line); animation-delay:.6s}
+.wsy .seal:hover circle:not(.o){stroke-width:.9}
+.wsy .seal:focus-visible{outline:1px solid var(--ink); outline-offset:10px; border-radius:50%}
+.wsy .mono{display:flex; align-items:center; gap:.18em; font:300 clamp(40px,11vw,58px)/1 var(--serif); letter-spacing:.04em}
+.wsy .seal .mono>span{opacity:0; animation:wsy-fade 1.4s forwards}
+.wsy .seal .mono>span:nth-child(1){animation-delay:1.4s}
+.wsy .seal .mono>span:nth-child(3){animation-delay:2.2s}
+.wsy .mono>span:nth-child(2){font-style:italic; font-size:.6em; color:var(--accent)}
+.wsy .seal .mono>span:nth-child(2){animation-delay:1.8s}
+.wsy .open{position:absolute; bottom:12svh; left:0; right:0; text-align:center; opacity:0; animation:wsy-fade 1.2s 3s forwards}
+.wsy .open small{display:block; width:1px; height:38px; margin:14px auto 0; background:linear-gradient(var(--ink),transparent); transform-origin:top; animation:wsy-pulse 2s ease-in-out infinite}
+@keyframes wsy-pulse{50%{transform:scaleY(.5)}}
+
+/* ---------- cover: the names in the sky, the date under the couple ---------- */
+.wsy .hero{position:relative; min-height:100svh; display:grid; text-align:center}
+.wsy .hero-ph{display:grid; min-height:100svh}
+.wsy .hero-in{display:flex; flex-direction:column; align-items:center; justify-content:space-between; min-height:100svh; padding:8svh 20px 3.5svh}
+.wsy .hero-src{display:none}
+.wsy .hero .k{max-width:24em; opacity:0; transition:opacity 1.4s .2s}
+/* sized by the screen's height too: the names must stay above the faces */
+.wsy .names{margin-top:2.4svh; font:300 clamp(38px,min(12vw,6.2svh),96px)/.95 var(--serif); letter-spacing:-.01em}
+.wsy .names .w{display:block; overflow:hidden; padding-bottom:.06em}
+.wsy .names .w i{display:inline-block; font-style:normal; transform:translateY(105%); transition:transform 1.5s cubic-bezier(.2,.8,.2,1)}
+.wsy .names .amp{display:block; font:italic 300 .42em/1.6 var(--serif); color:var(--accent); opacity:0; transition:opacity 1.4s .7s}
+.wsy.go .names .w i{transform:none}
+.wsy.go .names .w:nth-of-type(3) i{transition-delay:.35s}
+.wsy.go .names .amp,.wsy.go .hero .k{opacity:1}
+.wsy .rule{width:0; height:1px; margin:2.6svh auto 0; background:var(--ink); transition:width 1.6s 1s cubic-bezier(.6,0,.2,1)}
+.wsy.go .rule{width:64px}
+.wsy .when{opacity:0; transition:opacity 1.4s 1.5s}
+.wsy.go .when{opacity:1}
+.wsy .when .cap{color:var(--ink)}
+.wsy .when b{display:block; font:400 clamp(21px,5vw,28px)/1.3 var(--serif); letter-spacing:.12em}
+
+/* ---------- the frosted panels the content scrolls on ---------- */
+.wsy .panel{background:rgba(250,248,244,.93); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+
+/* ---------- the big date ---------- */
+.wsy .greet{margin-top:22px; font:italic 300 clamp(22px,5vw,28px)/1.4 var(--serif); color:var(--accent)}
+.wsy .intro-text{max-width:24em; margin:30px auto 0; font:300 clamp(20px,4.6vw,26px)/1.6 var(--serif)}
+.wsy .greet + .intro-text,.wsy .save [data-sec] + [data-sec] .intro-text{margin-top:14px}
+.wsy .big{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:clamp(10px,4vw,30px); max-width:460px; margin:46px auto 0}
+.wsy .big-c{display:contents}
+.wsy .big .num{display:block; font:300 clamp(48px,14vw,84px)/1 var(--serif); font-variant-numeric:lining-nums}
+.wsy .big small{display:block; margin-top:12px; letter-spacing:.22em}
+.wsy .big i{width:1px; height:70px; background:var(--line); transform:scaleY(0); transition:transform 1.2s .6s}
+.wsy .in .big i{transform:none}
+
+/* ---------- the day ---------- */
+.wsy .tl{position:relative; display:grid; gap:54px; max-width:420px; margin:56px auto 0; list-style:none}
+.wsy .tl::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line); transform:scaleY(var(--p,0)); transform-origin:top}
+.wsy .ev{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start; transition-delay:calc(var(--k)*.1s)}
+.wsy .ev::after{content:""; position:absolute; left:50%; top:14px; width:7px; height:7px; margin-left:-3.5px; border-radius:50%; background:var(--bg); border:1px solid var(--ink); transform:scale(0); transition:transform .7s .3s cubic-bezier(.3,1.6,.5,1)}
+.wsy .in .ev::after{transform:none}
+.wsy .ev time{text-align:right; font:300 30px/1.2 var(--serif); font-variant-numeric:lining-nums}
+.wsy .ev>div{text-align:left}
+.wsy .ev b{display:block; font:400 13px/1.6 var(--sans); letter-spacing:.2em; text-transform:uppercase; overflow-wrap:anywhere}
+@media (max-width:480px){
+  .wsy .ev{gap:32px}
+  .wsy .ev b{font-size:12px; letter-spacing:.1em}
+}
+.wsy .ev .ev-note{display:block; color:var(--mute); font-size:15px}
+.wsy .ev .ls-now,.wsy .ev .ls-next,.wsy .ev .ls-acts{margin-top:6px}
+
+/* ---------- the quote, in the sky of a window of bare photo ---------- */
+.wsy .window{height:92svh; display:grid; place-items:start center; padding:10svh 28px 0; text-align:center}
+.wsy .window .q{max-width:13em; font:italic 300 clamp(25px,min(6.4vw,4.6svh),40px)/1.35 var(--serif)}
+.wsy .window .cap{margin-top:18px; color:var(--ink)}
+
+/* ---------- venue ---------- */
+.wsy .venue{margin:26px 0 8px; font:300 clamp(30px,7vw,44px)/1.2 var(--serif)}
+.wsy .addr{color:var(--mute)}
+.wsy .btns{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:34px}
+.wsy .btn{position:relative; z-index:0; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 26px; border:1px solid var(--ink); background:transparent; text-decoration:none; font:400 11px/1.4 var(--sans); letter-spacing:.26em; text-transform:uppercase; transition:color .5s}
+.wsy .btn::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--ink); transform:scaleX(0); transform-origin:right; transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.wsy .btn:hover,.wsy .btn:focus-visible{color:var(--bg); outline:none}
+.wsy .btn:hover::before,.wsy .btn:focus-visible::before{transform:scaleX(1); transform-origin:left}
+.wsy .btn.ghost{border-color:var(--line)}
+.wsy .dress-b.gap{margin-top:70px}
+.wsy .dress{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:26px}
+.wsy .dress i{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); transform:scale(0); transition:transform .8s calc(.2s + var(--k)*.12s) cubic-bezier(.3,1.5,.5,1)}
+.wsy .in .dress i{transform:none}
+.wsy .sw-edit{width:40px; height:40px; padding:0; border:1px solid var(--line); border-radius:50%; background:none; cursor:pointer}
+
+/* ---------- countdown ---------- */
+.wsy .cd{display:flex; justify-content:center; gap:clamp(20px,7vw,56px); margin-top:42px}
+.wsy .cd>div{min-width:56px}
+.wsy .cd b{display:block; font:300 clamp(40px,10vw,60px)/1 var(--serif); font-variant-numeric:lining-nums tabular-nums; animation:wsy-tick .6s ease}
+@keyframes wsy-tick{from{opacity:.15; transform:translateY(-6px)}}
+.wsy .cd small{display:block; margin-top:10px; font-size:10px; letter-spacing:.2em}
+
+/* ---------- rsvp, seating, wishes ---------- */
+.wsy .rsvp .venue{margin-top:18px}
+.wsy .form{display:grid; gap:26px; max-width:420px; margin:44px auto 0; text-align:left}
+.wsy .field{display:block}
+.wsy .lab{display:block}
+.wsy input[type=text]{width:100%; margin-top:6px; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:transparent; font:300 18px var(--serif); color:var(--ink); border-radius:0; transition:border-color .4s}
+.wsy input[type=text]:focus{outline:none; border-color:var(--ink)}
+.wsy .seg{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.wsy .seg button{min-height:46px; border:1px solid var(--line); background:transparent; font:300 15px var(--sans); transition:background .4s,color .4s,border-color .4s}
+.wsy .seg button[aria-pressed=true]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.wsy .seg button:focus-visible,.wsy .link:focus-visible{outline:1px solid var(--ink); outline-offset:3px}
+.wsy .err{display:block; margin-top:6px; color:#9A4A3A; font-size:14px}
+.wsy .form .btn{width:100%}
+.wsy .done{margin-top:40px}
+.wsy .done svg{width:64px; height:64px}
+.wsy .done svg *{fill:none; stroke:var(--ink); stroke-width:1; stroke-dasharray:1; stroke-dashoffset:1}
+.wsy .done svg circle{animation:wsy-draw 1.2s forwards}
+.wsy .done svg path{animation:wsy-draw .8s .9s forwards}
+.wsy .done h3{margin:18px 0 6px; font:300 34px/1.2 var(--serif)}
+.wsy .done h3,.wsy .done p,.wsy .done .link{opacity:0; animation:wsy-fade 1s 1.2s forwards}
+.wsy .link{min-height:44px; margin-top:10px; border:0; background:none; color:var(--mute); font-size:14px; text-decoration:underline; text-underline-offset:4px}
+.wsy .seat-in,.wsy .wish-in{max-width:420px; margin:30px auto 0}
+.wsy .seat-cta{margin-top:24px}
+.wsy .seat-res{display:grid; justify-items:center}
+.wsy .seat-table{font:300 clamp(72px,22vw,110px)/1 var(--serif)}
+.wsy .seat-table.long{font-size:clamp(30px,8vw,44px); line-height:1.2}
+.wsy .wish-in{text-align:left}
+.wsy-seat{
+  --sd-paper:#FAF8F4; --sd-ink:#1E1D1B; --sd-muted:#8A857C; --sd-accent:#1E1D1B; --sd-on-accent:#FAF8F4; --sd-err:#9A4A3A;
+  --sd-font:"Jost","Noto Sans Armenian",system-ui,sans-serif; --sd-title:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif; --sd-num:"Cormorant Garamond","Noto Serif Armenian",Georgia,serif;
+  --sd-title-size:28px; --sd-title-weight:300; --sd-radius:0; --sd-btn-radius:0; --sd-backdrop:rgba(30,29,27,.45);
+}
+
+/* ---------- the end: the monogram in the sky, the couple under it ---------- */
+.wsy .foot{display:flex; flex-direction:column; align-items:center; min-height:100svh; padding:12svh 24px 4svh; text-align:center}
+.wsy .foot .mono{justify-content:center; font-size:44px}
+.wsy .foot .cap{margin-top:18px; color:var(--ink)}
+.wsy .foot .siloona-credit{padding-top:24px; color:var(--ink)}
+
+.wsy .music{position:fixed; right:18px; top:18px; z-index:40; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:rgba(250,248,244,.75); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:var(--ink); opacity:0; transition:opacity 1s,border-color .3s}
+.wsy.go .music{opacity:1}
+.wsy .music:hover{border-color:var(--ink)}
+.wsy .music:focus-visible{outline:1px solid var(--ink); outline-offset:3px}
+.wsy .bars{display:flex; align-items:flex-end; gap:2px; height:12px}
+.wsy .bars i{width:1.5px; height:3px; background:var(--ink); transition:height .3s}
+.wsy .music.on .bars i{animation:wsy-eq 1s ease-in-out infinite alternate}
+.wsy .music.on .bars i:nth-child(2){animation-delay:-.4s}
+.wsy .music.on .bars i:nth-child(3){animation-delay:-.7s}
+@keyframes wsy-eq{from{height:3px}to{height:12px}}
+
+/* ---------- live editing ---------- */
+.wsy .wdb-editable{outline:1px dashed transparent; outline-offset:3px; border-radius:2px; transition:outline-color .2s}
+.wsy .wdb-editable:hover,.wsy .wdb-editable:focus{outline-color:var(--ink)}
+.wsy .wdb-edit-input{font:400 15px var(--sans); color:#1E1D1B; background:#FAF8F4; border:1px dashed #1E1D1B; border-radius:4px; padding:6px 8px; text-shadow:none}
+.wsy.editing .rv,.wsy.editing .names .w i,.wsy.editing .names .amp,.wsy.editing .hero .k,.wsy.editing .when{opacity:1; transform:none; transition:none}
+.wsy.editing .rule{width:64px; transition:none}
+.wsy.editing .big i,.wsy.editing .ev::after,.wsy.editing .dress i{transform:none; transition:none}
+.wsy.editing .bg .ph{transform:translateX(-50%); transition:none}
+.wsy.editing .ev>div{padding-right:28px}
+.wsy.editing .hero-in{padding-bottom:calc(3.5svh + 50px)}
+
+@media (prefers-reduced-motion:reduce){
+  .wsy *,.wsy *::before,.wsy *::after{animation:none!important; transition:none!important}
+  .wsy .rv,.wsy .names .w i,.wsy .names .amp,.wsy .hero .k,.wsy .when,.wsy .seal .mono>span,.wsy .open,.wsy .done h3,.wsy .done p,.wsy .done .link{opacity:1; transform:none}
+  .wsy .seal circle,.wsy .done svg *{stroke-dashoffset:0}
+  .wsy .big i,.wsy .ev::after,.wsy .dress i{transform:none}
+  .wsy .bg .ph{transform:translateX(-50%)}
+  .wsy.go .rule{width:64px}
+  .wsy .tl::before{transform:none}
+}

@@ -35,6 +35,7 @@ import wdGroveThumb from './invitations/wd-grove/assets/catalog-thumb.webp'
 import wdLinenThumb from './invitations/wd-linen/assets/catalog-thumb.webp'
 import wdNurThumb from './invitations/wd-nur/assets/catalog-thumb.webp'
 import wdVowThumb from './invitations/wd-vow/assets/catalog-thumb.webp'
+import wdSkyThumb from './invitations/wd-sky/assets/catalog-thumb.webp'
 import wdMeadowThumb from './invitations/wd-meadow/assets/catalog-thumb.webp'
 import bdPlanetThumb from './invitations/bd-planet/assets/catalog-thumb.webp'
 import bdBalloonsThumb from './invitations/bd-balloons/assets/catalog-thumb.webp'
@@ -57,6 +58,7 @@ import wdGroveThumb2 from './invitations/wd-grove/assets/catalog-thumb2.webp'
 import wdLinenThumb2 from './invitations/wd-linen/assets/catalog-thumb2.webp'
 import wdNurThumb2 from './invitations/wd-nur/assets/catalog-thumb2.webp'
 import wdVowThumb2 from './invitations/wd-vow/assets/catalog-thumb2.webp'
+import wdSkyThumb2 from './invitations/wd-sky/assets/catalog-thumb2.webp'
 import wdMeadowThumb2 from './invitations/wd-meadow/assets/catalog-thumb2.webp'
 import wdMonoThumb2 from './invitations/wd-mono/assets/catalog-thumb2.webp'
 import wdRougeThumb2 from './invitations/wd-rouge/assets/catalog-thumb2.webp'
@@ -321,6 +323,21 @@ export const WEB_DESIGNS = [
     image: wdVowThumb,
     image2: wdVowThumb2,
     tint: '#D9CBB8',
+  },
+  {
+    id: 'wd-sky',
+    kind: 'web',
+    title: 'Աննա & Դավիթ',
+    code: 'WEB-WED-27',
+    type: 'Հարսանիք',
+    category: 'wedding',
+    eventTypes: ['wedding'],
+    available: true,
+    previewSlug: 'wd-sky',
+    previewRoute: '/invitations/preview/wd-sky',
+    image: wdSkyThumb,
+    image2: wdSkyThumb2,
+    tint: '#DCE1E4',
   },
   {
     id: 'wd-meadow',
