@@ -38,8 +38,8 @@ test('«Իմ պատվերները» is in neither the header (desktop + mobile m
     store.clear()
     if (saved) store.set('siloona:orders', SAVED) // the header used to show it once an order was saved
     for (const [p, label] of LANGS) {
+      assert.ok(ui.header(`${p}/`).includes(`${p}/prices"`), 'the nav rendered')
       for (const html of [ui.header(`${p}/`), ui.footer(`${p}/`)]) {
-        assert.ok(html.includes(`${p}/prices"`), 'the nav rendered')
         assert.doesNotMatch(html, /my-orders/, `${p || '/'} still links /my-orders`)
         assert.ok(!html.includes(label), `${p || '/'} still says «${label}»`)
       }

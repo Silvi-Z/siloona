@@ -6,7 +6,7 @@ import useSeo from '../useSeo'
 
 const TEXT = {
   hy: {
-    eyebrow: 'Փիլիսոփայություն', h1: 'Մեր մասին',
+    h1: 'Մեր մասին',
     p: 'Siloona-ն թվային հրավիրատոմսերի բրենդ է, որը ստեղծված է Հայաստանում՝ հարսանիքների և կյանքի կարևոր իրադարձությունների համար։',
     quote: 'Հրավիրատոմսը ոչ միայն տեղեկացնում է իրադարձության մասին. այն փոխանցում է տոնի առաջին հուզական տպավորությունը։',
     values: [
@@ -16,7 +16,7 @@ const TEXT = {
     ],
   },
   ru: {
-    eyebrow: 'Философия', h1: 'О нас',
+    h1: 'О нас',
     p: 'Siloona — бренд цифровых приглашений, созданный в Армении для свадеб и других важных событий в жизни.',
     quote: 'Приглашение не только сообщает о событии — оно передаёт первое эмоциональное впечатление о празднике.',
     values: [
@@ -26,7 +26,7 @@ const TEXT = {
     ],
   },
   en: {
-    eyebrow: 'Philosophy', h1: 'About Siloona',
+    h1: 'About Siloona',
     p: 'Siloona is a digital invitation brand created in Armenia for weddings and life’s other meaningful events.',
     quote: 'An invitation does more than announce an event: it carries the first emotional impression of the celebration.',
     values: [
@@ -50,7 +50,6 @@ export default function About() {
           {/* the burgundy band hangs from this (not animated) wrapper */}
           <div className="ab-band">
             <Reveal className="ab-head">
-              <p className="hm-eyebrow">{t.eyebrow}</p>
               <h1 className="hm-h2" id="ab-h">{t.h1}</h1>
               <p className="ab-lede">{t.p}</p>
             </Reveal>

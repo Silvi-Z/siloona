@@ -7,19 +7,19 @@ import { useLang, useText } from './i18n'
 
 const TEXT = {
   hy: {
-    motto: 'Ամեն կարևոր պահ ունի իր պատմությունը', nav: 'Ուղղություններ', invitations: 'Հրավիրատոմսեր',
+    motto: 'Ամեն կարևոր պահ ունի իր պատմությունը', invitations: 'Հրավիրատոմսեր',
     cards: 'Հրավերի քարտեր', favors: 'Տարոսիկներ', prices: 'Գներ', about: 'Մեր մասին', login: 'Մուտք', dashboard: 'Վահանակ',
     contact: 'Կապ', write: 'Գրել մեզ', made: 'Պատրաստված սիրով Հայաստանում',
     legal: 'Իրավական տեղեկատվություն', terms: 'Պայմաններ', privacy: 'Գաղտնիություն', refund: 'Վերադարձ և չեղարկում',
   },
   ru: {
-    motto: 'У каждого важного момента своя история', nav: 'Разделы', invitations: 'Приглашения',
+    motto: 'У каждого важного момента своя история', invitations: 'Приглашения',
     cards: 'Пригласительные открытки', favors: 'Бонбоньерки', prices: 'Цены', about: 'О нас', login: 'Вход', dashboard: 'Панель',
     contact: 'Связь', write: 'Написать нам', made: 'Сделано с любовью в Армении',
     legal: 'Правовая информация', terms: 'Условия', privacy: 'Конфиденциальность', refund: 'Возврат и отмена',
   },
   en: {
-    motto: 'Every meaningful moment has its own story', nav: 'Explore', invitations: 'Invitations',
+    motto: 'Every meaningful moment has its own story', invitations: 'Invitations',
     cards: 'Invitation cards', favors: 'Favors', prices: 'Prices', about: 'About', login: 'Log in', dashboard: 'Dashboard',
     contact: 'Contact', write: 'Write to us', made: 'Made with love in Armenia',
     legal: 'Legal', terms: 'Terms', privacy: 'Privacy', refund: 'Refunds and cancellation',
@@ -40,16 +40,6 @@ export default function Footer() {
         <div className="foot-col">
           <h5>Siloona</h5>
           <span className="serif" style={{ fontSize: 15, color: 'var(--ink)' }}>{t.motto}</span>
-        </div>
-
-        <div className="foot-col">
-          <h5>{t.nav}</h5>
-          <Link to={to('/invitations')}>{t.invitations}</Link>
-          <Link to={to('/invitation-cards')}>{t.cards}</Link>
-          <Link to={to('/favors')}>{t.favors}</Link>
-          <Link to={to('/prices')}>{t.prices}</Link>
-          <Link to={to('/about')}>{t.about}</Link>
-          {CUSTOMER_DASHBOARD && (session ? <a href="/dashboard">{t.dashboard}</a> : <Link to={to('/login')}>{t.login}</Link>)}
         </div>
 
         {CONTACTS.length > 0 && (

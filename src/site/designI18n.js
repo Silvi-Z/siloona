@@ -61,7 +61,7 @@ const TITLES = {
 const TYPES = {
   'Հարսանիք': { ru: 'Свадьба', en: 'Wedding' },
   'Ծննդյան տոն': { ru: 'День рождения', en: 'Birthday' },
-  'Գենդերի բացահայտում': { ru: 'Гендер-пати', en: 'Gender reveal' },
+  'Սեռի բացահայտում': { ru: 'Гендер-пати', en: 'Gender reveal' },
   'Կորպորատիվ միջոցառում': { ru: 'Корпоратив', en: 'Corporate event' },
   'Մկրտություն': { ru: 'Крещение', en: 'Christening' },
 }

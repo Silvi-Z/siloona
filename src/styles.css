@@ -230,7 +230,7 @@ body{margin:0}
 @keyframes cbIn{from{opacity:0; transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){ .siloona-site .cb-panel{animation:none} }
 /* room under the footer so the button never covers its last line */
-.siloona-site .foot-bottom{padding-bottom:64px}
+/* .siloona-site .foot-bottom{padding-bottom:64px} */
 
 /* ---------- Page header (inner pages) ---------- */
 .siloona-site .page-hero{padding:72px 0 56px; border-bottom:1px solid var(--line)}

@@ -5,7 +5,7 @@ import { CATEGORY_LABELS_I18N, designTitle } from '../designI18n'
 import { DesignThumb } from '../DesignCard'
 import EclipseCard from '../EclipseCard'
 import PriceOptions from '../PriceOptions'
-import { addonsFor, moodsOf, MOOD_LABELS, similarDesigns } from '../designFacts'
+import { addonsFor, moodsOf, similarDesigns } from '../designFacts'
 import { defaultsFor, invitationLang, invitationLangs } from '../invitationDefaults'
 import { LANG_NAMES_IN, formatAmount, useLang, useText } from '../i18n'
 import LivePreview from '../../dashboard/components/LivePreview'
@@ -19,7 +19,7 @@ const TEXT = {
     back: 'Բոլոր հրավիրատոմսերը', notFound: 'Այս դիզայնը չի գտնվել։',
     live: 'Կենդանի դեմո', liveHint: 'Թերթեք հրավերը հենց այստեղ՝ ինչպես հյուրը կտեսնի հեռախոսում։',
     full: 'Բացել ամբողջ էկրանով', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
-    langs: 'Հրավերի լեզուները', mood: 'Ոճը', included: 'Ներառված է', free: 'անվճար',
+    langs: 'Հրավերի լեզուները', included: 'Ներառված է', free: 'անվճար',
     addons: 'Կարելի է ավելացնել', addonsHint: 'Հավելումներն ընտրվում են պատվիրելիս։',
     how: 'Ինչպես է աշխատում', steps: ['Ընտրում եք տարբերակը՝ ինքնուրույն խմբագրում կամ պատվեր։', 'Լրացնում եք անունները, ամսաթիվը, վայրերը և լուսանկարները։', 'Ստանում եք հրավերի հղումը և ուղարկում հյուրերին։'],
     similar: 'Նման դիզայններ',
@@ -28,7 +28,7 @@ const TEXT = {
     back: 'Все приглашения', notFound: 'Этот дизайн не найден.',
     live: 'Живое демо', liveHint: 'Пролистайте приглашение прямо здесь — так его увидит гость на телефоне.',
     full: 'Открыть на весь экран', choose: 'Заказать', option: 'Как подготовить',
-    langs: 'Языки приглашения', mood: 'Стиль', included: 'Включено', free: 'бесплатно',
+    langs: 'Языки приглашения', included: 'Включено', free: 'бесплатно',
     addons: 'Можно добавить', addonsHint: 'Дополнения выбираются при заказе.',
     how: 'Как это работает', steps: ['Выбираете вариант: самостоятельно или под ключ.', 'Заполняете имена, дату, места и фотографии.', 'Получаете ссылку на приглашение и отправляете гостям.'],
     similar: 'Похожие дизайны',
@@ -37,7 +37,7 @@ const TEXT = {
     back: 'All invitations', notFound: 'This design was not found.',
     live: 'Live demo', liveHint: 'Scroll the invitation right here — exactly as a guest will see it on their phone.',
     full: 'Open full screen', choose: 'Order', option: 'How it’s made',
-    langs: 'Invitation languages', mood: 'Style', included: 'Included', free: 'free',
+    langs: 'Invitation languages', included: 'Included', free: 'free',
     addons: 'You can add', addonsHint: 'Add-ons are chosen when you order.',
     how: 'How it works', steps: ['Pick an option: do it yourself, or done for you.', 'Fill in the names, date, places and photos.', 'Get the invitation link and send it to your guests.'],
     similar: 'Similar designs',

@@ -66,8 +66,10 @@ test('prices come from prices.js; an option without a price counts as 0', () => 
   const d = design('wd-velvet')
   const answers = { seating: true, live_schedule: true }
   assert.equal(orderTotal(d, 'assisted', answers, []), DESIGN_PRICES['wd-velvet'].assisted + ADDON_PRICES.seating + ADDON_PRICES.live_schedule)
-  assert.equal(orderTotal(design('wd-sketch'), 'diy', {}, []), 0)
-  assert.equal(orderTotal(design('wd-sketch'), 'diy', { wishes: true }, []), ADDON_PRICES.wishes)
+  // every design is priced now, so the rule is checked on one without a price
+  const unpriced = { ...design('wd-sketch'), pricing: { diy: null, assisted: null } }
+  assert.equal(orderTotal(unpriced, 'diy', {}, []), 0)
+  assert.equal(orderTotal(unpriced, 'diy', { wishes: true }, []), ADDON_PRICES.wishes)
 })
 
 test('extra language: several languages, priced per language, the last one stays', () => {

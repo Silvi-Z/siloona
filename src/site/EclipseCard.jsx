@@ -17,7 +17,7 @@ export function cardPrice(pricing, lang) {
   if (!set.length) return formatPrice(null, lang)
   const low = Math.min(...set)
   const price = formatPrice(low, lang)
-  return set.some((v) => v !== low) ? `${FROM[lang] || FROM.hy} ${price}` : price
+  return set.some((v) => v !== low) ? ` ${price}` : price
 }
 
 export function cardName(design, lang) {

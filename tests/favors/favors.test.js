@@ -83,13 +83,10 @@ test('/favors opens in 3 languages: items with their price, or «by quantity», 
   assert.doesNotMatch(html, /պրեմիում/i)
 })
 
-test('the header and the footer link /favors, in all 3 languages', () => {
-  for (const [p, cards, favors] of [['', 'Հրավերի քարտեր', 'Տարոսիկներ'], ['/ru', 'Пригласительные открытки', 'Бонбоньерки'], ['/en', 'Invitation cards', 'Favors']]) {
+// the footer has no link list any more (the header is the navigation)
+test('the header links /favors, in all 3 languages', () => {
+  for (const p of ['', '/ru', '/en']) {
     assert.ok(ui.header(`${p}/`).includes(`href="${p}/favors"`), `${p} header`)
-    const html = ui.footer(`${p}/`)
-    const i = html.indexOf(`>${cards}</a>`)
-    const j = html.indexOf(`href="${p}/favors">${favors}</a>`)
-    assert.ok(i > 0 && j > i, `${p} footer: after «${cards}»`)
   }
 })
 
