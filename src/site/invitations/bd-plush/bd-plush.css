@@ -28,6 +28,8 @@
 .bdp .e-pocket{z-index:3}
 .bdp .e-pocket .crease{fill:none;stroke:#3E0710;stroke-opacity:.42;stroke-width:5;filter:blur(3px)}
 .bdp .e-flap{z-index:4;transform-origin:50% 0}
+/* the age, on a round cream seal on the flap's tip */
+.bdp .seal-n{font:300 46px var(--num);fill:var(--wine)}
 .bdp .e-card{position:absolute;z-index:2;left:11.5%;width:77%;top:10%;height:85%;container-type:inline-size;background:linear-gradient(170deg,#F7F3EA,#EFE8DC);box-shadow:0 -3px 14px rgba(60,20,20,.12);opacity:0;transition:transform 2s var(--soft-ease),box-shadow 1.6s ease}
 .bdp .e-card .face{padding-top:12cqw;font-size:14cqw;text-align:center}
 
@@ -119,6 +121,13 @@
 .bdp .band .lnk{color:#FBF3EE}
 .bdp .band .lead{color:#F4E7E1}
 .bdp .band .dress.gap{margin-top:64px}
+/* the countdown, on its own band of plush */
+.bdp .count-band{margin:20px 0;padding:80px 24px}
+.bdp .count-band .cells b{color:#FBF3EE}
+.bdp .count-band .cells small{color:rgba(244,231,225,.72)}
+.bdp .count-band .cells span+span{border-left-color:rgba(244,231,225,.22)}
+.bdp .count-band .lead{color:#F4E7E1}
+.bdp [data-sec=countdown] + .page > [data-sec]:first-child .blk::before{display:none}
 
 /* ===== RSVP ===== */
 .bdp .form{display:grid;gap:22px;max-width:420px;margin:30px auto 0;text-align:left}
@@ -129,10 +138,15 @@
 .bdp .form input[aria-invalid]{border-color:#A3322B}
 .bdp .err{display:block;margin-top:6px;font-size:13px;color:#A3322B}
 .bdp .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bdp .count-q{margin-top:18px;animation:bdp-up .9s var(--soft-ease) both}
 .bdp .seg button{min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:0;background:transparent;font:300 15px var(--sans);transition:background .5s,border-color .5s,color .5s}
 .bdp .seg button[aria-pressed=true]{border-color:var(--wine);background:var(--wine);color:#FBF3EE}
-.bdp .send{width:100%;min-height:54px;border:1px solid var(--wine);border-radius:0;background:var(--wine);color:#FBF3EE;font:400 13px var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s}
+.bdp .send{position:relative;isolation:isolate;width:100%;min-height:54px;border:1px solid var(--wine);border-radius:0;background:var(--wine);color:#FBF3EE;font:400 13px var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s}
 .bdp .send:hover{opacity:.88}
+/* the RSVP button is a strip of the same plush */
+.bdp .send:has(.send-bg){border-color:transparent;background:transparent}
+.bdp .send-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
+.bdp .send>span{position:relative}
 .bdp .done{margin-top:30px;animation:bdp-up 1.2s var(--soft-ease) both}
 .bdp .done h3{margin:0;font:200 clamp(30px,8vw,40px)/1.2 var(--serif);color:var(--wine)}
 

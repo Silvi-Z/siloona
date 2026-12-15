@@ -78,13 +78,19 @@ function Monogram({ className = '' }) {
   )
 }
 
-// ---------- the opening: a drawn circle with the monogram on cream ----------
+// ---------- the opening: a drawn circle with the monogram ----------
+// Behind it, the couple's sky photo, soft and veiled in cream (a pale sky
+// without a photo), drifting slowly closer — the same photo the page opens
+// onto.
 export function Intro({ gone, onOpen }) {
   const { data } = useInvitationContent()
   const seal = useRef(null)
   useEffect(() => { seal.current?.focus({ preventScroll: true }) }, [])
   return (
     <div className={`intro${gone ? ' gone' : ''}`}>
+      <div className="intro-bg" aria-hidden="true">
+        {data.photo && <img src={data.photo} alt="" decoding="async" />}
+      </div>
       <button ref={seal} type="button" className="seal" aria-label="Բացել հրավերը" onClick={onOpen}>
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <circle className="o" cx="50" cy="50" r="49.5" pathLength="1" transform="rotate(-90 50 50)" />
@@ -305,8 +311,9 @@ export function Seating() {
 export function Rsvp() {
   const { data, editing, onRsvp, guestName } = useInvitationContent()
   const { rsvp } = data
+  const counts = rsvp.countOptions?.length ? rsvp.countOptions : ['1']
   const [yes, setYes] = useState(true)
-  const [plus, setPlus] = useState(Math.min(1, rsvp.guestOptions.length - 1))
+  const [plus, setPlus] = useState(0) // companions: 0 alone, else how many
   const [err, setErr] = useState(false)
   const [done, setDone] = useState(null)
   const [name, setName] = useState(guestName || '')
@@ -318,7 +325,7 @@ export function Rsvp() {
     const n = name.trim()
     setErr(!n)
     if (!n) { nameRef.current?.focus(); return }
-    onRsvp?.({ name: n, status: yes ? 'confirmed' : 'declined', plus: yes ? plus : 0, note: yes ? `Հյուրեր՝ ${rsvp.guestOptions[plus]}` : '' })
+    onRsvp?.({ name: n, status: yes ? 'confirmed' : 'declined', plus: yes ? plus : 0, note: yes ? (plus ? `${rsvp.plusOptions[1]}՝ ${counts[plus - 1]}` : rsvp.plusOptions[0]) : '' })
     setDone({ yes, first: n.split(/\s+/)[0] })
   }
 
@@ -354,12 +361,19 @@ export function Rsvp() {
           </div>
           {yes && (
             <div>
-              <span className="cap lab" id="wsy-gc"><Editable path="rsvp.guestLabel" /></span>
-              <div className="seg" role="group" aria-labelledby="wsy-gc" style={{ gridTemplateColumns: `repeat(${rsvp.guestOptions.length},1fr)` }}>
-                {rsvp.guestOptions.map((o, i) => (
-                  <button key={i} type="button" aria-pressed={plus === i} onClick={() => setPlus(i)}>{o}</button>
-                ))}
+              <span className="cap lab" id="wsy-gc"><Editable path="rsvp.plusLabel" /></span>
+              <div className="seg" role="group" aria-labelledby="wsy-gc">
+                <button type="button" aria-pressed={!plus} onClick={() => setPlus(0)}><Editable path="rsvp.plusOptions.0" /></button>
+                <button type="button" aria-pressed={plus > 0} onClick={() => setPlus((p) => p || 1)}><Editable path="rsvp.plusOptions.1" /></button>
               </div>
+              {plus > 0 && (
+                <div className="count-q">
+                  <span className="cap lab" id="wsy-cc"><Editable path="rsvp.countLabel" /></span>
+                  <div className="seg" role="group" aria-labelledby="wsy-cc" style={{ gridTemplateColumns: `repeat(${counts.length},1fr)` }}>
+                    {counts.map((c, i) => <button key={i} type="button" aria-pressed={plus === i + 1} onClick={() => setPlus(i + 1)}>{c}</button>)}
+                  </div>
+                </div>
+              )}
             </div>
           )}
           <RsvpExtra />

@@ -69,7 +69,7 @@ export default function Intro({ editing, onDone }) {
           className="env-btn" role="button" tabIndex={0} aria-label="Բացել հրավերը"
           onClick={open} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open() } }}
         >
-          <Envelope>
+          <Envelope seal={data.person.age}>
             <div className="face">
               <p className="k">{data.hero.kicker}</p>
               <p className="nm">{data.person.name}</p>

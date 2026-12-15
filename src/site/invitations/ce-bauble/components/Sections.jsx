@@ -253,9 +253,8 @@ export function Countdown() {
 export function Rsvp() {
   const { data, editing, onRsvp, guestName } = useInvitationContent()
   const { rsvp } = data
-  const opts = rsvp.guestOptions?.length ? rsvp.guestOptions : ['1']
   const [yes, setYes] = useState(true)
-  const [plus, setPlus] = useState(Math.min(1, opts.length - 1))
+  const [plus, setPlus] = useState(0) // 0 alone, 1 with someone
   const [err, setErr] = useState(false)
   const [done, setDone] = useState(null)
   const [name, setName] = useState(guestName || '')
@@ -268,9 +267,9 @@ export function Rsvp() {
     const n = name.trim()
     setErr(!n)
     if (!n) { nameRef.current?.focus(); return }
-    onRsvp?.({ name: n, status: yes ? 'confirmed' : 'declined', plus: yes ? plus : 0, note: yes ? `Հյուրեր՝ ${opts[plus]}` : '' })
+    onRsvp?.({ name: n, status: yes ? 'confirmed' : 'declined', plus: yes ? plus : 0, note: yes ? rsvp.plusOptions[plus] : '' })
     const r = sendRef.current?.getBoundingClientRect()
-    setDone({ yes, first: n.split(/\s+/)[0], n: opts[plus] })
+    setDone({ yes, first: n.split(/\s+/)[0], n: plus + 1 })
     jingle()
     if (r) sparkle(r.left + r.width / 2, r.top, 60)
   }
@@ -306,9 +305,9 @@ export function Rsvp() {
             </div>
             {yes && (
               <div>
-                <span className="lab" id="ceb-gc"><Editable path="rsvp.guestLabel" /></span>
-                <div className="seg" role="group" aria-labelledby="ceb-gc" style={{ gridTemplateColumns: `repeat(${opts.length},1fr)` }}>
-                  {opts.map((o, i) => <button key={i} type="button" aria-pressed={plus === i} onClick={() => setPlus(i)}>{o}</button>)}
+                <span className="lab" id="ceb-gc"><Editable path="rsvp.plusLabel" /></span>
+                <div className="seg" role="group" aria-labelledby="ceb-gc">
+                  {[0, 1].map((i) => <button key={i} type="button" aria-pressed={plus === i} onClick={() => setPlus(i)}><Editable path={`rsvp.plusOptions.${i}`} /></button>)}
                 </div>
               </div>
             )}
@@ -322,23 +321,14 @@ export function Rsvp() {
   )
 }
 
-// The end: a bauble on its ribbon, the greeting, the date and the bells.
+// The end: a bauble on its ribbon, the greeting and the date.
 export function Footer({ children }) {
-  const { data, editing } = useInvitationContent()
-  const ring = (e) => {
-    if (editing) return
-    jingle()
-    const r = e.currentTarget.getBoundingClientRect()
-    sparkle(r.left + r.width / 2, r.top, 40)
-  }
+  const { data } = useInvitationContent()
   return (
     <footer className="foot">
       <Hang src={b8} style={{ left: 'calc(50% - 50px)', '--len': '30px', '--s': '3.4s', width: '100px' }} />
       <b className="ft"><Editable path="footer.title" /></b>
       <p>{formatEventDate(data.eventDate).dots}</p>
-      {editing
-        ? <span className="jb"><Editable path="footer.bellsButton" /></span>
-        : <button className="jb" type="button" onClick={ring}>{data.footer.bellsButton}</button>}
       {children}
     </footer>
   )

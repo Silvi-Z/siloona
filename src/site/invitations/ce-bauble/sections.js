@@ -57,7 +57,9 @@ export const ceBaubleSections = [
       { path: 'rsvp.attendLabel', label: 'Հարցը', type: 'text' },
       { path: 'rsvp.yes', label: '«Կգամ» տարբերակը', type: 'text' },
       { path: 'rsvp.no', label: '«Չեմ գա» տարբերակը', type: 'text' },
-      { path: 'rsvp.guestLabel', label: 'Հյուրերի թվի հարցը', type: 'text' },
+      { path: 'rsvp.plusLabel', label: 'Ուղեկցորդի հարցը', type: 'text' },
+      { path: 'rsvp.plusOptions.0', label: '«Միայնակ» տարբերակը', type: 'text' },
+      { path: 'rsvp.plusOptions.1', label: '«Ուղեկցորդով» տարբերակը', type: 'text' },
       { path: 'rsvp.button', label: 'Ուղարկելու կոճակը', type: 'text' },
       { path: 'rsvp.thanksYesTitle', label: 'Վերնագիր, եթե գալիս է', type: 'text' },
       { path: 'rsvp.thanksYes', label: 'Պատասխան, եթե գալիս է ({name}՝ հյուրի անունը, {n}՝ հյուրերի թիվը)', type: 'text' },
@@ -69,7 +71,6 @@ export const ceBaubleSections = [
     id: 'footer', title: 'Վերջին էկրանը', hideable: false,
     fields: [
       { path: 'footer.title', label: 'Շնորհավորանքը', type: 'text' },
-      { path: 'footer.bellsButton', label: 'Զանգակների կոճակը', type: 'text' },
     ],
   },
 ]

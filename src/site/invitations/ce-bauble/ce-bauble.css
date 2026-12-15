@@ -131,7 +131,6 @@
 .ceb .foot{position:relative;text-align:center;padding:180px 20px 40px;background:var(--paper);overflow:hidden}
 .ceb .foot .ft{display:block;font:300 clamp(28px,6vw,40px) var(--serif);color:var(--wine)}
 .ceb .foot p{margin:6px 0 0;color:var(--soft);font-family:var(--num);font-size:19px;letter-spacing:.06em}
-.ceb .jb{display:inline-flex;align-items:center;margin-top:20px;min-height:44px;padding:9px 22px;border-radius:999px;border:1px solid rgba(142,27,44,.35);background:transparent;color:var(--wine);font:400 15px var(--sans)}
 .ceb .siloona-credit{color:var(--soft)}
 
 @media (max-width:420px){

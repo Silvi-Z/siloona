@@ -43,7 +43,9 @@ function BdPlushBody({ editing, isEditing }) {
       <main className="page">
         <Welcome />
         <Section id="date"><DateBlock /></Section>
-        <Section id="countdown"><Countdown /></Section>
+      </main>
+      <Section id="countdown"><Countdown /></Section>
+      <main className="page">
         <Section id="schedule"><Program /></Section>
       </main>
       <PlaceBand />

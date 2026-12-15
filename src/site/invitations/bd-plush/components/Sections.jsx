@@ -132,12 +132,16 @@ function useCountdown(iso) {
   return { d: Math.floor(diff / 864e5), h: Math.floor(diff / 36e5) % 24, m: Math.floor(diff / 6e4) % 60, s: Math.floor(diff / 1e3) % 60 }
 }
 
+// On a band of plush, like the place.
 export function Countdown() {
   const { data } = useInvitationContent()
   const cd = useCountdown(data.eventDate)
   const pad = (n) => String(n).padStart(2, '0')
+  const [ref, seen] = useSeen()
   return (
-    <Block className="count">
+    <section ref={ref} className={`band count-band${seen ? ' in' : ''}`}>
+      <PlushBand />
+      <div className="band-in">
       <Cap path="countdownTitle" />
       {cd && (cd.done ? (
         <p className="lead r" style={{ '--i': 1 }}><Editable path="countdownDone" /></p>
@@ -148,7 +152,8 @@ export function Countdown() {
           ))}
         </div>
       ))}
-    </Block>
+      </div>
+    </section>
   )
 }
 
@@ -210,9 +215,9 @@ export function PlaceBand() {
 export function Rsvp() {
   const { data, editing, onRsvp, guestName } = useInvitationContent()
   const { rsvp } = data
-  const opts = rsvp.guestOptions?.length ? rsvp.guestOptions : ['1']
+  const counts = rsvp.countOptions?.length ? rsvp.countOptions : ['1']
   const [yes, setYes] = useState(true)
-  const [plus, setPlus] = useState(Math.min(1, opts.length - 1))
+  const [plus, setPlus] = useState(0) // companions: 0 alone, else how many
   const [name, setName] = useState(guestName || '')
   const [err, setErr] = useState(false)
   const [done, setDone] = useState(null)
@@ -224,7 +229,7 @@ export function Rsvp() {
     const n = name.trim()
     setErr(!n)
     if (!n) { nameRef.current?.focus(); return }
-    onRsvp?.({ name: n, status: yes ? 'confirmed' : 'declined', plus: yes ? plus : 0, note: yes ? `Հյուրեր՝ ${opts[plus]}` : '' })
+    onRsvp?.({ name: n, status: yes ? 'confirmed' : 'declined', plus: yes ? plus : 0, note: yes ? (plus ? `${rsvp.plusOptions[1]}՝ ${counts[plus - 1]}` : rsvp.plusOptions[0]) : '' })
     setDone({ yes, first: n.split(/\s+/)[0] })
   }
 
@@ -255,14 +260,23 @@ export function Rsvp() {
           </div>
           {yes && (
             <div>
-              <span className="lbl" id="bdp-gc"><Editable path="rsvp.guestLabel" /></span>
-              <div className="seg" role="group" aria-labelledby="bdp-gc" style={{ gridTemplateColumns: `repeat(${opts.length},1fr)` }}>
-                {opts.map((o, i) => <button key={i} type="button" aria-pressed={plus === i} onClick={() => setPlus(i)}>{o}</button>)}
+              <span className="lbl" id="bdp-gc"><Editable path="rsvp.plusLabel" /></span>
+              <div className="seg" role="group" aria-labelledby="bdp-gc">
+                <button type="button" aria-pressed={!plus} onClick={() => setPlus(0)}><Editable path="rsvp.plusOptions.0" /></button>
+                <button type="button" aria-pressed={plus > 0} onClick={() => setPlus((p) => p || 1)}><Editable path="rsvp.plusOptions.1" /></button>
               </div>
+              {plus > 0 && (
+                <div className="count-q">
+                  <span className="lbl" id="bdp-cc"><Editable path="rsvp.countLabel" /></span>
+                  <div className="seg" role="group" aria-labelledby="bdp-cc" style={{ gridTemplateColumns: `repeat(${counts.length},1fr)` }}>
+                    {counts.map((c, i) => <button key={i} type="button" aria-pressed={plus === i + 1} onClick={() => setPlus(i + 1)}>{c}</button>)}
+                  </div>
+                </div>
+              )}
             </div>
           )}
           <RsvpExtra />
-          <button className="send" type="submit"><Editable path="rsvp.button" /></button>
+          <button className="send" type="submit"><PlushBand className="send-bg" /><span><Editable path="rsvp.button" /></span></button>
         </form>
       )}
     </Block>
@@ -289,7 +303,7 @@ export function Closing({ children }) {
   return (
     <footer ref={ref} className={`foot${seen ? ' in' : ''}`}>
       <Section id="closing">
-        <div className="r"><Envelope className="mini" /></div>
+        <div className="r"><Envelope className="mini" seal={data.person.age} /></div>
         <p className="end r" style={{ '--i': 1 }}><Editable path="closing.title" /></p>
         <p className="sig r" style={{ '--i': 2 }}><Editable path="closing.signature" /></p>
       </Section>

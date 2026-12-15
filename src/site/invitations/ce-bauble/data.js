@@ -56,8 +56,9 @@ export const ceBaubleDefaultData = {
     attendLabel: 'Կգա՞ք',
     yes: 'Սիրով',
     no: 'Ցավոք, ոչ',
-    guestLabel: 'Քանի՞ հոգի',
-    guestOptions: ['1', '2', '3', '4'],
+    // [0] alone, [1] with someone — the index is the RSVP's `plus`.
+    plusLabel: 'Ինչպե՞ս կգաք',
+    plusOptions: ['Միայնակ', 'Ուղեկցորդով'],
     button: 'Ուղարկել պատասխանը',
     thanksYesTitle: 'Սպասում ենք ձեզ',
     // {name} → the guest's first name, {n} → how many are coming.
@@ -69,7 +70,6 @@ export const ceBaubleDefaultData = {
   },
   footer: {
     title: 'Շնորհավոր Սուրբ Ծնունդ',
-    bellsButton: 'Զնգացնել զանգակները',
   },
   // Sections hidden by the hosts (ids from sections.js); content is kept.
   hidden: {},

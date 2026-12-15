@@ -24,7 +24,7 @@ export const bdPlushDefaultData = {
     general: 'Սիրելի ընկերներ',
     personal: 'Սիրելի {name}',
   },
-  message: 'Այս տարի ուզում եմ իմ օրը նշել ամենամոտ մարդկանց հետ՝ լավ երաժշտությամբ, համեղ ընթրիքով և երկար զրույցներով։ Կլինի գեղեցիկ, տաք ու մի փոքր փափուկ երեկո։',
+  message: 'Այս տարի ուզում եմ իմ օրը նշել ամենամոտ մարդկանց հետ՝ լավ երաժշտությամբ, համեղ ընթրիքով և երկար զրույցներով։ Կլինի գեղեցիկ, ջերմ երեկո։',
   dateTitle: 'Երբ',
   calendarButton: 'Ավելացնել օրացույցում',
   countdownTitle: 'Մինչև երեկոն',
@@ -38,14 +38,13 @@ export const bdPlushDefaultData = {
   ],
   venueTitle: 'Որտեղ',
   venue: {
-    name: '«Վելվետ» ռեստորան',
-    // Also the map link's search query.
-    address: 'Երևան, Աբովյան 8',
+    name: '«Սիզնս» Ռեստորան',
+    address: 'Մաշտոցի պող․ 15/15',
   },
   mapButton: 'Ինչպես հասնել',
   dressCode: {
     title: 'Դրես-կոդ',
-    text: 'Սև, կրեմագույն կամ բորդո։ Թավիշը և փափուկ գործվածքները խրախուսվում են։',
+    text: 'Սև, կրեմագույն կամ բորդո։',
   },
   rsvp: {
     title: 'Կգա՞ք',
@@ -53,8 +52,12 @@ export const bdPlushDefaultData = {
     nameLabel: 'Անուն, ազգանուն',
     yes: 'Սիրով կգամ',
     no: 'Ցավոք, չեմ կարող',
-    guestLabel: 'Քանի՞ հոգի',
-    guestOptions: ['1', '2', '3', '4'],
+    // Alone or with companions; «Ուղեկցորդով» then asks how many
+    // (countOptions — companions, not counting the guest who answers).
+    plusLabel: 'Ինչպե՞ս կգաք',
+    plusOptions: ['Միայնակ', 'Ուղեկցորդով'],
+    countLabel: 'Քանի՞ ուղեկցորդ',
+    countOptions: ['1', '2', '3'],
     button: 'Ուղարկել',
     thanksYesTitle: 'Սպասում եմ ձեզ',
     // {name} → the guest's first name.

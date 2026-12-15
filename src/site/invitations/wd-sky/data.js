@@ -61,9 +61,12 @@ export const wdSkyDefaultData = {
     attendLabel: 'Մասնակցություն',
     yes: 'Սիրով կգամ',
     no: 'Ցավոք, չեմ կարող',
-    // Number of people, including the guest who answers.
-    guestLabel: 'Հյուրեր',
-    guestOptions: ['1', '2', '3'],
+    // Alone or with companions; «Ուղեկցորդով» then asks how many
+    // (countOptions — companions, not counting the guest who answers).
+    plusLabel: 'Ինչպե՞ս կգաք',
+    plusOptions: ['Միայնակ', 'Ուղեկցորդով'],
+    countLabel: 'Քանի՞ ուղեկցորդ',
+    countOptions: ['1', '2', '3'],
     button: 'Ուղարկել պատասխանը',
     // {name} → the guest's first name.
     thanksYesTitle: 'Կհանդիպենք',
