@@ -33,7 +33,10 @@ const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select,textarea,summary,[tabindex]:not([tabindex="-1"])'
 
-export default function OrderModal({ design, open, initialOption, onClose }) {
+// `inline`: the same form laid into the page (under a demo invitation, see
+// OrderSection.jsx) — always open, no overlay, no close button, the page
+// keeps scrolling; «Լավ» on the last screen starts a new request.
+export default function OrderModal({ design, open, initialOption, onClose, inline = false }) {
   const { lang, to } = useLang()
   const t = useText(ORDER_TEXT)
   const titleId = useId()
@@ -84,7 +87,7 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
 
   // Page behind: no scrolling while open; Esc closes; Tab stays inside.
   useEffect(() => {
-    if (!open) return
+    if (!open || inline) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const first = box.current?.querySelector('.om-x')
@@ -119,12 +122,20 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
     return () => clearTimeout(id)
   }, [total])
 
-  useEffect(() => { body.current?.scrollTo?.(0, 0) }, [step])
+  // A new step starts at its top: the dialog's body scrolls up; inline, the
+  // page brings the form's top back into view if it has scrolled past it.
+  const firstStep = useRef(true)
+  useEffect(() => {
+    if (!inline) { body.current?.scrollTo?.(0, 0); return }
+    if (firstStep.current) { firstStep.current = false; return }
+    const top = box.current?.getBoundingClientRect().top
+    if (top != null && top < 0) box.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [step]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function close() {
     if (busy) return
     if (done) { memory.delete(design.id); setS(fresh()); setDone(null); setError('') }
-    onClose()
+    onClose?.()
   }
   const closeRef = useRef(close)
   closeRef.current = close
@@ -189,15 +200,15 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
   const stepIndex = steps.indexOf(step)
 
   return (
-    <div className="om-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
-      <div className="om" ref={box} role="dialog" aria-modal="true" aria-labelledby={titleId}>
+    <div className={`om-overlay${inline ? ' om-inline' : ''}`} onMouseDown={inline ? undefined : (e) => { if (e.target === e.currentTarget) close() }}>
+      <div className="om" ref={box} role={inline ? 'region' : 'dialog'} aria-modal={inline ? undefined : true} aria-labelledby={titleId}>
         <div className="om-head">
           <span className="om-thumb" aria-hidden="true">{design.image && <img src={design.image} alt="" />}</span>
           <div>
             <p className="om-title">{design.code}</p>
             <p className="om-sub">{designType(design, lang)} · {t.webKind}</p>
           </div>
-          <button type="button" className="om-x" aria-label={t.close} onClick={close}>✕</button>
+          {!inline && <button type="button" className="om-x" aria-label={t.close} onClick={close}>✕</button>}
         </div>
 
         {step !== 'done' && (

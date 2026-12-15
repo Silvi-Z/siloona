@@ -46,6 +46,16 @@ function InvitationLangSwitch({ slug, current }) {
 
 const noop = () => {}
 
+// The order form under the invitation (web designs only — cards order
+// through /checkout). Not while editing; it mounts again afterwards, so it
+// picks up the edits just made.
+const OrderSection = lazy(() => import('../order/OrderSection'))
+function OrderBelow({ design }) {
+  const { editing } = useInvitationContent()
+  if (!design || design.kind !== 'web' || editing) return null
+  return <Suspense fallback={null}><OrderSection design={design} /></Suspense>
+}
+
 // The editing wizard (EditWizard.jsx): opens by itself the first time a
 // visitor starts editing a design they haven't changed yet, and again
 // from the edit bar's «Քայլ առ քայլ».
@@ -238,6 +248,7 @@ function EditablePreview({ slug, entry, orderable }) {
         onGuide={() => setGuideOpen(true)}
       />
       <Invitation />
+      <OrderBelow design={orderable} />
       {hasWizard && <WizardHost slug={slug} open={wizardOpen} setOpen={setWizardOpen} />}
       <GuideHost slug={slug} hasWizard={hasWizard} wizardOpen={hasWizard && wizardOpen} open={guideOpen} setOpen={setGuideOpen} />
     </InvitationEditProvider>

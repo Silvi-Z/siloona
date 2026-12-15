@@ -149,3 +149,11 @@
   .om-overlay,.om{animation:none}
   .om-overlay *{transition:none!important}
 }
+
+/* inline: laid into the page under a demo invitation (OrderSection.jsx) */
+.om-overlay.om-inline{position:static; inset:auto; z-index:auto; display:block; padding:0; background:none; backdrop-filter:none; -webkit-backdrop-filter:none; animation:none}
+.om-inline .om{max-width:600px; max-height:none; margin:0 auto; border:1px solid var(--om-line); box-shadow:0 24px 60px -36px rgba(25,23,22,.35); animation:none; scroll-margin-top:16px}
+.om-inline .om-body{overflow:visible}
+@media (max-width:760px){
+  .om-inline .om{max-height:none; border-radius:0}
+}

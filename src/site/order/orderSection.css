@@ -1,0 +1,17 @@
+/* The order form under a demo invitation (OrderSection.jsx). Above any
+   fixed backdrop an invitation may have, on Siloona's own ivory. */
+.ord-sec{
+  position:relative; z-index:5; isolation:isolate;
+  padding:clamp(64px,10vw,104px) 20px clamp(72px,10vw,112px);
+  background:#F7F3EC; border-top:1px solid rgba(25,23,22,.10);
+  color:#191716; text-align:center;
+}
+.ord-sec-in{max-width:600px; margin:0 auto 34px}
+.ord-sec-k{margin:0; font:400 11px/1.6 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#8F1028}
+.ord-sec-t{margin:14px 0 0; font:300 clamp(26px,5.4vw,36px)/1.25 "Noto Serif Armenian","Noto Serif",Georgia,serif; letter-spacing:-.005em; color:#191716}
+.ord-sec-p{margin:14px auto 0; max-width:30em; font:300 15.5px/1.65 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif; color:#7A736B}
+.ord-sec .om-overlay{text-align:left}
+@media (max-width:760px){
+  .ord-sec{padding-left:0; padding-right:0}
+  .ord-sec-in{padding:0 20px}
+}
