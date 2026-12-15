@@ -43,7 +43,8 @@ export const ADDONS = [
     text: { hy: 'Հյուրը գրում է իր անունը և տեսնում, թե որ սեղանի մոտ է նստելու։', ru: 'Гость вводит своё имя и видит, за каким столом сидит.', en: 'Guests type their name and see which table they’re at.' },
   },
   {
-    id: 'live_schedule', type: 'feature', enabled: true, designs: web,
+    // no longer offered (Dec 2026); kept so invitations that have it still work
+    id: 'live_schedule', type: 'feature', enabled: false, designs: web,
     name: { hy: 'Կենդանի ծրագիր + տաքսի', ru: 'Живая программа + такси', en: 'Live schedule + taxi' },
     text: { hy: 'Միջոցառման օրը ծրագիրը ցույց է տալիս, թե ինչ է կատարվում հիմա, և առաջարկում ճանապարհ ու տաքսի։', ru: 'В день события программа показывает, что идёт сейчас, и предлагает маршрут и такси.', en: 'On the day, the schedule shows what’s on now, with directions and a taxi.' },
   },
@@ -58,7 +59,8 @@ export const ADDONS = [
     text: { hy: 'Հյուրերը թողնում են մաղթանքներ, որոնք տեսնում եք միայն Դուք։', ru: 'Гости оставляют пожелания, которые видите только Вы.', en: 'Guests leave wishes that only you can see.' },
   },
   {
-    id: 'thank_you_page', type: 'feature', enabled: true, designs: web,
+    // no longer offered (Dec 2026); kept so invitations that have it still work
+    id: 'thank_you_page', type: 'feature', enabled: false, designs: web,
     name: { hy: 'Շնորհակալական էջ', ru: 'Страница благодарности', en: 'Thank-you page' },
     text: { hy: 'Միջոցառումից հետո նույն հղումը բացում է Ձեր շնորհակալական խոսքը և լուսանկարները։', ru: 'После события та же ссылка открывает Ваши слова благодарности и фотографии.', en: 'After the event, the same link opens your thank-you note and photos.' },
   },

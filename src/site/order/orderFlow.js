@@ -12,7 +12,7 @@ import { EXTRA_LANGUAGES, addonPrice, orderableAddons } from '../addons.js'
 // is asked in the last group, so a newly added one is never lost.
 export const GROUPS = [
   { id: 'guests', addons: ['personal_greeting', 'seating', 'extra_rsvp_question'] },
-  { id: 'day', addons: ['live_schedule', 'wishes', 'thank_you_page'] },
+  { id: 'day', addons: ['wishes'] },
   { id: 'last', addons: ['extra_language', 'print_adaptation', 'rush'], printInterest: true },
 ]
 export const PRINT_INTEREST = 'print_interest'

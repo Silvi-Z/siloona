@@ -1233,7 +1233,26 @@ test('wishes book: a fast flood from one address is refused', async () => {
   } finally { process.env.RATE_LIMITS = 'off' }
 })
 
-test('thank-you page: set by the couple, sent to the page only with the add-on and a note', async () => {
+// «Կենդանի ծրագիր» and «Շնորհակալական էջ» are no longer offered (Dec
+// 2026): a new order can't have them, but invitations ordered before keep
+// them working.
+test('add-ons no longer offered: a new order with them is refused', async () => {
+  for (const id of ['live_schedule', 'thank_you_page']) {
+    const r = await call('POST', '/api/orders', { body: orderBody({ designId: 'wd-noir', addons: [id] }) })
+    assert.equal(r.status, 422, `${id}: ${r.text}`)
+  }
+})
+
+// Switches an add-on back on for one test: an order from before it was retired.
+async function offeredAgain(id, fn) {
+  const { addonById } = await import(pathToFileURL(path.join(ROOT, 'src/site/addons.js')).href)
+  const a = addonById(id)
+  const was = a.enabled
+  a.enabled = true
+  try { await fn() } finally { a.enabled = was }
+}
+
+test('thank-you page (ordered before it was retired): set by the couple, sent to the page only with the add-on and a note', () => offeredAgain('thank_you_page', async () => {
   const paid = async (addons) => {
     const o = await newOrder({ designId: 'wd-noir', addons })
     await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `T-${o.orderNumber}` } })
@@ -1259,7 +1278,7 @@ test('thank-you page: set by the couple, sent to the page only with the add-on a
   const plain = await paid([])
   assert.equal((await status(plain.o)).json.thankYou, null)
   assert.equal((await save(plain.o, { text: 'x', from: '2027-06-13T10:00' })).status, 403)
-})
+}))
 
 test('print interest: a note on the order, never in the price, in Telegram only when ticked', async () => {
   const { orderText } = await import(pathToFileURL(path.join(ROOT, 'api/_lib/notify.js')).href)
@@ -1292,10 +1311,10 @@ test('order page: «checking the payment» only while a payment is really going 
 
 test('add-ons: a paid add-on is on whatever the option — diy or assisted', async () => {
   for (const option of ['diy', 'assisted']) {
-    const o = await newOrder({ designId: 'wd-noir', option, addons: ['seating', 'personal_greeting', 'live_schedule'] })
+    const o = await newOrder({ designId: 'wd-noir', option, addons: ['seating', 'personal_greeting', 'wishes'] })
     await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `O-${o.orderNumber}` } })
     const page = await call('GET', `/api/invitations?code=${(await status(o)).json.invitationCode}`)
-    for (const f of ['seating', 'personal_greeting', 'live_schedule']) assert.ok(page.json.features.includes(f), `${option}: ${f}`)
+    for (const f of ['seating', 'personal_greeting', 'wishes']) assert.ok(page.json.features.includes(f), `${option}: ${f}`)
     assert.equal(page.json.seating, null, `${option}: the section waits for its list`)
   }
 })

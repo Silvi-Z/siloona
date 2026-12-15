@@ -14,9 +14,10 @@ import { SEATING_DESIGNS } from '../../src/site/addons.js'
 const design = (id, kind = 'web') => ({ id, kind, available: true, pricing: DESIGN_PRICES[id] || { diy: null, assisted: null } })
 const ids = (g) => g.questions.map((q) => q.id)
 
-test('steps: option → the three question groups → contact', () => {
+test('steps: option → the question groups → contact', () => {
   assert.deepEqual(stepsFor('wd-velvet', 'diy', true), ['option', 'extras', 'guests', 'day', 'last', 'contact'])
-  assert.equal(stepsFor('bd-animals', 'assisted', true).length, 6)
+  // «day» has only the wishes book now, and that is for weddings only
+  assert.deepEqual(stepsFor('bd-animals', 'assisted', true), ['option', 'extras', 'guests', 'last', 'contact'])
   // «Ոչ» or not answered yet: straight from the question to the contact details
   assert.deepEqual(stepsFor('wd-velvet', 'diy', false), ['option', 'extras', 'contact'])
   assert.deepEqual(stepsFor('wd-velvet', 'diy'), ['option', 'extras', 'contact'])
@@ -42,7 +43,12 @@ test('a design without «Ձեր սեղանը» is not asked about it; wishes onl
   assert.ok(!SEATING_DESIGNS.includes('bd-animals'))
   const groups = questionGroups('bd-animals', 'diy')
   assert.deepEqual(ids(groups.find((g) => g.id === 'guests')), ['personal_greeting', 'extra_rsvp_question'])
-  assert.ok(!ids(groups.find((g) => g.id === 'day')).includes('wishes'))
+  assert.ok(!groups.some((g) => g.id === 'day'), 'no wishes book, so no «day» step')
+  // no longer offered anywhere
+  for (const d of ['wd-velvet', 'bd-animals']) {
+    const all = questionGroups(d, 'assisted').flatMap(ids)
+    assert.ok(!all.includes('live_schedule') && !all.includes('thank_you_page'), d)
+  }
   assert.ok(ids(questionGroups('wd-velvet', 'diy').find((g) => g.id === 'guests')).includes('seating'))
   // an answer to a question the design doesn't get is never counted
   assert.deepEqual(chosenAddons('bd-animals', 'diy', { seating: true }), [])
@@ -64,8 +70,9 @@ test('a group left with no question is skipped and the step count follows', () =
 
 test('prices come from prices.js; an option without a price counts as 0', () => {
   const d = design('wd-velvet')
-  const answers = { seating: true, live_schedule: true }
-  assert.equal(orderTotal(d, 'assisted', answers, []), DESIGN_PRICES['wd-velvet'].assisted + ADDON_PRICES.seating + ADDON_PRICES.live_schedule)
+  const answers = { seating: true, wishes: true, live_schedule: true }
+  // a retired add-on answered «Այո» is never counted
+  assert.equal(orderTotal(d, 'assisted', answers, []), DESIGN_PRICES['wd-velvet'].assisted + ADDON_PRICES.seating + ADDON_PRICES.wishes)
   // every design is priced now, so the rule is checked on one without a price
   const unpriced = { ...design('wd-sketch'), pricing: { diy: null, assisted: null } }
   assert.equal(orderTotal(unpriced, 'diy', {}, []), 0)
