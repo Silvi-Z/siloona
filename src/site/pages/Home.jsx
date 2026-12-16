@@ -520,7 +520,7 @@ function NewYearBlock({ lang, to }) {
         <Reveal as="ul" className="ec-grid ec-grid-4">
           {designs.map((d) => (
             <li key={d.id}>
-              <EclipseCard design={d} href={to(`/invitations/design/${d.id}`)} />
+              <EclipseCard design={d} href={to(d.previewRoute || `/invitations/design/${d.id}`)} />
             </li>
           ))}
         </Reveal>
@@ -615,11 +615,11 @@ export default function Home() {
               </div>
               <p>{t.exP}</p>
             </Reveal>
-            {/* the same «Խավարում» card as the catalog; opens the design's page */}
+            {/* the same «Խավարում» card as the catalog; opens the design full screen */}
             <Reveal as="ul" className="ec-grid hm-ex-grid">
               {examples.map((d) => (
                 <li key={d.id}>
-                  <EclipseCard design={d} href={to(`/invitations/design/${d.id}`)} />
+                  <EclipseCard design={d} href={to(d.previewRoute || `/invitations/design/${d.id}`)} />
                 </li>
               ))}
             </Reveal>

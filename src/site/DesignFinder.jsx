@@ -110,7 +110,7 @@ export default function DesignFinder({ onCategory }) {
             <ol className="df-list">
               {ranked.map(({ design, met, viaService, missing, moodHit }) => (
                 <li key={design.id}>
-                  <Link to={to(`/invitations/design/${design.id}`)} className="df-item">
+                  <Link to={to(design.previewRoute || `/invitations/design/${design.id}`)} className="df-item">
                     <span className="sil-catalog df-thumb"><DesignThumb design={design} /></span>
                     <span className="df-item-body">
                       <span className="df-item-title">{designTitle(design, lang)}</span>

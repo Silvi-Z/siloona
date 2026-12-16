@@ -236,7 +236,7 @@ export default function DesignDetail() {
             <h2>{t.similar}</h2>
             <div className="ec-grid ec-grid-4 dd-similar-grid">
               {similar.map((d) => (
-                <EclipseCard key={d.id} design={d} href={to(`/invitations/design/${d.id}`)} />
+                <EclipseCard key={d.id} design={d} href={to(d.previewRoute || `/invitations/design/${d.id}`)} />
               ))}
             </div>
           </div>

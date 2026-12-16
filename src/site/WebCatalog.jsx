@@ -13,9 +13,10 @@ const TEXT = {
 }
 
 // Designs themselves live in designCatalog.js (shared with the dashboard's
-// design picker) — add new ones there, not here. A card opens the design's
-// own page; «Պատվիրել» under it opens the order dialog right here, the same
-// one as on the design's page.
+// design picker) — add new ones there, not here. A card opens the design
+// full screen (its live preview; the design's own page when it has none);
+// «Պատվիրել» under it opens the order dialog right here, the same one as
+// on the design's page.
 
 // Each design's languages, as on its page (invitationDefaults.js). That
 // module reads every demo's content, so it loads after the catalog shows.
@@ -46,7 +47,7 @@ export default function WebCatalog({ category = 'all' }) {
             <EclipseCard
               key={d.id}
               design={d}
-              href={d.available ? to(`/invitations/design/${d.id}`) : undefined}
+              href={d.available ? to(d.previewRoute || `/invitations/design/${d.id}`) : undefined}
               soon={!d.available}
               langs={langsOf && d.previewSlug ? langsOf(d.previewSlug) : undefined}
               actions={d.available ? (
