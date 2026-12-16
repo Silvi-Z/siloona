@@ -6,6 +6,7 @@ import StudioHost from './StudioHost';
 import { DesignThumb } from '../../site/DesignCard';
 import { findDesign } from '../../site/designCatalog';
 import { eventDesignContent, saveDesignEdit, sampleGuestName } from '../data/designPrefill';
+import { isLive } from '../data/orderLinks';
 
 const KIND_LABELS = { web: 'Վեբ հրավիրատոմս', card: 'Քարտային հրավիրատոմս' };
 
@@ -65,10 +66,11 @@ export default function SelectedInvitation({ dash, ev, focus }) {
           <>
             <button type="button" className="btn sm" onClick={() => setEditing(true)}><Icon name="edit" /> Խմբագրել նախադիտման մեջ</button>
             <button type="button" className="btn sm" onClick={() => openFull(false)}>Ամբողջ էկրանով</button>
-            <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Այլ դիզայններ</button>
+            {/* guests always see the paid design: no other one to pick then */}
+            {!isLive(ev) && <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Այլ դիզայններ</button>}
           </>
         ))}
-        {!web && <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Այլ դիզայններ</button>}
+        {!web && !isLive(ev) && <button type="button" className="btn sm ghost" onClick={() => dash.go('designs')}>Այլ դիզայններ</button>}
       </div>
 
       <StudioHost dash={dash} ev={ev} studio={studio} onClose={() => setStudio(null)} />

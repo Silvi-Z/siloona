@@ -15,6 +15,6 @@ export default handler(async (req, res) => {
   const body = await readBody(req)
   const order = isUuid(body.orderId) ? await store.getOrder(body.orderId) : null
   if (!order) throw new HttpError(404, 'not_found', 'Պատվերը չի գտնվել։')
-  await adminAction(store, order, body, user.id)
-  sendJson(res, 200, { ok: true })
+  const out = await adminAction(store, order, body, user.id)
+  sendJson(res, 200, { ok: true, ...(out || {}) })
 })

@@ -161,10 +161,10 @@ export default function Home() {
       <section className="gh-strip">
         {strip}
         <div className="gh-stats">
-          <button className="yes" onClick={() => resetShown(setRsvp)('confirmed')}><b>{num(s.confirmed)}</b><span>կգան</span></button>
-          <button className="no" onClick={() => resetShown(setRsvp)('declined')}><b>{num(s.declined)}</b><span>չեն գա</span></button>
-          <button className="wait" onClick={() => resetShown(setRsvp)('pending')}><b>{num(s.pending)}</b><span>չեն պատասխանել</span></button>
-          <button onClick={() => resetShown(setRsvp)('all')}><b>{num(s.people)}</b><span>հրավիրված</span></button>
+          <button className="yes" onClick={() => resetShown(setRsvp)('confirmed')}><b>{num(s.confirmed)}</b><span>մարդ կգա</span></button>
+          <button className="no" onClick={() => resetShown(setRsvp)('declined')}><b>{num(s.declined)}</b><span>մարդ չի գա</span></button>
+          <button className="wait" onClick={() => resetShown(setRsvp)('pending')}><b>{num(s.pending)}</b><span>մարդ դեռ չի պատասխանել</span></button>
+          <button onClick={() => resetShown(setRsvp)('all')}><b>{num(s.people)}</b><span>մարդ հրավիրված</span></button>
         </div>
         <div className="gh-link">
           <input value={invUrl(ev)} readOnly aria-label="Հրավերի հղումը" onFocus={e => e.target.select()} />
@@ -221,7 +221,9 @@ export default function Home() {
                 {view.map(g => {
                   const gr = grp(ev, g.group);
                   const ch = CHANNELS[g.channel];
-                  const sub = [wed && g.side ? GUEST_SIDE[g.side] : null, g.family || null].filter(Boolean).join(' · ') || gr.name;
+                  // the group has its own column on a computer: under the name only on a phone
+                  const own = [wed && g.side ? GUEST_SIDE[g.side] : null, g.family || null].filter(Boolean).join(' · ');
+                  const sub = own || <span className="gh-sub-grp">{gr.name}</span>;
                   return (
                     <tr key={g.id} tabIndex={0} onClick={() => openGuestDrawer(dash, ev, g.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGuestDrawer(dash, ev, g.id); } }}>
                       <td>

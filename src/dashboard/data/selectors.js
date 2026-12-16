@@ -1,5 +1,6 @@
 import { EVENTS } from './mockEvents';
 import { TYPES } from './constants';
+import { LINKS } from './orderLinks';
 import { TODAY, dayDiff, pct } from '../utils/format';
 
 export const EV = id => EVENTS.find(e => e.id === id);
@@ -14,7 +15,10 @@ export const grp = (ev, id) => ev.groups.find(g => g.id === id) || { name: '—'
 export const fullName = g => `${g.first} ${g.last}`.trim();
 export const ppl = g => 1 + (+g.companions || 0);
 export const evDateTime = e => { const [h, m] = (e.time || '00:00').split(':').map(Number); return new Date(e.date.getFullYear(), e.date.getMonth(), e.date.getDate(), h || 0, m || 0); };
-export const invUrl = e => `siloona.am/i/${e.inv.slug}`;
+// The invitation's address: the paid order's short code when it is known
+// (siloona.am/i/<12 characters>), else the event's slug — both open it, and
+// older links keep working.
+export const invUrl = e => `www.siloona.am/i/${LINKS.get(e.id)?.code || e.inv.slug}`;
 // A guest's own link is addressed by an unguessable token, not by name or
 // a sequential id — opening it is how the invitation recognizes the guest.
 export const guestInviteUrl = (e, g) => `${invUrl(e)}/${g.inviteToken}`;

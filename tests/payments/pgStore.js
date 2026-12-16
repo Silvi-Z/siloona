@@ -102,6 +102,7 @@ export async function createPgStore() {
       const u = await one(`insert into auth.users (id, email, raw_user_meta_data) values (gen_random_uuid(), $1, $2::jsonb) returning id`, [email, JSON.stringify({ mode: 'couple', profile: { name, phone: '', email } })])
       return { user: { id: u.id, email } }
     },
+    getUserEmail: async (id) => (await one('select email from auth.users where id = $1', [id]))?.email || null,
     async getUser(token) {
       const u = Object.values(USERS).find((x) => x.token === token)
       return u ? { id: u.id, email: u.email } : null

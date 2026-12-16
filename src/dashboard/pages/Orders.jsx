@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { useAuth } from '../auth/AuthContext';
 import { useDashboard } from '../state/DashboardContext';
@@ -51,7 +51,7 @@ const OPTION = { diy: 'Լրացնում եմ ինքս', assisted: 'Պատրաս�
 const RSVP_ST = { confirmed: { l: 'Կգա', c: 'b-sage' }, declined: { l: 'Չի գա', c: 'b-grey' } };
 const MANUAL = [['bank_transfer', 'Բանկային փոխանցում'], ['cash', 'Կանխիկ'], ['other', 'Այլ']];
 const EVENT_KIND = {
-  order_created: 'Պատվերը ստեղծվեց', telegram_not_sent: 'Telegram-ի հաղորդագրությունը չհասավ', attempt_created: 'Վճարման փորձ', status_pending: 'Սպասման մեջ',
+  order_created: 'Պատվերը ստեղծվեց', account_created: 'Հաճախորդը հաշիվ ստեղծեց', linked_to_event: 'Կապվեց հաճախորդի միջոցառմանը', telegram_not_sent: 'Telegram-ի հաղորդագրությունը չհասավ', attempt_created: 'Վճարման փորձ', status_pending: 'Սպասման մեջ',
   status_paid: 'Վճարված', status_failed: 'Ձախողվեց', status_cancelled: 'Չեղարկվեց', status_refunded: 'Վերադարձվեց',
   repeat_paid: 'Կրկնվող հաստատում (անտեսվեց)', repeat_pending: 'Կրկնվող (անտեսվեց)', repeat_failed: 'Կրկնվող (անտեսվեց)',
   repeat_cancelled: 'Կրկնվող (անտեսվեց)', precheck_rejected: 'Idram նախնական ստուգումը մերժվեց', precheck_repeat: 'Idram կրկնվող ստուգում',
@@ -61,6 +61,8 @@ const EVENT_KIND = {
   return_order_id_mismatch: 'Վերադարձի հղումը չի համապատասխանում', refund_failed: 'Վերադարձը մերժվեց',
   order_status: 'Կարգավիճակը փոխվեց', details_updated: 'Հրավերի տվյալները թարմացվեցին', transaction_reused: 'Idram գործարքը կրկին օգտագործվեց (մերժվեց)', amount_set: 'Գինը սահմանվեց',
 };
+// what the customer did themselves (logged with source «admin»)
+const CUSTOMER_KINDS = new Set(['account_created', 'linked_to_event']);
 const SOURCE = { init: 'Համակարգ', return: 'Վերադարձ բանկից', callback: 'Ծանուցում', verify: 'Ստուգում', admin: 'Ադմին', precheck: 'Idram' };
 
 const amd = (v) => v == null ? '—' : `${Number(v).toLocaleString('en-US').replace(/,/g, ' ')} ֏`;
@@ -230,13 +232,20 @@ function OrderDrawer({ orderId, onChanged }) {
   const [o, setO] = useState(null);
   const [txs, setTxs] = useState([]);
   const [events, setEvents] = useState([]);
-  const [invitation, setInvitation] = useState(null);
+  const [invitation, setInvitation] = useState(undefined); // undefined: still loading
+  const [ownerEmail, setOwnerEmail] = useState(null);
+  const manualRef = useRef(null);
   const [rsvps, setRsvps] = useState([]);
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
   const [panel, setPanel] = useState(null); // 'manual' | 'amount' | {refundTx}
   const [form, setForm] = useState({ method: 'bank_transfer', reference: '', note: '', amount: '' });
   const [det, setDet] = useState(null); // invitation details being edited
+
+  // «Գրանցել վճարում»: the form opens below — bring it into view
+  useEffect(() => {
+    if (panel === 'manual') requestAnimationFrame(() => manualRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }, [panel]);
 
   const load = useCallback(async () => {
     const [a, b, c] = await Promise.all([
@@ -246,6 +255,8 @@ function OrderDrawer({ orderId, onChanged }) {
     ]);
     if (a.error) { setErr(a.error.message); return; }
     setO(a.data); setTxs(b.data || []); setEvents(c.data || []);
+    // the linked account's email (only the server can read it)
+    if (a.data.owner_id) adminCall(session, { orderId, action: 'owner' }).then((r) => setOwnerEmail(r?.ownerEmail || null)).catch(() => {});
     const inv = await supabase.from('invitations').select('*').eq('order_id', orderId).maybeSingle();
     setInvitation(inv.data || null);
     if (inv.data) {
@@ -306,7 +317,7 @@ function OrderDrawer({ orderId, onChanged }) {
             <dt>Հեռախոս</dt><dd><a href={`tel:${o.customer_phone}`}>{o.customer_phone}</a></dd>
             <dt>Էլ. փոստ</dt><dd>{o.customer_email ? <a href={`mailto:${o.customer_email}`}>{o.customer_email}</a> : '—'}</dd>
             <dt>Նախընտրած կապ</dt><dd>{o.customer_contact || '—'}</dd>
-            <dt>Հաշիվ</dt><dd>{o.owner_id ? 'Մուտք գործած օգտատեր' : 'Առանց հաշվի'}</dd>
+            <dt>Հաշիվ</dt><dd>{o.owner_id ? (ownerEmail || 'Մուտք գործած օգտատեր') : 'Առանց հաշվի'}</dd>
           </dl>
           {chatLinks(o.customer_phone, o.customer_contact).length > 0 && (
             <div className="ord-chat">
@@ -349,7 +360,9 @@ function OrderDrawer({ orderId, onChanged }) {
 
         <div className="dr-sec">
           <h4>Հրավերի հղում <span className="spacer" />{invitation && <button className="link small" style={{ padding: 0 }} onClick={() => setDet({ names: z.names || '', eventDate: z.eventDate || '', eventTime: z.eventTime || '', venue: z.venue || '', notes: z.notes || '', details: groups.length ? { extra: {}, ...z.details, scheduleText: scheduleText(z.details.schedule) } : null })}>Խմբագրել տվյալները</button>}</h4>
-          {!invitation ? (
+          {invitation === undefined ? (
+            <p className="small muted" style={{ margin: 0 }}>Բեռնվում է…</p>
+          ) : !invitation ? (
             <p className="small muted" style={{ margin: 0 }}>Հղումը կստեղծվի վճարումից հետո։</p>
           ) : !design?.previewSlug ? (
             <p className="small muted" style={{ margin: 0 }}>Այս դիզայնը թվային էջ չունի․ հղումը հաճախորդին չի ցուցադրվում։</p>
@@ -467,7 +480,7 @@ function OrderDrawer({ orderId, onChanged }) {
         </div>
 
         {panel === 'manual' && (
-          <div className="dr-sec">
+          <div className="dr-sec" ref={manualRef}>
             <h4>Ձեռքով վճարման գրանցում</h4>
             <p className="small muted" style={{ marginTop: 0 }}>Միայն այն դեպքում, երբ գումարն իրականում ստացվել է կայքից դուրս։ Գրանցվում է {amd(o.amount)}, Ձեր անունով, և հնարավոր չէ ջնջել։</p>
             <div className="form">
@@ -505,7 +518,7 @@ function OrderDrawer({ orderId, onChanged }) {
           <div className="lines">
             {events.map(e => (
               <div key={e.id}>
-                <span>{EVENT_KIND[e.kind] || e.kind}<span className="muted small"> · {SOURCE[e.source] || e.source}</span></span>
+                <span>{EVENT_KIND[e.kind] || e.kind}<span className="muted small"> · {CUSTOMER_KINDS.has(e.kind) ? 'Հաճախորդ' : SOURCE[e.source] || e.source}</span></span>
                 <span className="muted small nowrap">{dt(e.created_at)}</span>
               </div>
             ))}

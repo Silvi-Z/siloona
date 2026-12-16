@@ -52,6 +52,7 @@
 .siloona-dashboard .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .siloona-dashboard .topbar{position:sticky;top:0;z-index:20;background:rgba(248,244,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:13px 36px;min-height:72px;flex-wrap:wrap}
 .siloona-dashboard .icon-btn.menu-btn{display:none}
+.siloona-dashboard .topbar .spacer-m{flex:1} /* the profile button to the right, at every width */
 .siloona-dashboard .crumbs{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .siloona-dashboard .crumbs button{background:none;border:0;padding:0;color:var(--muted)}
 .siloona-dashboard .crumbs button:hover{color:var(--wine)}
@@ -947,4 +948,11 @@ html:has(.siloona-dashboard){scrollbar-color:#D6D1CA #F8F7F5}
   .siloona-dashboard .topbar .page-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .siloona-dashboard .topbar .spacer-m{display:none}
   .siloona-dashboard .topbar .profile{flex:none}
+}
+
+/* phones: the invitation's link on its own line, «Պատճենել» / «Բացել» under it */
+@media (max-width:760px){
+  .siloona-dashboard .pub-url{flex-wrap:wrap;padding:8px}
+  .siloona-dashboard .pub-url>.mono{flex:1 1 100%!important;overflow-wrap:anywhere;margin-bottom:6px}
+  .siloona-dashboard .pub-url>.btn{flex:1;justify-content:center}
 }

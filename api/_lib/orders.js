@@ -596,6 +596,10 @@ export async function adminAction(store, order, body, actor) {
   }
 
   switch (body.action) {
+    // the email of the account the order belongs to (read only, not logged)
+    case 'owner':
+      return { ownerEmail: order.owner_id && store.getUserEmail ? await store.getUserEmail(order.owner_id) : null }
+
     case 'verify': {
       for (const tx of txs) {
         if (tx.provider === 'arca' && tx.provider_payment_id && tx.status !== 'refunded') {

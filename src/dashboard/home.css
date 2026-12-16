@@ -98,6 +98,8 @@
   .siloona-dashboard .gh-strip{grid-template-columns:auto 1fr}
   .siloona-dashboard .gh-link{grid-column:1/-1;width:100%}
 }
+/* the group under a guest's name: only where its own column is hidden */
+.siloona-dashboard .gh-sub-grp{display:none}
 @media (max-width:900px){
   .siloona-dashboard .gh-title{font-size:28px}
   .siloona-dashboard .gh-actions{margin-left:0;width:100%}
@@ -115,6 +117,7 @@
   .siloona-dashboard .gh-side button{flex:1;justify-content:center;padding:0 6px;font-size:12px}
   .siloona-dashboard .gh-side button span{display:none}
   .siloona-dashboard .gh-table .c-sm{display:none}
+  .siloona-dashboard .gh-sub-grp{display:inline}
   .siloona-dashboard .gh-table{table-layout:fixed}
   .siloona-dashboard .gh-table th:first-child{width:56%}
   .siloona-dashboard .gh-table td{padding:12px 8px}

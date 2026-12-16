@@ -16,12 +16,13 @@ import { answerRows } from '../data/orderLinks';
 // «Ավելի մանրամասն» (open when editing a guest who has something there).
 // «Քանի՞ հոգի» counts the guest too: stored as companions = people − 1.
 // Attendance is marked in the guest's own panel, not here.
-function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, onSaved }) {
+function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, presetAddMore = false, onSaved }) {
   const existing = guestId ? ev.guests.find(g => g.id === guestId) : null;
   const [first, setFirst] = useState(existing?.first || '');
   const [last, setLast] = useState(existing?.last || '');
   const [side, setSide] = useState(existing?.side || presetSide || '');
-  const [group, setGroup] = useState(existing?.group || presetGroup || ev.groups[0]?.id || '');
+  // a new guest goes to «Այլ հյուրեր» unless another group is asked for
+  const [group, setGroup] = useState(existing?.group || presetGroup || (ev.groups.find(x => /^Այլ/.test(x.name)) || ev.groups[0])?.id || '');
   const [newGroup, setNewGroup] = useState('');
   const [family, setFamily] = useState(existing?.family || '');
   const [phone, setPhone] = useState(existing?.phone || '');
@@ -31,11 +32,12 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, onSaved }) 
   const [rsvp, setRsvp] = useState(existing?.rsvp || 'pending');
   const [notes, setNotes] = useState(existing?.notes || '');
   const [err, setErr] = useState('');
-  const [addMore, setAddMore] = useState(false);
+  const [addMore, setAddMore] = useState(presetAddMore);
   const fams = [...new Set(ev.guests.map(x => x.family).filter(Boolean))].sort();
   const hasMore = !!existing && !!(existing.family || existing.notes || existing.email || existing.rsvp !== 'pending'
     || (existing.channel && existing.channel !== 'whatsapp') || (existing.group && existing.group !== ev.groups[0]?.id));
 
+  const nameErr = !!err && /^Անուն/.test(err);
   const save = () => {
     // (gender is no longer asked; an old value is kept as it was; attendance stays as it is)
     const n = Math.max(1, Math.floor(+people) || 1);
@@ -50,7 +52,7 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, onSaved }) 
     } else {
       dash.toast(`${fullName(res.guest)} ավելացվեց ցուցակում`);
       // the next one keeps the side and the group
-      if (addMore) { openGuestForm(dash, ev, null, group === '__new' ? res.guest.group : group, side); } else dash.closeModal();
+      if (addMore) { openGuestForm(dash, ev, null, group === '__new' ? res.guest.group : group, side, true); } else dash.closeModal();
     }
     onSaved?.(res.guest);
   };
@@ -60,7 +62,9 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, onSaved }) 
       <ModalHeader title={guestId ? 'Խմբագրել հյուրին' : 'Նոր հյուր'} sub={ev.title} />
       <div className="m-b">
         <div className="form">
-          <label>Անուն *<input className="input" autoFocus value={first} onChange={e => setFirst(e.target.value)} placeholder="Օրինակ՝ Մարիամ" /></label>
+          <label>Անուն *<input className="input" autoFocus value={first} onChange={e => { setFirst(e.target.value); if (err) setErr(''); }} placeholder="Օրինակ՝ Մարիամ" aria-invalid={nameErr || undefined} />
+            {nameErr && <span className="err" role="alert">{err}</span>}
+          </label>
           <label>Ազգանուն<input className="input" value={last} onChange={e => setLast(e.target.value)} placeholder="Օրինակ՝ Գրիգորյան" /></label>
           <label>Հեռախոս<input className="input" type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="+374 99 12 34 56" /></label>
           {ev.type === 'wedding' && (
@@ -100,7 +104,7 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, onSaved }) 
               <label className="full">Նշումներ<textarea className="input" value={notes} onChange={e => setNotes(e.target.value)} placeholder="Օրինակ՝ բուսակեր, կժամանի ուշ" /></label>
             </div>
           </details>
-          <div className="err full">{err}</div>
+          {!nameErr && <div className="err full">{err}</div>}
         </div>
       </div>
       <div className="m-f">
@@ -113,8 +117,8 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, onSaved }) 
 }
 
 // `presetGroup` / `presetSide`: «Ավելացնել ևս մեկը» keeps them for the next guest.
-export function openGuestForm(dash, ev, guestId, presetGroup, presetSide) {
-  dash.openModal(<GuestFormBody key={Date.now()} dash={dash} ev={ev} guestId={guestId} presetGroup={presetGroup} presetSide={presetSide} />);
+export function openGuestForm(dash, ev, guestId, presetGroup, presetSide, presetAddMore = false) {
+  dash.openModal(<GuestFormBody key={Date.now()} dash={dash} ev={ev} guestId={guestId} presetGroup={presetGroup} presetSide={presetSide} presetAddMore={presetAddMore} />);
 }
 
 function GuestDrawerBody({ dash, ev, guestId }) {
@@ -143,7 +147,7 @@ function GuestDrawerBody({ dash, ev, guestId }) {
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="eyebrow"><span className="gdot" style={{ background: gr.color }} />{gr.name}</div>
           <h2 className="dr-title" style={{ margin: '2px 0' }}>{fullName(g)}</h2>
-          <div className="muted small">{g.family ? g.family + ' · ' : ''}{ev.title}</div>
+          <div className="muted small">{g.family && ev.type !== 'corporate' ? g.family + ' · ' : ''}{ev.title}</div>
         </div>
         <button className="icon-btn sm" onClick={dash.closeDrawer} aria-label="Փակել"><Icon name="close" /></button>
       </div>
@@ -153,17 +157,22 @@ function GuestDrawerBody({ dash, ev, guestId }) {
           <div className="seg3">{['confirmed', 'declined', 'pending'].map(k => <button type="button" key={k} className={g.rsvp === k ? 'on' : ''} onClick={() => setRsvp(k)}>{RSVP[k].l}</button>)}</div>
           <div className="small muted" style={{ marginTop: 8 }}>{respLine}</div>
         </div>
-        <div className="dr-sec">
-          <h4>Ներկայություն</h4>
-          {d <= 0 && g.rsvp === 'confirmed'
-            ? <div className="seg3">{['arrived', 'absent', 'unknown'].map(k => <button type="button" key={k} className={g.att === k ? 'on' : ''} onClick={() => setAtt(k)}>{ATT[k].l}</button>)}</div>
-            : <p className="muted small" style={{ margin: 0 }}>{d > 0 ? `Ներկայությունը նշվում է միջոցառման օրը։` : 'Հյուրը չի հաստատել մասնակցությունը։'}</p>}
-        </div>
+        {/* attendance: from the event's day */}
+        {d <= 0 && (
+          <div className="dr-sec">
+            <h4>Ներկայություն</h4>
+            {g.rsvp === 'confirmed'
+              ? <div className="seg3">{['arrived', 'absent', 'unknown'].map(k => <button type="button" key={k} className={g.att === k ? 'on' : ''} onClick={() => setAtt(k)}>{ATT[k].l}</button>)}</div>
+              : <p className="muted small" style={{ margin: 0 }}>Հյուրը չի հաստատել մասնակցությունը։</p>}
+          </div>
+        )}
         <div className="dr-sec">
           <h4>Տվյալներ</h4>
           <dl className="kv">
-            <dt>Անուն</dt><dd>{g.first}</dd><dt>Ազգանուն</dt><dd>{g.last || '—'}</dd>
-            {ev.type === 'wedding' && <><dt>Կողմ</dt><dd>{g.side ? GUEST_SIDE[g.side] : '—'}</dd></>}
+            {/* only what is filled in */}
+            <dt>Անուն</dt><dd>{g.first}</dd>
+            {g.last && <><dt>Ազգանուն</dt><dd>{g.last}</dd></>}
+            {ev.type === 'wedding' && g.side && <><dt>Կողմ</dt><dd>{GUEST_SIDE[g.side]}</dd></>}
             <dt>Խումբ</dt><dd><span className="gdot" style={{ background: gr.color }} />{gr.name}</dd>
             <dt>Սեղան</dt><dd>{tablesOf(ev).length
               ? <select className="input" style={{ height: 32 }} value={tablesOf(ev).some(t => t.id === g.table) ? g.table : ''} onChange={e => { seatGuest(ev, g.id, e.target.value || null); dash.bump(); }} aria-label="Սեղան">
@@ -171,12 +180,10 @@ function GuestDrawerBody({ dash, ev, guestId }) {
                   {tablesOf(ev).map(t => <option key={t.id} value={t.id}>{t.name} · {seatedAt(ev, t.id)}/{t.seats}</option>)}
                 </select>
               : <button className="link plain" onClick={() => { dash.closeDrawer(); dash.go('seating'); }}>Ստեղծել սեղաններ</button>}</dd>
-            <dt>Ընտանիք</dt><dd>{g.family || '—'}</dd>
-            <dt>Հեռախոս</dt><dd>{g.phone
-              ? <div className="url"><span>{g.phone}</span><button className="icon-btn sm bare" onClick={() => navigator.clipboard?.writeText(g.phone).then(() => dash.toast('Պատճենվեց'))} aria-label="Պատճենել"><Icon name="copy" /></button></div>
-              : '—'}</dd>
-            <dt>Ուղեկցողներ</dt><dd>{+g.companions ? `+${g.companions} · ընդամենը ${ppl(g)} մարդ` : 'Չկան'}</dd>
-            <dt>Նշումներ</dt><dd>{g.notes || '—'}</dd>
+            {ev.type !== 'corporate' && g.family && <><dt>Ընտանիք</dt><dd>{g.family}</dd></>}
+            {g.phone && <><dt>Հեռախոս</dt><dd><div className="url"><span>{g.phone}</span><button className="icon-btn sm bare" onClick={() => navigator.clipboard?.writeText(g.phone).then(() => dash.toast('Պատճենվեց'))} aria-label="Պատճենել"><Icon name="copy" /></button></div></dd></>}
+            {+g.companions > 0 && <><dt>Ուղեկցողներ</dt><dd>{`+${g.companions} · ընդամենը ${ppl(g)} մարդ`}</dd></>}
+            {g.notes && <><dt>Նշումներ</dt><dd>{g.notes}</dd></>}
             {/* the couple's own RSVP questions and this guest's answers */}
             {answerRows(ev, g).map(([q, a], i) => <Fragment key={i}><dt>{q}</dt><dd>{a}</dd></Fragment>)}
           </dl>
@@ -213,7 +220,8 @@ function GuestDrawerBody({ dash, ev, guestId }) {
       <div className="dr-f">
         <button className="btn danger" onClick={del}><Icon name="trash" /> Ջնջել</button>
         <div className="spacer" />
-        {g.rsvp === 'pending' && ev.inv.status === 'published' && d >= 0 && <button className="btn" onClick={remind}><Icon name="send" /> Հիշեցնել</button>}
+        {/* a reminder only after the invitation went out */}
+        {g.rsvp === 'pending' && g.inviteStatus === 'sent' && ev.inv.status === 'published' && d >= 0 && <button className="btn" onClick={remind}><Icon name="send" /> Հիշեցնել</button>}
         <button className="btn primary" onClick={() => openGuestForm(dash, ev, g.id)}><Icon name="edit" /> Խմբագրել</button>
       </div>
     </>

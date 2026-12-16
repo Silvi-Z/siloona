@@ -146,6 +146,10 @@ export function createSupabaseStore(db) {
       }
       return { user: { id: data.user.id, email } }
     },
+    async getUserEmail(id) {
+      const { data, error } = await db.auth.admin.getUserById(id)
+      return error ? null : data?.user?.email || null
+    },
     async getUser(token) {
       const { data, error } = await db.auth.getUser(token)
       return error || !data?.user ? null : { id: data.user.id, email: data.user.email }

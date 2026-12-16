@@ -1,4 +1,5 @@
 import { CHANNELS } from '../data/constants';
+import { fmtDL } from './format';
 import { guestInviteUrl, personalizedGreeting, fullName } from '../data/selectors';
 
 // Builds the real, working manual-send payload for one guest on their
@@ -12,7 +13,10 @@ export function buildDelivery(ev, g, { remind = false } = {}) {
   const ch = CHANNELS[g.channel];
   const url = `https://${guestInviteUrl(ev, g)}`;
   const greeting = remind ? `${g.first || fullName(g)}, խնդրում ենք հաստատել Ձեր մասնակցությունը։` : personalizedGreeting(ev, g);
-  const text = `${greeting}\n\n${url}`;
+  // the event's name and date in the message, each sentence with its full stop
+  const stop = (t) => (/[։.!?…]$/.test(t) ? t : `${t}։`);
+  const about = [(ev.title || '').trim(), ev.dateUnset ? '' : fmtDL(ev.date)].filter(Boolean).join(', ');
+  const text = `${stop(String(greeting || '').trim())}${about ? `\n${stop(about)}` : ''}\n\n${url}`;
   const subject = `Հրավեր՝ ${ev.title}`;
   const contact = g[ch.contact];
   return {

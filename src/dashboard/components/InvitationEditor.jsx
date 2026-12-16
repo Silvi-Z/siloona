@@ -91,6 +91,11 @@ function Field({ field, value, onChange, sample }) {
   );
 }
 
+// The small built-in labels of a design — a hint («Հպեք…»), a button's
+// word, a form's label, «change your answer» — kept under «Լրացուցիչ».
+const MINOR = /(^|\.)(hint|change|nameError|[a-zA-Z]*[bB]utton|[a-zA-Z]*Label|label|placeholder)$/;
+const isMinor = (f) => f.type !== 'date' && f.type !== 'schedule' && MINOR.test(f.path);
+
 export default function InvitationEditor({ dash, ev, design, onFocus }) {
   // a section asked for from elsewhere («Նշել ամսաթիվը» → the date's section)
   const [open, setOpen] = useState(() => {
@@ -181,9 +186,20 @@ export default function InvitationEditor({ dash, ev, design, onFocus }) {
                 <div className="ed-body form" id={`ed-${sec.id}`}>
                   {(ROLE_HINTS[sec.role] || (sec.fields.length && sec.hint)) && <p className="ed-hint full">{ROLE_HINTS[sec.role] || sec.hint}</p>}
                   {hidden && <p className="ed-hint full warn">Այս բաժինը թաքցված է և չի երևում հրավերում։ Տեքստերը պահպանված են։</p>}
-                  {sec.fields.map((f) => (
+                  {sec.fields.filter((f) => !isMinor(f)).map((f) => (
                     <Field key={f.path} field={f} value={getByPath(content, f.path)} sample={sample} onChange={(v) => set(f.path, v)} />
                   ))}
+                  {/* the small built-in labels (a hint, a button's word, a form label) */}
+                  {sec.fields.some(isMinor) && (
+                    <details className="full">
+                      <summary className="link" style={{ cursor: 'pointer' }}>Լրացուցիչ</summary>
+                      <div className="form" style={{ marginTop: 10 }}>
+                        {sec.fields.filter(isMinor).map((f) => (
+                          <Field key={f.path} field={f} value={getByPath(content, f.path)} sample={sample} onChange={(v) => set(f.path, v)} />
+                        ))}
+                      </div>
+                    </details>
+                  )}
                   {!sec.fields.length && sec.hint && <p className="ed-hint full">{sec.hint}</p>}
                   {sec.rsvpSettings && <RsvpSettings dash={dash} ev={ev} />}
                 </div>

@@ -44,6 +44,8 @@ async function loadQuestions(eventId) {
     const r = await fetch(`/api/orders/status?${new URLSearchParams({ id: l.orderId, t: l.token })}`);
     const data = r.ok ? await r.json() : null;
     if (Array.isArray(data?.rsvpQuestions)) QUESTIONS.set(eventId, data.rsvpQuestions);
+    // the paid invitation's short code: guests' links use it (selectors.js invUrl)
+    if (/^[0-9a-f]{12}$/.test(data?.invitationCode || '')) l.code = data.invitationCode;
   } catch { /* offline: the answers show without their questions */ }
 }
 export const questionsOf = (ev) => (ev ? QUESTIONS.get(ev.id) || [] : []);
