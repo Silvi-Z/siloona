@@ -2,6 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { PAGE_META, LEGAL_DESCRIPTION, DESIGN_WORDS, withMeta } from './src/site/pageMeta.js'
+import { designName, designTitle, designType } from './src/site/designI18n.js'
+import { LEGAL_DOCS } from './src/site/legal/index.js'
 
 // On Vercel every file in /api is a serverless function. This serves the
 // same files from `npm run dev`, so checkout and payments work locally
@@ -55,14 +58,42 @@ const HTML_LANGS = {
   },
 }
 
+// Every public page and design gets its own copy of the language's
+// index.html with its own title, description and picture (src/site/
+// pageMeta.js), so a shared link shows that page, not the home page.
+// Vercel serves dist/<path>/index.html for /<path> before any rewrite.
+function writePages(root, outDir, lang, html) {
+  const prefix = lang === 'hy' ? '' : `/${lang}`
+  const write = (p, meta) => {
+    const dir = path.join(outDir, prefix, p)
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, 'index.html'), withMeta(html, { ...meta, url: `${SITE}${prefix}${p}` }))
+  }
+  for (const [p, byLang] of Object.entries(PAGE_META)) write(p, byLang[lang] || byLang.hy)
+  for (const [id, doc] of Object.entries(LEGAL_DOCS)) write(`/${id}`, { title: `${(doc[lang] || doc.hy).title} — Siloona`, description: LEGAL_DESCRIPTION[lang] })
+  const words = DESIGN_WORDS[lang] || DESIGN_WORDS.hy
+  for (const d of webDesigns(root)) {
+    const image = fs.existsSync(path.join(root, 'public/og', `${d.id}.jpg`)) ? `${SITE}/og/${d.id}.jpg` : undefined
+    const meta = {
+      title: `${designName(d)} · ${designType(d, lang)} · ${words.digital} — Siloona`,
+      description: words.description(designTitle(d, lang)),
+      image,
+    }
+    write(`/invitations/design/${d.id}`, meta)
+    if (d.slug) write(`/invitations/preview/${d.slug}`, meta)
+  }
+}
+
 function localizedHtml() {
   let outDir
+  let root
   return {
     name: 'siloona-localized-html',
     apply: 'build',
-    configResolved(c) { outDir = path.resolve(c.root, c.build.outDir) },
+    configResolved(c) { root = c.root; outDir = path.resolve(c.root, c.build.outDir) },
     closeBundle() {
       const base = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
+      writePages(root, outDir, 'hy', base)
       const attr = (html, sel, value) => html.replace(new RegExp(`(<meta ${sel} content=")[^"]*(")`, 'g'), `$1${value}$2`)
       for (const [lang, t] of Object.entries(HTML_LANGS)) {
         let html = base
@@ -85,6 +116,7 @@ function localizedHtml() {
         html = html.replace(/(<meta property="og:locale" content="[^"]*" \/>)/, `$1${alts}`)
         fs.mkdirSync(path.join(outDir, lang), { recursive: true })
         fs.writeFileSync(path.join(outDir, lang, 'index.html'), html)
+        writePages(root, outDir, lang, html)
       }
     },
   }
@@ -97,16 +129,20 @@ function localizedHtml() {
 const SITEMAP_ORIGIN = 'https://www.siloona.am'
 const SITEMAP_PAGES = ['/', '/invitations', '/invitation-cards', '/favors', '/prices', '/about', '/terms', '/privacy', '/refund']
 
-function designPageIds(root) {
+// The web designs on sale, read from designCatalog.js (it imports images,
+// so it can't be imported here): { id, title, type, slug }.
+function webDesigns(root) {
   const src = fs.readFileSync(path.join(root, 'src/site/designCatalog.js'), 'utf8')
   const web = src.slice(src.indexOf('export const WEB_DESIGNS'), src.indexOf('export const CARD_DESIGNS'))
   // one entry per "id: '…'" up to the next one
   const parts = web.split(/\n\s*id: '/).slice(1)
+  const field = (body, k) => (new RegExp(`${k}: '([^']*)'`).exec(body) || [])[1] || ''
   return parts
     .map((p) => ({ id: p.slice(0, p.indexOf("'")), body: p }))
     .filter(({ body }) => /kind: 'web'/.test(body) && !/available: false/.test(body))
-    .map(({ id }) => id)
+    .map(({ id, body }) => ({ id, title: field(body, 'title'), type: field(body, 'type'), slug: field(body, 'previewSlug') }))
 }
+const designPageIds = (root) => webDesigns(root).map((d) => d.id)
 
 function sitemap() {
   let outDir

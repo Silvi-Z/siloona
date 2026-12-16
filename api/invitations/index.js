@@ -5,6 +5,7 @@ import { invitationSeatingPlan, loadInvitation, personalGreeting, publicInvitati
 import { loadPublished, publicEventInvitation, rateLimit, seatingPlanForEvent, submitEventRsvp } from '../_lib/guestLinks.js'
 import { findSeat } from '../_lib/seating.js'
 import { submitWish } from '../_lib/wishes.js'
+import { invitationPage } from '../_lib/invitationMeta.js'
 
 // Public invitation pages, /i/…:
 //   /i/<12-hex code>            a purchased invitation (orders); once its
@@ -73,6 +74,15 @@ export default handler(async (req, res) => {
     if (q.ics) return sendIcs(req, res, q)
   }
   const store = getStore()
+  // /i/<code>[/<token>] itself (vercel.json): the page, with the
+  // invitation's own title and picture for link previews (invitationMeta.js)
+  if (req.method === 'GET' && getQuery(req).page) {
+    const html = await invitationPage(store, req, String(getQuery(req).page))
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300')
+    return res.end(html)
+  }
   if (req.method === 'GET') {
     await rateLimit(store, req, 'open')
     const q = getQuery(req)

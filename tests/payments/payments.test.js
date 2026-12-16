@@ -1492,3 +1492,28 @@ test('the plush colours chosen on the preview go with the order', async () => {
     delete process.env.TELEGRAM_CHAT_ID
   }
 })
+
+// A guest's invitation link in WhatsApp / Telegram: the page's own names,
+// date and picture (api/_lib/invitationMeta.js), never the home page's.
+test('an invitation link previews with its own names, date and picture', async () => {
+  const realFetch = globalThis.fetch
+  const BASE = '<html><head><title>Siloona — թվային հրավիրատոմսեր</title><meta name="description" content="home" /><meta property="og:title" content="home" /><meta property="og:description" content="home" /><meta property="og:url" content="https://siloona.am/" /><meta property="og:image" content="https://siloona.am/og-hy.png" /></head><body></body></html>'
+  globalThis.fetch = async (url, opts) => (/\/index\.html$/.test(String(url)) ? new Response(BASE, { status: 200 }) : realFetch(url, opts))
+  try {
+    const o = await newOrder({ designId: 'wd-cherry', customization: { names: 'Աննա & Արամ', eventDate: '2027-06-12', venue: 'Երևան' } })
+    await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `M-${o.orderNumber}` } })
+    const code = (await status(o)).json.invitationCode
+    const page = await call('GET', `/api/invitations?page=${code}/sometoken`)
+    assert.equal(page.status, 200)
+    assert.match(page.text, /<title>Աննա &amp; Արամ · Հրավեր<\/title>/)
+    assert.match(page.text, /og:description" content="12 հունիսի 2027 · Երևան"/)
+    assert.match(page.text, /og:image" content="https:\/\/siloona\.am\/og\/wd-cherry\.jpg"/)
+    assert.match(page.text, new RegExp(`og:url" content="https://siloona.am/i/${code}"`))
+    // an unknown link: the plain page
+    const none = await call('GET', '/api/invitations?page=ffffffffffff')
+    assert.equal(none.status, 200)
+    assert.match(none.text, /<title>Siloona — թվային հրավիրատոմսեր<\/title>/)
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})
