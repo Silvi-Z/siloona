@@ -133,6 +133,19 @@ export function createSupabaseStore(db) {
       return bucket.getPublicUrl(name).data.publicUrl
     },
 
+    // A new customer account (orderEvents.js signUpWithOrder): email
+    // confirmed; the profile and first event come from handle_new_user.
+    async createUser({ email, password, name }) {
+      const { data, error } = await db.auth.admin.createUser({
+        email, password, email_confirm: true,
+        user_metadata: { mode: 'couple', profile: { name, phone: '', email } },
+      })
+      if (error) {
+        if (/already|registered|exists/i.test(error.message || '')) return { exists: true }
+        throw error
+      }
+      return { user: { id: data.user.id, email } }
+    },
     async getUser(token) {
       const { data, error } = await db.auth.getUser(token)
       return error || !data?.user ? null : { id: data.user.id, email: data.user.email }

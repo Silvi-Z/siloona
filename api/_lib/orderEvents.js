@@ -77,6 +77,32 @@ export async function claimOrder(store, user, body = {}) {
   return { linked: true, eventId, orderNumber: order.order_number }
 }
 
+// A new account — only for a paid order (order → payment → the account,
+// from the order page's link /dashboard?claim=…&t=…). There is no other
+// way to sign up: Supabase's own sign-up is turned off (see the deploy
+// note); this makes the account with the service key, email confirmed
+// (the order's secret link is the proof). The order then belongs to the
+// new account, so the same link can't make a second one.
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export async function signUpWithOrder(store, body = {}) {
+  const order = await loadOrderForCustomer(store, body.id, body.t)
+  if (!paid(order)) throw new HttpError(409, 'not_paid', 'Հաշիվ կարելի է ստեղծել պատվերը վճարելուց հետո։')
+  if (order.owner_id || order.event_id) throw new HttpError(409, 'has_account', 'Այս պատվերն արդեն կապված է հաշվի հետ։ Մուտք գործեք։')
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase().slice(0, 200) : ''
+  const password = typeof body.password === 'string' ? body.password : ''
+  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : ''
+  const fields = {}
+  if (!name) fields.name = 'Նշեք Ձեր անունը։'
+  if (!EMAIL.test(email)) fields.email = 'Նշեք ճիշտ email։'
+  if (password.length < 8 || password.length > 72) fields.password = 'Գաղտնաբառը պետք է լինի առնվազն 8 նիշ։'
+  if (Object.keys(fields).length) throw new HttpError(422, 'invalid', Object.values(fields)[0], fields)
+  const made = await store.createUser({ email, password, name })
+  if (made.exists) throw new HttpError(409, 'email_taken', 'Այս email-ով հաշիվ արդեն կա։ Մուտք գործեք։')
+  await store.updateOrder(order.id, { owner_id: made.user.id })
+  await store.logEvent({ order_id: order.id, source: 'admin', kind: 'account_created', payload: {}, actor: made.user.id })
+  return { ok: true }
+}
+
 // The paid order behind an event, or null — what decides whether guests
 // may open the event's invitation at all.
 export async function liveOrderForEvent(store, eventId) {

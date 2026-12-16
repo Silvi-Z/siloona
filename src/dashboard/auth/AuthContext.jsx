@@ -98,13 +98,24 @@ export function AuthProvider({ children }) {
     return () => sub.subscription.unsubscribe();
   }, [bootstrap]);
 
-  const signUp = async ({ email, password, mode, profileData }) => {
-    const { data, error: err } = await supabase.auth.signUp({ email, password, options: { data: { mode, profile: { ...profileData, email } } } });
-    if (err) return { error: err.message };
-    // If the project has email confirmation off, signUp() already returns
-    // an active session and onAuthStateChange is about to load the real
-    // dashboard — no "check your email" step needed in that case.
-    return { needsConfirmation: !data.session };
+  // A new account only comes with a paid order: order → payment → the
+  // order page's link (/dashboard?claim=…&t=…). The server checks the
+  // order and makes the account (api/_lib/orderEvents.js signUpWithOrder);
+  // then it's an ordinary sign-in, and the order is brought in (claim.js).
+  const signUp = async ({ email, password, name, claim }) => {
+    if (!claim?.id || !claim?.t) return { error: 'Հաշիվ կարելի է ստեղծել պատվերից հետո՝ պատվերի էջի հղումով։' };
+    try {
+      const r = await fetch('/api/orders/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'signup', id: claim.id, t: claim.t, email, password, name }),
+      });
+      const json = await r.json().catch(() => null);
+      if (!r.ok) return { error: json?.message || 'Չհաջողվեց ստեղծել հաշիվը։ Փորձեք կրկին։', exists: r.status === 409 };
+    } catch {
+      return { error: 'Կապի խնդիր։ Ստուգեք ինտերնետը և փորձեք կրկին։' };
+    }
+    return logIn({ email, password });
   };
 
   const logIn = async ({ email, password }) => {

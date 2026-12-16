@@ -1,7 +1,8 @@
 import { allow, bearerToken, getQuery, handler, readBody, sendJson } from '../_lib/http.js'
 import { getStore } from '../_lib/store.js'
+import { rateLimit } from '../_lib/guestLinks.js'
 import { customerView, invitationForOrder, loadOrderForCustomer, saveRsvpQuestions, settleOpenAttempts } from '../_lib/orders.js'
-import { claimOrder } from '../_lib/orderEvents.js'
+import { claimOrder, signUpWithOrder } from '../_lib/orderEvents.js'
 import { coupleWishes } from '../_lib/wishes.js'
 import { saveThankYou } from '../_lib/thankYou.js'
 import { SETUP_ACTIONS } from '../_lib/coupleSetup.js'
@@ -26,6 +27,11 @@ export default handler(async (req, res) => {
     if (body.action === 'thank_you') return sendJson(res, 200, await saveThankYou(store, body))
     // the couple's own seating list and guests' links (coupleSetup.js)
     if (Object.hasOwn(SETUP_ACTIONS, body.action)) return sendJson(res, 200, await SETUP_ACTIONS[body.action](store, body))
+    // a new account, only with a paid order's link (orderEvents.js)
+    if (body.action === 'signup') {
+      await rateLimit(store, req, 'order')
+      return sendJson(res, 201, await signUpWithOrder(store, body))
+    }
     if (body.action !== 'claim') return sendJson(res, 400, { error: 'bad_action', message: 'Սխալ հարցում։' })
     const token = bearerToken(req)
     const user = token ? await store.getUser(token) : null

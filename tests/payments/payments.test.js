@@ -1444,3 +1444,27 @@ test('Telegram: a failed new-order message is tried again, then written in the o
     delete process.env.TELEGRAM_CHAT_ID
   }
 })
+
+// An account comes only with a paid order: order → payment → the order
+// page's link. Unpaid orders, weak passwords, a second account from the
+// same order and an email already taken are all refused.
+test('a new account only with a paid order', async () => {
+  const signup = (o, extra = {}) => call('POST', '/api/orders/status', { body: { action: 'signup', id: o.id, t: o.token, name: 'Աննա Պետրոսյան', email: 'anna.new@test.local', password: 'gaghtnabar1', ...extra } })
+  const unpaid = await paidOrder('S1', { payment: 'unpaid' })
+  assert.equal((await signup(unpaid)).status, 409)
+  const o = await paidOrder('S2')
+  assert.equal((await signup({ ...o, token: 'wrong' })).status, 404)
+  assert.equal((await signup(o, { password: '123' })).status, 422)
+  assert.equal((await signup(o, { email: 'not-an-email' })).status, 422)
+  const made = await signup(o)
+  assert.equal(made.status, 201, made.text)
+  const user = (await store.db.query("select id from auth.users where email = 'anna.new@test.local'")).rows[0]
+  assert.ok(user, 'the account is made')
+  assert.equal((await store.db.query('select owner_id from orders where id = $1', [o.id])).rows[0].owner_id, user.id)
+  assert.equal((await store.db.query('select count(*)::int n from events where owner_id = $1', [user.id])).rows[0].n, 1, 'with its first event')
+  assert.equal((await signup(o, { email: 'second@test.local' })).status, 409, 'one order, one account')
+  const o2 = await paidOrder('S3')
+  const taken = await signup(o2)
+  assert.equal(taken.status, 409)
+  assert.equal(taken.json.error, 'email_taken')
+})

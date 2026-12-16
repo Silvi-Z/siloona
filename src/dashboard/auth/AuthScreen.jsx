@@ -6,41 +6,29 @@ import { pendingClaim } from '../data/claim';
 export default function AuthScreen() {
   const { signUp, logIn } = useAuth();
   const claim = pendingClaim();
-  // from the order page: most customers don't have an account yet
-  const [mode, setMode] = useState(claim && CUSTOMER_DASHBOARD ? 'signup' : 'signin'); // signin | signup
+  // An account is made only from a paid order's page (order → payment →
+  // its link): without that link, there's only signing in.
+  const canSignUp = !!claim && CUSTOMER_DASHBOARD;
+  const [mode, setMode] = useState(canSignUp ? 'signup' : 'signin'); // signin | signup
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  const [sentConfirm, setSentConfirm] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
     setErr(''); setBusy(true);
     const res = mode === 'signin'
       ? await logIn({ email, password })
-      : await signUp({ email, password, mode: 'couple', profileData: { name, phone: '' } });
+      : await signUp({ email, password, name, claim });
     setBusy(false);
-    if (res.error) setErr(res.error);
-    else if (mode === 'signup' && res.needsConfirmation) setSentConfirm(true);
+    if (res.error) {
+      setErr(res.error);
+      // an account with this email is already there: sign in instead
+      if (mode === 'signup' && res.exists) setMode('signin');
+    }
   };
-
-  if (sentConfirm) {
-    return (
-      <div className="siloona-dashboard">
-        <div className="auth-screen">
-          <div className="auth-card">
-            <p className="eyebrow">Siloona</p>
-            <h1>Ստուգեք Ձեր էլ. փոստը</h1>
-            <p className="muted">Հաստատման հղում ուղարկվեց {email}-ին (եթե պահանջվում է)։ Հաստատելուց հետո մուտք գործեք ստորև։</p>
-            <button className="btn primary full" onClick={() => { setSentConfirm(false); setMode('signin'); }}>Անցնել մուտքի</button>
-          </div>
-        <a className="auth-back" href="/">← Վերադառնալ Siloona-ի կայք</a>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="siloona-dashboard">
@@ -55,17 +43,21 @@ export default function AuthScreen() {
               <label className="full">Անուն Ազգանուն<input className="input" value={name} onChange={e => setName(e.target.value)} required /></label>
             )}
             <label className="full">Email<input className="input" type="email" value={email} onChange={e => setEmail(e.target.value)} required /></label>
-            <label className="full">Գաղտնաբառ<input className="input" type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} /></label>
+            <label className="full">Գաղտնաբառ<input className="input" type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={mode === 'signup' ? 8 : 6} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} /></label>
             {err && <div className="err full">{err}</div>}
           </div>
 
           <button className="btn primary full" type="submit" disabled={busy}>
             {busy ? '…' : mode === 'signin' ? 'Մուտք' : 'Ստեղծել հաշիվ'}
           </button>
-          {CUSTOMER_DASHBOARD && (
+          {canSignUp ? (
             <button type="button" className="link" style={{ marginTop: 14 }} onClick={() => { setErr(''); setMode(mode === 'signin' ? 'signup' : 'signin'); }}>
               {mode === 'signin' ? 'Հաշիվ չունե՞ք. Ստեղծել' : 'Արդեն հաշիվ ունե՞ք. Մուտք գործել'}
             </button>
+          ) : CUSTOMER_DASHBOARD && (
+            <p className="muted small" style={{ marginTop: 14 }}>
+              Հաշիվ չունե՞ք։ Այն ստեղծվում է պատվերից հետո՝ վճարելուց հետո պատվերի էջի «Բացել վահանակը» հղումով։ <a className="link" href="/invitations">Ընտրել հրավեր</a>
+            </p>
           )}
         </form>
         <a className="auth-back" href="/">← Վերադառնալ Siloona-ի կայք</a>

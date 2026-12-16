@@ -97,6 +97,11 @@ export async function createPgStore() {
     listRsvps: async (invitationId) => (await many('select id, guest_name, status, plus, note, created_at, answers, guest_id from invitation_rsvps where invitation_id = $1 order by id desc', [invitationId])).map(fix),
     rsvps: async (invitationId) => many('select guest_name, status, plus, note, guest_id from invitation_rsvps where invitation_id = $1 order by id', [invitationId]),
 
+    async createUser({ email, name }) {
+      if (await one('select 1 from auth.users where lower(email) = lower($1)', [email])) return { exists: true }
+      const u = await one(`insert into auth.users (id, email, raw_user_meta_data) values (gen_random_uuid(), $1, $2::jsonb) returning id`, [email, JSON.stringify({ mode: 'couple', profile: { name, phone: '', email } })])
+      return { user: { id: u.id, email } }
+    },
     async getUser(token) {
       const u = Object.values(USERS).find((x) => x.token === token)
       return u ? { id: u.id, email: u.email } : null
