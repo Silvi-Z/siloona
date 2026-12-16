@@ -13,6 +13,8 @@ import { PAGES } from './pages';
 import { SCOPED } from './navConfig';
 import { CUSTOMER_DASHBOARD } from '../site/features';
 import { claimOrder, dropClaim, pendingClaim, stashClaimFromUrl } from './data/claim';
+import { onSyncChange, onSyncStatus, retryNow } from './data/sync';
+import { supabase } from '../lib/supabaseClient';
 
 // Came from the order page (/dashboard?claim=…): once signed in, the paid
 // order is brought into this account as an event of its own (data/claim.js)
@@ -47,6 +49,9 @@ function Shell() {
   // show, so they make way for the «no invitations yet» page.
   const noEvent = !ev && SCOPED.includes(PAGES[page] ? page : 'home');
   useOrderClaim(dash);
+  // another device's changes merged into an event (data/sync.js): redraw
+  const { bump } = dash;
+  useEffect(() => onSyncChange(() => bump()), [bump]);
 
   useEffect(() => {
     const initial = location.hash.slice(1);
@@ -68,6 +73,7 @@ function Shell() {
         <Sidebar />
         <div className="main">
           <TopBar />
+          <SaveBar />
           <main className="view" key={page + (SCOPED.includes(page) ? dash.eventId : '') + ':' + ev?.type}>
             {noEvent ? <NoEvents /> : <Page />}
           </main>
@@ -79,6 +85,28 @@ function Shell() {
       <ModalHost />
       <MenuHost />
       <ToastHost />
+    </div>
+  );
+}
+
+// Changes not saved yet (data/sync.js): a bar that stays until they are.
+function SaveBar() {
+  const [state, setState] = useState('ok');
+  const { logOut } = useAuth();
+  useEffect(() => onSyncStatus(setState), []);
+  if (state === 'ok') return null;
+  // the sign-in expired: a fresh one first (else, to the sign-in screen)
+  const signInAgain = async () => {
+    const { error } = await supabase.auth.refreshSession();
+    if (error) logOut(); else retryNow();
+  };
+  return (
+    <div className="banner" role="alert" style={{ margin: '16px 24px 0' }}>
+      <div>{state === 'auth' ? 'Փոփոխությունները դեռ չեն պահպանվել։ Մուտք գործեք նորից։' : 'Փոփոխությունները դեռ չեն պահպանվել։ Ստուգեք ինտերնետը։'}</div>
+      <div className="spacer" />
+      {state === 'auth'
+        ? <button type="button" className="btn sm primary" onClick={signInAgain}>Մուտք գործեք նորից</button>
+        : <button type="button" className="btn sm primary" onClick={() => retryNow()}>Փորձել կրկին</button>}
     </div>
   );
 }

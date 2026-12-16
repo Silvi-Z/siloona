@@ -7,10 +7,11 @@ import { guestInviteUrl, personalizedGreeting, fullName } from '../data/selector
 // guest's own WhatsApp/Telegram/SMS/mail app with it prefilled. Viber has
 // no public web deep-link for messaging an arbitrary phone number, so it
 // gets `copyOnly: true` instead of a fabricated link.
-export function buildDelivery(ev, g) {
+// `remind`: the RSVP reminder instead of the invitation's greeting.
+export function buildDelivery(ev, g, { remind = false } = {}) {
   const ch = CHANNELS[g.channel];
   const url = `https://${guestInviteUrl(ev, g)}`;
-  const greeting = personalizedGreeting(ev, g);
+  const greeting = remind ? `${g.first || fullName(g)}, խնդրում ենք հաստատել Ձեր մասնակցությունը։` : personalizedGreeting(ev, g);
   const text = `${greeting}\n\n${url}`;
   const subject = `Հրավեր՝ ${ev.title}`;
   const contact = g[ch.contact];

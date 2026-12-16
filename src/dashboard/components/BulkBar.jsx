@@ -28,7 +28,12 @@ export default function BulkBar({ dash, ev }) {
       ))}
     </>
   ));
-  const remind = () => { const c = actions.bulkRemind(ev, sel); dash.bump(); dash.toast(c ? `Հիշեցում ուղարկվեց ${c} հյուրի` : 'Ընտրվածների մեջ չպատասխանած հյուրեր չկան'); };
+  // the send window with the reminder, to the selected guests who haven't answered
+  const remind = () => {
+    const ids = ev.guests.filter(g => sel.has(g.id) && g.rsvp === 'pending').map(g => g.id);
+    if (!ids.length) { dash.toast('Ընտրվածների մեջ չպատասխանած հյուրեր չկան'); return; }
+    openSendInvites(dash, ev, ids, { remind: true });
+  };
   const copyPhones = () => {
     const ph = ev.guests.filter(g => sel.has(g.id) && g.phone).map(g => `${fullName(g)}: ${g.phone}`);
     navigator.clipboard?.writeText(ph.join('\n')).then(() => dash.toast(`${ph.length} հեռախոսահամար պատճենվեց`));

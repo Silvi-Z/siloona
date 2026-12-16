@@ -30,6 +30,21 @@ export const EV_ST = { draft: { l: 'Սևագիր', c: 'b-amber' }, active: { l: 
 export const INV_ST = { published: { l: 'Հրապարակված', c: 'b-sage' }, draft: { l: 'Հրապարակված չէ', c: 'b-amber' } };
 export const LANGS = { hy: 'Հայերեն', en: 'English', ru: 'Русский' };
 
+// A phone number as wa.me / sms: links need it: international, digits
+// only. Armenian numbers as people write them — «099 12 34 56», «99123456»,
+// «00374…» — become 374…; «+…» and «374…» stay as they are (so «+7…»
+// stays Russian). The number kept on the guest is never changed.
+export function intlPhone(raw) {
+  const s = String(raw || '').trim();
+  const d = s.replace(/\D/g, '');
+  if (s.startsWith('+')) return d;
+  if (d.startsWith('00')) return d.slice(2);
+  if (d.startsWith('374')) return d;
+  if (d.length === 9 && d.startsWith('0')) return `374${d.slice(1)}`;
+  if (d.length === 8) return `374${d}`;
+  return d;
+}
+
 // Guest delivery channels. None of these have a real backend/API
 // integration in this project (no server, no credentials) — `auto: false`
 // everywhere is intentional and load-bearing: the send flow must never
@@ -43,7 +58,7 @@ export const LANGS = { hy: 'Հայերեն', en: 'English', ru: 'Русский'
 export const CHANNELS = {
   whatsapp: {
     l: 'WhatsApp', icon: 'chWhatsapp', contact: 'phone',
-    link: (contact, text) => `https://wa.me/${contact.replace(/[^\d]/g, '')}?text=${encodeURIComponent(text)}`,
+    link: (contact, text) => `https://wa.me/${intlPhone(contact)}?text=${encodeURIComponent(text)}`,
   },
   telegram: {
     l: 'Telegram', icon: 'chTelegram', contact: 'phone',
@@ -54,7 +69,7 @@ export const CHANNELS = {
   },
   sms: {
     l: 'SMS', icon: 'chSms', contact: 'phone',
-    link: (contact, text) => `sms:${contact.replace(/[^\d+]/g, '')}?&body=${encodeURIComponent(text)}`,
+    link: (contact, text) => `sms:+${intlPhone(contact)}?&body=${encodeURIComponent(text)}`,
   },
   email: {
     l: 'Email', icon: 'chEmail', contact: 'email',

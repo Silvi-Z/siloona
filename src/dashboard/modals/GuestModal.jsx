@@ -125,7 +125,8 @@ function GuestDrawerBody({ dash, ev, guestId }) {
     dash.closeDrawer(); dash.bump();
     dash.toast('Հյուրը ջնջվեց', () => { actions.undoDeleteGuests(ev, removed); dash.bump(); dash.toast('Վերականգնվեց'); });
   });
-  const remind = () => { actions.remindGuest(g); dash.bump(); dash.toast(`Հիշեցում ուղարկվեց՝ ${fullName(g)}`); };
+  // the send window with the reminder; marked only once they say it's sent
+  const remind = () => openSendInvites(dash, ev, [g.id], { remind: true });
 
   return (
     <>

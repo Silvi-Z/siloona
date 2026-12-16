@@ -93,9 +93,8 @@ export default function Home() {
 
   const copyLink = () => navigator.clipboard?.writeText(`https://${invUrl(ev)}`).then(() => dash.toast('Հղումը պատճենվեց'));
   const publish = () => { const r = actions.publishInvitation(ev); if (r?.error) { dash.toast(r.error); return; } dash.bump(); dash.toast('Հրավիրատոմսը հրապարակվեց · հղումն ակտիվ է'); };
-  const remindAll = () => dash.confirm('Ուղարկե՞լ հիշեցում', `Հիշեցում կուղարկվի ${s.pR} հյուրի, ովքեր դեռ չեն պատասխանել «${ev.title}» հրավերին։`, 'Ուղարկել', () => {
-    const n = actions.remindAll(ev); dash.bump(); dash.toast(`Հիշեցումն ուղարկվեց ${n} հյուրի`);
-  }, false);
+  // «Հիշեցնել»: the send window with the reminder, to those who haven't answered
+  const remindAll = () => openSendInvites(dash, ev, ev.guests.filter(g => g.rsvp === 'pending').map(g => g.id), { remind: true });
   const sendInvites = () => {
     const unsent = ev.guests.filter(g => g.inviteStatus !== 'sent').map(g => g.id);
     openSendInvites(dash, ev, unsent.length ? unsent : ev.guests.map(g => g.id));
@@ -156,7 +155,7 @@ export default function Home() {
 
       {pub && s.pR > 0 && d >= 0 && (
         <div className="gh-nudge">
-          <span><b>{s.pR} հյուր</b> դեռ չի պատասխանել։ Ուղարկեք նրանց հիշեցում մեկ սեղմումով։</span>
+          <span><b>{s.pR} հյուր</b> դեռ չի պատասխանել։ Հիշեցրեք նրանց WhatsApp-ով, Viber-ով կամ Telegram-ով։</span>
           <button className="link" onClick={remindAll}>Ուղարկել հիշեցում →</button>
         </div>
       )}

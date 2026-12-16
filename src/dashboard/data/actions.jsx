@@ -72,20 +72,9 @@ export function checkin(ev, guestId) {
 export function undoCheckin(g) { g.att = 'unknown'; }
 
 export function remindGuest(g) { g.reminded = nowX(); }
-export function remindAll(ev) {
-  const list = ev.guests.filter(g => g.rsvp === 'pending');
-  if (!list.length) return 0;
-  const t = nowX();
-  list.forEach(g => g.reminded = t);
-  logActivity(ev, `RSVP հիշեցում ${list.length} հյուրի`, 'page:rsvp', 'var(--amber)');
-  return list.length;
-}
-export function bulkRemind(ev, ids) {
-  const list = ev.guests.filter(g => ids.has(g.id) && g.rsvp === 'pending');
-  const t = nowX();
-  list.forEach(g => g.reminded = t);
-  return list.length;
-}
+// Reminders are sent by hand from the send window (SendInvitesModal,
+// { remind: true }); a guest is marked reminded only once the organizer
+// says the message went.
 
 export function famRsvp(ev, family, st) {
   let n = 0;

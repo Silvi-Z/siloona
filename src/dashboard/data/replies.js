@@ -32,7 +32,8 @@ function applyReply(ev, r) {
     g.companions = r.status === 'confirmed' ? r.plus || 0 : 0;
     if (r.note) g.notes = g.notes ? `${g.notes} · ${r.note}` : r.note;
   } else {
-    g = submitPublicRsvp(ev, { name: r.guest_name, status: r.status, plus: r.plus || 0, note: r.note || '' }).guest;
+    // «r<reply id>»: the same guest on every device, merged as one (sync.js)
+    g = submitPublicRsvp(ev, { id: `r${r.id}`, name: r.guest_name, status: r.status, plus: r.plus || 0, note: r.note || '' }).guest;
   }
   if (r.answers && typeof r.answers === 'object') g.answers = r.answers;
   g.at = at;

@@ -14,6 +14,7 @@ import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
 import { answerCells, answerColumns } from '../data/orderLinks';
+import { openSendInvites } from '../modals/SendInvitesModal';
 
 const GETTERS = (ev) => ({
   name: g => fullName(g).toLowerCase(), table: g => tableById(ev, g.table)?.name || '\uffff', group: g => grp(ev, g.group).name,
@@ -55,7 +56,7 @@ export default function Guests() {
         {past && g.rsvp === 'confirmed' && <><hr />{Object.entries(ATT).map(([k, v]) => <MenuItem key={k} label={v.l} active={g.att === k} onClick={() => { g.att = k; dash.closeMenu(); dash.bump(); dash.toast(`${fullName(g)} · ${v.l}`); }} />)}</>}
         <hr />
         {g.phone && <MenuItem label="Պատճենել հեռախոսը" icon="copy" onClick={() => { dash.closeMenu(); copyText(dash, g.phone, 'Պատճենվեց'); }} />}
-        {g.rsvp === 'pending' && ev.inv.status === 'published' && <MenuItem label="Ուղարկել հիշեցում" icon="send" onClick={() => { actions.remindGuest(g); dash.closeMenu(); dash.bump(); dash.toast(`Հիշեցում ուղարկվեց՝ ${fullName(g)}`); }} />}
+        {g.rsvp === 'pending' && ev.inv.status === 'published' && <MenuItem label="Ուղարկել հիշեցում" icon="send" onClick={() => { dash.closeMenu(); openSendInvites(dash, ev, [g.id], { remind: true }); }} />}
         <MenuItem label="Ջնջել" icon="trash" danger onClick={() => { dash.closeMenu(); del([g.id], fullName(g)); }} />
       </>
     ));

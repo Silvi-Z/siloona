@@ -8,6 +8,7 @@ import { BarChart } from '../utils/charts';
 import { useDashboard } from '../state/DashboardContext';
 import { stats, grp, fullName, ppl } from '../data/selectors';
 import * as actions from '../data/actions';
+import { openSendInvites } from '../modals/SendInvitesModal';
 import { TODAY, dayDiff, addDays, minD, num, fmtD, fmtDL, relTime, MONTHS_S } from '../utils/format';
 
 const RSVP_PL = { confirmed: 'Կգան', declined: 'Չեն գա', pending: 'Չեն պատասխանել' };
@@ -36,9 +37,8 @@ export default function Rsvp() {
   if (r.page > pages) r.page = pages;
   const view = list.slice((r.page - 1) * per, r.page * per);
 
-  const remindAll = () => dash.confirm('Ուղարկե՞լ հիշեցում', `Հիշեցում կուղարկվի ${s.pR} հյուրի, ովքեր դեռ չեն պատասխանել «${ev.title}» հրավերին։`, 'Ուղարկել', () => {
-    const n = actions.remindAll(ev); dash.bump(); dash.toast(`Հիշեցումն ուղարկվեց ${n} հյուրի`);
-  }, false);
+  // «Հիշեցնել»: the send window with the reminder, to those who haven't answered
+  const remindAll = () => openSendInvites(dash, ev, ev.guests.filter(g => g.rsvp === 'pending').map(g => g.id), { remind: true });
   const copyList = () => {
     const rows = [['Անուն', 'Խումբ', 'Պատասխան']].concat(ev.guests.filter(g => g.rsvp === r.tab).map(g => [fullName(g), grp(ev, g.group).name, RSVP_PL[g.rsvp]]));
     navigator.clipboard?.writeText(rows.map(x => x.join(',')).join('\n')).then(() => dash.toast(`${RSVP_PL[r.tab]} · ցուցակը պատճենվեց`));

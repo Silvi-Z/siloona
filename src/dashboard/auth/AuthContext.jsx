@@ -2,61 +2,21 @@ import { createContext, useContext, useState, useEffect, useCallback, useRef } f
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import { EVENTS } from '../data/mockEvents';
 import { SETTINGS, resetProfile } from '../data/mockMeta';
-import { setSyncOwner, markSaved } from '../data/sync';
+import { setSyncOwner, markSaved, rowToEvent, flushPending } from '../data/sync';
 import { syncReplies } from '../data/replies';
 import { loadLinks } from '../data/orderLinks';
-import { fromISO, addDays } from '../utils/format';
 
 const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
 
-// Rebuilds one dashboard-shaped event object from a Supabase row. The
-// dashboard's existing code (selectors, actions, every page) all work on
-// plain objects shaped like mockEvents.js's addEvent() and assume
-// ev.guests/groups/locations/etc. are always arrays/objects, never
-// missing — a brand-new row (the handle_new_user() trigger inserts
-// `data: {}`) needs those same defaults backfilled here, or every page
-// that reads e.g. ev.guests.length would throw on first load.
-// jsonb round-trips Date values as ISO strings, so every Date-typed field
-// nested inside row.data needs reviving back into a real Date — pages like
-// EventDashboard/Rsvp/Guests call .getDate()/dayDiff()/arithmetic on these
-// unconditionally and would throw on the raw string.
-const reviveDate = v => v ? new Date(v) : v;
-
-function reviveEventDates(ev) {
-  ev.inv.deadline = reviveDate(ev.inv.deadline);
-  ev.inv.published = reviveDate(ev.inv.published);
-  ev.milestones.forEach(m => { m.date = reviveDate(m.date); });
-  ev.guests.forEach(g => { g.at = reviveDate(g.at); g.reminded = reviveDate(g.reminded); g.inviteSentAt = reviveDate(g.inviteSentAt); g.inviteOpenedAt = reviveDate(g.inviteOpenedAt); });
-  return ev;
-}
-
-function rowToEvent(row) {
-  const date = row.event_date ? fromISO(row.event_date) : (row.data.date ? new Date(row.data.date) : addDays(new Date(), 60));
-  const defaults = {
-    guests: [], groups: [], locations: [], schedule: [], milestones: [], customVenueTypes: [],
-    description: '',
-    info: { dress: '', dressColors: ['#6B1D2C'], kids: '', parking: '', maxPlus: 2, extra: '' },
-    // deadline must be a real Date, never null — several pages compute
-    // dayDiff(ev.inv.deadline, TODAY) unconditionally (not just once
-    // published), same invariant mockEvents.js's seed data always upheld.
-    inv: {
-      slug: row.id, status: 'draft', published: null, deadline: addDays(date, -14), message: '',
-      langs: ['hy'], rsvp: true, views: 0, personalize: true,
-      greeting: 'Սիրով հրավիրում ենք Ձեզ, {name}, մեր հատուկ օրը միասին նշելու',
-    },
-  };
-  return reviveEventDates({
-    ...defaults, ...row.data,
-    id: row.id, owner: row.owner_mode, type: row.type, title: row.title, date,
-  });
-}
+// A Supabase row → the dashboard's event object: rowToEvent in data/sync.js
+// (the merge of two devices' saves builds events the same way).
 
 async function loadEvents(userId) {
   const { data, error } = await supabase.from('events').select('*').eq('owner_id', userId);
   if (error) throw error;
   EVENTS.length = 0;
-  (data || []).forEach(row => { const ev = rowToEvent(row); EVENTS.push(ev); markSaved(ev); });
+  (data || []).forEach(row => { const ev = rowToEvent(row); EVENTS.push(ev); markSaved(ev, row.updated_at); });
 }
 
 export function AuthProvider({ children }) {
@@ -153,7 +113,11 @@ export function AuthProvider({ children }) {
     return {};
   };
 
-  const logOut = () => supabase.auth.signOut();
+  // whatever isn't saved yet goes first (data/sync.js)
+  const logOut = async () => {
+    try { await flushPending(); } catch { /* shown by the «not saved» bar; signing out goes on */ }
+    return supabase.auth.signOut();
+  };
 
   const value = { isSupabaseConfigured, session, profile, isAdmin, status, error, signUp, logIn, logOut };
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;

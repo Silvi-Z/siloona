@@ -14,6 +14,7 @@ import { EV_ST, INV_ST, LANGS, GENDER_PL, TYPES } from '../data/constants';
 import { TODAY, dayDiff, fmtDay, fmtD, num, pct, relTime, sum } from '../utils/format';
 import { useDashboard } from '../state/DashboardContext';
 import * as actions from '../data/actions';
+import { openSendInvites } from '../modals/SendInvitesModal';
 import { openGuestForm } from '../modals/GuestModal';
 import { openPublicPreview } from '../modals/PublicPreviewModal';
 import { openRef } from '../refs';
@@ -39,9 +40,8 @@ export default function EventDashboard({ ev }) {
   const guestsBy = (filter = {}) => { dash.patchUi('g', { rsvp: filter.rsvp || 'all', gender: filter.gender || 'all', group: filter.group || 'all', q: '', att: 'all', page: 1, view: 'table' }); go('guests'); };
   const copyLink = () => navigator.clipboard?.writeText(`https://${invUrl(ev)}`).then(() => dash.toast('Հղումը պատճենվեց'));
   const publish = () => { const r = actions.publishInvitation(ev); if (r?.error) { dash.toast(r.error); return; } dash.bump(); dash.toast('Հրավիրատոմսը հրապարակվեց · հղումն ակտիվ է'); };
-  const remindAll = () => dash.confirm('Ուղարկե՞լ հիշեցում', `Հիշեցում կուղարկվի ${ev.guests.filter(g => g.rsvp === 'pending').length} հյուրի, ովքեր դեռ չեն պատասխանել «${ev.title}» հրավերին։`, 'Ուղարկել', () => {
-    const n = actions.remindAll(ev); dash.bump(); dash.toast(`Հիշեցումն ուղարկվեց ${n} հյուրի`);
-  }, false);
+  // «Հիշեցնել»: the send window with the reminder, to those who haven't answered
+  const remindAll = () => openSendInvites(dash, ev, ev.guests.filter(g => g.rsvp === 'pending').map(g => g.id), { remind: true });
 
   const right = d > 0
     ? <div><div className="eyebrow" style={{ marginBottom: 8, textAlign: 'right' }}>Մնաց</div><CountdownClock target={evDateTime(ev)} /></div>
