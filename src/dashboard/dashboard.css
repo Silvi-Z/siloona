@@ -298,9 +298,9 @@
 .siloona-dashboard .stat3 .v{font-family:var(--serif);font-size:20px}
 .siloona-dashboard .stat3 .l{font-size:11.5px;color:var(--muted)}
 
-.siloona-dashboard .modal-wrap{position:fixed;inset:0;display:grid;place-items:center;z-index:60;pointer-events:none;padding:20px;background:rgba(42,28,28,0);transition:background .2s}
+.siloona-dashboard .modal-wrap{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;z-index:60;pointer-events:none;padding:20px;background:rgba(42,28,28,0);transition:background .2s}
 .siloona-dashboard .modal-wrap.on{pointer-events:auto;background:rgba(42,28,28,.32)}
-.siloona-dashboard .modal{background:var(--surface);border-radius:10px;border:1px solid var(--line);width:min(580px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;opacity:0;transform:translateY(10px) scale(.99);transition:.22s;box-shadow:0 30px 80px -30px rgba(60,20,20,.45);visibility:hidden}
+.siloona-dashboard .modal{min-width:0;background:var(--surface);border-radius:10px;border:1px solid var(--line);width:min(580px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;opacity:0;transform:translateY(10px) scale(.99);transition:.22s;box-shadow:0 30px 80px -30px rgba(60,20,20,.45);visibility:hidden}
 .siloona-dashboard .modal-wrap.on .modal{opacity:1;transform:none;visibility:visible}
 .siloona-dashboard .modal.wide{width:min(940px,100%)}
 .siloona-dashboard .modal.narrow{width:min(440px,100%)}

@@ -7,6 +7,7 @@ import EmptyState from '../components/EmptyState';
 import { Badge } from '../components/Badge';
 import { SearchField, SelectField, Tabs } from '../components/Controls';
 import Icon from '../utils/icons';
+import { intlPhone } from '../data/constants';
 import { findDesign } from '../../site/designCatalog';
 import { pricesFor } from '../../site/prices';
 import { addonName } from '../../site/addons';
@@ -94,7 +95,8 @@ const inTab = (o, tab) => (TAB_MATCH[tab] ? TAB_MATCH[tab](o) : o.payment_status
 // One-tap chats with the client from the phone they left. The channel they
 // asked for (customer_contact, e.g. «Telegram») is shown first.
 function chatLinks(phone, preferred = '') {
-  const digits = String(phone || '').replace(/\D/g, '');
+  // international, as the links need it: 099123456 → 37499123456
+  const digits = intlPhone(phone);
   if (digits.length < 8) return [];
   // «Telegram · @anna»: open the chat by username, not by number
   const tg = String(preferred).match(/@([A-Za-z0-9_]{4,32})/)?.[1];

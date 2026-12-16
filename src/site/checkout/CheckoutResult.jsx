@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { findDesign } from '../designCatalog'
 import { CUSTOM_DESIGN_ID, CUSTOM_DESIGN_LABEL } from '../customRequest'
+import { FAVORS_REQUEST_ID } from '../favors'
 import { formatPrice } from '../pricing'
 import { useLang, useText } from '../i18n'
 import PaymentMethods, { SecureNote } from './PaymentMethods'
@@ -391,7 +392,8 @@ export default function CheckoutResult() {
           </div>
           <p className="eyebrow">{copy.eyebrow}</p>
           <h1>{copy.title}</h1>
-          <KeepLinkHint orderId={id} />
+          {/* (about guests' answers: not for requests with no invitation yet) */}
+          {![CUSTOM_DESIGN_ID, FAVORS_REQUEST_ID].includes(data.designId) && <KeepLinkHint orderId={id} />}
           <p className="co-lede">{copy.text}</p>
           {data.provider === 'test' && data.paymentStatus !== 'unpaid' && <p className="co-test-note">{t.testNote}</p>}
           {data.lastError && ['failed', 'cancelled'].includes(data.paymentStatus) && (

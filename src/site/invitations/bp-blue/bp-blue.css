@@ -123,7 +123,7 @@
 .bpb .sep.on{transform:none}
 .bpb .sil{width:clamp(70px,16vw,92px); margin:10px auto 6px; overflow:visible}
 .bpb .closing-line{margin-top:clamp(44px,8vw,64px); letter-spacing:.14em; text-transform:uppercase; font:400 clamp(11.5px,2.7vw,13px) var(--sans)}
-.bpb .thx{font:200 60px/1.2 var(--serif); transform:skewX(-7deg); margin-top:18px; color:var(--ink)}
+.bpb .thx{font:200 60px/1.2 var(--serif); font-size:clamp(22px,7.6vw,60px); transform:skewX(-7deg); margin-top:18px; color:var(--ink)}
 
 /* drifting florets */
 .bpb .dr{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2}

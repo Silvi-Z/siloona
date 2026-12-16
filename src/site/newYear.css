@@ -15,10 +15,10 @@
 /* ---------- the themed page ---------- */
 .siloona-site .catalog-page{position:relative}
 .siloona-site .catalog-page[data-theme="newyear"]{
-  isolation:isolate; background:var(--violet); color:var(--cream);
+  background:var(--violet); color:var(--cream);
   --ny-ivory:#FBF7F0; --ny-ivory-2:rgba(251,247,240,.78); --ny-gold:#C9A45C;
 }
-.siloona-site [data-theme="newyear"] > section{position:relative; z-index:1; background:transparent}
+.siloona-site [data-theme="newyear"] > section{position:relative; background:transparent}
 .siloona-site [data-theme="newyear"] .page-hero{border-bottom-color:rgba(201,164,92,.28)}
 
 .siloona-site .ny-head{text-align:center; margin:0 auto 34px; color:var(--ny-gold)}
