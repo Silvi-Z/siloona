@@ -9,7 +9,7 @@ import { INVITATION_WORD, dayText, withMeta } from '../../src/site/pageMeta.js'
 // (names, date, place) — never a guest's name or anything private. Any
 // problem: the plain page, which then shows its own message.
 
-const SITE = 'https://siloona.am'
+const SITE = 'https://www.siloona.am'
 const ORDER_CODE = /^[0-9a-f]{12}$/
 const LANGS = ['hy', 'ru', 'en']
 const NO_PICTURE = new Set(['custom', 'favors']) // requests with no design of their own

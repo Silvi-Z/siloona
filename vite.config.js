@@ -42,7 +42,7 @@ function devApi() {
 // of index.html for each other language — dist/ru/index.html and
 // dist/en/index.html — with its own title, description, preview image and
 // locale; vercel.json serves them for /ru/… and /en/….
-const SITE = 'https://siloona.am'
+const SITE = 'https://www.siloona.am'
 const HTML_LANGS = {
   ru: {
     title: 'Siloona — цифровые приглашения',
