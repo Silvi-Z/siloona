@@ -126,11 +126,11 @@
 .wdc .form{display:grid; gap:18px; max-width:400px; margin:0 auto; text-align:left; padding:22px 18px; border:1px solid var(--line); border-radius:14px; background:#fff}
 .wdc .field{display:grid; gap:7px}
 .wdc .lbl{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--soft)}
-.wdc .form input[type=text], .wdc .form textarea{
+.wdc .form input[type=text], .wdc .form textarea,.wdc .gsel select{
   width:100%; font:400 17px var(--serif); color:var(--ink); background:#fbfcff; border:1px solid rgba(31,58,110,.25);
   border-radius:8px; padding:10px 12px; outline:none; transition:border-color .2s ease; resize:vertical;
 }
-.wdc .form input:focus, .wdc .form textarea:focus{border-color:var(--navy)}
+.wdc .form input:focus, .wdc .form textarea:focus,.wdc .gsel select:focus{border-color:var(--navy)}
 .wdc .form input[aria-invalid]{border-color:#b4483c}
 .wdc .err{font-size:14px; color:#b4483c}
 .wdc .choice{display:flex; flex-wrap:wrap; gap:10px}

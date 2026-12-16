@@ -4,14 +4,11 @@ import { designType } from '../designI18n'
 import { formatPrice } from '../pricing'
 import { addonName } from '../addons'
 import { useLang, useText } from '../i18n'
-import { defaultsFor, invitationLang } from '../invitationDefaults'
-import { loadOverride } from '../invitations/shared/storage'
-import { deepMerge, diffData } from '../invitations/shared/pathUtils'
-import { createOrder, getCheckoutConfig, rememberOrder, uploadPhotos } from '../checkout/checkoutApi'
 import {
   PRINT_INTEREST, CHANNELS, addonLinePrice, canContinue, chosenAddons, contactErrors, defaultLanguages,
-  languageChoices, orderPayload, orderTotal, questionGroups, stepsFor, toggleLanguage,
+  languageChoices, orderTotal, questionGroups, stepsFor, toggleLanguage,
 } from './orderFlow'
+import { orderError, useOrderRequest } from './useOrderRequest'
 import { ORDER_TEXT } from './orderText'
 import './orderModal.css'
 
@@ -28,15 +25,9 @@ const fresh = (option) => ({
   name: '', phone: '', channel: '', consent: false, website: '', touched: {},
 })
 
-const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
-  : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)))
-
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select,textarea,summary,[tabindex]:not([tabindex="-1"])'
 
-// `inline`: the same form laid into the page (under a demo invitation, see
-// OrderSection.jsx) — always open, no overlay, no close button, the page
-// keeps scrolling; «Լավ» on the last screen starts a new request.
-export default function OrderModal({ design, open, initialOption, onClose, inline = false }) {
+export default function OrderModal({ design, open, initialOption, onClose }) {
   const { lang, to } = useLang()
   const t = useText(ORDER_TEXT)
   const titleId = useId()
@@ -44,16 +35,11 @@ export default function OrderModal({ design, open, initialOption, onClose, inlin
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(null)
-  const [draft, setDraft] = useState(null)
-  const [ordersEnabled, setOrdersEnabled] = useState(true)
   const [bump, setBump] = useState(false)
   const box = useRef(null)
   const body = useRef(null)
-  const idem = useRef({ key: null, ref: null })
-  const photoCache = useRef(new Map())
-
-  const slug = design.previewSlug
-  const mainLang = slug ? invitationLang(slug, lang) : 'hy'
+  // the customer's edits from the site's editor go with the request
+  const { draft, ordersEnabled, mainLang, send: sendRequest } = useOrderRequest(design, open)
   const update = (patch) => setS((x) => ({ ...x, ...(typeof patch === 'function' ? patch(x) : patch) }))
 
   useEffect(() => { memory.set(design.id, s) }, [design.id, s])
@@ -64,30 +50,9 @@ export default function OrderModal({ design, open, initialOption, onClose, inlin
     if (open && initialOption && !s.option) update({ option: initialOption })
   }, [open, initialOption]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // On every opening: the customer's edits from the site's editor (only the
-  // differences from the demo) — attached to the request, as the checkout
-  // did — and whether online requests are switched on.
-  useEffect(() => {
-    if (!open) return
-    let alive = true
-    getCheckoutConfig().then((c) => alive && setOrdersEnabled(!!c.ordersEnabled)).catch(() => alive && setOrdersEnabled(false))
-    if (!slug) { setDraft(null); return () => { alive = false } }
-    const defaults = defaultsFor(slug, mainLang)
-    const saved = defaults && loadOverride(slug, mainLang)
-    const edits = saved && diffData(defaults, saved)
-    if (!edits) { setDraft(null); return () => { alive = false } }
-    setDraft({ edits, details: null })
-    // names / date / venue read back out of the edited invitation
-    import('../invitationDetails').then((m) => {
-      if (!alive || !m.detailFields(slug, lang)) return
-      setDraft({ edits, details: m.detailsFromContent(slug, deepMerge(defaults, saved)), m })
-    }).catch(() => {})
-    return () => { alive = false }
-  }, [open, slug, mainLang, lang])
-
   // Page behind: no scrolling while open; Esc closes; Tab stays inside.
   useEffect(() => {
-    if (!open || inline) return
+    if (!open) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const first = box.current?.querySelector('.om-x')
@@ -122,15 +87,8 @@ export default function OrderModal({ design, open, initialOption, onClose, inlin
     return () => clearTimeout(id)
   }, [total])
 
-  // A new step starts at its top: the dialog's body scrolls up; inline, the
-  // page brings the form's top back into view if it has scrolled past it.
-  const firstStep = useRef(true)
-  useEffect(() => {
-    if (!inline) { body.current?.scrollTo?.(0, 0); return }
-    if (firstStep.current) { firstStep.current = false; return }
-    const top = box.current?.getBoundingClientRect().top
-    if (top != null && top < 0) box.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [step]) // eslint-disable-line react-hooks/exhaustive-deps
+  // a new step starts at its top
+  useEffect(() => { body.current?.scrollTo?.(0, 0) }, [step])
 
   function close() {
     if (busy) return
@@ -158,35 +116,11 @@ export default function OrderModal({ design, open, initialOption, onClose, inlin
     if (!canContinue('contact', s) || busy) return
     setBusy(true)
     setError('')
-    // the customer's own edits (and photos) go with the request
-    let content = draft?.edits || null
-    if (mainLang !== 'hy') content = { ...(content || {}), lang: mainLang }
-    const customization = {}
-    if (draft?.details && draft.m) {
-      const d = draft.details
-      const names = draft.m.namesFromDetails(d)
-      if (names && names.trim().length >= 2) customization.names = names
-      if (/^\d{4}-\d{2}-\d{2}$/.test(d.eventDate || '')) customization.eventDate = d.eventDate
-      if (/^\d{2}:\d{2}$/.test(d.eventTime || '')) customization.eventTime = d.eventTime
-      const venue = draft.m.venueFromDetails(d)
-      if (venue) customization.venue = venue
-      customization.details = { ...d, source: 'editor' }
-    }
     try {
-      if (content) customization.content = await uploadPhotos(content, photoCache.current)
-      const payload = orderPayload({ design, option: s.option, answers: s.answers, languages, contact: s, website: s.website, customization })
-      // one idempotency key per version of the request: a double click or a
-      // retry returns the same order; changed answers make a new one
-      const key = JSON.stringify(payload)
-      if (idem.current.key !== key) idem.current = { key, ref: uuid() }
-      const r = await createOrder({ ...payload, clientRef: idem.current.ref })
-      rememberOrder(r.orderId, r.token)
+      await sendRequest({ option: s.option, answers: s.answers, languages, contact: s })
       setDone({ name: s.name.trim(), phone: s.phone.trim(), channel: s.channel })
     } catch (e) {
-      if (e.code === 'network') setError(t.errNetwork)
-      else if (e.status === 429) setError(t.errBusy)
-      else if (e.status === 422 && lang === 'hy' && e.message) setError(e.message)
-      else setError(t.errServer)
+      setError(orderError(e, t, lang))
     } finally {
       setBusy(false)
     }
@@ -200,15 +134,15 @@ export default function OrderModal({ design, open, initialOption, onClose, inlin
   const stepIndex = steps.indexOf(step)
 
   return (
-    <div className={`om-overlay${inline ? ' om-inline' : ''}`} onMouseDown={inline ? undefined : (e) => { if (e.target === e.currentTarget) close() }}>
-      <div className="om" ref={box} role={inline ? 'region' : 'dialog'} aria-modal={inline ? undefined : true} aria-labelledby={titleId}>
+    <div className="om-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
+      <div className="om" ref={box} role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="om-head">
           <span className="om-thumb" aria-hidden="true">{design.image && <img src={design.image} alt="" />}</span>
           <div>
             <p className="om-title">{design.code}</p>
             <p className="om-sub">{designType(design, lang)} · {t.webKind}</p>
           </div>
-          {!inline && <button type="button" className="om-x" aria-label={t.close} onClick={close}>✕</button>}
+          <button type="button" className="om-x" aria-label={t.close} onClick={close}>✕</button>
         </div>
 
         {step !== 'done' && (

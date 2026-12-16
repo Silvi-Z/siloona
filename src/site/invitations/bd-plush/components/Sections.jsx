@@ -7,6 +7,7 @@ import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import { useInvitationContent } from '../../shared/EditableContext'
 import AddToCalendar from '../../shared/AddToCalendar'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 import WishForm, { useWishBook, useWishWords } from '../../shared/WishForm'
 import { Envelope, PlushBand } from './Plush'
 
@@ -268,9 +269,7 @@ export function Rsvp() {
               {plus > 0 && (
                 <div className="count-q">
                   <span className="lbl" id="bdp-cc"><Editable path="rsvp.countLabel" /></span>
-                  <div className="seg" role="group" aria-labelledby="bdp-cc" style={{ gridTemplateColumns: `repeat(${counts.length},1fr)` }}>
-                    {counts.map((c, i) => <button key={i} type="button" aria-pressed={plus === i + 1} onClick={() => setPlus(i + 1)}>{c}</button>)}
-                  </div>
+                  <GuestSelect options={counts} index={plus - 1} onIndex={(i) => setPlus(i + 1)} labelledBy="bdp-cc" />
                 </div>
               )}
             </div>

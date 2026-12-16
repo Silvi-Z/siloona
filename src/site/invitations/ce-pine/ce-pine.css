@@ -120,11 +120,11 @@
 .cep .form{display:grid; gap:20px; max-width:400px; margin:0 auto; text-align:left}
 .cep .field{display:grid; gap:8px}
 .cep .lbl{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:600}
-.cep .form input[type=text], .cep .form textarea{
+.cep .form input[type=text], .cep .form textarea,.cep .gsel select{
   width:100%; font:inherit; font-size:18px; color:var(--cream); background:rgba(10,24,15,.35); border:1px solid rgba(216,182,111,.35);
   border-radius:4px; padding:11px 13px; outline:none; transition:border-color .2s ease; resize:vertical;
 }
-.cep .form input:focus, .cep .form textarea:focus{border-color:var(--gold)}
+.cep .form input:focus, .cep .form textarea:focus,.cep .gsel select:focus{border-color:var(--gold)}
 .cep .form input[aria-invalid]{border-color:#e08a7a}
 .cep .err{font-size:14px; color:#f0a493}
 .cep .choice{display:flex; flex-wrap:wrap; gap:10px}

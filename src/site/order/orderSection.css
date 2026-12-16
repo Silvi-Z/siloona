@@ -1,17 +1,67 @@
 /* The order form under a demo invitation (OrderSection.jsx). Above any
-   fixed backdrop an invitation may have, on Siloona's own ivory. */
+   fixed backdrop an invitation may have, on white, in Siloona's type. */
 .ord-sec{
+  --os-ink:#191716; --os-muted:#7A736B; --os-line:rgba(25,23,22,.14); --os-burgundy:#8F1028; --os-wine:#5A0918;
+  --os-sans:"Noto Sans Armenian","Noto Sans",system-ui,sans-serif; --os-serif:"Noto Serif Armenian","Noto Serif",Georgia,serif;
   position:relative; z-index:5; isolation:isolate;
   padding:clamp(64px,10vw,104px) 20px clamp(72px,10vw,112px);
-  background:#F7F3EC; border-top:1px solid rgba(25,23,22,.10);
-  color:#191716; text-align:center;
+  background:#fff; border-top:1px solid rgba(25,23,22,.08);
+  color:var(--os-ink); font:300 15px/1.5 var(--os-sans); text-align:center;
 }
-.ord-sec-in{max-width:600px; margin:0 auto 34px}
-.ord-sec-k{margin:0; font:400 11px/1.6 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#8F1028}
-.ord-sec-t{margin:14px 0 0; font:300 clamp(26px,5.4vw,36px)/1.25 "Noto Serif Armenian","Noto Serif",Georgia,serif; letter-spacing:-.005em; color:#191716}
-.ord-sec-p{margin:14px auto 0; max-width:30em; font:300 15.5px/1.65 "Noto Sans Armenian","Noto Sans",system-ui,sans-serif; color:#7A736B}
-.ord-sec .om-overlay{text-align:left}
-@media (max-width:760px){
-  .ord-sec{padding-left:0; padding-right:0}
-  .ord-sec-in{padding:0 20px}
+.ord-sec *,.ord-sec *::before,.ord-sec *::after{box-sizing:border-box}
+.ord-sec-in{max-width:600px; margin:0 auto 40px}
+.ord-sec-k{margin:0; font:400 11px/1.6 var(--os-sans); letter-spacing:.3em; text-transform:uppercase; color:var(--os-burgundy)}
+.ord-sec-t{margin:14px 0 0; font:300 clamp(26px,5.4vw,36px)/1.25 var(--os-serif); letter-spacing:-.005em; color:var(--os-ink)}
+.ord-sec-p{margin:14px auto 0; max-width:30em; font:300 15.5px/1.65 var(--os-sans); color:var(--os-muted)}
+
+.os-form{max-width:520px; margin:0 auto; display:grid; gap:22px; text-align:left}
+.os-field{margin:0; padding:0; border:0; min-width:0}
+.os-field > label,.os-field > legend{display:block; padding:0; margin:0 0 8px; font-size:12.5px; color:var(--os-muted)}
+.os-field input{
+  display:block; width:100%; height:48px; padding:0 14px; border:1px solid var(--os-line); border-radius:0; background:#fff;
+  font:300 16px var(--os-sans); color:var(--os-ink); outline:none; transition:border-color .2s;
+}
+.os-field input:focus{border-color:var(--os-burgundy)}
+.os-field input[aria-invalid="true"]{border-color:var(--os-burgundy)}
+.os-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+
+.os-opts{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.os-opts label{
+  position:relative; display:flex; flex-direction:column; gap:4px; padding:14px 16px; border:1px solid var(--os-line);
+  cursor:pointer; transition:border-color .2s,background .2s;
+}
+.os-opts label span{font-size:14.5px; line-height:1.35}
+.os-opts label b{font:400 16px var(--os-serif); color:var(--os-ink)}
+.os-opts label:hover{border-color:rgba(143,16,40,.4)}
+.os-opts label.on{border-color:var(--os-burgundy); box-shadow:inset 0 0 0 1px var(--os-burgundy)}
+.os-opts label.on b{color:var(--os-burgundy)}
+
+.os-chips{display:flex; flex-wrap:wrap; gap:8px}
+.os-chips label{
+  position:relative; display:inline-flex; align-items:center; height:40px; padding:0 16px; border:1px solid var(--os-line);
+  border-radius:99px; font-size:14px; cursor:pointer; transition:all .2s;
+}
+.os-chips label.on{background:var(--os-burgundy); border-color:var(--os-burgundy); color:#fff}
+.os-opts input,.os-chips input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.os-opts label:focus-within,.os-chips label:focus-within{outline:2px solid var(--os-burgundy); outline-offset:2px}
+
+.os-consent{display:flex; gap:10px; align-items:flex-start; font-size:12.5px; line-height:1.55; color:var(--os-muted); cursor:pointer}
+.os-consent input{accent-color:var(--os-burgundy); margin:3px 0 0; flex:none}
+.os-consent a{color:var(--os-burgundy)}
+.os-err{margin:6px 0 0; font-size:12.5px; color:var(--os-burgundy)}
+.os-form > .os-err{margin-top:-14px}
+.os-form > .os-alert{margin:0; font-size:13.5px}
+.os-hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+
+.os-send{
+  height:54px; border:0; border-radius:0; background:var(--os-burgundy); color:#fff; cursor:pointer;
+  font:400 15px var(--os-sans); letter-spacing:.02em; transition:background .2s,opacity .2s;
+}
+.os-send:hover{background:var(--os-wine)}
+.os-send[disabled]{opacity:.45; cursor:not-allowed}
+.os-again{margin-top:26px; padding:0 36px}
+.ord-sec :focus-visible{outline:2px solid var(--os-burgundy); outline-offset:2px}
+
+@media (max-width:560px){
+  .os-row{grid-template-columns:1fr}
 }

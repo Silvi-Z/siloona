@@ -133,8 +133,8 @@
 .bsp .sec .intro{margin:8px 0 0;color:var(--soft)}
 .bsp .form{display:grid;gap:16px;max-width:440px;margin:30px auto 0;text-align:left}
 .bsp .lab{display:block;font:500 15px var(--sans);color:var(--navy);margin-bottom:6px}
-.bsp .form input[type=text]{width:100%;font:400 16px var(--sans);padding:12px 16px;border:2px solid #DCE3EB;border-radius:14px;background:#fff;color:var(--ink)}
-.bsp .form input[type=text]:focus{outline:none;border-color:var(--navy)}
+.bsp .form input[type=text],.bsp .gsel select{width:100%;font:400 16px var(--sans);padding:12px 16px;border:2px solid #DCE3EB;border-radius:14px;background:#fff;color:var(--ink)}
+.bsp .form input[type=text]:focus,.bsp .gsel select:focus{outline:none;border-color:var(--navy)}
 .bsp .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bsp .seg>*{display:grid;place-items:center;min-height:48px;padding:6px 8px;border:2px solid #DCE3EB;border-radius:14px;background:#fff;font:500 15px var(--sans);text-align:center;transition:all .3s}
 .bsp .seg>[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}

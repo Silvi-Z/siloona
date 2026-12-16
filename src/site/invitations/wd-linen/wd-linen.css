@@ -125,8 +125,8 @@
 /* ---------- forms ---------- */
 .wle .form{display:grid; gap:7cqw; max-width:400px; margin-top:9cqw}
 .wle .field{display:grid; gap:2cqw}
-.wle .field input,.wle .field textarea{width:100%; padding:8px 0; border:0; border-bottom:1px solid rgba(60,56,45,.4); border-radius:0; background:transparent; color:var(--ink); font:300 17px/1.5 var(--serif); resize:vertical}
-.wle .field input:focus,.wle .field textarea:focus{outline:0; border-bottom-color:var(--ink)}
+.wle .field input,.wle .field textarea,.wle .gsel select{width:100%; padding:8px 0; border:0; border-bottom:1px solid rgba(60,56,45,.4); border-radius:0; background:transparent; color:var(--ink); font:300 17px/1.5 var(--serif); resize:vertical}
+.wle .field input:focus,.wle .field textarea:focus,.wle .gsel select:focus{outline:0; border-bottom-color:var(--ink)}
 .wle .field input[aria-invalid]{border-bottom-color:#9b3b2e}
 .wle .err{font:400 14px/1.4 var(--sans); color:#9b3b2e}
 .wle .choice{display:grid; grid-template-columns:1fr 1fr; gap:3cqw}

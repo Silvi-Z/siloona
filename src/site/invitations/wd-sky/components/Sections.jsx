@@ -9,6 +9,7 @@ import AddToCalendar from '../../shared/AddToCalendar'
 import { SeatDialog, SeatForm, useSeatFinder } from '../../shared/Seating'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 import WishForm, { useWishBook, useWishWords } from '../../shared/WishForm'
 import { formatEventDate, initial } from '../lib/date'
 
@@ -369,9 +370,7 @@ export function Rsvp() {
               {plus > 0 && (
                 <div className="count-q">
                   <span className="cap lab" id="wsy-cc"><Editable path="rsvp.countLabel" /></span>
-                  <div className="seg" role="group" aria-labelledby="wsy-cc" style={{ gridTemplateColumns: `repeat(${counts.length},1fr)` }}>
-                    {counts.map((c, i) => <button key={i} type="button" aria-pressed={plus === i + 1} onClick={() => setPlus(i + 1)}>{c}</button>)}
-                  </div>
+                  <GuestSelect options={counts} index={plus - 1} onIndex={(i) => setPlus(i + 1)} labelledBy="wsy-cc" />
                 </div>
               )}
             </div>

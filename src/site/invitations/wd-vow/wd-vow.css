@@ -128,8 +128,8 @@
 .wvw .form{display:grid; gap:26px; max-width:420px; margin:44px auto 0; text-align:left}
 .wvw .field{display:block}
 .wvw .lab{display:block}
-.wvw input[type=text]{width:100%; margin-top:6px; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:transparent; font:300 18px var(--serif); color:var(--ink); border-radius:0; transition:border-color .4s}
-.wvw input[type=text]:focus{outline:none; border-color:var(--ink)}
+.wvw input[type=text],.wvw .gsel select{width:100%; margin-top:6px; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:transparent; font:300 18px var(--serif); color:var(--ink); border-radius:0; transition:border-color .4s}
+.wvw input[type=text]:focus,.wvw .gsel select:focus{outline:none; border-color:var(--ink)}
 .wvw .seg{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
 .wvw .seg button{min-height:46px; border:1px solid var(--line); background:rgba(24,16,10,.18); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); font:300 15px var(--sans); transition:background .4s,color .4s,border-color .4s}
 .wvw .seg button[aria-pressed=true]{background:var(--ink); color:var(--dark); border-color:var(--ink); text-shadow:none}

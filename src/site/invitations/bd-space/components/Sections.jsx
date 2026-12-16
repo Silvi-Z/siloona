@@ -7,6 +7,7 @@ import { useInvitationContent } from '../../shared/EditableContext'
 import AddToCalendar from '../../shared/AddToCalendar'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 import { formatEventDate } from '../lib/date'
 import { burstAt, zap } from '../lib/fx'
 import rocketImg from '../assets/rocket.webp'
@@ -323,7 +324,7 @@ export function Rsvp() {
             {yes && (
               <div>
                 <span className="lab"><Editable path="rsvp.guestLabel" /></span>
-                <Seg editing={editing} value={count} onChange={setCount} cols={opts.length} options={opts.map((o) => [o, o])} />
+                <GuestSelect options={opts} index={opts.indexOf(count)} onIndex={(i) => setCount(opts[i])} label={rsvp.guestLabel} />
               </div>
             )}
             <RsvpExtra />

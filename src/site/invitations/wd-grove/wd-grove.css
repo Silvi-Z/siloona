@@ -114,8 +114,8 @@
 /* ---------- forms ---------- */
 .wgv .form{display:grid; gap:7cqw; max-width:380px; margin:9cqw auto 0; text-align:left}
 .wgv .field{display:grid; gap:2cqw}
-.wgv .field input,.wgv .field textarea{width:100%; padding:8px 2px; border:0; border-bottom:1px solid rgba(243,238,226,.45); border-radius:0; background:transparent; color:var(--ink); font:300 17px/1.5 var(--serif); resize:vertical}
-.wgv .field input:focus,.wgv .field textarea:focus{outline:0; border-bottom-color:var(--ink)}
+.wgv .field input,.wgv .field textarea,.wgv .gsel select{width:100%; padding:8px 2px; border:0; border-bottom:1px solid rgba(243,238,226,.45); border-radius:0; background:transparent; color:var(--ink); font:300 17px/1.5 var(--serif); resize:vertical}
+.wgv .field input:focus,.wgv .field textarea:focus,.wgv .gsel select:focus{outline:0; border-bottom-color:var(--ink)}
 .wgv .field input[aria-invalid]{border-bottom-color:#f2b8a6}
 .wgv .err{font:400 14px/1.4 var(--sans); color:#f6c5b6}
 .wgv .choice{display:grid; grid-template-columns:1fr 1fr; gap:3cqw}

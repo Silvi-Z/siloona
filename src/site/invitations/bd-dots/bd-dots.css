@@ -99,11 +99,11 @@
 .bdd .form{display:grid; gap:20px; max-width:400px; margin:0 auto; text-align:left}
 .bdd .field{display:grid; gap:8px}
 .bdd .lbl{font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--soft)}
-.bdd .form input[type=text], .bdd .form textarea{
+.bdd .form input[type=text], .bdd .form textarea,.bdd .gsel select{
   width:100%; font:inherit; font-size:17px; font-weight:400; color:var(--ink); background:rgba(255,255,255,.7); border:1px solid rgba(61,58,58,.22);
   border-radius:14px; padding:11px 14px; outline:none; transition:border-color .2s ease; resize:vertical;
 }
-.bdd .form input:focus, .bdd .form textarea:focus{border-color:var(--accent)}
+.bdd .form input:focus, .bdd .form textarea:focus,.bdd .gsel select:focus{border-color:var(--accent)}
 .bdd .form input[aria-invalid]{border-color:var(--accent)}
 .bdd .err{font-size:14px; color:#c43c6f}
 .bdd .choice{display:flex; flex-wrap:wrap; gap:10px}

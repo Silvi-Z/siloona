@@ -9,6 +9,7 @@ import AddToCalendar from '../../shared/AddToCalendar'
 import { SeatDialog, SeatForm, useSeatFinder } from '../../shared/Seating'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 import WishForm, { useWishBook, useWishWords } from '../../shared/WishForm'
 import Illustration, { ScheduleIllustration, pickIllustration } from '../../shared/Illustration'
 import { formatEventDate } from '../lib/date'
@@ -329,11 +330,7 @@ export function Rsvp() {
           {yes && (
             <div className="field">
               <span className="caps"><Editable path="rsvp.guestLabel" /></span>
-              <div className="choice nums" role="radiogroup" aria-label={rsvp.guestLabel}>
-                {rsvp.guestOptions.map((o, i) => (
-                  <label key={i} className={plus === i ? 'on' : ''}><input type="radio" name="p" checked={plus === i} onChange={() => setPlus(i)} />{o}</label>
-                ))}
-              </div>
+              <GuestSelect options={rsvp.guestOptions} index={plus} onIndex={setPlus} label={rsvp.guestLabel} />
             </div>
           )}
           <label className="field">

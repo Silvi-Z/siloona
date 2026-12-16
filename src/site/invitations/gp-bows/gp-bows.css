@@ -146,8 +146,8 @@
 .gbw .form::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--pink));border-radius:3px}
 .gbw .form .field{display:block}
 .gbw .lab{display:block;font:400 15px var(--serif);margin-bottom:6px}
-.gbw .form input[type=text]{width:100%;font:300 16px var(--sans);padding:12px 14px;border:1px solid #E4D9DC;border-radius:12px;background:#FFFDFC;color:var(--ink)}
-.gbw .form input[type=text]:focus{outline:none;border-color:var(--pink2);box-shadow:0 0 0 3px rgba(215,135,156,.15)}
+.gbw .form input[type=text],.gbw .gsel select{width:100%;font:300 16px var(--sans);padding:12px 14px;border:1px solid #E4D9DC;border-radius:12px;background:#FFFDFC;color:var(--ink)}
+.gbw .form input[type=text]:focus,.gbw .gsel select:focus{outline:none;border-color:var(--pink2);box-shadow:0 0 0 3px rgba(215,135,156,.15)}
 .gbw .form input[aria-invalid=true]{border-color:#C25670}
 .gbw .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .gbw .seg>*{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #E4D9DC;border-radius:12px;background:#fff;font:300 15px var(--sans);text-align:center;transition:all .3s}

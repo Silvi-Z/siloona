@@ -113,8 +113,8 @@
 .bdt .form{display:grid;gap:16px;max-width:440px;margin:30px auto 0;text-align:left;background:#fff;border-radius:28px;padding:28px 24px;box-shadow:0 18px 40px -24px rgba(74,58,48,.4);border:2px dashed var(--blue2)}
 .bdt .form .field{display:block}
 .bdt .lab{display:block;font:500 15.5px var(--round);color:var(--ink);margin-bottom:6px}
-.bdt .form input[type=text]{width:100%;font:400 16px var(--body);padding:12px 16px;border:2px solid var(--blue2);border-radius:16px;background:#FBFDFF;color:var(--ink)}
-.bdt .form input[type=text]:focus{outline:none;border-color:var(--blue)}
+.bdt .form input[type=text],.bdt .gsel select{width:100%;font:400 16px var(--body);padding:12px 16px;border:2px solid var(--blue2);border-radius:16px;background:#FBFDFF;color:var(--ink)}
+.bdt .form input[type=text]:focus,.bdt .gsel select:focus{outline:none;border-color:var(--blue)}
 .bdt .form input[aria-invalid=true]{border-color:#B4574A}
 .bdt .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bdt .seg>*{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--blue2);border-radius:16px;background:#fff;font:500 14.5px var(--round);text-align:center;padding:4px 6px;transition:all .3s}

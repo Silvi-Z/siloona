@@ -8,6 +8,7 @@ import { Band, Heart, MaskHeading, Rv } from './parts'
 import AddToCalendar from '../../shared/AddToCalendar'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 
 const DAYS = ['Երկ', 'Երք', 'Չրք', 'Հնգ', 'Ուր', 'Շբթ', 'Կիր']
 
@@ -110,7 +111,7 @@ export function Rsvp() {
     const name = f.n.value.trim()
     if (!name) { setNote(rsvp.nameError); f.n.focus(); return }
     const drink = f.d.value
-    const idx = Math.max(0, rsvp.guestOptions.indexOf(f.g.value))
+    const idx = Math.max(0, +f.g.value || 0)
     onRsvp?.({ name, status: 'confirmed', plus: idx, note: [drink && `Խմիչք՝ ${drink}`, `Հյուրեր՝ ${rsvp.guestOptions[idx]}`].filter(Boolean).join(' · ') })
     setSent(true)
     setNote(fillName(rsvp.thanks, name))
@@ -127,9 +128,7 @@ export function Rsvp() {
           ))}
         </fieldset>
         <fieldset><legend><Editable path="rsvp.guestQuestion" /></legend>
-          {rsvp.guestOptions.map((x, i) => (
-            <label key={x}><input type="radio" name="g" value={x} defaultChecked={i === 0} />{x}</label>
-          ))}
+          <GuestSelect options={rsvp.guestOptions} name="g" label={rsvp.guestQuestion} />
         </fieldset>
         <RsvpExtra />
         <button className="btn go" type="submit">{sent ? rsvp.sentButton : <Editable path="rsvp.button" />}</button>

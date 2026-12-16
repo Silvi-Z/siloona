@@ -151,8 +151,8 @@
 .wsy .form{display:grid; gap:26px; max-width:420px; margin:44px auto 0; text-align:left}
 .wsy .field{display:block}
 .wsy .lab{display:block}
-.wsy input[type=text]{width:100%; margin-top:6px; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:transparent; font:300 18px var(--serif); color:var(--ink); border-radius:0; transition:border-color .4s}
-.wsy input[type=text]:focus{outline:none; border-color:var(--ink)}
+.wsy input[type=text],.wsy .gsel select{width:100%; margin-top:6px; padding:10px 0; border:0; border-bottom:1px solid var(--line); background:transparent; font:300 18px var(--serif); color:var(--ink); border-radius:0; transition:border-color .4s}
+.wsy input[type=text]:focus,.wsy .gsel select:focus{outline:none; border-color:var(--ink)}
 .wsy .seg{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
 .wsy .count-q{margin-top:18px}
 .wsy .seg button{min-height:46px; border:1px solid var(--line); background:transparent; font:300 15px var(--sans); transition:background .4s,color .4s,border-color .4s}

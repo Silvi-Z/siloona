@@ -5,6 +5,7 @@ import Section from '../../shared/Section'
 import { useInvitationContent } from '../../shared/EditableContext'
 import AddToCalendar from '../../shared/AddToCalendar'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 import { formatEventDate } from '../lib/date'
 import { boop, confettiAt } from '../lib/fx'
 import toothImg from '../assets/tooth.webp'
@@ -296,7 +297,7 @@ export function Rsvp({ pick }) {
             {yes && (
               <div>
                 <span className="lab"><Editable path="rsvp.guestLabel" /></span>
-                <Seg editing={editing} value={count} onChange={setCount} cols={opts.length} options={opts.map((o) => [o, o])} />
+                <GuestSelect options={opts} index={opts.indexOf(count)} onIndex={(i) => setCount(opts[i])} label={rsvp.guestLabel} />
               </div>
             )}
             <RsvpExtra />

@@ -8,6 +8,7 @@ import AddToCalendar from '../../shared/AddToCalendar'
 import { SeatDialog, SeatForm, useSeatFinder } from '../../shared/Seating'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 import WishForm, { useWishBook, useWishWords } from '../../shared/WishForm'
 import { ScheduleIllustration } from '../../shared/Illustration'
 import { WEEK_SHORT, formatEventDate } from '../lib/date'
@@ -428,11 +429,7 @@ export function Rsvp() {
           {yes && (
             <div className="field">
               <span className="lab" id="wnu-gc"><Editable path="rsvp.guestLabel" /></span>
-              <div className="seg nums" role="group" aria-labelledby="wnu-gc" style={{ '--n': rsvp.guestOptions.length }}>
-                {rsvp.guestOptions.map((o, i) => (
-                  <button key={i} type="button" aria-pressed={plus === i} onClick={() => setPlus(i)}>{o}</button>
-                ))}
-              </div>
+              <GuestSelect options={rsvp.guestOptions} index={plus} onIndex={setPlus} labelledBy="wnu-gc" />
             </div>
           )}
           <label className="field">

@@ -133,8 +133,8 @@
 .bdp .form{display:grid;gap:22px;max-width:420px;margin:30px auto 0;text-align:left}
 .bdp .field{display:block}
 .bdp .lbl{display:block;margin-bottom:8px;font:400 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-.bdp .form input{display:block;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:300 17px var(--serif);color:var(--ink);transition:border-color .4s}
-.bdp .form input:focus{outline:none;border-color:var(--wine)}
+.bdp .form input,.bdp .gsel select{display:block;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:300 17px var(--serif);color:var(--ink);transition:border-color .4s}
+.bdp .form input:focus,.bdp .gsel select:focus{outline:none;border-color:var(--wine)}
 .bdp .form input[aria-invalid]{border-color:#A3322B}
 .bdp .err{display:block;margin-top:6px;font-size:13px;color:#A3322B}
 .bdp .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}

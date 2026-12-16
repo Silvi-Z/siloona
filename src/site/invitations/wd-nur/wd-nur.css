@@ -188,9 +188,9 @@
 .wnu .frame-card:focus{outline:none}
 .wnu .field{display:block}
 .wnu .lab{display:block; margin-bottom:6px; font:400 15px var(--serif); color:var(--wine)}
-.wnu input[type=text],.wnu textarea{width:100%; padding:12px 14px; font:300 16px var(--sans); color:var(--ink); border:1px solid #DCCAB2; background:#fff; border-radius:2px; transition:border-color .3s,box-shadow .3s}
+.wnu input[type=text],.wnu textarea,.wnu .gsel select{width:100%; padding:12px 14px; font:300 16px var(--sans); color:var(--ink); border:1px solid #DCCAB2; background:#fff; border-radius:2px; transition:border-color .3s,box-shadow .3s}
 .wnu textarea{min-height:84px; resize:vertical}
-.wnu input[type=text]:focus,.wnu textarea:focus{outline:none; border-color:var(--ruby); box-shadow:0 0 0 3px rgba(179,33,58,.12)}
+.wnu input[type=text]:focus,.wnu textarea:focus,.wnu .gsel select:focus{outline:none; border-color:var(--ruby); box-shadow:0 0 0 3px rgba(179,33,58,.12)}
 .wnu .seg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .wnu .seg.nums{grid-template-columns:repeat(var(--n,4),1fr)}
 .wnu .seg button{min-height:46px; border:1px solid #DCCAB2; background:#fff; font:300 15px var(--sans); border-radius:2px; transition:background .3s,border-color .3s,color .3s}

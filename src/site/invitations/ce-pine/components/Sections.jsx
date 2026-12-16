@@ -11,6 +11,7 @@ import sprigArt from '../assets/sprig.webp'
 import AddToCalendar from '../../shared/AddToCalendar'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 
 // The design's own fixed words, in the invitation's language.
 const WORDS = {
@@ -278,11 +279,7 @@ export function Rsvp() {
           {yes && (
             <div className="field">
               <span className="lbl"><Editable path="rsvp.guestsLabel" /></span>
-              <div className="choice nums" role="radiogroup" aria-label={rsvp.guestsLabel}>
-                {rsvp.guestOptions.map((o, i) => (
-                  <label key={i} className={plus === i ? 'on' : ''}><input type="radio" name="p" checked={plus === i} onChange={() => setPlus(i)} />{o}</label>
-                ))}
-              </div>
+              <GuestSelect options={rsvp.guestOptions} index={plus} onIndex={setPlus} label={rsvp.guestsLabel} />
             </div>
           )}
           <label className="field">

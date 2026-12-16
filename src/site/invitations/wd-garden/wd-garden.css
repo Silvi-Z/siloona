@@ -116,9 +116,9 @@
 
 /* rsvp */
 .wgd .f{max-width:23rem;margin:2.2rem auto 0;display:flex;flex-direction:column;gap:1.6rem;text-align:left}
-.wgd .f input[type=text]{width:100%;font:400 .85rem var(--body);letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:.95rem 1rem;transition:background .4s,box-shadow .4s}
+.wgd .f input[type=text],.wgd .gsel select{width:100%;font:400 .85rem var(--body);letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:.95rem 1rem;transition:background .4s,box-shadow .4s}
 .wgd .f input[type=text]::placeholder{color:rgba(42,32,35,.7)}
-.wgd .f input[type=text]:focus{outline:0;background:#fff8;box-shadow:0 0 0 4px rgba(181,147,79,.25)}
+.wgd .f input[type=text]:focus,.wgd .gsel select:focus{outline:0;background:#fff8;box-shadow:0 0 0 4px rgba(181,147,79,.25)}
 .wgd .f legend{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem;color:var(--ink)}
 .wgd .f fieldset{border:0;padding:0 0 0 .8rem;display:flex;flex-direction:column;gap:.4rem}
 .wgd .f label{display:flex;align-items:center;gap:.7rem;font-size:.86rem;cursor:pointer;width:max-content;transition:transform .3s}

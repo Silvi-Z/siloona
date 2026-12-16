@@ -9,6 +9,7 @@ import AddToCalendar from '../../shared/AddToCalendar'
 import { SeatDialog, SeatForm, useSeatFinder } from '../../shared/Seating'
 import { LiveStep, useLiveSchedule } from '../../shared/LiveSchedule'
 import RsvpExtra from '../../shared/RsvpExtra'
+import GuestSelect from '../../shared/GuestSelect'
 import WishForm, { useWishBook, useWishWords } from '../../shared/WishForm'
 import { formatEventDate, initial } from '../lib/date'
 
@@ -349,11 +350,7 @@ export function Rsvp() {
           {yes && (
             <div>
               <span className="cap lab" id="wvw-gc"><Editable path="rsvp.guestLabel" /></span>
-              <div className="seg" role="group" aria-labelledby="wvw-gc" style={{ gridTemplateColumns: `repeat(${rsvp.guestOptions.length},1fr)` }}>
-                {rsvp.guestOptions.map((o, i) => (
-                  <button key={i} type="button" aria-pressed={plus === i} onClick={() => setPlus(i)}>{o}</button>
-                ))}
-              </div>
+              <GuestSelect options={rsvp.guestOptions} index={plus} onIndex={setPlus} labelledBy="wvw-gc" />
             </div>
           )}
           <RsvpExtra />

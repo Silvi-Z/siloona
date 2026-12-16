@@ -138,8 +138,8 @@
 .wsg .form{display:grid; gap:6cqw; max-width:360px; margin:8cqw auto 0; text-align:left}
 .wsg .field{display:grid; gap:1.6cqw}
 .wsg .lbl{font:500 max(14px,3.9cqw)/1.35 var(--serif); color:var(--soft)}
-.wsg .field input,.wsg .field textarea{width:100%; padding:8px 2px; border:0; border-bottom:1px solid rgba(61,47,38,.4); background:transparent; color:var(--ink); font:400 17px/1.5 var(--serif); border-radius:0; resize:vertical}
-.wsg .field input:focus,.wsg .field textarea:focus{outline:0; border-bottom-color:var(--ink)}
+.wsg .field input,.wsg .field textarea,.wsg .gsel select{width:100%; padding:8px 2px; border:0; border-bottom:1px solid rgba(61,47,38,.4); background:transparent; color:var(--ink); font:400 17px/1.5 var(--serif); border-radius:0; resize:vertical}
+.wsg .field input:focus,.wsg .field textarea:focus,.wsg .gsel select:focus{outline:0; border-bottom-color:var(--ink)}
 .wsg .field input[aria-invalid]{border-bottom-color:#9b3b2e}
 .wsg .err{font-size:15px; color:#9b3b2e}
 .wsg .choice{display:grid; grid-template-columns:1fr 1fr; gap:3cqw}

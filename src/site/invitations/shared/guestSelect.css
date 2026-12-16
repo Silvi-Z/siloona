@@ -1,0 +1,9 @@
+/* GuestSelect.jsx — the arrow; the field's look comes from each design */
+.gsel{position:relative; display:block}
+.gsel select{display:block; width:100%; -webkit-appearance:none; appearance:none; cursor:pointer; padding-right:44px!important}
+.gsel::after{
+  content:""; position:absolute; right:18px; top:50%; width:7px; height:7px; pointer-events:none;
+  border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; opacity:.6;
+  transform:translateY(-75%) rotate(45deg);
+}
+.gsel option{color:#1f1d1b; background:#fff}
