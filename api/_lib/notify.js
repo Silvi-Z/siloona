@@ -6,29 +6,47 @@ import { favorById } from '../../src/site/favors.js'
 // TELEGRAM_CHAT_ID (your chat or group) to turn it on. Without them it
 // does nothing. A failure here never breaks the request that caused it.
 
-const TIMEOUT_MS = 3500
+// Two tries, each up to 4 s: a slow or busy moment at Telegram (a timeout,
+// a 5xx, 429 «too many requests») no longer loses the message; together
+// they stay well within the request's own time limit. A 400/401/403 is a
+// wrong token or chat id — trying again can't help.
+const TIMEOUT_MS = 4000
+const ATTEMPTS = 2
+const MAX_TEXT = 4000 // Telegram's limit is 4096
 
 export const notifyEnabled = () => !!(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID)
 
-export async function notify(text) {
-  if (!notifyEnabled()) return false
+async function sendOnce(body) {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS)
   try {
     const r = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
-      signal: ctrl.signal,
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: ctrl.signal,
     })
-    if (!r.ok) console.error('[notify] telegram answered', r.status)
-    return r.ok
+    if (r.ok) return { ok: true }
+    const data = await r.json().catch(() => null)
+    console.error('[notify] telegram answered', r.status, data?.description || '')
+    return { ok: false, status: r.status, retryAfter: data?.parameters?.retry_after }
   } catch (e) {
-    console.error('[notify] not sent:', e.message)
-    return false
+    console.error('[notify] not sent:', e.name === 'AbortError' ? 'timeout' : e.message)
+    return { ok: false }
   } finally {
     clearTimeout(timer)
   }
+}
+
+// → whether the message reached Telegram.
+export async function notify(text) {
+  if (!notifyEnabled()) return false
+  const t = String(text || '')
+  const body = JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text: t.length > MAX_TEXT ? `${t.slice(0, MAX_TEXT)}…` : t, disable_web_page_preview: true })
+  for (let i = 0; i < ATTEMPTS; i++) {
+    const r = await sendOnce(body)
+    if (r.ok) return true
+    if (r.status && r.status !== 429 && r.status < 500) return false
+    if (i < ATTEMPTS - 1) await new Promise((res) => setTimeout(res, Math.min(2000, (r.retryAfter || 0.6) * 1000)))
+  }
+  return false
 }
 
 const amd = (n) => (n == null ? 'գինը ճշտվում է' : `${Number(n).toLocaleString('ru-RU')} ֏`)

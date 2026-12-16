@@ -7,7 +7,7 @@ import { cleanAnswers, cleanQuestions } from '../../src/site/rsvpQuestions.js'
 import { wishesView } from './wishes.js'
 import { thankYouSettings, thankYouView } from './thankYou.js'
 import { HttpError, siteUrl } from './http.js'
-import { notify, orderText, paymentText } from './notify.js'
+import { notify, notifyEnabled, orderText, paymentText } from './notify.js'
 import { availableMethods, getProvider } from './providers/index.js'
 import { arca } from './providers/arca.js'
 import { seatingPlan, seatingView } from './seating.js'
@@ -221,7 +221,10 @@ export async function createOrder(store, body, user) {
     await store.logEvent({ order_id: order.id, source: 'init', kind: 'order_created', payload: { amount, design_id: v.designId, option: v.option, addons: v.addons.items } })
     let site = ''
     try { site = siteUrl() } catch { /* not set */ }
-    await notify(orderText(order, site))
+    // not reached: written down with the order, so it's seen in the admin log
+    if (!(await notify(orderText(order, site)))) {
+      if (notifyEnabled()) await store.logEvent({ order_id: order.id, source: 'init', kind: 'telegram_not_sent', payload: {} })
+    }
   }
   return createdView(order)
 }

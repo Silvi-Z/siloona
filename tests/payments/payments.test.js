@@ -1407,3 +1407,40 @@ test('a linked order keeps its questions, wishes and earlier answers in the dash
   const book = await call('POST', '/api/orders/status', { body: { action: 'wishes', id: o.orderId, t: o.token } })
   assert.deepEqual(book.json.wishes.map((w) => w.name).sort(), ['Լուսինե', 'Լուսինե Հ.'])
 })
+
+// A slow or busy moment at Telegram doesn't lose the new-order message: it
+// is tried again; if it still doesn't go, the order's log says so.
+test('Telegram: a failed new-order message is tried again, then written in the order log', async () => {
+  const realFetch = globalThis.fetch
+  let answers = []
+  const sent = []
+  globalThis.fetch = async (url, opts) => {
+    if (!String(url).startsWith('https://api.telegram.org/')) return realFetch(url, opts)
+    const a = answers.shift() ?? 200
+    if (a === 'network') throw new TypeError('fetch failed')
+    if (a === 200) sent.push(JSON.parse(opts.body).text)
+    return new Response(JSON.stringify(a === 200 ? { ok: true } : { ok: false, parameters: a === 429 ? { retry_after: 0.01 } : undefined }), { status: a })
+  }
+  Object.assign(process.env, { TELEGRAM_BOT_TOKEN: 'test-bot', TELEGRAM_CHAT_ID: '42' })
+  const logged = async (o) => (await store.db.query("select kind from payment_events where order_id = $1 and kind = 'telegram_not_sent'", [o.orderId])).rows.length
+  try {
+    answers = ['network', 200]
+    const a = await newOrder({ designId: 'wd-cherry' })
+    assert.ok(sent.some((t) => t.includes(`№ ${a.orderNumber}`)), 'sent on the second try')
+    assert.equal(await logged(a), 0)
+    answers = [429, 200]
+    const b = await newOrder({ designId: 'wd-cherry' })
+    assert.ok(sent.some((t) => t.includes(`№ ${b.orderNumber}`)), '«too many requests»: sent after waiting')
+    answers = [502, 502]
+    const c = await newOrder({ designId: 'wd-cherry' })
+    assert.equal(sent.some((t) => t.includes(`№ ${c.orderNumber}`)), false)
+    assert.equal(await logged(c), 1, 'the order itself is made, and the miss is in its log')
+    answers = [403, 200]
+    const d = await newOrder({ designId: 'wd-cherry' })
+    assert.equal(await logged(d), 1, 'a wrong token or chat: not tried again')
+  } finally {
+    globalThis.fetch = realFetch
+    delete process.env.TELEGRAM_BOT_TOKEN
+    delete process.env.TELEGRAM_CHAT_ID
+  }
+})

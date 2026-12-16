@@ -50,7 +50,7 @@ const OPTION = { diy: 'Լրացնում եմ ինքս', assisted: 'Պատրաս�
 const RSVP_ST = { confirmed: { l: 'Կգա', c: 'b-sage' }, declined: { l: 'Չի գա', c: 'b-grey' } };
 const MANUAL = [['bank_transfer', 'Բանկային փոխանցում'], ['cash', 'Կանխիկ'], ['other', 'Այլ']];
 const EVENT_KIND = {
-  order_created: 'Պատվերը ստեղծվեց', attempt_created: 'Վճարման փորձ', status_pending: 'Սպասման մեջ',
+  order_created: 'Պատվերը ստեղծվեց', telegram_not_sent: 'Telegram-ի հաղորդագրությունը չհասավ', attempt_created: 'Վճարման փորձ', status_pending: 'Սպասման մեջ',
   status_paid: 'Վճարված', status_failed: 'Ձախողվեց', status_cancelled: 'Չեղարկվեց', status_refunded: 'Վերադարձվեց',
   repeat_paid: 'Կրկնվող հաստատում (անտեսվեց)', repeat_pending: 'Կրկնվող (անտեսվեց)', repeat_failed: 'Կրկնվող (անտեսվեց)',
   repeat_cancelled: 'Կրկնվող (անտեսվեց)', precheck_rejected: 'Idram նախնական ստուգումը մերժվեց', precheck_repeat: 'Idram կրկնվող ստուգում',
