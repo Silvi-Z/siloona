@@ -5,6 +5,7 @@ import { SETTINGS, resetProfile } from '../data/mockMeta';
 import { setSyncOwner, markSaved, rowToEvent, flushPending } from '../data/sync';
 import { syncReplies } from '../data/replies';
 import { loadLinks } from '../data/orderLinks';
+import { authErrorText, MIN_PASSWORD } from './authErrors';
 
 const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
@@ -28,6 +29,8 @@ export function AuthProvider({ children }) {
   // the Orders page. Purely a UI switch — the data itself is protected by
   // RLS and by the server checking admin_users on every admin action.
   const [isAdmin, setIsAdmin] = useState(false);
+  // Came from the «forgot password» email: a new password first (index.jsx).
+  const [recovery, setRecovery] = useState(false);
 
   // Which user's data is currently loaded (or loading). Supabase reports the
   // same session more than once — getSession() plus the INITIAL_SESSION
@@ -92,6 +95,7 @@ export function AuthProvider({ children }) {
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); bootstrap(data.session); });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, sess) => {
       setSession(sess);
+      if (_event === 'PASSWORD_RECOVERY') setRecovery(true);
       if (_event === 'SIGNED_OUT') { loadedFor.current = null; setProfile(null); resetProfile(); setIsAdmin(false); setSyncOwner(null); EVENTS.length = 0; setStatus('signed-out'); }
       else bootstrap(sess);
     });
@@ -120,7 +124,23 @@ export function AuthProvider({ children }) {
 
   const logIn = async ({ email, password }) => {
     const { error: err } = await supabase.auth.signInWithPassword({ email, password });
-    if (err) return { error: err.message };
+    if (err) return { error: authErrorText(err) };
+    return {};
+  };
+
+  // «Մոռացե՞լ եք գաղտնաբառը»: a link by email, back to /dashboard, where
+  // PASSWORD_RECOVERY opens «Նոր գաղտնաբառ». Whether the address has an
+  // account is never told.
+  const resetPassword = async (email) => {
+    const { error: err } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/dashboard` });
+    if (err && (err.status === 429 || /fetch|network|rate/i.test(err.message || ''))) return { error: authErrorText(err) };
+    return {};
+  };
+  const setNewPassword = async (password) => {
+    if (password.length < MIN_PASSWORD) return { error: `Գաղտնաբառը պետք է լինի առնվազն ${MIN_PASSWORD} նիշ։` };
+    const { error: err } = await supabase.auth.updateUser({ password });
+    if (err) return { error: authErrorText(err) };
+    setRecovery(false);
     return {};
   };
 
@@ -130,6 +150,6 @@ export function AuthProvider({ children }) {
     return supabase.auth.signOut();
   };
 
-  const value = { isSupabaseConfigured, session, profile, isAdmin, status, error, signUp, logIn, logOut };
+  const value = { isSupabaseConfigured, session, profile, isAdmin, status, error, signUp, logIn, logOut, recovery, resetPassword, setNewPassword };
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }

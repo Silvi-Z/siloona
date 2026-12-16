@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './dashboard.css';
 import { DashboardProvider, useDashboard } from './state/DashboardContext';
 import { AuthProvider, useAuth } from './auth/AuthContext';
-import AuthScreen from './auth/AuthScreen';
+import AuthScreen, { NewPasswordScreen } from './auth/AuthScreen';
 import SetupScreen from './auth/SetupScreen';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
@@ -158,9 +158,11 @@ function NoAccess() {
 }
 
 function AuthGate() {
-  const { isSupabaseConfigured, status, error, isAdmin } = useAuth();
+  const { isSupabaseConfigured, status, error, isAdmin, recovery, session } = useAuth();
 
   if (!isSupabaseConfigured) return <SetupScreen />;
+  // from the «forgot password» email: a new password before anything else
+  if (recovery && session) return <NewPasswordScreen />;
   if (status === 'loading') return <div className="siloona-dashboard"><div className="auth-screen"><p className="muted">Բեռնվում է…</p></div></div>;
   if (status === 'error') return <div className="siloona-dashboard"><div className="auth-screen"><div className="auth-card"><h1>Սխալ</h1><p className="muted">{error}</p></div></div></div>;
   if (status === 'signed-out') return <AuthScreen />;

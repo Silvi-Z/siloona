@@ -68,6 +68,18 @@
   .siloona-dashboard .st-layout{grid-template-columns:1fr}
   .siloona-dashboard .st-panel{position:static}
 }
+/* phones: a plain list of the tables instead of the floor plan (the
+   panel below it adds guests with its own select); desktop unchanged */
+.siloona-dashboard .st-mlist{display:none;list-style:none;margin:0;padding:0}
+@media (max-width:760px){
+  .siloona-dashboard .st-hall.has-tables,.siloona-dashboard .st-hint{display:none}
+  .siloona-dashboard .st-mlist{display:grid;gap:8px}
+  .siloona-dashboard .st-mlist button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);text-align:left;font:inherit}
+  .siloona-dashboard .st-mlist button.on{border-color:var(--wine)}
+  .siloona-dashboard .st-mlist small{color:var(--muted);white-space:nowrap}
+  .siloona-dashboard .st-mlist small.over{color:var(--red)}
+  .siloona-dashboard .st-panel{scroll-margin-top:80px}
+}
 @media (prefers-reduced-motion:reduce){
   .siloona-dashboard .st-table{transition:none}
 }

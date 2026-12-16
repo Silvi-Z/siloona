@@ -191,6 +191,9 @@ export default function Seating() {
 
   const tables = tablesOf(ev);
   const sel = tableById(ev, selId);
+  const panelRef = useRef(null);
+  // phones: a table picked in the list opens its panel below — bring it into view
+  const pickFromList = (id) => { setSelId(id); requestAnimationFrame(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
   const st = seatingStats(ev);
   const needle = q.trim().toLowerCase();
   const waiting = unseated(ev)
@@ -217,7 +220,23 @@ export default function Seating() {
 
       <div className="st-layout">
         <div className="st-hall-wrap">
-          <div className="st-hall" ref={hallRef} onPointerDown={(e) => { if (e.target === e.currentTarget) setSelId(null); }}>
+          {/* phones (≤760px, seating.css): the tables as a plain list instead of the floor plan */}
+          {tables.length > 0 && (
+            <ul className="st-mlist">
+              {tables.map((t) => {
+                const n = seatedAt(ev, t.id);
+                return (
+                  <li key={t.id}>
+                    <button type="button" className={t.id === selId ? 'on' : ''} onClick={() => pickFromList(t.id === selId ? null : t.id)}>
+                      <span>{t.name}</span>
+                      <small className={n > t.seats ? 'over' : ''}>{n} / {t.seats}</small>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className={`st-hall${tables.length ? ' has-tables' : ''}`} ref={hallRef} onPointerDown={(e) => { if (e.target === e.currentTarget) setSelId(null); }}>
             {tables.map((t) => (
               <TableShape key={t.id} ev={ev} t={t} selected={t.id === selId} hallRef={hallRef}
                 onSelect={(id) => setSelId(id === selId ? null : id)} onMove={move} onDropGuest={seat} />
@@ -233,7 +252,7 @@ export default function Seating() {
           {tables.length > 0 && <p className="small muted st-hint">Քաշեք սեղանները՝ տեղաշարժելու համար, և հյուրերին՝ սեղանի վրա։ Սեղմեք սեղանի վրա՝ այն խմբագրելու համար։</p>}
         </div>
 
-        <aside className="st-panel panel">
+        <aside className="st-panel panel" ref={panelRef}>
           {sel ? (
             <TablePanel ev={ev} t={sel} dash={dash} onClose={() => setSelId(null)} />
           ) : (

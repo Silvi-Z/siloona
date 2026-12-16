@@ -64,12 +64,31 @@ const SOURCE = { init: 'Համակարգ', return: 'Վերադարձ բանկի�
 
 const amd = (v) => v == null ? '—' : `${Number(v).toLocaleString('en-US').replace(/,/g, ' ')} ֏`;
 // Which orders a tab shows. «Նոր» — requests nobody has taken up yet;
-// failed and cancelled payments share one tab (both mean «call the client»).
+// failed and cancelled payments share one tab (both mean «call the client»),
+// and so do cancelled orders — never in «Չվճարված» or «Նոր».
 const TAB_MATCH = {
   all: () => true,
   new: o => o.order_status === 'new' && o.payment_status !== 'cancelled',
-  failed: o => o.payment_status === 'failed' || o.payment_status === 'cancelled',
+  unpaid: o => o.payment_status === 'unpaid' && o.order_status !== 'cancelled',
+  failed: o => o.payment_status === 'failed' || o.payment_status === 'cancelled' || o.order_status === 'cancelled',
 };
+
+// «Միջոցառում»: the event's day; within 7 days, while the order isn't
+// delivered or cancelled, it stands out.
+const DAY = 86400000;
+function eventCell(o) {
+  const v = o.customization?.eventDate || o.customization?.details?.eventDate || '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+  if (!m) return <span className="muted">—</span>;
+  const day = new Date(+m[1], +m[2] - 1, +m[3]);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const left = Math.round((day - today) / DAY);
+  const soon = left >= 0 && left <= 7 && !['delivered', 'cancelled'].includes(o.order_status);
+  const text = `${m[3]}.${m[2]}.${m[1]}`;
+  return soon
+    ? <span className="strong" style={{ color: 'var(--wine)' }} title={left === 0 ? 'Այսօր' : `${left} օր է մնացել`}>{text}</span>
+    : <span className="muted">{text}</span>;
+}
 const inTab = (o, tab) => (TAB_MATCH[tab] ? TAB_MATCH[tab](o) : o.payment_status === tab);
 
 // One-tap chats with the client from the phone they left. The channel they
@@ -129,7 +148,8 @@ export default function Orders() {
     const c = { all: 0, new: 0, failed: 0 };
     for (const o of orders || []) {
       c.all++;
-      if (o.payment_status !== 'failed') c[o.payment_status] = (c[o.payment_status] || 0) + 1;
+      if (o.payment_status !== 'failed' && o.payment_status !== 'unpaid') c[o.payment_status] = (c[o.payment_status] || 0) + 1;
+      if (TAB_MATCH.unpaid(o)) c.unpaid = (c.unpaid || 0) + 1;
       if (TAB_MATCH.new(o)) c.new++;
       if (TAB_MATCH.failed(o)) c.failed++;
     }
@@ -176,7 +196,7 @@ export default function Orders() {
             <thead>
               <tr>
                 <th>№</th><th>Հաճախորդ</th><th className="c-sm">Դիզայն</th><th className="num">Գումար</th>
-                <th>Վճարում</th><th className="c-sm">Պատվեր</th><th className="c-sm">Եղանակ</th><th className="c-sm">Ստեղծված</th><th className="c-sm">Վճարված</th>
+                <th>Վճարում</th><th className="c-sm">Պատվեր</th><th className="c-sm">Միջոցառում</th><th className="c-sm">Ստեղծված</th><th className="c-sm">Վճարված</th>
               </tr>
             </thead>
             <tbody>
@@ -188,7 +208,7 @@ export default function Orders() {
                   <td className="num">{o.amount == null ? <span className="muted">Գինը՝ հայտով</span> : amd(o.amount)}</td>
                   <td><Badge map={PAY_ST} value={o.payment_status} /></td>
                   <td className="c-sm"><Badge map={ORD_ST} value={o.order_status} /></td>
-                  <td className="c-sm muted">{PROVIDER[o.payment_provider] || '—'}</td>
+                  <td className="c-sm nowrap">{eventCell(o)}</td>
                   <td className="c-sm nowrap muted">{dt(o.created_at)}</td>
                   <td className="c-sm nowrap muted">{o.paid_at ? dt(o.paid_at) : '—'}</td>
                 </tr>

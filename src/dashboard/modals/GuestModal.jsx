@@ -11,29 +11,35 @@ import { openPublicPreview } from './PublicPreviewModal';
 import { openSendInvites } from './SendInvitesModal';
 import { answerRows } from '../data/orderLinks';
 
-function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
+// The guest form. First what's asked for every guest — the name, the
+// phone, the side (weddings) and how many people come; the rest under
+// «Ավելի մանրամասն» (open when editing a guest who has something there).
+// «Քանի՞ հոգի» counts the guest too: stored as companions = people − 1.
+// Attendance is marked in the guest's own panel, not here.
+function GuestFormBody({ dash, ev, guestId, presetGroup, presetSide, onSaved }) {
   const existing = guestId ? ev.guests.find(g => g.id === guestId) : null;
   const [first, setFirst] = useState(existing?.first || '');
   const [last, setLast] = useState(existing?.last || '');
-  const [side, setSide] = useState(existing?.side || '');
+  const [side, setSide] = useState(existing?.side || presetSide || '');
   const [group, setGroup] = useState(existing?.group || presetGroup || ev.groups[0]?.id || '');
   const [newGroup, setNewGroup] = useState('');
   const [family, setFamily] = useState(existing?.family || '');
   const [phone, setPhone] = useState(existing?.phone || '');
   const [email, setEmail] = useState(existing?.email || '');
   const [channel, setChannel] = useState(existing?.channel || 'whatsapp');
-  const [companions, setCompanions] = useState(existing?.companions ?? 0);
+  const [people, setPeople] = useState((+existing?.companions || 0) + 1);
   const [rsvp, setRsvp] = useState(existing?.rsvp || 'pending');
-  const [att, setAtt] = useState(existing?.att || 'unknown');
   const [notes, setNotes] = useState(existing?.notes || '');
   const [err, setErr] = useState('');
   const [addMore, setAddMore] = useState(false);
   const fams = [...new Set(ev.guests.map(x => x.family).filter(Boolean))].sort();
-  const attDisabled = dayDiff(ev.date, TODAY) > 0;
+  const hasMore = !!existing && !!(existing.family || existing.notes || existing.email || existing.rsvp !== 'pending'
+    || (existing.channel && existing.channel !== 'whatsapp') || (existing.group && existing.group !== ev.groups[0]?.id));
 
   const save = () => {
-    // (gender is no longer asked; an old value is kept as it was)
-    const form = { first, last, gender: existing?.gender || 'n', group, newGroup, family, phone, email, channel, companions, rsvp, att: attDisabled ? undefined : att, notes, side };
+    // (gender is no longer asked; an old value is kept as it was; attendance stays as it is)
+    const n = Math.max(1, Math.floor(+people) || 1);
+    const form = { first, last, gender: existing?.gender || 'n', group, newGroup, family, phone, email, channel, companions: n - 1, rsvp, notes, side };
     const res = actions.saveGuest(ev, guestId, form);
     if (res.error) { setErr(res.error); return; }
     dash.bump();
@@ -43,7 +49,8 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
       openGuestDrawer(dash, ev, guestId);
     } else {
       dash.toast(`${fullName(res.guest)} ավելացվեց ցուցակում`);
-      if (addMore) { openGuestForm(dash, ev, null, group); } else dash.closeModal();
+      // the next one keeps the side and the group
+      if (addMore) { openGuestForm(dash, ev, null, group === '__new' ? res.guest.group : group, side); } else dash.closeModal();
     }
     onSaved?.(res.guest);
   };
@@ -53,8 +60,9 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
       <ModalHeader title={guestId ? 'Խմբագրել հյուրին' : 'Նոր հյուր'} sub={ev.title} />
       <div className="m-b">
         <div className="form">
-          <label>Անուն *<input className="input" value={first} onChange={e => setFirst(e.target.value)} placeholder="Օրինակ՝ Մարիամ" /></label>
+          <label>Անուն *<input className="input" autoFocus value={first} onChange={e => setFirst(e.target.value)} placeholder="Օրինակ՝ Մարիամ" /></label>
           <label>Ազգանուն<input className="input" value={last} onChange={e => setLast(e.target.value)} placeholder="Օրինակ՝ Գրիգորյան" /></label>
+          <label>Հեռախոս<input className="input" type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="+374 99 12 34 56" /></label>
           {ev.type === 'wedding' && (
             <label>Կողմ
               <select className="input" value={side} onChange={e => setSide(e.target.value)}>
@@ -63,36 +71,35 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
               </select>
             </label>
           )}
-          <label>Խումբ
-            <select className="input" value={group} onChange={e => setGroup(e.target.value)}>
-              {ev.groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
-              <option value="__new">+ Նոր խումբ…</option>
-            </select>
-          </label>
-          <label>Ընտանիք
-            <input className="input" list="famList" value={family} onChange={e => setFamily(e.target.value)} placeholder="Օրինակ՝ Գրիգորյանների ընտանիք" />
-            <datalist id="famList">{fams.map(f => <option key={f} value={f} />)}</datalist>
-          </label>
-          {group === '__new' && <label className="full">Նոր խմբի անվանում<input className="input" value={newGroup} onChange={e => setNewGroup(e.target.value)} placeholder="Օրինակ՝ Համալսարանական ընկերներ" /></label>}
-          <label>Հեռախոս<input className="input" type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="+374 99 12 34 56" /></label>
-          <label>Email<input className="input" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="guest@example.com" /></label>
-          <label className="full">Նախընտրելի ալիք հրավերի ուղարկման համար
-            <select className="input" value={channel} onChange={e => setChannel(e.target.value)}>
-              {Object.entries(CHANNELS).map(([k, v]) => <option key={k} value={k}>{v.l} ({v.contact === 'phone' ? 'հեռախոս' : 'email'})</option>)}
-            </select>
-          </label>
-          <label>Ուղեկցողներ<input className="input" type="number" min="0" max="10" value={companions} onChange={e => setCompanions(e.target.value)} /></label>
-          <label>RSVP
-            <select className="input" value={rsvp} onChange={e => setRsvp(e.target.value)}>
-              {Object.entries(RSVP).map(([k, v]) => <option key={k} value={k}>{v.l}</option>)}
-            </select>
-          </label>
-          <label>Ներկայություն
-            <select className="input" value={att} disabled={attDisabled} onChange={e => setAtt(e.target.value)}>
-              {Object.entries(ATT).map(([k, v]) => <option key={k} value={k}>{v.l}</option>)}
-            </select>
-          </label>
-          <label className="full">Նշումներ<textarea className="input" value={notes} onChange={e => setNotes(e.target.value)} placeholder="Օրինակ՝ բուսակեր, կժամանի ուշ" /></label>
+          <label>Քանի՞ հոգի<input className="input" type="number" min="1" max="11" value={people} onChange={e => setPeople(e.target.value)} /></label>
+          <details className="full" open={hasMore}>
+            <summary className="link" style={{ cursor: 'pointer', margin: '4px 0 10px' }}>Ավելի մանրամասն</summary>
+            <div className="form">
+              <label>Խումբ
+                <select className="input" value={group} onChange={e => setGroup(e.target.value)}>
+                  {ev.groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
+                  <option value="__new">+ Նոր խումբ…</option>
+                </select>
+              </label>
+              <label>Ընտանիք
+                <input className="input" list="famList" value={family} onChange={e => setFamily(e.target.value)} placeholder="Օրինակ՝ Գրիգորյանների ընտանիք" />
+                <datalist id="famList">{fams.map(f => <option key={f} value={f} />)}</datalist>
+              </label>
+              {group === '__new' && <label className="full">Նոր խմբի անվանում<input className="input" value={newGroup} onChange={e => setNewGroup(e.target.value)} placeholder="Օրինակ՝ Համալսարանական ընկերներ" /></label>}
+              <label>Ուղարկման ալիք
+                <select className="input" value={channel} onChange={e => setChannel(e.target.value)}>
+                  {Object.entries(CHANNELS).map(([k, v]) => <option key={k} value={k}>{v.l}</option>)}
+                </select>
+              </label>
+              {channel === 'email' && <label>Էլ. փոստ<input className="input" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="guest@example.com" /></label>}
+              <label>Պատասխան
+                <select className="input" value={rsvp} onChange={e => setRsvp(e.target.value)}>
+                  {Object.entries(RSVP).map(([k, v]) => <option key={k} value={k}>{v.l}</option>)}
+                </select>
+              </label>
+              <label className="full">Նշումներ<textarea className="input" value={notes} onChange={e => setNotes(e.target.value)} placeholder="Օրինակ՝ բուսակեր, կժամանի ուշ" /></label>
+            </div>
+          </details>
           <div className="err full">{err}</div>
         </div>
       </div>
@@ -105,8 +112,9 @@ function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
   );
 }
 
-export function openGuestForm(dash, ev, guestId, presetGroup) {
-  dash.openModal(<GuestFormBody dash={dash} ev={ev} guestId={guestId} presetGroup={presetGroup} />);
+// `presetGroup` / `presetSide`: «Ավելացնել ևս մեկը» keeps them for the next guest.
+export function openGuestForm(dash, ev, guestId, presetGroup, presetSide) {
+  dash.openModal(<GuestFormBody key={Date.now()} dash={dash} ev={ev} guestId={guestId} presetGroup={presetGroup} presetSide={presetSide} />);
 }
 
 function GuestDrawerBody({ dash, ev, guestId }) {
