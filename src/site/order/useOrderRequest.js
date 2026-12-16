@@ -19,6 +19,8 @@ export function useOrderRequest(design, open) {
   const [ordersEnabled, setOrdersEnabled] = useState(true)
   const idem = useRef({ key: null, ref: null })
   const photoCache = useRef(new Map())
+  // invitationDetails.js, once loaded (names / date / venue out of the edits)
+  const detailsMod = useRef(null)
 
   const slug = design.previewSlug
   const mainLang = slug ? invitationLang(slug, lang) : 'hy'
@@ -28,6 +30,7 @@ export function useOrderRequest(design, open) {
     let alive = true
     getCheckoutConfig().then((c) => alive && setOrdersEnabled(!!c.ordersEnabled)).catch(() => alive && setOrdersEnabled(false))
     if (!slug) { setDraft(null); return () => { alive = false } }
+    import('../invitationDetails').then((m) => { if (m.detailFields(slug, lang)) detailsMod.current = m }).catch(() => {})
     const defaults = defaultsFor(slug, mainLang)
     const saved = defaults && loadOverride(slug, mainLang)
     const edits = saved && diffData(defaults, saved)
@@ -40,8 +43,21 @@ export function useOrderRequest(design, open) {
     return () => { alive = false }
   }, [open, slug, mainLang, lang])
 
+  // The edits as they are right now: the visitor may have changed something
+  // (a colour on the preview) after this form appeared.
+  function currentDraft() {
+    if (!slug) return null
+    const defaults = defaultsFor(slug, mainLang)
+    const saved = defaults && loadOverride(slug, mainLang)
+    const edits = saved && diffData(defaults, saved)
+    if (!edits) return null
+    const m = detailsMod.current
+    return { edits, details: m ? m.detailsFromContent(slug, deepMerge(defaults, saved)) : null, m }
+  }
+
   // Sends the request; throws what createOrder throws (see orderError).
   async function send({ option, answers = {}, languages, contact }) {
+    const draft = currentDraft()
     let content = draft?.edits || null
     if (mainLang !== 'hy') content = { ...(content || {}), lang: mainLang }
     const customization = {}

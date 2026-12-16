@@ -1,3 +1,5 @@
+import { PALETTES } from '../lib/palettes'
+
 // The plush: wine-red faux fur drawn with SVG filters (no image), for the
 // envelope and the band behind the place and dress code.
 //
@@ -7,8 +9,9 @@
 // of brushed plush.
 
 // Rendered once per invitation; the envelope parts and the band refer to
-// these ids.
-export function FurDefs() {
+// these ids. `palette`: the fur's colours (lib/palettes.js).
+export function FurDefs({ palette = PALETTES[0] }) {
+  const p = palette
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
       <defs>
@@ -56,16 +59,16 @@ export function FurDefs() {
           <stop offset="0" stopColor="#FBF7EF" /><stop offset="1" stopColor="#E9DFCF" />
         </radialGradient>
         <linearGradient id="bdp-gb" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#5A0C16" /><stop offset="1" stopColor="#3A060D" />
+          <stop offset="0" stopColor={p.back[0]} /><stop offset="1" stopColor={p.back[1]} />
         </linearGradient>
         <radialGradient id="bdp-gp" cx=".35" cy=".35" r=".9">
-          <stop offset="0" stopColor="#8A1A2A" /><stop offset=".6" stopColor="#6C1120" /><stop offset="1" stopColor="#4A0912" />
+          <stop offset="0" stopColor={p.pocket[0]} /><stop offset=".6" stopColor={p.pocket[1]} /><stop offset="1" stopColor={p.pocket[2]} />
         </radialGradient>
         <radialGradient id="bdp-gf" cx=".45" cy=".3" r=".9">
-          <stop offset="0" stopColor="#821A2B" /><stop offset=".65" stopColor="#6A1120" /><stop offset="1" stopColor="#560C17" />
+          <stop offset="0" stopColor={p.flap[0]} /><stop offset=".65" stopColor={p.flap[1]} /><stop offset="1" stopColor={p.flap[2]} />
         </radialGradient>
         <linearGradient id="bdp-gband" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#701425" /><stop offset=".5" stopColor="#5C0E1A" /><stop offset="1" stopColor="#470912" />
+          <stop offset="0" stopColor={p.band[0]} /><stop offset=".5" stopColor={p.band[1]} /><stop offset="1" stopColor={p.band[2]} />
         </linearGradient>
       </defs>
     </svg>
@@ -93,9 +96,9 @@ export function Envelope({ className = '', children, seal }) {
         <g filter="url(#bdp-fur-flap)"><path d="M40 0 L500 0 Q540 0 540 40 L540 46 L300 250 Q270 276 240 250 L0 46 L0 40 Q0 0 40 0 Z" fill="url(#bdp-gf)" /></g>
         {seal != null && String(seal).trim() !== '' && (
           <g className="seal">
-            <circle cx="270" cy="252" r="40" fill="#3A060D" opacity=".22" transform="translate(0 4)" style={{ filter: 'blur(3px)' }} />
+            <circle cx="270" cy="252" r="40" fill="var(--deep)" opacity=".22" transform="translate(0 4)" style={{ filter: 'blur(3px)' }} />
             <circle cx="270" cy="252" r="40" fill="url(#bdp-gseal)" />
-            <circle cx="270" cy="252" r="33" fill="none" stroke="#6B0F1C" strokeOpacity=".45" strokeWidth="1.2" />
+            <circle cx="270" cy="252" r="33" fill="none" stroke="var(--wine)" strokeOpacity=".45" strokeWidth="1.2" />
             <text x="270" y="252" textAnchor="middle" dominantBaseline="central" className="seal-n">{seal}</text>
           </g>
         )}

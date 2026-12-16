@@ -8,6 +8,7 @@ import Intro from './components/Intro'
 import { FurDefs } from './components/Plush'
 import { Closing, Countdown, DateBlock, Hero, PlaceBand, Program, Rsvp, WishBook, Welcome } from './components/Sections'
 import { musicOn, onMusic, setMusic, stopSound } from './lib/music'
+import { paletteOf } from './lib/palettes'
 
 // Thin Noto Serif Armenian for the words, Cormorant Garamond for the
 // numerals (it has no Armenian).
@@ -24,6 +25,9 @@ function MusicButton() {
 }
 
 function BdPlushBody({ editing, isEditing }) {
+  const { data } = useInvitationContent()
+  // the chosen colours (lib/palettes.js): the fur, and the accent of the words
+  const palette = paletteOf(data.palette)
   const [go, setGo] = useState(editing)
   useEffect(() => () => stopSound(), [])
 
@@ -36,8 +40,8 @@ function BdPlushBody({ editing, isEditing }) {
   }, [go])
 
   return (
-    <div className={`bdp${go ? ' go' : ''}${isEditing ? ' editing' : ''}`}>
-      <FurDefs />
+    <div className={`bdp${go ? ' go' : ''}${isEditing ? ' editing' : ''}`} style={{ '--wine': palette.accent, '--deep': palette.deep }}>
+      <FurDefs palette={palette} />
       <Intro editing={editing} onDone={() => setGo(true)} />
       <Section id="cover"><Hero /></Section>
       <main className="page">

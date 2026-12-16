@@ -46,6 +46,38 @@ function InvitationLangSwitch({ slug, current }) {
 
 const noop = () => {}
 
+// «Գույնը»: a design with a few colour sets (registry `palettes`, e.g.
+// bd-plush) lets the visitor pick one right on the preview. It is kept
+// with their other edits (data.palette), so the order carries it.
+const PALETTE_WORD = { hy: 'Գույնը', ru: 'Цвет', en: 'Colour' }
+const paletteBarStyle = { ...floatingBtnStyle, position: 'fixed', bottom: 16, right: 16, zIndex: 200, padding: '6px 10px', gap: 8, alignItems: 'center' }
+function PaletteSwitch({ palettes }) {
+  const { data, setField } = useInvitationContent()
+  const { lang } = useLang()
+  if (!palettes?.length) return null
+  const current = data.palette || palettes[0].id
+  return (
+    <div role="radiogroup" aria-label={PALETTE_WORD[lang]} style={paletteBarStyle}>
+      <span style={{ fontSize: 12, opacity: 0.8, marginRight: 2 }}>{PALETTE_WORD[lang]}</span>
+      {palettes.map((p) => {
+        const on = p.id === current
+        const name = p.name[lang] || p.name.hy
+        return (
+          <button
+            key={p.id} type="button" role="radio" aria-checked={on} aria-label={name} title={name}
+            onClick={() => setField('palette', p.id)}
+            style={{
+              width: 22, height: 22, padding: 0, borderRadius: '50%', cursor: 'pointer', background: p.swatch,
+              border: '2px solid #fff', boxShadow: on ? `0 0 0 2px ${p.swatch}` : '0 0 0 1px rgba(0,0,0,.18)',
+              transform: on ? 'scale(1.08)' : 'none', transition: 'transform .2s, box-shadow .2s',
+            }}
+          />
+        )
+      })}
+    </div>
+  )
+}
+
 // The order form under the invitation (web designs only — cards order
 // through /checkout). Not while editing; it mounts again afterwards, so it
 // picks up the edits just made.
@@ -248,6 +280,7 @@ function EditablePreview({ slug, entry, orderable }) {
         onGuide={() => setGuideOpen(true)}
       />
       <Invitation />
+      <PaletteSwitch palettes={entry.palettes} />
       <OrderBelow design={orderable} />
       {hasWizard && <WizardHost slug={slug} open={wizardOpen} setOpen={setWizardOpen} />}
       <GuideHost slug={slug} hasWizard={hasWizard} wizardOpen={hasWizard && wizardOpen} open={guideOpen} setOpen={setGuideOpen} />

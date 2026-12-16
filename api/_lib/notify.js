@@ -1,5 +1,6 @@
 import { addonName } from '../../src/site/addons.js'
 import { favorById } from '../../src/site/favors.js'
+import { PALETTES as PLUSH_PALETTES } from '../../src/site/invitations/bd-plush/lib/palettes.js'
 
 // Tells Siloona about new orders, custom-design requests and payments in
 // Telegram — optional: set TELEGRAM_BOT_TOKEN (from @BotFather) and
@@ -88,6 +89,15 @@ const orderPageLine = (order, siteUrl) => {
 
 const LANG_NAME_HY = { hy: 'Հայերեն', ru: 'Ռուսերեն', en: 'Անգլերեն' }
 
+// The colours the customer picked on the preview (content.palette, e.g.
+// bd-plush's lib/palettes.js).
+function paletteLine(order) {
+  const id = order.customization?.content?.palette
+  if (!id || typeof id !== 'string') return ''
+  const p = PLUSH_PALETTES.find((x) => x.id === id)
+  return `🎨 Գույնը՝ ${p ? p.name.hy : id.slice(0, 40)}`
+}
+
 // «🎁 Տարոսիկների հարցում» — a request from the /favors page.
 export function favorsText(order, siteUrl) {
   const z = order.customization || {}
@@ -119,6 +129,7 @@ export function orderText(order, siteUrl) {
     order.customization?.eventDate ? `Ամսաթիվ՝ ${order.customization.eventDate}` : '',
     custom && order.customization.notes ? `Գաղափարը՝ ${order.customization.notes.slice(0, 300)}` : '',
     custom ? '' : draftLine(order),
+    custom ? '' : paletteLine(order),
     ...addonLines(order.addons),
     order.print_interest ? '🖨 Հետաքրքրված է տպագրով և տարոսիկներով' : '',
     `Գումար՝ ${amd(order.amount)}`,

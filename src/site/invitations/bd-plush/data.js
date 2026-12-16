@@ -9,6 +9,8 @@
 // eventDate drives every displayed date: the cover, the date block, the
 // countdown and the calendar link.
 export const bdPlushDefaultData = {
+  // the plush's colours (lib/palettes.js): wine | emerald | navy | chocolate | rose
+  palette: 'wine',
   person: { name: 'Լիլիթ', age: '30' },
   eventDate: '2027-02-20T19:00:00',
   intro: { hint: 'Հպեք՝ բացելու համար' },

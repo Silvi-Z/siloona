@@ -1468,3 +1468,27 @@ test('a new account only with a paid order', async () => {
   assert.equal(taken.status, 409)
   assert.equal(taken.json.error, 'email_taken')
 })
+
+// bd-plush: the colours picked on the preview (content.palette) go with the
+// order, reach the invitation, and Telegram names them.
+test('the plush colours chosen on the preview go with the order', async () => {
+  const sent = []
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async (url, opts) => {
+    if (String(url).startsWith('https://api.telegram.org/')) { sent.push(JSON.parse(opts.body).text); return new Response('{"ok":true}', { status: 200 }) }
+    return realFetch(url, opts)
+  }
+  Object.assign(process.env, { TELEGRAM_BOT_TOKEN: 'test-bot', TELEGRAM_CHAT_ID: '42' })
+  try {
+    const o = await newOrder({ designId: 'bd-plush', customization: { content: { palette: 'emerald' } } })
+    assert.ok(sent.some((t) => t.includes(`№ ${o.orderNumber}`) && t.includes('🎨 Գույնը՝ Զմրուխտ')), sent.join('|'))
+    await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `P-${o.orderNumber}` } })
+    const code = (await status(o)).json.invitationCode
+    const page = await call('GET', `/api/invitations?code=${code}`)
+    assert.equal(page.json.content.palette, 'emerald')
+  } finally {
+    globalThis.fetch = realFetch
+    delete process.env.TELEGRAM_BOT_TOKEN
+    delete process.env.TELEGRAM_CHAT_ID
+  }
+})
