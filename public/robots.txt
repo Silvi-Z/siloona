@@ -9,3 +9,5 @@ Disallow: /ru/my-orders
 Disallow: /en/checkout/
 Disallow: /en/my-orders
 Disallow: /api/
+
+Sitemap: https://www.siloona.am/sitemap.xml

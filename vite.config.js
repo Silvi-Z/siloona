@@ -90,6 +90,41 @@ function localizedHtml() {
   }
 }
 
+// /sitemap.xml for search engines, written by the build: the site's public
+// pages and every design's page (/invitations/design/:id — web designs on
+// sale, read from designCatalog.js), each in all three languages. No
+// previews, checkout, guests' invitations (/i/), sign-in or dashboard.
+const SITEMAP_ORIGIN = 'https://www.siloona.am'
+const SITEMAP_PAGES = ['/', '/invitations', '/invitation-cards', '/favors', '/prices', '/about', '/terms', '/privacy', '/refund']
+
+function designPageIds(root) {
+  const src = fs.readFileSync(path.join(root, 'src/site/designCatalog.js'), 'utf8')
+  const web = src.slice(src.indexOf('export const WEB_DESIGNS'), src.indexOf('export const CARD_DESIGNS'))
+  // one entry per "id: '…'" up to the next one
+  const parts = web.split(/\n\s*id: '/).slice(1)
+  return parts
+    .map((p) => ({ id: p.slice(0, p.indexOf("'")), body: p }))
+    .filter(({ body }) => /kind: 'web'/.test(body) && !/available: false/.test(body))
+    .map(({ id }) => id)
+}
+
+function sitemap() {
+  let outDir
+  let root
+  return {
+    name: 'siloona-sitemap',
+    apply: 'build',
+    configResolved(c) { root = c.root; outDir = path.resolve(c.root, c.build.outDir) },
+    closeBundle() {
+      const paths = [...SITEMAP_PAGES, ...designPageIds(root).map((id) => `/invitations/design/${id}`)]
+      const url = (lang, p) => `${SITEMAP_ORIGIN}${lang === 'hy' ? '' : `/${lang}`}${p === '/' && lang !== 'hy' ? '' : p}`
+      const urls = paths.flatMap((p) => ['hy', 'ru', 'en'].map((lang) => `  <url><loc>${url(lang, p)}</loc></url>`))
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+      fs.writeFileSync(path.join(outDir, 'sitemap.xml'), xml)
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   // Server-only variables from .env.local (SUPABASE_SERVICE_ROLE_KEY,
   // ARCA_*, IDRAM_*) for the dev API above. They are NOT exposed to the
@@ -98,7 +133,7 @@ export default defineConfig(({ mode }) => {
   for (const [k, v] of Object.entries(env)) if (process.env[k] === undefined) process.env[k] = v
 
   return {
-    plugins: [react(), devApi(), localizedHtml()],
+    plugins: [react(), devApi(), localizedHtml(), sitemap()],
     server: {
       host: '0.0.0.0',
       port: 5173,

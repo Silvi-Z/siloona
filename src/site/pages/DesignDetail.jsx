@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { findDesign } from '../designCatalog'
-import { CATEGORY_LABELS_I18N, designName, designTitle } from '../designI18n'
+import { CATEGORY_LABELS_I18N, designName, designTitle, designType } from '../designI18n'
 import { DesignThumb } from '../DesignCard'
 import EclipseCard from '../EclipseCard'
 import PriceOptions from '../PriceOptions'
@@ -18,7 +18,7 @@ const TEXT = {
   hy: {
     back: 'Բոլոր հրավիրատոմսերը', notFound: 'Այս դիզայնը չի գտնվել։',
     live: 'Կենդանի դեմո', liveHint: 'Թերթեք հրավերը հենց այստեղ՝ ինչպես հյուրը կտեսնի հեռախոսում։',
-    full: 'Բացել ամբողջ էկրանով', zoom: 'Մեծացնել', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
+    full: 'Բացել ամբողջ էկրանով', zoom: 'Մեծացնել', digital: 'թվային հրավեր', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
     langs: 'Հրավերի լեզուները', included: 'Ներառված է', free: 'անվճար',
     addons: 'Կարելի է ավելացնել', addonsHint: 'Հավելումներն ընտրվում են պատվիրելիս։',
     how: 'Ինչպես է աշխատում', steps: ['Ընտրում եք տարբերակը՝ «Լրացնում եմ ինքս» կամ «Պատրաստում է Siloona-ն»։', 'Լրացնում եք անունները, ամսաթիվը, վայրերը և լուսանկարները։', 'Ստանում եք հրավերի հղումը և ուղարկում հյուրերին։'],
@@ -27,7 +27,7 @@ const TEXT = {
   ru: {
     back: 'Все приглашения', notFound: 'Этот дизайн не найден.',
     live: 'Живое демо', liveHint: 'Пролистайте приглашение прямо здесь — так его увидит гость на телефоне.',
-    full: 'Открыть на весь экран', zoom: 'Увеличить', choose: 'Заказать', option: 'Как подготовить',
+    full: 'Открыть на весь экран', zoom: 'Увеличить', digital: 'цифровое приглашение', choose: 'Заказать', option: 'Как подготовить',
     langs: 'Языки приглашения', included: 'Включено', free: 'бесплатно',
     addons: 'Можно добавить', addonsHint: 'Дополнения выбираются при заказе.',
     how: 'Как это работает', steps: ['Выбираете вариант: «Заполню сам(а)» или «Подготовит Siloona».', 'Заполняете имена, дату, места и фотографии.', 'Получаете ссылку на приглашение и отправляете гостям.'],
@@ -36,7 +36,7 @@ const TEXT = {
   en: {
     back: 'All invitations', notFound: 'This design was not found.',
     live: 'Live demo', liveHint: 'Scroll the invitation right here — exactly as a guest will see it on their phone.',
-    full: 'Open full screen', zoom: 'Enlarge', choose: 'Order', option: 'How it’s made',
+    full: 'Open full screen', zoom: 'Enlarge', digital: 'digital invitation', choose: 'Order', option: 'How it’s made',
     langs: 'Invitation languages', included: 'Included', free: 'free',
     addons: 'You can add', addonsHint: 'Add-ons are chosen when you order.',
     how: 'How it works', steps: ['Pick an option: “I’ll fill it in myself” or “Siloona prepares it”.', 'Fill in the names, date, places and photos.', 'Get the invitation link and send it to your guests.'],
@@ -53,7 +53,8 @@ export default function DesignDetail() {
   const { lang, to } = useLang()
   const t = useText(TEXT)
   const design = findDesign(id)
-  useSeo(design ? `${designTitle(design, lang)} — Siloona` : null)
+  // «Rouge · Հարսանիք · թվային հրավեր — Siloona»
+  useSeo(design ? `${designName(design)} · ${designType(design, lang)} · ${t.digital} — Siloona` : null)
   const [opt, setOpt] = useState('diy')
   // The order dialog. It opens from «Պատվիրել», or straight away when the
   // page is reached from an old /checkout link (?order=1&option=…).
