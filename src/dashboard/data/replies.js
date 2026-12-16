@@ -4,7 +4,8 @@
 // (supabase/guest-links.sql), and this reads those rows — on load and
 // then every minute — and applies them like the organizer would by hand:
 //   open   the guest opened their link → inviteOpenedAt, the views count
-//   rsvp   their answer → rsvp status, companions, note, answer time;
+//   rsvp   their answer → rsvp status, companions, note, answer time, and
+//          the answers to the couple's own questions (answers);
 //          an answer through the general link finds the guest by name,
 //          or adds them (submitPublicRsvp, same as the preview's form)
 // Each event remembers the last reply it has taken in (inv.lastReply), so
@@ -33,6 +34,7 @@ function applyReply(ev, r) {
   } else {
     g = submitPublicRsvp(ev, { name: r.guest_name, status: r.status, plus: r.plus || 0, note: r.note || '' }).guest;
   }
+  if (r.answers && typeof r.answers === 'object') g.answers = r.answers;
   g.at = at;
   if (!g.inviteOpenedAt) g.inviteOpenedAt = at;
   logActivity(ev, `${r.guest_name} — ${r.status === 'confirmed' ? 'կգա' : 'չի գա'} (հրավերի հղումով)`, 'page:rsvp', r.status === 'confirmed' ? 'var(--sage)' : 'var(--rose)');
@@ -62,13 +64,17 @@ export function syncReplies() {
   if (running) return running;
   running = (async () => {
     const since = Math.min(...EVENTS.map(e => e.inv?.lastReply || 0));
-    const { data, error } = await supabase
+    const ask = (cols) => supabase
       .from('event_replies')
-      .select('id, event_id, guest_token, kind, guest_name, status, plus, note, created_at')
+      .select(cols)
       .in('event_id', EVENTS.map(e => e.id))
       .gt('id', since)
       .order('id')
       .limit(2000);
+    const COLS = 'id, event_id, guest_token, kind, guest_name, status, plus, note, created_at';
+    let { data, error } = await ask(`${COLS}, answers`);
+    // before supabase/event-answers.sql has run there's no answers column
+    if (error && /answers/.test(error.message || '')) ({ data, error } = await ask(COLS));
     if (error) {
       // e.g. supabase/guest-links.sql not run yet — the dashboard works as before
       if (!/event_replies/.test(error.message || '')) console.error('Siloona: replies not loaded', error);

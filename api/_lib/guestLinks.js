@@ -3,6 +3,10 @@ import { HttpError } from './http.js'
 import { seatingPlan, seatingView } from './seating.js'
 import { eventIdForInvitationCode, liveOrderForEvent } from './orderEvents.js'
 import { invitationFeatures } from '../../src/site/addons.js'
+import { cleanAnswers } from '../../src/site/rsvpQuestions.js'
+import { rsvpQuestionsOf } from './orders.js'
+import { wishesView } from './wishes.js'
+import { thankYouView } from './thankYou.js'
 
 // Guests' links to a dashboard event's invitation:
 //   siloona.am/i/<event slug>             the general link
@@ -92,6 +96,11 @@ export async function seatingPlanForEvent(store, row, known) {
   return seatingPlan(store, { invitation_id: inv.id })
 }
 
+// The couple's own RSVP questions on an event's page: those of the linked
+// order's invitation, with the add-on — the same rule as /i/<code>
+// (orders.js publicInvitation).
+const eventQuestions = ({ inv, features }) => (inv && features.includes('extra_rsvp_question') ? rsvpQuestionsOf(inv) : [])
+
 function findGuest(row, token) {
   if (!token) return null
   if (!TOKEN.test(token)) throw notFound()
@@ -108,6 +117,11 @@ export async function publicEventInvitation(store, slug, token) {
   const inv = d.inv || {}
   const guest = findGuest(row, token)
   const known = await eventFeatures(store, row)
+  // what the paid order brings, as on its own page (orders.js publicInvitation):
+  // the couple's questions, the wishes book (whether it's open), the thank-you page
+  const rsvpQuestions = eventQuestions(known)
+  const wishes = known.inv ? wishesView(row.order, known.inv) : null
+  const thankYou = known.inv ? await thankYouView(store, row.order, known.inv) : null
   // Counted for the dashboard («բացել է»); never blocks the page.
   try { await store.insertReply({ event_id: row.id, guest_token: guest ? token : null, kind: 'open' }) } catch (e) { console.error('[invitations] open not logged:', e.message) }
   return {
@@ -133,6 +147,9 @@ export async function publicEventInvitation(store, slug, token) {
     guest: guest ? { first: guest.first || '', last: guest.last || '', companions: guest.companions || 0 } : null,
     seating: seatingView(await seatingPlanForEvent(store, row, known)),
     features: known.features,
+    ...(rsvpQuestions.length ? { rsvpQuestions } : {}),
+    ...(wishes ? { wishes } : {}),
+    ...(thankYou ? { thankYou } : {}),
   }
 }
 
@@ -147,10 +164,14 @@ export async function submitEventRsvp(store, body) {
   const status = body.status === 'confirmed' || body.status === 'declined' ? body.status : null
   if (!status) fields.status = 'Ընտրեք պատասխանը։'
   if (Object.keys(fields).length) throw new HttpError(422, 'invalid', Object.values(fields)[0], fields)
+  // the couple's own questions (only with the add-on); unknown answers are dropped
+  const { answers, missing } = cleanAnswers(eventQuestions(await eventFeatures(store, row)), body.answers)
+  if (missing.length) throw new HttpError(422, 'invalid', `Պատասխանեք՝ «${missing[0]}»։`)
   const maxPlus = Math.min(20, Math.max(0, Number(row.data.info?.maxPlus ?? 2) || 0))
   const plus = status === 'confirmed' ? Math.min(maxPlus, Math.max(0, Math.floor(Number(body.plus) || 0))) : 0
   await store.insertReply({
     event_id: row.id, guest_token: guest ? token : null, kind: 'rsvp',
     guest_name: name, status, plus, note: str(body.note, 500) || null,
+    ...(Object.keys(answers).length ? { answers } : {}),
   })
 }

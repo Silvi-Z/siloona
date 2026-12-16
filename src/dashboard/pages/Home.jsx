@@ -12,6 +12,7 @@ import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openImportModal } from '../modals/GroupsModal';
 import { openSendInvites } from '../modals/SendInvitesModal';
+import { answerCells, answerColumns, wishesBookHref } from '../data/orderLinks';
 import '../home.css';
 
 // «Գլխավոր» — the customer's first screen: how many days are left, who is
@@ -53,8 +54,8 @@ const csvOf = rows => rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,
 function guestCsv(ev, list) {
   const wed = ev.type === 'wedding';
   return csvOf([
-    ['Անուն', 'Ազգանուն', ...(wed ? ['Կողմ'] : []), 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Պատասխան', 'Մարդ', 'Ուղեկցողներ', 'Հրավերի ալիք', 'Հրավերի կարգավիճակ', 'Ներկայություն', 'Սեղան', 'Նշումներ'],
-    ...list.map(g => [g.first, g.last, ...(wed ? [g.side ? GUEST_SIDE[g.side] : ''] : []), grp(ev, g.group).name, g.family, g.phone, g.email, RSVP[g.rsvp].l, ppl(g), g.companions, CHANNELS[g.channel]?.l, INVITE_ST[g.inviteStatus]?.l, ATT[g.att]?.l, tableById(ev, g.table)?.name || '', g.notes]),
+    ['Անուն', 'Ազգանուն', ...(wed ? ['Կողմ'] : []), 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Պատասխան', 'Մարդ', 'Ուղեկցողներ', 'Հրավերի ալիք', 'Հրավերի կարգավիճակ', 'Ներկայություն', 'Սեղան', 'Նշումներ', ...answerColumns(ev)],
+    ...list.map(g => [g.first, g.last, ...(wed ? [g.side ? GUEST_SIDE[g.side] : ''] : []), grp(ev, g.group).name, g.family, g.phone, g.email, RSVP[g.rsvp].l, ppl(g), g.companions, CHANNELS[g.channel]?.l, INVITE_ST[g.inviteStatus]?.l, ATT[g.att]?.l, tableById(ev, g.table)?.name || '', g.notes, ...answerCells(ev, g)]),
   ]);
 }
 function downloadCsv(name, text) {
@@ -147,6 +148,11 @@ export default function Home() {
           <button onClick={copyLink}>Պատճենել</button>
         </div>
       </section>
+
+      {/* «Մաղթանքների գիրք»: the couple's page with the wishes (only with the add-on) */}
+      {wishesBookHref(ev) && (
+        <p style={{ margin: '14px 0 0' }}><a className="link" href={wishesBookHref(ev)} target="_blank" rel="noopener noreferrer">Մաղթանքների գիրք →</a></p>
+      )}
 
       {pub && s.pR > 0 && d >= 0 && (
         <div className="gh-nudge">

@@ -13,6 +13,7 @@ import { TODAY, dayDiff, num, sum } from '../utils/format';
 import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
+import { answerCells, answerColumns } from '../data/orderLinks';
 
 const GETTERS = (ev) => ({
   name: g => fullName(g).toLowerCase(), table: g => tableById(ev, g.table)?.name || '\uffff', group: g => grp(ev, g.group).name,
@@ -26,7 +27,7 @@ function guestRows(ev, f) {
     (!q || `${fullName(g)} ${g.family} ${g.notes}`.toLowerCase().includes(q) || (qd.length > 2 && /^\d+$/.test(qd) && g.phone.replace(/[\s+]/g, '').includes(qd))));
 }
 const csv = rows => rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-const guestCsv = (ev, list) => csv([['Անուն', 'Ազգանուն', 'Սեղան', 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Ալիք', 'RSVP', 'Ներկայություն', 'Հրավերի կարգավիճակ', 'Ուղեկցողներ', 'Նշումներ'], ...list.map(g => [g.first, g.last, tableById(ev, g.table)?.name || '', grp(ev, g.group).name, g.family, g.phone, g.email, CHANNELS[g.channel].l, RSVP[g.rsvp].l, ATT[g.att].l, INVITE_ST[g.inviteStatus].l, g.companions, g.notes])]);
+const guestCsv = (ev, list) => csv([['Անուն', 'Ազգանուն', 'Սեղան', 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Ալիք', 'RSVP', 'Ներկայություն', 'Հրավերի կարգավիճակ', 'Ուղեկցողներ', 'Նշումներ', ...answerColumns(ev)], ...list.map(g => [g.first, g.last, tableById(ev, g.table)?.name || '', grp(ev, g.group).name, g.family, g.phone, g.email, CHANNELS[g.channel].l, RSVP[g.rsvp].l, ATT[g.att].l, INVITE_ST[g.inviteStatus].l, g.companions, g.notes, ...answerCells(ev, g)])]);
 function copyText(dash, text, msg) { navigator.clipboard?.writeText(text).then(() => dash.toast(msg)); }
 
 export default function Guests() {

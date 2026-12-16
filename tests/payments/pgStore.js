@@ -34,6 +34,7 @@ export async function createPgStore() {
   await db.exec(fs.readFileSync(new URL('rsvp-questions.sql', root), 'utf8'))
   await db.exec(fs.readFileSync(new URL('wishes.sql', root), 'utf8'))
   await db.exec(fs.readFileSync(new URL('print-interest.sql', root), 'utf8'))
+  await db.exec(fs.readFileSync(new URL('event-answers.sql', root), 'utf8'))
   for (const u of Object.values(USERS)) {
     await db.query(`insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, '{"mode":"org"}')`, [u.id, u.email])
   }
@@ -93,7 +94,7 @@ export async function createPgStore() {
     getInvitationGuest: async (invitationId, token) => fix(await one('select id, display_name from invitation_guests where invitation_id = $1 and token = $2', [invitationId, token])),
     // what scripts/import-guests.js writes through Supabase
     addInvitationGuest: async (g) => fix(await one('insert into invitation_guests (invitation_id, token, display_name, name_key, phone, note) values ($1, $2, $3, $4, $5, $6) returning *', [g.invitation_id, g.token, g.display_name, g.name_key, g.phone ?? null, g.note ?? null])),
-    listRsvps: async (invitationId) => (await many('select guest_name, status, plus, note, created_at, answers, guest_id from invitation_rsvps where invitation_id = $1 order by id desc', [invitationId])).map(fix),
+    listRsvps: async (invitationId) => (await many('select id, guest_name, status, plus, note, created_at, answers, guest_id from invitation_rsvps where invitation_id = $1 order by id desc', [invitationId])).map(fix),
     rsvps: async (invitationId) => many('select guest_name, status, plus, note, guest_id from invitation_rsvps where invitation_id = $1 order by id', [invitationId]),
 
     async getUser(token) {
@@ -107,8 +108,8 @@ export async function createPgStore() {
       return fix(await one(`select id, owner_id, type, title, event_date, data from events where id = $1 or data -> 'inv' ->> 'slug' = $1 order by (id = $1) desc limit 1`, [slug]))
     },
     getOrderByEvent: async (eventId) => fix(await one('select * from orders where event_id = $1', [eventId])),
-    insertReply: async (r) => fix(await one('insert into event_replies (event_id, guest_token, kind, guest_name, status, plus, note) values ($1, $2, $3, $4, $5, $6, $7) returning *', [r.event_id, r.guest_token ?? null, r.kind, r.guest_name ?? null, r.status ?? null, r.plus ?? null, r.note ?? null])),
-    replies: async (eventId) => many('select guest_token, kind, guest_name, status, plus, note from event_replies where event_id = $1 order by id', [eventId]),
+    insertReply: async (r) => fix(await one('insert into event_replies (event_id, guest_token, kind, guest_name, status, plus, note, answers) values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb) returning *', [r.event_id, r.guest_token ?? null, r.kind, r.guest_name ?? null, r.status ?? null, r.plus ?? null, r.note ?? null, r.answers ? JSON.stringify(r.answers) : null])),
+    replies: async (eventId) => many('select guest_token, kind, guest_name, status, plus, note, answers from event_replies where event_id = $1 order by id', [eventId]),
     getSeatingPlan: async (target) => {
       const [col, val] = Object.entries(target)[0]
       if (!['invitation_id', 'event_id'].includes(col)) throw new Error('bad seating target')

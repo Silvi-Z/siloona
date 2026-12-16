@@ -1,6 +1,7 @@
 import { HttpError } from './http.js'
 import { featuresOf, invitationForOrder, invitationGuest, loadInvitation, loadOrderForCustomer } from './orders.js'
 import { cleanText } from '../../src/site/rsvpQuestions.js'
+import { loadPublished } from './guestLinks.js'
 
 // «Մաղթանքների գիրք» (the wishes add-on, supabase/wishes.sql). Guests
 // leave a wish on the invitation; only the couple reads them, on their own
@@ -31,11 +32,22 @@ export function wishesView(order, inv) {
   return { open: wishesOpen(order, inv) }
 }
 
+// The invitation a wish is for: a purchased one's 12-character code, or a
+// dashboard event's link (its slug, a guest's own token or none) — then the
+// book of the paid order linked to that event.
+async function wishInvitation(store, code) {
+  if (/^[0-9a-f]{12}$/.test(code)) return loadInvitation(store, code)
+  const row = await loadPublished(store, code)
+  const inv = await store.getInvitationByOrder(row.order.id)
+  if (!inv) throw new HttpError(404, 'wishes_off', 'Այս հրավերում մաղթանքների գիրք չկա։')
+  return { inv, order: row.order, event: true }
+}
+
 // A guest's wish. Plain text (no HTML), bounded, a honeypot for bots; the
 // endpoint is rate-limited per address (guestLinks.js LIMITS.wish).
 export async function submitWish(store, body) {
   if (cleanText(body.website, 200)) throw new HttpError(400, 'rejected', 'Հարցումը մերժվեց։')
-  const { inv, order } = await loadInvitation(store, String(body.code || ''))
+  const { inv, order, event: fromEvent } = await wishInvitation(store, String(body.code || ''))
   if (!featuresOf(order, inv).includes('wishes')) throw new HttpError(404, 'wishes_off', 'Այս հրավերում մաղթանքների գիրք չկա։')
   if (!wishesOpen(order, inv)) throw new HttpError(409, 'wishes_closed', 'Մաղթանքների ընդունումն ավարտվել է։')
   const name = cleanText(body.name, MAX_WISH_NAME)
@@ -47,7 +59,8 @@ export async function submitWish(store, body) {
   if (text.length < 2) fields.text = 'Գրեք Ձեր մաղթանքը։'
   if (text.length > MAX_WISH) fields.text = `Մաղթանքը պետք է լինի մինչև ${MAX_WISH} նիշ։`
   if (Object.keys(fields).length) throw new HttpError(422, 'invalid', Object.values(fields)[0], fields)
-  const guest = await invitationGuest(store, inv, order, cleanText(body.t, 40))
+  // a personal link of the purchased invitation (an event guest's token is the event's own)
+  const guest = fromEvent ? null : await invitationGuest(store, inv, order, cleanText(body.t, 40))
   await store.insertWish({ invitation_id: inv.id, guest_name: name, body: text, ...(guest ? { guest_id: guest.id } : {}) })
 }
 

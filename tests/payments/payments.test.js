@@ -820,8 +820,9 @@ test('rate limits refuse a flood from one address', async () => {
   try {
     await addEvent('E5')
     const codes = []
-    for (let i = 0; i < 22; i++) codes.push((await call('POST', '/api/invitations', { body: { slug: 'event-E5', name: 'Սպամ Սպամ', status: 'confirmed' } })).status)
-    assert.equal(codes.filter((c) => c === 201).length, 20)
+    // 60 per 10 minutes (a hall of guests on one Wi-Fi), then refused
+    for (let i = 0; i < 62; i++) codes.push((await call('POST', '/api/invitations', { body: { slug: 'event-E5', name: 'Սպամ Սպամ', status: 'confirmed' } })).status)
+    assert.equal(codes.filter((c) => c === 201).length, 60)
     assert.equal(codes.at(-1), 429)
   } finally {
     process.env.RATE_LIMITS = 'off'
@@ -1227,9 +1228,10 @@ test('wishes book: a fast flood from one address is refused', async () => {
   process.env.RATE_LIMITS = 'on'
   try {
     const codes = []
-    for (let i = 0; i < 7; i++) codes.push((await call('POST', '/api/invitations', { body: { wish: true, code, name: 'Արագ', text: `Մաղթանք ${i}` } })).status)
-    assert.deepEqual(codes.slice(0, 5), [201, 201, 201, 201, 201])
-    assert.equal(codes[6], 429)
+    // 30 per 10 minutes, then refused
+    for (let i = 0; i < 32; i++) codes.push((await call('POST', '/api/invitations', { body: { wish: true, code, name: 'Արագ', text: `Մաղթանք ${i}` } })).status)
+    assert.equal(codes.filter((c) => c === 201).length, 30)
+    assert.equal(codes.at(-1), 429)
   } finally { process.env.RATE_LIMITS = 'off' }
 })
 
@@ -1357,4 +1359,51 @@ test('the couple fills in seating and guests themselves on the order page (diy a
   await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: plain.orderId, action: 'manual_payment', method: 'cash', reference: `S-${plain.orderNumber}` } })
   assert.equal((await call('POST', '/api/orders/status', { body: { action: 'seating_get', id: plain.orderId, t: plain.token } })).status, 403)
   assert.equal((await call('POST', '/api/orders/status', { body: { action: 'guests_add', id: plain.orderId, t: plain.token, names: 'Ա Բ' } })).status, 403)
+})
+
+// A paid order with the couple's questions and the wishes book, linked to a
+// dashboard event: the event's page keeps both, its RSVPs keep the answers,
+// wishes go in through the event's link, and the answers guests gave before
+// linking come with the claim (one per name, the latest).
+test('a linked order keeps its questions, wishes and earlier answers in the dashboard', async () => {
+  const o = await newOrder({ designId: 'wd-noir', addons: ['extra_rsvp_question', 'wishes'] })
+  await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `L-${o.orderNumber}` } })
+  const code = (await status(o)).json.invitationCode
+  const set = await call('POST', '/api/orders/status', { body: { action: 'rsvp_questions', id: o.orderId, t: o.token, questions: [{ type: 'yesno', text: 'Տրանսպորտ', required: true }] } })
+  const [bus] = set.json.rsvpQuestions
+  const rsvp = (body) => call('POST', '/api/invitations', { body })
+  // answers on the order's own invitation, before linking (Գոհար twice: the latest counts)
+  assert.equal((await rsvp({ code, name: 'Գոհար Սարգսյան', status: 'confirmed', plus: 1, answers: { [bus.id]: 'yes' } })).status, 201)
+  assert.equal((await rsvp({ code, name: 'Արամ', status: 'declined', answers: { [bus.id]: 'no' } })).status, 201)
+  assert.equal((await rsvp({ code, name: 'Գոհար Սարգսյան', status: 'declined', answers: { [bus.id]: 'no' } })).status, 201)
+
+  await addEvent('L1', { paid: false })
+  const claim = (body) => call('POST', '/api/orders/status', { body: { action: 'claim', ...body }, token: USERS.customer.token })
+  const info = await claim({ id: o.orderId, t: o.token })
+  assert.equal(info.status, 200, info.text)
+  assert.deepEqual(info.json.addons.includes('wishes'), true)
+  const earlier = Object.fromEntries(info.json.rsvps.map((r) => [r.name, r]))
+  assert.deepEqual(Object.keys(earlier).sort(), ['Արամ', 'Գոհար Սարգսյան'])
+  assert.equal(earlier['Գոհար Սարգսյան'].status, 'declined', 'the latest answer of the same name')
+  assert.deepEqual(earlier['Գոհար Սարգսյան'].answers, { [bus.id]: 'no' })
+  assert.ok(Number.isInteger(earlier['Արամ'].id), 'an id for the guest «o<id>»')
+  assert.equal((await claim({ id: o.orderId, t: o.token, eventId: 'L1' })).status, 200)
+
+  // the event's page (and the order's own link, now the event's) has the questions and the book
+  for (const c of ['event-L1', code]) {
+    const page = await call('GET', `/api/invitations?code=${c}`)
+    assert.equal(page.json.kind, 'event')
+    assert.deepEqual(page.json.rsvpQuestions.map((q) => q.text), ['Տրանսպորտ'])
+    assert.deepEqual(page.json.wishes, { open: true })
+  }
+  // an RSVP through the event keeps its answers (a required one is required)
+  assert.equal((await rsvp({ slug: 'event-L1', name: 'Նոր Հյուր', status: 'confirmed' })).status, 422)
+  assert.equal((await rsvp({ slug: 'event-L1', name: 'Նոր Հյուր', status: 'confirmed', answers: { [bus.id]: 'yes', junk: 'x' } })).status, 201)
+  const replies = (await store.replies('L1')).filter((r) => r.kind === 'rsvp')
+  assert.deepEqual(replies.at(-1).answers, { [bus.id]: 'yes' })
+  // a wish through the event's link (and a guest's own) reaches the couple's book
+  assert.equal((await call('POST', '/api/invitations', { body: { wish: true, code: 'event-L1', name: 'Լուսինե', text: 'Սեր և երջանկություն' } })).status, 201)
+  assert.equal((await call('POST', '/api/invitations', { body: { wish: true, code: 'event-L1', t: 'AbCdEfGhJk23mnPq', name: 'Լուսինե Հ.', text: 'Շնորհավոր' } })).status, 201)
+  const book = await call('POST', '/api/orders/status', { body: { action: 'wishes', id: o.orderId, t: o.token } })
+  assert.deepEqual(book.json.wishes.map((w) => w.name).sort(), ['Լուսինե', 'Լուսինե Հ.'])
 })

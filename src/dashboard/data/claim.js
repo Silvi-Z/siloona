@@ -88,6 +88,15 @@ function fillFromOrder(ev, info, design) {
     const filled = info.details ? contentFromDetails(slug, info.details, lang) : prefillFromCustomization(slug, info.customization, lang);
     saveDesignEdit(ev, slug, deepMerge(deepMerge(defaultsFor(slug, lang), filled), info.content));
   }
+  // the answers guests already gave on the order's own invitation (one per
+  // name, the latest — api/_lib/orderEvents.js): into the guest list, as
+  // «o<id>» so linking again never adds them twice
+  for (const r of info.rsvps || []) {
+    if (!r?.name || !['confirmed', 'declined'].includes(r.status)) continue;
+    const { guest } = actions.submitPublicRsvp(ev, { id: `o${r.id}`, name: r.name, status: r.status, plus: r.plus || 0, note: r.note || '' });
+    if (r.answers) guest.answers = r.answers;
+    if (r.at) guest.at = new Date(r.at);
+  }
   // the order's invitation was already public: it stays so, now from here
   if (ev.inv.status !== 'published') { ev.inv.status = 'published'; ev.inv.published = new Date(); }
 }
@@ -118,6 +127,6 @@ export async function claimOrder({ id, t }) {
   fillFromOrder(ev, info, design);
   await persistNow(ev);
   const done = await ask({ id, t, eventId: ev.id });
-  LINKS.set(ev.id, { orderNumber: done.orderNumber, designId: info.designId, live: true });
+  LINKS.set(ev.id, { orderNumber: done.orderNumber, designId: info.designId, live: true, orderId: id, token: t, addons: info.addons || [] });
   return { eventId: ev.id, orderNumber: done.orderNumber, already: false };
 }

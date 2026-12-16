@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { ModalHeader } from '../components/Overlays';
 import { RSVP, ATT, CHANNELS, INVITE_ST, GUEST_SIDE } from '../data/constants';
 import { tablesOf, seatedAt, seatGuest } from '../data/seating';
@@ -9,6 +9,7 @@ import * as actions from '../data/actions';
 import Icon from '../utils/icons';
 import { openPublicPreview } from './PublicPreviewModal';
 import { openSendInvites } from './SendInvitesModal';
+import { answerRows } from '../data/orderLinks';
 
 function GuestFormBody({ dash, ev, guestId, presetGroup, onSaved }) {
   const existing = guestId ? ev.guests.find(g => g.id === guestId) : null;
@@ -167,6 +168,8 @@ function GuestDrawerBody({ dash, ev, guestId }) {
               : '—'}</dd>
             <dt>Ուղեկցողներ</dt><dd>{+g.companions ? `+${g.companions} · ընդամենը ${ppl(g)} մարդ` : 'Չկան'}</dd>
             <dt>Նշումներ</dt><dd>{g.notes || '—'}</dd>
+            {/* the couple's own RSVP questions and this guest's answers */}
+            {answerRows(ev, g).map(([q, a], i) => <Fragment key={i}><dt>{q}</dt><dd>{a}</dd></Fragment>)}
           </dl>
         </div>
         <div className="dr-sec">

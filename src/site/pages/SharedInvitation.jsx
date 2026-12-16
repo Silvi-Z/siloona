@@ -235,7 +235,7 @@ export default function SharedInvitation() {
   const onRsvp = rsvpOn
     ? (answer) => {
       const answers = data.rsvpQuestions?.length ? { answers: rsvpAnswers.current } : {}
-      sendRsvp(isEvent ? { slug: code, t: data.personal ? undefined : token, ...answer } : { code, t: token, ...answer, ...answers })
+      sendRsvp(isEvent ? { slug: code, t: data.personal ? undefined : token, ...answer, ...answers } : { code, t: token, ...answer, ...answers })
     }
     : undefined
   return (

@@ -15,6 +15,26 @@ import { loadOrderForCustomer } from './orders.js'
 
 const paid = (o) => o && o.payment_status === 'paid' && o.order_status !== 'cancelled'
 
+// The answers guests already gave on the order's own invitation
+// (invitation_rsvps), for the event's guest list: one per name — the
+// latest — with the couple's questions' answers. The dashboard adds them
+// as guests «o<id>», so linking again never adds them twice.
+async function earlierRsvps(store, order) {
+  const inv = await store.getInvitationByOrder(order.id)
+  if (!inv || !store.listRsvps) return []
+  const rows = [...await store.listRsvps(inv.id)]
+    .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.id - b.id)
+  const byName = new Map()
+  for (const r of rows) {
+    const name = String(r.guest_name || '').trim()
+    if (name) byName.set(name.toLowerCase(), {
+      id: r.id, name, status: r.status, plus: r.plus || 0, note: r.note || '',
+      answers: r.answers && typeof r.answers === 'object' ? r.answers : null, at: r.created_at,
+    })
+  }
+  return [...byName.values()]
+}
+
 export async function claimOrder(store, user, body = {}) {
   if (!user) throw new HttpError(401, 'sign_in', 'Մուտք գործեք Ձեր հաշիվ։')
   const order = await loadOrderForCustomer(store, body.id, body.t)
@@ -36,6 +56,9 @@ export async function claimOrder(store, user, body = {}) {
       customization: { names, eventDate, eventTime, venue },
       details: details || null,
       content: content || null,
+      // the add-ons' ids (the dashboard links the wishes book with them)
+      addons: (Array.isArray(order.addons) ? order.addons : []).map((x) => (typeof x === 'string' ? x : x?.id)).filter(Boolean),
+      rsvps: await earlierRsvps(store, order),
     }
   }
 

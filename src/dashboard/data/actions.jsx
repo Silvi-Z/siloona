@@ -207,12 +207,14 @@ export function saveRsvpSettings(ev, { deadline, maxPlus }) {
   if (deadline) ev.inv.deadline = fromISO(deadline);
   if (maxPlus != null) ev.info.maxPlus = +maxPlus;
 }
-export function submitPublicRsvp(ev, { name, status, plus, note }) {
-  let g = ev.guests.find(x => fullName(x).toLowerCase() === name.toLowerCase());
+// `id`: the guest's id when it comes from elsewhere (an order's earlier
+// answers, «o<id>», claim.js) — found again by it, so never added twice.
+export function submitPublicRsvp(ev, { name, status, plus, note, id }) {
+  let g = (id && ev.guests.find(x => x.id === id)) || ev.guests.find(x => fullName(x).toLowerCase() === name.toLowerCase());
   const isNew = !g;
   if (!g) {
     const [first, ...rest] = name.split(/\s+/);
-    g = { id: nid('g'), first, last: rest.join(' '), gender: F_NAMES.includes(first) ? 'f' : M_NAMES.includes(first) ? 'm' : 'n', group: (ev.groups.find(x => /^Այլ/.test(x.name)) || ev.groups[ev.groups.length - 1])?.id ?? null, family: '', phone: '', email: '', side: null, channel: 'whatsapp', rsvp: 'pending', att: 'unknown', companions: 0, notes: '', at: null, reminded: null, inviteToken: genInviteToken(), inviteStatus: 'draft', inviteSentAt: null, inviteOpenedAt: null };
+    g = { id: id || nid('g'), first, last: rest.join(' '), gender: F_NAMES.includes(first) ? 'f' : M_NAMES.includes(first) ? 'm' : 'n', group: (ev.groups.find(x => /^Այլ/.test(x.name)) || ev.groups[ev.groups.length - 1])?.id ?? null, family: '', phone: '', email: '', side: null, channel: 'whatsapp', rsvp: 'pending', att: 'unknown', companions: 0, notes: '', at: null, reminded: null, inviteToken: genInviteToken(), inviteStatus: 'draft', inviteSentAt: null, inviteOpenedAt: null };
     ev.guests.unshift(g);
   }
   g.companions = status === 'confirmed' ? plus : 0;
