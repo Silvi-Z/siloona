@@ -1,5 +1,5 @@
 import { HttpError } from './http.js'
-import { featuresOf, invitationForOrder, loadOrderForCustomer } from './orders.js'
+import { boughtOrGranted, featuresOf, invitationForOrder, loadOrderForCustomer } from './orders.js'
 import { seatingView } from './seating.js'
 import { parseRevealAt, prepareSeating } from '../../scripts/seating-csv.js'
 import { newGuestToken, prepareGuests } from '../../scripts/guests-csv.js'
@@ -21,7 +21,10 @@ async function couple(store, body, feature, missing) {
   const order = await loadOrderForCustomer(store, body.id, body.t)
   const inv = await invitationForOrder(store, order)
   if (!inv) throw new HttpError(409, 'not_paid', 'Սա կարելի է լրացնել վճարումից հետո։')
-  if (!featuresOf(order, inv).includes(feature)) throw new HttpError(403, 'no_addon', missing)
+  // the guest list here: only for orders that bought the personal greeting
+  // (it is in every invitation now, but this list was part of the add-on)
+  const has = feature === 'personal_greeting' ? boughtOrGranted(order, inv, feature) : featuresOf(order, inv).includes(feature)
+  if (!has) throw new HttpError(403, 'no_addon', missing)
   return { order, inv }
 }
 

@@ -191,7 +191,8 @@ export function publishInvitation(ev) {
 export function unpublishInvitation(ev) { ev.inv.status = 'draft'; }
 export function saveInvitationSettings(ev, data) {
   ev.inv.message = data.message.trim() || ev.inv.message;
-  if (data.deadline) ev.inv.deadline = fromISO(data.deadline);
+  // set by the customer: kept when the date changes (fixDeadline)
+  if (data.deadline) { ev.inv.deadline = fromISO(data.deadline); ev.inv.deadlineOwn = true; }
   ev.info.maxPlus = +data.maxPlus;
   ev.inv.langs = data.langs.length ? data.langs : ['hy'];
   ev.inv.rsvp = data.rsvp;
@@ -211,7 +212,7 @@ export function saveDesignContent(ev, slug, edits) {
 // RSVP rules that live on the event (not in a design's texts): the answer
 // deadline and how many companions one guest may bring. Saved on change.
 export function saveRsvpSettings(ev, { deadline, maxPlus }) {
-  if (deadline) ev.inv.deadline = fromISO(deadline);
+  if (deadline) { ev.inv.deadline = fromISO(deadline); ev.inv.deadlineOwn = true; }
   if (maxPlus != null) ev.info.maxPlus = +maxPlus;
 }
 // `id`: the guest's id when it comes from elsewhere (an order's earlier
@@ -278,19 +279,28 @@ export function saveDetails(ev, form) {
   return {};
 }
 
-// The RSVP deadline stays before the event: when the date changes (or the
-// deadline is after it) it moves to two weeks before — never into the past
-// while the event is still ahead, and at the latest the day before.
+// The RSVP deadline stays before the event. When the date changes (or the
+// deadline is after it): an event more than 21 days away → two weeks
+// before; a closer one → 3 days before, but not earlier than tomorrow and
+// not later than the day before. A deadline the customer set herself that
+// is still before the event is left alone.
+export function deadlineFor(date, today = new Date()) {
+  const t = new Date(today); t.setHours(0, 0, 0, 0);
+  const day = new Date(date); day.setHours(0, 0, 0, 0);
+  if (Math.round((day - t) / 86400000) > 21) return addDays(day, -14);
+  const dayBefore = addDays(day, -1);
+  let next = addDays(day, -3);
+  const tomorrow = addDays(t, 1);
+  if (next < tomorrow) next = tomorrow;
+  if (next > dayBefore) next = dayBefore;
+  return next;
+}
 export function fixDeadline(ev, dateChanged) {
   if (ev.dateUnset || !(ev.date instanceof Date)) return;
   const dl = ev.inv.deadline instanceof Date ? ev.inv.deadline : null;
-  if (!dateChanged && dl && dl < ev.date) return;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const dayBefore = addDays(ev.date, -1);
-  let next = addDays(ev.date, -14);
-  if (next < today) next = today;
-  if (next > dayBefore) next = dayBefore;
-  ev.inv.deadline = next;
+  const before = dl && dl < ev.date;
+  if (before && (!dateChanged || ev.inv.deadlineOwn)) return;
+  ev.inv.deadline = deadlineFor(ev.date);
 }
 
 /* ---------- Events ---------- */

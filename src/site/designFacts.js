@@ -105,7 +105,7 @@ export function similarDesigns(design, n = 4) {
 // `langs` is passed in (invitationDefaults.invitationLangs) so this module
 // stays light enough for the catalog page.
 // ---------------------------------------------------------------------------
-export const NEED_IDS = ['seating', 'personal_greeting', 'wishes', 'ru', 'en']
+export const NEED_IDS = ['seating', 'wishes', 'ru', 'en']
 
 export function rankDesigns({ category = null, needs = [], mood = null, langsOf = () => ['hy'] }, designs = WEB_DESIGNS) {
   return designs

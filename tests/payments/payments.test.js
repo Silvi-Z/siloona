@@ -1025,7 +1025,8 @@ test('personal links: the guest is greeted by name, nothing else leaks, unknown 
     const code = (await status(o)).json.invitationCode
     return { o, code, inv: await store.getInvitationByCode(code) }
   }
-  const withIt = await paid(['personal_greeting'])
+  // part of every invitation now: no add-on needed
+  const withIt = await paid([])
   const aram = 'AramAniToken0000000000001'
   const other = 'PetrosyanToken00000000002'
   await store.addInvitationGuest({ invitation_id: withIt.inv.id, token: aram, display_name: 'Արամ և Անի', name_key: nameKey('Արամ և Անի') })
@@ -1046,7 +1047,9 @@ test('personal links: the guest is greeted by name, nothing else leaks, unknown 
   const without = await paid([])
   await store.addInvitationGuest({ invitation_id: without.inv.id, token: 'NoFeatureToken0000000003', display_name: 'Լիլիթ', name_key: nameKey('Լիլիթ') })
   assert.equal((await call('GET', `/api/invitations?code=${without.code}&t=${aram}`)).json.personal, undefined)
-  assert.equal((await call('GET', `/api/invitations?code=${without.code}&t=NoFeatureToken0000000003`)).json.personal, undefined, 'without the add-on: no greeting')
+  assert.deepEqual((await call('GET', `/api/invitations?code=${without.code}&t=NoFeatureToken0000000003`)).json.personal, { name: 'Լիլիթ' }, 'every invitation greets its own guests')
+  // no longer sold: a new order can't buy it
+  assert.equal((await call('POST', '/api/orders', { body: orderBody({ designId: 'wd-noir', addons: ['personal_greeting'] }) })).status, 422)
 
   // the RSVP from a personal link is remembered with that guest
   assert.equal((await call('POST', '/api/invitations', { body: { code: withIt.code, t: aram, name: 'Արամ և Անի', status: 'confirmed', plus: 1 } })).status, 201)
@@ -1313,9 +1316,10 @@ test('order page: «checking the payment» only while a payment is really going 
 
 test('add-ons: a paid add-on is on whatever the option — diy or assisted', async () => {
   for (const option of ['diy', 'assisted']) {
-    const o = await newOrder({ designId: 'wd-noir', option, addons: ['seating', 'personal_greeting', 'wishes'] })
+    const o = await newOrder({ designId: 'wd-noir', option, addons: ['seating', 'wishes'] })
     await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `O-${o.orderNumber}` } })
     const page = await call('GET', `/api/invitations?code=${(await status(o)).json.invitationCode}`)
+    // (the personal greeting comes with every invitation)
     for (const f of ['seating', 'personal_greeting', 'wishes']) assert.ok(page.json.features.includes(f), `${option}: ${f}`)
     assert.equal(page.json.seating, null, `${option}: the section waits for its list`)
   }
@@ -1323,10 +1327,13 @@ test('add-ons: a paid add-on is on whatever the option — diy or assisted', asy
 
 test('the couple fills in seating and guests themselves on the order page (diy and assisted)', async () => {
   for (const option of ['diy', 'assisted']) {
-    const o = await newOrder({ designId: 'wd-noir', option, addons: ['seating', 'personal_greeting'] })
+    const o = await newOrder({ designId: 'wd-noir', option, addons: ['seating'] })
     const act = (action, extra = {}) => call('POST', '/api/orders/status', { body: { action, id: o.orderId, t: o.token, ...extra } })
     assert.equal((await act('seating_get')).status, 409, 'not before payment')
     await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `S-${o.orderNumber}` } })
+    // the second guest list only for an order that bought the greeting (an old one)
+    assert.deepEqual((await status(o)).json.setup, { seating: true, guests: false, liveSchedule: false })
+    await store.db.query(`update orders set addons = addons || '[{"id":"personal_greeting","price":3000}]'::jsonb where id = $1`, [o.orderId])
     const st = await status(o)
     assert.deepEqual(st.json.setup, { seating: true, guests: true, liveSchedule: false })
     const code = st.json.invitationCode

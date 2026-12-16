@@ -13,6 +13,7 @@ export { eventDesignContent, setDesignField, unifyEventDates } from './src/dashb
 export { rowToEvent, setSyncClient, setSyncOwner, persistNow } from './src/dashboard/data/sync.js'
 export { detailFields } from './src/site/invitationDetails.js'
 export { getByPath } from './src/site/invitations/shared/pathUtils.js'
+export { deadlineFor, fixDeadline } from './src/dashboard/data/actions.jsx'
 export { INVITATION_DEFAULTS } from './src/site/invitationDefaults.js'
 `)
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -70,4 +71,26 @@ test('an order with no date: no invented date, saved without one', async () => {
   await m.persistNow(ev)
   assert.equal(written.event_date, null)
   assert.equal('dateUnset' in written.data, false)
+})
+
+// The RSVP deadline (actions.jsx fixDeadline): more than 21 days away → two
+// weeks before; closer → 3 days before, not earlier than tomorrow, not later
+// than the day before; the customer's own deadline before the event stays.
+test('the reply deadline: two weeks, or 3 days, never today', () => {
+  const today = new Date(2027, 0, 10)
+  const at = (days) => new Date(2027, 0, 10 + days)
+  assert.equal(iso(m.deadlineFor(at(40), today)), iso(at(26)), 'far away: 14 days before')
+  assert.equal(iso(m.deadlineFor(at(10), today)), iso(at(7)), 'close: 3 days before')
+  assert.equal(iso(m.deadlineFor(at(3), today)), iso(at(1)), 'not earlier than tomorrow')
+  assert.equal(iso(m.deadlineFor(at(1), today)), iso(at(0)), 'at the latest the day before')
+  // her own deadline, still before the new date: kept
+  const ev = m.rowToEvent(eventRow({ inv: { design: SLUG, deadline: '2027-12-20T00:00:00.000Z', deadlineOwn: true } }))
+  ev.date = new Date(2027, 11, 28)
+  m.fixDeadline(ev, true)
+  assert.equal(iso(ev.inv.deadline), iso(new Date('2027-12-20T00:00:00.000Z')))
+  // not her own: moves with the date
+  ev.inv.deadlineOwn = false
+  m.fixDeadline(ev, true)
+  assert.notEqual(iso(ev.inv.deadline), iso(new Date('2027-12-20T00:00:00.000Z')))
+  assert.ok(ev.inv.deadline < ev.date)
 })

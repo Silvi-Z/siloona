@@ -75,7 +75,7 @@ export const PRICE_OPTIONS = ['diy', 'assisted']
 // browser's total is never trusted. 0 = included in every invitation.
 export const ADDON_PRICES = {
   calendar: 0,
-  personal_greeting: 3000,
+  personal_greeting: 0,
   seating: 4000,
   live_schedule: 3000,
   extra_rsvp_question: 1000,

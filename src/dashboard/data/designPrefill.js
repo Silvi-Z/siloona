@@ -129,6 +129,14 @@ export function hasSampleData(ev) {
   return keys.some((k) => str(demo[k]) && str(now[k]) === str(demo[k]));
 }
 
+// The time the invitation shows (its own, or the design's sample when the
+// event has none) — what the dashboard's countdown counts to. 'HH:MM' or ''.
+export function invitationTime(ev) {
+  const slug = findDesign(ev.inv?.design)?.previewSlug;
+  if (!slug || !detailFields(slug)) return '';
+  return str((detailsFromContent(slug, eventDesignContent(slug, ev).content) || {}).eventTime);
+}
+
 // The editor section that holds the invitation's date (for «Նշել ամսաթիվը»).
 export const dateSectionOf = (ev) => {
   const slug = findDesign(ev.inv?.design)?.previewSlug;

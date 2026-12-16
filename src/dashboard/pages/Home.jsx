@@ -13,7 +13,7 @@ import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
 import { openSendInvites, pendingSend, resumeSend } from '../modals/SendInvitesModal';
 import { answerCells, answerColumns, wishesBookHref } from '../data/orderLinks';
-import { dateSectionOf, hasSampleData } from '../data/designPrefill';
+import { dateSectionOf, hasSampleData, invitationTime } from '../data/designPrefill';
 import '../home.css';
 
 // «Գլխավոր» — the customer's first screen: how many days are left, who is
@@ -123,7 +123,7 @@ export default function Home() {
   const strip = ev.dateUnset
     ? <div><p className="gh-label">Ամսաթիվը նշված չէ</p><button className="btn sm primary" onClick={toDate}>Նշել ամսաթիվը</button></div>
     : d > 0
-    ? <div><p className="gh-label">Մինչև տոնը</p><Countdown target={evDateTime(ev)} /></div>
+    ? <div><p className="gh-label">Մինչև տոնը</p><Countdown target={evDateTime({ ...ev, time: ev.time || invitationTime(ev) })} /></div>
     : d === 0
       ? <div><p className="gh-label">Այսօր է տոնը · {ev.time}</p><div className="gh-today"><b>{num(s.arrived)}</b><span>/ {num(s.confirmed)} հյուր ժամանել է</span></div></div>
       : <div><p className="gh-label">Տոնն անցել է</p><div className="gh-today"><b>{-d}</b><span>օր առաջ</span></div></div>;

@@ -11,7 +11,7 @@ import { EXTRA_LANGUAGES, addonPrice, orderableAddons } from '../addons.js'
 // left with no question is skipped. Any orderable add-on not listed here
 // is asked in the last group, so a newly added one is never lost.
 export const GROUPS = [
-  { id: 'guests', addons: ['personal_greeting', 'seating', 'extra_rsvp_question'] },
+  { id: 'guests', addons: ['seating', 'extra_rsvp_question'] },
   { id: 'day', addons: ['wishes'] },
   { id: 'last', addons: ['extra_language', 'print_adaptation', 'rush'], printInterest: true },
 ]

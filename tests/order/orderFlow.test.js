@@ -42,7 +42,8 @@ test('add-on questions are optional: an unanswered question is «Ոչ»', () => 
 test('a design without «Ձեր սեղանը» is not asked about it; wishes only for weddings', () => {
   assert.ok(!SEATING_DESIGNS.includes('bd-animals'))
   const groups = questionGroups('bd-animals', 'diy')
-  assert.deepEqual(ids(groups.find((g) => g.id === 'guests')), ['personal_greeting', 'extra_rsvp_question'])
+  // (the personal greeting is part of every invitation now: never asked)
+  assert.deepEqual(ids(groups.find((g) => g.id === 'guests')), ['extra_rsvp_question'])
   assert.ok(!groups.some((g) => g.id === 'day'), 'no wishes book, so no «day» step')
   // no longer offered anywhere
   for (const d of ['wd-velvet', 'bd-animals']) {

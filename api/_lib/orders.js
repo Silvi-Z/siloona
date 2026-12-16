@@ -293,7 +293,7 @@ export function customerView(order, txs, invitation = null, now = Date.now()) {
     // «Շնորհակալական էջ»: what the couple has set (null without the add-on)
     thankYou: thankYouSettings(order, invitation),
     // add-ons whose data the couple fills in on this page (coupleSetup.js)
-    setup: invitation ? setupOf(featuresOf(order, invitation)) : null,
+    setup: invitation ? setupOf(featuresOf(order, invitation), order, invitation) : null,
     canPay: order.amount != null && order.order_status !== 'cancelled' && !['paid', 'refunded'].includes(order.payment_status),
     // What the invitation will show, for the preview on the order page
     // (with a «Նախադիտում» mark until it's paid). The customer's own data;
@@ -302,7 +302,12 @@ export function customerView(order, txs, invitation = null, now = Date.now()) {
   }
 }
 
-const setupOf = (f) => ({ seating: f.includes('seating'), guests: f.includes('personal_greeting'), liveSchedule: f.includes('live_schedule') })
+// The guests' own links (personal_greeting) are now in every invitation; the
+// order page's second guest list is only for orders that bought the add-on
+// (or had it turned on by hand).
+export const boughtOrGranted = (order, inv, id) => (Array.isArray(order?.addons) && order.addons.some((a) => (typeof a === 'string' ? a : a?.id) === id))
+  || (Array.isArray(inv?.features) && inv.features.includes(id))
+const setupOf = (f, order, inv) => ({ seating: f.includes('seating'), guests: boughtOrGranted(order, inv, 'personal_greeting'), liveSchedule: f.includes('live_schedule') })
 
 function previewOf(order) {
   const { names, eventDate, eventTime, venue, details, content } = order.customization || {}

@@ -24,7 +24,6 @@ export const ORDER_TEXT = {
       last: { title: 'Եվ մի քանի վերջին հարց', hint: '' },
     },
     q: {
-      personal_greeting: ['Ուզո՞ւմ եք, որ հրավերը յուրաքանչյուր հյուրին դիմի անունով', 'Ամեն հյուր ստանում է իր հղումը՝ «Սիրելի Արամ…»։'],
       seating: ['Հյուրերը նախապես իմանա՞ն, թե որ սեղանի մոտ են նստելու', 'Հյուրը գրում է իր անունը և տեսնում իր սեղանը։'],
       extra_rsvp_question: ['Ուզո՞ւմ եք պատասխանի ձևում հյուրերին հարցնել ևս ինչ-որ բան', 'Մինչև 3 հարց, օրինակ՝ ուտեստի ընտրություն։'],
       wishes: ['Ուզո՞ւմ եք, որ հյուրերը մաղթանքներ թողնեն', 'Մաղթանքները տեսնում եք միայն Դուք։'],
@@ -72,7 +71,6 @@ export const ORDER_TEXT = {
       last: { title: 'И несколько последних вопросов', hint: '' },
     },
     q: {
-      personal_greeting: ['Хотите, чтобы приглашение обращалось к каждому гостю по имени?', 'Каждый гость получает свою ссылку — «Дорогой Арам…».'],
       seating: ['Пусть гости заранее узнают, за каким столом сидят?', 'Гость вводит своё имя и видит свой стол.'],
       extra_rsvp_question: ['Хотите спросить гостей о чём-то ещё в форме ответа?', 'До 3 вопросов — например, выбор блюда.'],
       wishes: ['Хотите, чтобы гости оставляли пожелания?', 'Пожелания видите только Вы.'],
@@ -119,7 +117,6 @@ export const ORDER_TEXT = {
       last: { title: 'And a few last questions', hint: '' },
     },
     q: {
-      personal_greeting: ['Should the invitation greet each guest by name?', 'Each guest gets their own link — “Dear Aram…”.'],
       seating: ['Should guests know in advance which table they’re at?', 'Guests type their name and see their table.'],
       extra_rsvp_question: ['Would you like to ask guests something more in the reply form?', 'Up to 3 questions, such as a meal choice.'],
       wishes: ['Would you like guests to leave wishes?', 'Only you can see the wishes.'],
