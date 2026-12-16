@@ -94,3 +94,17 @@ test('the reply deadline: two weeks, or 3 days, never today', () => {
   assert.notEqual(iso(ev.inv.deadline), iso(new Date('2027-12-20T00:00:00.000Z')))
   assert.ok(ev.inv.deadline < ev.date)
 })
+
+test('no time yet, only the date set in the invitation: a later change of the event\'s date shows in every design', () => {
+  for (const slug of Object.keys(m.INVITATION_DEFAULTS)) {
+    const f = m.detailFields(slug)?.fields.find((x) => x.key === 'eventDate')
+    if (!f) continue
+    const ev = m.rowToEvent({ id: 'e3', owner_mode: 'couple', type: 'corporate', title: 'Երեկո', event_date: null, data: { inv: { design: slug } } })
+    const shown = () => String(m.getByPath(m.eventDesignContent(slug, ev).content, f.path))
+    const sampleTime = shown().slice(10)
+    m.setDesignField(ev, slug, f.path, shown().replace(/^\d{4}-\d\d-\d\d/, '2027-12-28'))
+    assert.equal(shown(), `2027-12-28${sampleTime}`, `${slug}: the time stays`)
+    ev.date = new Date(2027, 11, 30)
+    assert.equal(shown(), `2027-12-30${sampleTime}`, slug)
+  }
+})

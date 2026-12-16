@@ -67,6 +67,9 @@ function toEvent(ev, slug, before, after) {
     const main = (ev.milestones || []).find(m => m.main); if (main) main.date = ev.date;
   }
   if (changed('eventTime') && /^\d{2}:\d{2}$/.test(str(after.eventTime))) ev.time = str(after.eventTime);
+  // a date set on an event with no time yet: the time the invitation shows
+  // becomes the event's, or the date would stay behind as an invitation-only edit
+  else if (dateChanged && !str(ev.time) && /^\d{2}:\d{2}$/.test(str(after.eventTime))) ev.time = str(after.eventTime);
   for (const [k, [obj, field]] of Object.entries(PERSON)) {
     if (!changed(k)) continue;
     ev[obj] = { ...(ev[obj] || {}), [field]: k === 'age' && /^\d+$/.test(str(after[k])) ? +after[k] : str(after[k]) };
