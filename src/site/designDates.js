@@ -2,6 +2,7 @@
 // catalog can show the newest first. A new design gets a line here; one
 // without a line counts as newest, so a forgotten line never hides it.
 export const DESIGN_ADDED = {
+  'bp-angel': '2026-12-16T12:30',
   'bd-plush': '2026-12-14T17:11',
   'gp-tiny': '2026-12-14T16:45',
   'ce-bauble': '2026-12-14T16:35',

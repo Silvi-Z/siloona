@@ -63,6 +63,7 @@ export const DESIGN_PRICES = {
   'ce-ornament': { diy: 9900, assisted: 17900 },
   'ce-bauble': { diy: 9900, assisted: 17900 },
   'bp-blue': { diy: 9900, assisted: 17900 },
+  'bp-angel': { diy: 9900, assisted: 17900 },
   'card-mouse': { diy: 9900, assisted: 17900 },
 }
 

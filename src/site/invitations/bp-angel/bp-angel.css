@@ -1,0 +1,148 @@
+/* "bp-angel" — a christening read inside one tall arch, as in the source
+   card: warm ivory, a soft blue-grey frame, the watercolour angel at the
+   top of the arch and pale blue leaves along the margins (assets/). The
+   arch, the frame and the leaf margins keep the card's proportions at
+   every width: --u is one pixel of the 735px-wide source card.
+   Scoped under .bpa. */
+.bpa{
+  --paper:#FDFAF5; --arch:#FFF9EF; --frame:#D5DEE4; --blue:#8CA1B6; --blue-d:#6F859C;
+  --ink:#5B4B3E; --soft:#8E7F70; --gold:#C2A06A; --line:#E3DBCF;
+  --serif:'Noto Serif Armenian',Georgia,serif; --sans:'Noto Sans Armenian',system-ui,sans-serif;
+  --num:'Cormorant Garamond','Noto Serif Armenian',Georgia,serif;
+  --ease:cubic-bezier(.45,.05,.25,1);
+  --u:calc(min(100vw, 480px) / 735);
+  position:relative; min-height:100vh; background:var(--paper); color:var(--ink);
+  font:300 16px/1.7 var(--sans); overflow-x:clip;
+}
+.bpa *{box-sizing:border-box; min-width:0}
+.bpa p{margin:0}
+.bpa button{font:inherit; color:inherit; cursor:pointer}
+.bpa button:focus-visible,.bpa a:focus-visible,.bpa input:focus-visible,.bpa select:focus-visible{outline:1px solid var(--blue-d); outline-offset:4px}
+
+/* ---------- the card: leaf margins and the arch ---------- */
+.bpa .sheet{
+  position:relative; max-width:480px; margin:0 auto;
+  padding:calc(var(--u) * 40) calc(var(--u) * 62) calc(var(--u) * 41);
+}
+.bpa .lv{position:absolute; pointer-events:none; background-repeat:repeat-y; background-size:100% auto}
+.bpa .lv-l{top:0; bottom:0; left:0; width:calc(var(--u) * 62); background-image:url('./assets/leaves-left.webp')}
+.bpa .lv-r{top:0; bottom:0; right:0; width:calc(var(--u) * 62); background-image:url('./assets/leaves-right.webp'); background-position:0 calc(var(--u) * -380)}
+.bpa .lv-t{top:0; left:0; right:0; height:calc(var(--u) * 39); background-image:url('./assets/leaves-top.webp'); background-repeat:no-repeat}
+.bpa .lv-b{bottom:0; left:0; right:0; height:calc(var(--u) * 38); background-image:url('./assets/leaves-bottom.webp'); background-repeat:no-repeat}
+/* wider screens: the leaves no longer end at the screen's edge, so they fade out */
+@media (min-width:600px){
+  .bpa .lv-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%); mask-image:linear-gradient(90deg,transparent,#000 55%)}
+  .bpa .lv-r{-webkit-mask-image:linear-gradient(270deg,transparent,#000 55%); mask-image:linear-gradient(270deg,transparent,#000 55%)}
+  .bpa .lv-t,.bpa .lv-b{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+}
+
+.bpa .arch{
+  position:relative; z-index:1; background:var(--arch);
+  border:calc(var(--u) * 28) solid var(--frame); border-radius:9999px 9999px 0 0;
+  padding:calc(var(--u) * 22) clamp(14px, 4.5vw, 26px) 34px; text-align:center;
+}
+
+/* ---------- shared type ---------- */
+.bpa .cap{font:400 11px/1.7 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:var(--blue-d)}
+.bpa .lead{margin:16px auto 0; max-width:26em; font:300 clamp(16px,4.3vw,18px)/1.85 var(--serif); color:var(--ink)}
+.bpa .lead.sm{font-size:15.5px; color:var(--soft)}
+.bpa .h{margin:18px 0 0; font:200 clamp(28px,7.6vw,34px)/1.25 var(--serif); color:var(--ink)}
+.bpa .lnk{
+  display:inline-block; margin-top:18px; padding:0 0 3px; border:0; border-bottom:1px solid var(--blue);
+  background:none; font:400 12px var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--blue-d); text-decoration:none;
+}
+.bpa .date-edit{margin-top:14px; font:400 13px var(--sans)}
+
+/* the divider: hairline · gold star · hairline */
+.bpa .orn{display:flex; align-items:center; justify-content:center; gap:12px; margin:0 auto 26px; color:var(--gold)}
+.bpa .orn i{width:42px; height:1px; background:var(--line)}
+.bpa .orn svg{width:11px; height:11px}
+
+/* reveals: a block gets .in on scroll, its .r children follow one by one */
+.bpa .r{opacity:0; transform:translateY(14px); transition:opacity 1.2s ease, transform 1.2s var(--ease); transition-delay:calc(var(--i,0) * .12s)}
+.bpa .in .r{opacity:1; transform:none}
+.bpa .blk{padding:44px 0 0}
+
+/* ---------- the top of the arch ---------- */
+.bpa .hero{display:flex; flex-direction:column; align-items:center; animation:bpa-fade 1.6s ease both}
+.bpa .angel{position:relative; width:calc(var(--u) * 274); max-width:62%; margin:0 auto 6px; animation:bpa-descend 2.2s var(--ease) both}
+.bpa .angel img{position:relative; display:block; width:100%; height:auto; animation:bpa-float 6s ease-in-out 2.2s infinite}
+/* a soft golden light around the halo */
+.bpa .glow{position:absolute; left:50%; top:4%; width:46%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(circle, rgba(232,206,150,.42), rgba(232,206,150,0) 68%); animation:bpa-glow 6s ease-in-out infinite}
+.bpa .hero .k{margin-top:10px; font:400 11px/1.6 var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--blue-d)}
+.bpa .hero .nm{margin:10px 0 0; font:200 clamp(38px,11vw,52px)/1.1 var(--serif); color:var(--ink); overflow-wrap:anywhere}
+.bpa .hero .ttl{margin:4px 0 22px; font:300 clamp(17px,4.6vw,20px)/1.4 var(--serif); letter-spacing:.04em; color:var(--soft)}
+.bpa .hero .orn{margin-bottom:14px; opacity:1; transform:none}
+.bpa .hero .when{font:400 20px var(--num); letter-spacing:.14em; color:var(--ink); font-variant-numeric:lining-nums}
+
+/* ---------- greeting, message, blessing ---------- */
+.bpa .welcome .lead{margin-top:14px}
+.bpa .verse{margin:22px auto 0; max-width:22em; font:300 15.5px/1.7 var(--serif); color:var(--blue-d)}
+
+/* ---------- parents and godparents ---------- */
+.bpa .ppl + .ppl,.bpa [data-sec] + [data-sec] .ppl{margin-top:26px}
+.bpa .ppl .cap{margin-bottom:8px}
+.bpa .who{font:300 18px/1.55 var(--serif); color:var(--ink)}
+
+/* ---------- the date and the countdown ---------- */
+.bpa .big{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:12px}
+.bpa .big .n{font:300 64px/1 var(--num); color:var(--ink); padding:0 16px; border-left:1px solid var(--line); border-right:1px solid var(--line); font-variant-numeric:lining-nums}
+.bpa .big .side{flex:1 1 0; font:300 14px/1.5 var(--serif); color:var(--soft)}
+.bpa .big .side:first-child{text-align:right}
+.bpa .big .side:last-child{text-align:left}
+.bpa .count{padding-top:34px}
+.bpa .cells{display:flex; justify-content:center; margin-top:12px}
+.bpa .cells span{display:flex; flex-direction:column; align-items:center; min-width:58px; padding:0 8px}
+.bpa .cells span + span{border-left:1px solid var(--line)}
+.bpa .cells b{font:300 30px/1.1 var(--num); color:var(--ink); font-variant-numeric:lining-nums tabular-nums}
+.bpa .cells small{margin-top:4px; font:400 10.5px var(--sans); letter-spacing:.16em; color:var(--soft)}
+
+/* ---------- the places ---------- */
+.bpa .place + .place,.bpa [data-sec] + [data-sec] .place{margin-top:34px}
+.bpa .place .time{font:400 17px var(--serif); color:var(--gold); margin-bottom:4px}
+.bpa .place .name{margin-top:8px; font:300 20px/1.4 var(--serif); color:var(--ink)}
+.bpa .place .addr{margin-top:4px; font:300 14.5px/1.5 var(--sans); color:var(--soft)}
+.bpa .place .lnk{margin-top:12px}
+.bpa .dress{padding-top:38px}
+.bpa .dress .lead{margin-top:8px}
+
+/* ---------- RSVP ---------- */
+.bpa .form{display:grid; gap:22px; max-width:400px; margin:26px auto 0; text-align:left}
+.bpa .field{display:block}
+.bpa .lbl{display:block; margin-bottom:8px; font:400 11px var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--soft)}
+.bpa .form input,.bpa .gsel select{display:block; width:100%; padding:8px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; font:300 17px var(--serif); color:var(--ink); transition:border-color .4s}
+.bpa .form input:focus,.bpa .gsel select:focus{outline:none; border-color:var(--blue-d)}
+.bpa .form input[aria-invalid]{border-color:#A3544B}
+.bpa .err{display:block; margin-top:6px; font-size:13px; color:#A3544B}
+.bpa .seg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.bpa .seg button{min-height:46px; padding:8px 10px; border:1px solid var(--frame); border-radius:999px; background:transparent; font:300 14.5px var(--sans); transition:background .5s, border-color .5s, color .5s}
+.bpa .seg button[aria-pressed=true]{border-color:var(--blue); background:var(--blue); color:#fff}
+.bpa .count-q{margin-top:18px; animation:bpa-up .9s var(--ease) both}
+.bpa .send{width:100%; min-height:52px; border:0; border-radius:999px; background:var(--blue-d); color:#fff; font:400 12.5px var(--sans); letter-spacing:.22em; text-transform:uppercase; transition:background .4s}
+.bpa .send:hover{background:#5E7389}
+.bpa .done{margin-top:26px; animation:bpa-up 1.2s var(--ease) both}
+.bpa .done h3{margin:0; font:200 clamp(28px,7.5vw,34px)/1.25 var(--serif); color:var(--ink)}
+
+/* ---------- the end ---------- */
+.bpa .foot{display:flex; flex-direction:column; align-items:center; padding:52px 0 8px}
+.bpa .foot .orn{margin-bottom:22px}
+.bpa .end{font:200 clamp(28px,7.5vw,34px)/1.3 var(--serif); color:var(--ink)}
+.bpa .sig{margin-top:8px; font:300 17px var(--serif); color:var(--soft)}
+.bpa .foot .cap{margin-top:22px; color:var(--soft)}
+.bpa .siloona-credit{color:var(--soft)}
+
+@keyframes bpa-fade{from{opacity:0}to{opacity:1}}
+@keyframes bpa-up{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+@keyframes bpa-descend{from{opacity:0; transform:translateY(-18px)}to{opacity:1; transform:none}}
+@keyframes bpa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bpa-glow{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* ---------- live editing: everything in place ---------- */
+.bpa.editing .r{opacity:1; transform:none; transition:none}
+.bpa.editing .angel,.bpa.editing .angel img,.bpa.editing .hero{animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  .bpa *,.bpa *::before,.bpa *::after{animation:none!important; transition:none!important}
+  .bpa .r{opacity:1; transform:none}
+}

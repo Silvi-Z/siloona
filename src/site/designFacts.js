@@ -60,6 +60,7 @@ export const MOODS = {
   'gp-bows': ['playful'],
   'gp-tiny': ['photo', 'minimal'],
   'bp-blue': ['floral', 'minimal'],
+  'bp-angel': ['floral', 'minimal'],
   'ce-garland': ['minimal', 'floral'],
   'ce-pine': ['cinematic'],
   'ce-truck': ['playful'],

@@ -17,6 +17,7 @@ import ceCozyThumb from './invitations/ce-cozy/assets/catalog-thumb.webp'
 import ceOrnamentThumb from './invitations/ce-ornament/assets/catalog-thumb.webp'
 import ceBaubleThumb from './invitations/ce-bauble/assets/catalog-thumb.webp'
 import bpBlueThumb from './invitations/bp-blue/assets/catalog-thumb.webp'
+import bpAngelThumb from './invitations/bp-angel/assets/catalog-thumb.webp'
 import wdGreenThumb from './invitations/wd-green/assets/catalog-thumb.webp'
 import wdGardenThumb from './invitations/wd-garden/assets/catalog-thumb.webp'
 import wdMonoThumb from './invitations/wd-mono/assets/catalog-thumb.webp'
@@ -100,6 +101,7 @@ import ceCozyThumb2 from './invitations/ce-cozy/assets/catalog-thumb2.webp'
 import ceOrnamentThumb2 from './invitations/ce-ornament/assets/catalog-thumb2.webp'
 import ceBaubleThumb2 from './invitations/ce-bauble/assets/catalog-thumb2.webp'
 import bpBlueThumb2 from './invitations/bp-blue/assets/catalog-thumb2.webp'
+import bpAngelThumb2 from './invitations/bp-angel/assets/catalog-thumb2.webp'
 import { pricesFor } from './prices'
 
 // Single source of truth for every invitation design Siloona offers —
@@ -909,6 +911,21 @@ export const WEB_DESIGNS = [
     image: bpBlueThumb,
     image2: bpBlueThumb2,
     tint: '#E0E5F0',
+  },
+  {
+    id: 'bp-angel',
+    kind: 'web',
+    title: 'Մարիամի մկրտությունը',
+    code: 'WEB-BAP-06',
+    type: 'Մկրտություն',
+    category: 'baptism',
+    eventTypes: ['christening'],
+    available: true,
+    previewSlug: 'bp-angel',
+    previewRoute: '/invitations/preview/bp-angel',
+    image: bpAngelThumb,
+    image2: bpAngelThumb2,
+    tint: '#DCE3EA',
   },
 ]
 

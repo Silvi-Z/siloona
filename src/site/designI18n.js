@@ -55,6 +55,7 @@ const TITLES = {
   'ce-ornament': { ru: 'Рождественские игрушки', en: 'Christmas ornaments' },
   'ce-bauble': { ru: 'Рождественская бирка', en: 'Christmas gift tag' },
   'bp-blue': { ru: 'Крещение Самвела', en: 'Samvel’s christening' },
+  'bp-angel': { ru: 'Крещение Мариам', en: 'Mariam’s christening' },
   'card-mouse': { ru: 'Эрику 1 год', en: 'Erik turns 1' },
 }
 

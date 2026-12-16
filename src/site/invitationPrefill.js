@@ -495,6 +495,20 @@ export const PREFILL = {
       places: places.length ? defaults.map((d, i) => ({ ...d, ...places[i] })) : undefined,
     };
   },
+  // bp-angel: the same shape as bp-blue (the child's name in the genitive,
+  // [0] the church, [1] the celebration).
+  'bp-angel': (ev) => {
+    const name = ev.child?.first?.trim();
+    const places = (ev.locations || []).slice(0, 2).map((l) => compact({ time: l.time ? `Ժամը ${l.time}` : undefined, name: l.name, address: l.address }));
+    const defaults = INVITATION_DEFAULTS['bp-angel'].places;
+    return {
+      childName: genitive(name),
+      parents: { first: ev.parents?.father?.trim(), second: ev.parents?.mother?.trim() },
+      eventDate: eventDateTime(ev),
+      places: places.length ? defaults.map((d, i) => ({ ...d, ...places[i] })) : undefined,
+      closing: { signature: name ? `Սիրով՝ ${genitive(name)} ընտանիք` : undefined },
+    };
+  },
   'gp-balloons': (ev) => {
     const a = ev.person1?.first?.trim();
     const b = ev.person2?.first?.trim();
