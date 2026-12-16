@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Reveal from '../Reveal'
 import EclipseCard from '../EclipseCard'
 import '../home.css'
+import '../newYear.css'
+import { NEW_YEAR_HOME_IDS, NEW_YEAR_TEXT, isNewYearDesign, newYearActive } from '../newYear'
 import { CARD_DESIGNS, WEB_DESIGNS } from '../designCatalog'
 import { designTitle } from '../designI18n'
 import { formatAmount, useLang, useText } from '../i18n'
@@ -496,6 +498,38 @@ function Faq({ items }) {
   )
 }
 
+// Lowest real price among the New Year designs on sale (prices.js).
+const NY_FROM = (() => {
+  const all = onSale.filter(isNewYearDesign).flatMap((d) => Object.values(d.pricing || {})).filter((v) => v != null)
+  return all.length ? Math.min(...all) : null
+})()
+
+function NewYearBlock({ lang, to }) {
+  const t = NEW_YEAR_TEXT[lang] || NEW_YEAR_TEXT.hy
+  const designs = NEW_YEAR_HOME_IDS.map(byId).filter((d) => d && d.available !== false)
+  if (!designs.length) return null
+  return (
+    <section className="hm-section hm-examples hm-newyear" id="new-year" aria-labelledby="hm-ny-h">
+      <div className="hm-wrap">
+        <Reveal className="hm-sec-head">
+          <div>
+            <h2 className="hm-h2" id="hm-ny-h">{t.homeH}</h2>
+          </div>
+          {NY_FROM != null && <p>{t.homeP(amt(NY_FROM))}</p>}
+        </Reveal>
+        <Reveal as="ul" className="ec-grid ec-grid-4">
+          {designs.map((d) => (
+            <li key={d.id}>
+              <EclipseCard design={d} href={to(`/invitations/design/${d.id}`)} />
+            </li>
+          ))}
+        </Reveal>
+        <p className="hm-steps-foot hm-ny-more"><Link className="hm-btn hm-btn-solid" to={to('/invitations?category=newyear')}>{t.homeAll} <Arrow /></Link></p>
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -551,6 +585,9 @@ export default function Home() {
           <HeroStage t={t} lang={lang} to={to} />
         </div>
       </section>
+
+      {/* New Year — only while the season lasts (newYear.js) */}
+      {newYearActive() && <NewYearBlock lang={lang} to={to} />}
 
       {/* Occasions */}
       <section className="hm-occasions" aria-labelledby="hm-occ-h">

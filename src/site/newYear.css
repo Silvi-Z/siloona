@@ -1,0 +1,88 @@
+/* The New Year season (newYear.js): the «Ամանոր» catalog tab, always gold,
+   and the whole catalog page while that tab is chosen — the site's own
+   burgundy, ivory and gold (styles.css :root). */
+
+/* ---------- the tab ---------- */
+.siloona-site .category-tabs button.ny-tab{
+  display:inline-flex; align-items:center; gap:6px; color:var(--gold); font-weight:600;
+  padding:6px 14px; border:1px solid transparent; border-radius:999px;
+}
+.siloona-site .category-tabs button.ny-tab::after{display:none}
+.siloona-site .category-tabs button.ny-tab:hover{color:var(--gold); border-color:rgba(176,137,63,.45)}
+.siloona-site .category-tabs button.ny-tab.active{background:var(--violet); color:var(--gold); border-color:var(--gold)}
+.ny-star{width:11px; height:11px; flex:none}
+
+/* ---------- the themed page ---------- */
+.siloona-site .catalog-page{position:relative}
+.siloona-site .catalog-page[data-theme="newyear"]{
+  isolation:isolate; background:var(--violet); color:var(--cream);
+  --ny-ivory:#FBF7F0; --ny-ivory-2:rgba(251,247,240,.78); --ny-gold:#C9A45C;
+}
+.siloona-site [data-theme="newyear"] > section{position:relative; z-index:1; background:transparent}
+.siloona-site [data-theme="newyear"] .page-hero{border-bottom-color:rgba(201,164,92,.28)}
+
+.siloona-site .ny-head{text-align:center; margin:0 auto 34px; color:var(--ny-gold)}
+.siloona-site .page-hero .ny-head h1{margin:6px 0 10px; color:var(--ny-ivory); font-weight:400}
+.siloona-site .page-hero .ny-head p{margin:0 auto; color:var(--ny-ivory-2); font-size:16px}
+.ny-branch{display:block; width:150px; height:auto; margin:0 auto; color:var(--ny-gold)}
+
+/* tabs, mode switch and «help me choose» on burgundy */
+.siloona-site [data-theme="newyear"] .category-tabs button{color:var(--ny-ivory-2)}
+.siloona-site [data-theme="newyear"] .category-tabs button:hover{color:var(--ny-ivory)}
+.siloona-site [data-theme="newyear"] .category-tabs button.ny-tab{color:var(--ny-gold)}
+.siloona-site [data-theme="newyear"] .category-tabs button.ny-tab.active{background:#33040C; color:var(--ny-gold); border-color:var(--ny-gold)}
+.siloona-site [data-theme="newyear"] .mode-switch{background:rgba(251,247,240,.06); border-color:rgba(201,164,92,.3); box-shadow:none}
+.siloona-site [data-theme="newyear"] .mode-switch button{color:var(--ny-ivory-2)}
+.siloona-site [data-theme="newyear"] .mode-switch button.active{background:var(--ny-gold); color:#33040C; box-shadow:none}
+.siloona-site [data-theme="newyear"] .df-open{color:var(--ny-ivory); border-bottom-color:rgba(201,164,92,.45)}
+.siloona-site [data-theme="newyear"] .df-open-title,
+.siloona-site [data-theme="newyear"] .df-open-arr{color:var(--ny-gold)}
+.siloona-site [data-theme="newyear"] .df-open-hint{color:var(--ny-ivory-2)}
+
+/* cards */
+.siloona-site [data-theme="newyear"] .ec-grid,
+.siloona-site [data-theme="newyear"] .ec-card{--ec-ink:var(--ny-ivory); --ec-muted:var(--ny-ivory-2); --ec-burgundy:var(--ny-gold)}
+.siloona-site [data-theme="newyear"] .ec-ring{border-color:rgba(201,164,92,.4)}
+.siloona-site [data-theme="newyear"] .ec-disc{opacity:.16}
+.siloona-site [data-theme="newyear"] .ec-arrow{color:var(--ny-gold)}
+.siloona-site [data-theme="newyear"] .ec-actions .ec-order{border-color:var(--ny-gold); color:var(--ny-gold)}
+.siloona-site [data-theme="newyear"] .ec-actions .ec-order:hover{background:var(--ny-gold); border-color:var(--ny-gold); color:#33040C}
+.siloona-site [data-theme="newyear"] .catalog-pane > p{color:var(--ny-ivory-2)!important}
+.siloona-site [data-theme="newyear"] :focus-visible{outline-color:var(--ny-gold)}
+
+/* ---------- snow: slow, few, behind the cards ---------- */
+.ny-snow{position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none}
+.ny-snow i{
+  position:absolute; top:var(--t); left:var(--l); width:var(--s); height:var(--s); border-radius:50%;
+  background:#FBF7F0; opacity:0; animation:ny-fall var(--d) linear var(--w) infinite;
+}
+@keyframes ny-fall{
+  0%{transform:translate3d(0,0,0); opacity:0}
+  15%{opacity:.5}
+  85%{opacity:.4}
+  100%{transform:translate3d(24px,70vh,0); opacity:0}
+}
+.ny-snow i:nth-child(1){--l:4%;  --t:0%;  --s:4px; --d:19s; --w:-2s}
+.ny-snow i:nth-child(2){--l:13%; --t:22%; --s:3px; --d:23s; --w:-9s}
+.ny-snow i:nth-child(3){--l:21%; --t:6%;  --s:5px; --d:21s; --w:-14s}
+.ny-snow i:nth-child(4){--l:29%; --t:41%; --s:3px; --d:25s; --w:-5s}
+.ny-snow i:nth-child(5){--l:36%; --t:12%; --s:4px; --d:18s; --w:-11s}
+.ny-snow i:nth-child(6){--l:44%; --t:58%; --s:3px; --d:24s; --w:-3s}
+.ny-snow i:nth-child(7){--l:51%; --t:2%;  --s:4px; --d:22s; --w:-17s}
+.ny-snow i:nth-child(8){--l:58%; --t:33%; --s:5px; --d:20s; --w:-7s}
+.ny-snow i:nth-child(9){--l:65%; --t:70%; --s:3px; --d:26s; --w:-12s}
+.ny-snow i:nth-child(10){--l:72%; --t:9%;  --s:4px; --d:19s; --w:-4s}
+.ny-snow i:nth-child(11){--l:79%; --t:47%; --s:3px; --d:23s; --w:-15s}
+.ny-snow i:nth-child(12){--l:86%; --t:18%; --s:4px; --d:21s; --w:-8s}
+.ny-snow i:nth-child(13){--l:93%; --t:63%; --s:3px; --d:25s; --w:-1s}
+.ny-snow i:nth-child(14){--l:9%;  --t:78%; --s:4px; --d:22s; --w:-13s}
+.ny-snow i:nth-child(15){--l:33%; --t:86%; --s:3px; --d:24s; --w:-6s}
+.ny-snow i:nth-child(16){--l:62%; --t:90%; --s:4px; --d:20s; --w:-10s}
+.ny-snow i:nth-child(17){--l:83%; --t:80%; --s:3px; --d:26s; --w:-16s}
+.ny-snow i:nth-child(18){--l:47%; --t:26%; --s:3px; --d:27s; --w:-19s}
+@media (prefers-reduced-motion:reduce){
+  .ny-snow{display:none}
+}
+
+/* ---------- home page block (pages/Home.jsx) ---------- */
+.hm-newyear .hm-ny-more{margin-top:34px}
