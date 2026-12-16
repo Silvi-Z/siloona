@@ -7,6 +7,8 @@ import EclipseCard from '../EclipseCard'
 import PriceOptions from '../PriceOptions'
 import { addonsFor, moodsOf, similarDesigns } from '../designFacts'
 import { defaultsFor, invitationLang, invitationLangs } from '../invitationDefaults'
+import { loadOverride } from '../invitations/shared/storage'
+import { deepMerge } from '../invitations/shared/pathUtils'
 import { LANG_NAMES_IN, formatAmount, useLang, useText } from '../i18n'
 import LivePreview from '../../dashboard/components/LivePreview'
 import OrderModal from '../order/OrderModal'
@@ -149,7 +151,8 @@ export default function DesignDetail() {
             <div className="dd-phone" aria-label={t.live}>
               <div className="dd-phone-screen" ref={screen}>
                 {slug ? (
-                  <LivePreview slug={slug} content={defaultsFor(slug, invitationLang(slug, lang))} title={`${t.live}: ${title}`} variant="full" />
+                  // the demo with this visitor's own edits on the preview (a colour, names…), as they'll order it
+                  <LivePreview slug={slug} content={deepMerge(defaultsFor(slug, invitationLang(slug, lang)), loadOverride(slug, invitationLang(slug, lang)))} title={`${t.live}: ${title}`} variant="full" />
                 ) : (
                   <div className="sil-catalog"><DesignThumb design={design} /></div>
                 )}
