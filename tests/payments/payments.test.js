@@ -89,7 +89,6 @@ before(async () => {
     IDRAM_ACCOUNT_ID: IDRAM.account, IDRAM_SECRET_KEY: IDRAM.secret,
     PUBLIC_SITE_URL: base, SUPABASE_URL: 'http://unused', SUPABASE_SERVICE_ROLE_KEY: 'unused',
     RATE_LIMITS: 'off', // one test below turns it back on
-    EVENT_LINKS: 'on', // one test below turns it off
   })
   const { setStore } = await import(pathToFileURL(path.join(ROOT, 'api/_lib/store.js')).href)
   setStore(store)
@@ -794,12 +793,12 @@ test('claiming a paid order into the dashboard', async () => {
 
 test('with event links off, a published dashboard event is not public', async () => {
   await addEvent('E6')
-  delete process.env.EVENT_LINKS
+  process.env.EVENT_LINKS = 'off'
   try {
     assert.equal((await call('GET', '/api/invitations?code=event-E6')).status, 404)
     assert.equal((await call('POST', '/api/invitations', { body: { slug: 'event-E6', name: 'Աննա Ա', status: 'confirmed' } })).status, 404)
   } finally {
-    process.env.EVENT_LINKS = 'on'
+    delete process.env.EVENT_LINKS
   }
 })
 

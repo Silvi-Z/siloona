@@ -58,13 +58,13 @@ export async function rateLimit(store, req, scope) {
 // The public invitation of a dashboard event
 // ---------------------------------------------------------------------------
 
-// EVENT_LINKS=on turns dashboard events' links on (off = every event link
-// is "not found", a kill switch). Even then an event opens only when a
+// Dashboard events' links are on by default; EVENT_LINKS=off turns them off
+// (every event link is "not found", a kill switch). An event opens only when a
 // paid order is linked to it (orderEvents.js) — publishing in the
 // dashboard alone is not enough, since the browser can write its own
 // event. `slug` is the event's id / link slug, or the 12-character code
 // of a purchased invitation whose order was linked to an event.
-const eventLinksEnabled = () => process.env.EVENT_LINKS === 'on'
+const eventLinksEnabled = () => process.env.EVENT_LINKS !== 'off'
 const ORDER_CODE = /^[0-9a-f]{12}$/
 
 export async function loadPublished(store, slug) {
