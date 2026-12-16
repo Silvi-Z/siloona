@@ -50,6 +50,11 @@
 .siloona-site [data-theme="newyear"] .catalog-pane > p{color:var(--ny-ivory-2)!important}
 .siloona-site [data-theme="newyear"] :focus-visible{outline-color:var(--ny-gold)}
 
+/* the catalog's pages on burgundy */
+.siloona-site [data-theme="newyear"] .cat-pager button{border-color:rgba(201,164,92,.45);color:var(--ny-ivory)}
+.siloona-site [data-theme="newyear"] .cat-pager button:hover:not(:disabled){border-color:var(--ny-gold);color:var(--ny-gold)}
+.siloona-site [data-theme="newyear"] .cat-pager-nums button.on{background:var(--ny-gold);border-color:var(--ny-gold);color:#33040C}
+
 /* ---------- snow: slow, few, behind the cards ---------- */
 .ny-snow{position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none}
 .ny-snow i{

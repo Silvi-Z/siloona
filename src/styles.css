@@ -283,6 +283,21 @@ body{margin:0}
 .siloona-site .category-tabs button.active::after{left:0; right:0}
 
 .siloona-site .catalog-pane{animation:catalogIn .45s ease}
+
+/* the catalog's pages (WebCatalog.jsx, 14 designs a page) */
+.siloona-site .cat-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:56px;flex-wrap:wrap}
+.siloona-site .cat-pager button{border:1px solid var(--line-2);background:none;color:var(--ink-2);font-size:14px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.siloona-site .cat-pager button:hover:not(:disabled){border-color:var(--violet);color:var(--violet)}
+.siloona-site .cat-pager button:disabled{opacity:.35;cursor:default}
+.siloona-site .cat-pager-step{height:44px;padding:0 18px;border-radius:999px}
+.siloona-site .cat-pager-nums{display:flex;gap:6px}
+.siloona-site .cat-pager-nums button{min-width:44px;height:44px;border-radius:50%}
+.siloona-site .cat-pager-nums button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+@media (max-width:560px){
+  .siloona-site .cat-pager{gap:10px}
+  .siloona-site .cat-pager-nums{order:-1;width:100%;justify-content:center}
+  .siloona-site .cat-pager-step{flex:1}
+}
 @keyframes catalogIn{
   from{opacity:0; transform:translateY(10px)}
   to{opacity:1; transform:none}

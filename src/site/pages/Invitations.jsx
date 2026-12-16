@@ -53,13 +53,18 @@ export default function Invitations() {
   const CATEGORIES = ids.map((id) => ({ id, label: id === 'all' ? t.all : id === 'newyear' ? nyT.tab : CATEGORY_LABELS_I18N[lang][id] }))
   // ?category=wedding (links from the home page) opens on that tab; after
   // the season ?category=newyear opens «Կորպորատիվ».
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const [category, setCategory] = useState(() => {
     const c = params.get('category')
     if (c === 'newyear' && !ny) return 'corporate'
     return ids.includes(c) ? c : 'all'
   })
   const theme = category === 'newyear' ? 'newyear' : undefined
+  // another category starts again at its first page (WebCatalog's ?page)
+  const pickCategory = (c) => {
+    setCategory(c)
+    if (params.has('page')) { const next = new URLSearchParams(params); next.delete('page'); setParams(next, { replace: true }) }
+  }
 
   // on a phone the tabs are one scrolling row: bring the chosen one into view
   const tabsRef = useRef(null)
@@ -113,7 +118,7 @@ export default function Invitations() {
             {mode === 'web' && (
               <div className="catalog-finder">
                 <Suspense fallback={null}>
-                  <DesignFinder onCategory={(c) => setCategory(c)} />
+                  <DesignFinder onCategory={(c) => pickCategory(c)} />
                 </Suspense>
               </div>
             )}
@@ -126,7 +131,7 @@ export default function Invitations() {
                   role="tab"
                   aria-selected={category === c.id}
                   className={[category === c.id && 'active', c.id === 'newyear' && 'ny-tab'].filter(Boolean).join(' ')}
-                  onClick={() => setCategory(c.id)}
+                  onClick={() => pickCategory(c.id)}
                 >
                   {c.id === 'newyear' && <Star />}{c.label}
                 </button>
