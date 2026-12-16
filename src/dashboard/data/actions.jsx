@@ -85,17 +85,34 @@ export function famRsvp(ev, family, st) {
 export function bulkSetRsvp(ev, ids, st) { ev.guests.filter(g => ids.has(g.id)).forEach(g => setRsvp(ev, g, st)); }
 export function bulkSetGroup(ev, ids, groupId) { ev.guests.forEach(g => { if (ids.has(g.id)) g.group = groupId; }); }
 
+// One imported guest (a pasted line or a contact): the name split into
+// first / last, sent by WhatsApp, not answered yet.
+function importedGuest({ name, phone = '', groupId, family = '', side = null, companions = 0 }) {
+  const [first = '', ...rest] = String(name || '').trim().split(/\s+/);
+  const fem = F_NAMES.includes(first), mal = M_NAMES.includes(first);
+  return { id: nid('g'), first, last: rest.join(' '), gender: fem ? 'f' : mal ? 'm' : 'n', group: groupId, family: family.trim(), phone, email: '', side, channel: 'whatsapp', rsvp: 'pending', att: 'unknown', companions: Math.min(10, Math.max(0, parseInt(companions) || 0)), notes: '', at: null, reminded: null, inviteToken: genInviteToken(), inviteStatus: 'draft', inviteSentAt: null, inviteOpenedAt: null };
+}
+
 export function importGuests(ev, text, groupId, family) {
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
   if (!lines.length) return { error: 'Տեղադրեք առնվազն մեկ տող։' };
   const added = lines.map(l => {
     const [name, phone = '', plus = '0'] = l.split(',').map(x => x.trim());
-    const [first, ...rest] = name.split(/\s+/);
-    const fem = F_NAMES.includes(first), mal = M_NAMES.includes(first);
-    return { id: nid('g'), first, last: rest.join(' '), gender: fem ? 'f' : mal ? 'm' : 'n', group: groupId, family: family.trim(), phone, email: '', side: null, channel: 'whatsapp', rsvp: 'pending', att: 'unknown', companions: Math.min(10, Math.max(0, parseInt(plus) || 0)), notes: '', at: null, reminded: null, inviteToken: genInviteToken(), inviteStatus: 'draft', inviteSentAt: null, inviteOpenedAt: null };
+    return importedGuest({ name, phone, groupId, family, companions: plus });
   });
   ev.guests.unshift(...added);
   logActivity(ev, `Ներմուծվեց ${added.length} հյուր`, 'page:guests', 'var(--amber)');
+  return { added };
+}
+
+// Guests from the phone's contacts, after the review (GroupsModal):
+// rows [{ name, phone }], one group (and side, for a wedding) for all.
+export function addContactGuests(ev, rows, groupId, side = null) {
+  const list = rows.filter(r => (r.name || '').trim() || r.phone);
+  if (!list.length) return { error: 'Նշեք առնվազն մեկ հյուր։' };
+  const added = list.map(r => importedGuest({ name: (r.name || '').trim() || r.phone, phone: r.phone || '', groupId, side: side || null }));
+  ev.guests.unshift(...added);
+  logActivity(ev, `Կոնտակտներից ավելացվեց ${added.length} հյուր`, 'page:guests', 'var(--amber)');
   return { added };
 }
 

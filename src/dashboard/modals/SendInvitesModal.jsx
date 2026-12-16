@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Icon from '../utils/icons';
 import { ModalHeader } from '../components/Overlays';
 import { CHANNELS, INVITE_ST } from '../data/constants';
@@ -73,51 +73,161 @@ function SendRow({ dash, ev, g, remind }) {
   );
 }
 
-function SendBody({ dash, ev, guestIds, remind }) {
-  const [queued, setQueued] = useState(false);
-  const guests = guestIds.map(id => ev.guests.find(g => g.id === id)).filter(Boolean);
-  const byChannel = {};
-  guests.forEach(g => { byChannel[g.channel] = (byChannel[g.channel] || 0) + 1; });
-  const missing = guests.filter(g => !g[CHANNELS[g.channel].contact]);
-  const ready = guests.length - missing.length;
+// ---------------------------------------------------------------------------
+// One guest at a time. The run (who, which mode, who is already sent) is
+// kept on this device after every guest, so coming back from WhatsApp — or
+// opening the page again — goes on from the first one not sent yet; «Գլխավոր»
+// offers «Շարունակել ուղարկումը» while one is unfinished.
+// ---------------------------------------------------------------------------
+const runKey = (ev) => `siloona:send:${ev.id}`;
+function loadRun(ev) {
+  try {
+    const r = JSON.parse(localStorage.getItem(runKey(ev)) || 'null');
+    return r && Array.isArray(r.ids) && Array.isArray(r.done) ? r : null;
+  } catch { return null; }
+}
+function saveRun(ev, run) {
+  try {
+    if (run) localStorage.setItem(runKey(ev), JSON.stringify(run));
+    else localStorage.removeItem(runKey(ev));
+  } catch { /* private mode: the run lasts while the window is open */ }
+}
+const hasContact = (g) => !!g[CHANNELS[g.channel]?.contact];
 
-  const start = () => {
-    // a reminder leaves the invitations' status as it is
-    if (remind) { setQueued(true); return; }
-    const res = actions.queueInvites(ev, guests.map(g => g.id));
+// An unfinished run for «Գլխավոր»: { remind, left } or null.
+export function pendingSend(ev) {
+  const run = loadRun(ev);
+  if (!run) return null;
+  const done = new Set(run.done);
+  const left = run.ids.filter(id => !done.has(id) && ev.guests.some(g => g.id === id && hasContact(g))).length;
+  return left ? { remind: !!run.remind, left } : null;
+}
+export function resumeSend(dash, ev) {
+  const run = loadRun(ev);
+  if (run) dash.openModal(<SendBody dash={dash} ev={ev} guestIds={run.ids} remind={!!run.remind} resume />, 'wide');
+}
+
+const PRIMARY = {
+  whatsapp: 'Բացել WhatsApp-ում',
+  viber: 'Պատճենել և բացել Viber-ը',
+  telegram: 'Բացել Telegram-ում և ընտրել հյուրին',
+};
+const tall = { minHeight: 48, width: '100%', justifyContent: 'center' };
+
+function SendBody({ dash, ev, guestIds, remind, resume = false }) {
+  // the run: a new one for these guests, or the one kept on this device
+  const [run, setRun] = useState(() => {
+    const kept = resume ? loadRun(ev) : null;
+    const r = kept || { ids: guestIds, remind: !!remind, done: [], at: Date.now() };
+    saveRun(ev, r);
+    return r;
+  });
+  const [skipped, setSkipped] = useState(() => new Set());
+  const [opened, setOpened] = useState(false);
+  const [showList, setShowList] = useState(false);
+
+  // a new invitation run marks the guests as waiting to be sent by hand
+  useEffect(() => {
+    if (resume || remind) return;
+    actions.queueInvites(ev, guestIds);
     dash.bump();
-    setQueued(true);
-    dash.toast(`${res.manual} հրավեր պատրաստ է, ${res.failed} բաց կոնտակտի պատճառով`);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const guests = run.ids.map(id => ev.guests.find(g => g.id === id)).filter(Boolean);
+  const queue = guests.filter(hasContact);
+  const noContact = guests.filter(g => !hasContact(g));
+  const done = new Set(run.done);
+  const g = queue.find(x => !done.has(x.id) && !skipped.has(x.id)) || null;
+  const pos = queue.filter(x => done.has(x.id) || skipped.has(x.id)).length + 1;
+  const word = run.remind ? 'հիշեցում' : 'հրավեր';
+
+  const delivery = g ? buildDelivery(ev, g, { remind: run.remind }) : null;
+  const ch = g ? CHANNELS[g.channel] : null;
+
+  const openIt = () => {
+    if (!g) return;
+    if (delivery.copyOnly) {
+      // Viber has no link to a number: the text is copied, Viber opens to pick the guest
+      navigator.clipboard?.writeText(delivery.text).then(() => dash.toast('Հաղորդագրությունը պատճենվեց'));
+      try { window.location.href = `viber://forward?text=${encodeURIComponent(delivery.text)}`; } catch { /* no Viber here */ }
+    } else window.open(delivery.link, '_blank', 'noopener');
+    setOpened(true);
   };
+  const confirmSent = () => {
+    if (run.remind) actions.remindGuest(g); else actions.markInviteSent(ev, g);
+    const next = { ...run, done: [...run.done, g.id] };
+    const finished = queue.every(x => next.done.includes(x.id));
+    setRun(next); saveRun(ev, finished ? null : next);
+    setOpened(false);
+    dash.bump();
+  };
+  const skip = () => { setSkipped(sk => new Set(sk).add(g.id)); setOpened(false); };
+  const setChannel = (v) => { g.channel = v; setOpened(false); dash.bump(); };
+  const fixContact = (id) => { dash.closeModal(); openGuestForm(dash, ev, id); };
+
+  const title = run.remind ? 'Հիշեցնել' : 'Ուղարկել հրավերներ';
+  if (showList) {
+    return (
+      <>
+        <ModalHeader title={title} sub={`${guests.length} հյուր`} />
+        <div className="m-b"><div className="send-list">{guests.map(x => <SendRow key={x.id} dash={dash} ev={ev} g={x} remind={run.remind} />)}</div></div>
+        <div className="m-f"><button className="btn ghost" style={tall} onClick={() => setShowList(false)}>← Մեկ-մեկ ուղարկում</button></div>
+      </>
+    );
+  }
 
   return (
     <>
-      <ModalHeader title={remind ? 'Հիշեցնել' : 'Ուղարկել հրավերներ'} sub={`${guests.length} հյուր ընտրված`} />
+      <ModalHeader title={title} sub={g ? `${Math.min(pos, queue.length)} / ${queue.length}` : ev.title} />
+      {queue.length > 0 && (
+        <div style={{ height: 3, background: 'var(--line)', margin: '0 0 2px' }} aria-hidden="true">
+          <div style={{ height: '100%', width: `${Math.round(((g ? pos - 1 : queue.length) / queue.length) * 100)}%`, background: 'var(--wine)', transition: 'width .3s' }} />
+        </div>
+      )}
       <div className="m-b">
-        {!queued ? (
+        {g ? (
           <>
-            <div className="send-note">
-              Յուրաքանչյուր հյուրի համար կբացվի պատրաստի հաղորդագրություն, Ձեզ մնում է սեղմել «Ուղարկել»։ Viber-ի համար տեքստը կպատճենվի։
+            <div className="cell-2" style={{ marginBottom: 12 }}>
+              <span className="strong" style={{ fontSize: 22, lineHeight: 1.3 }}>{fullName(g)}</span>
+              <small style={{ fontSize: 14 }}>{g[ch.contact]}</small>
             </div>
-            <div className="send-summary">
-              {Object.entries(byChannel).map(([k, n]) => (
-                <div key={k} className="ss-row"><Icon name={CHANNELS[k].icon} size={15} /><span>{CHANNELS[k].l}</span><b>{n}</b></div>
-              ))}
-            </div>
-            <div className="send-counts">
-              <span><b>{ready}</b> պատրաստ է ձեռքով ուղարկման</span>
-              {missing.length > 0 && <span className="danger"><b>{missing.length}</b> բաց է կոնտակտի դաշտը</span>}
-            </div>
+            <label className="small muted" style={{ display: 'grid', gap: 6, marginBottom: 12 }}>Ալիք
+              <select className="input" value={g.channel} onChange={e => setChannel(e.target.value)}>
+                {Object.entries(CHANNELS).map(([k, v]) => <option key={k} value={k}>{v.l}</option>)}
+              </select>
+            </label>
+            <div className="send-note" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{delivery.text}</div>
+            {!opened && <button type="button" className="link" style={{ marginTop: 12 }} onClick={skip}>Բաց թողնել</button>}
           </>
         ) : (
-          <div className="send-list">
-            {guests.map(g => <SendRow key={g.id} dash={dash} ev={ev} g={g} remind={remind} />)}
+          <div style={{ textAlign: 'center', padding: '12px 0' }}>
+            <p className="strong" style={{ fontSize: 20, margin: '0 0 6px' }}>Պատրաստ է. {run.done.length} {word} ուղարկված է</p>
+            {skipped.size > 0 && <p className="small muted" style={{ margin: 0 }}>{skipped.size} հյուր բաց է թողնված և մնում է չուղարկված։</p>}
           </div>
         )}
+        {noContact.length > 0 && (
+          <p className="small muted" style={{ marginTop: 14 }}>
+            {noContact.length} հյուր համար չունի · <button type="button" className="link" onClick={() => setShowList(true)}>Տեսնել ամբողջ ցուցակը</button>
+          </p>
+        )}
+        {!noContact.length && <p className="small" style={{ marginTop: 14 }}><button type="button" className="link" onClick={() => setShowList(true)}>Տեսնել ամբողջ ցուցակը</button></p>}
       </div>
-      <div className="m-f">
-        <button className="btn ghost" onClick={dash.closeModal}>{queued ? 'Փակել' : 'Չեղարկել'}</button>
-        {!queued && <button className="btn primary" onClick={start}>Պատրաստել ուղարկման համար</button>}
+      <div className="m-f" style={{ display: 'grid', gap: 8 }}>
+        {g && !hasContact(g) ? (
+          <button type="button" className="btn primary" style={tall} onClick={() => fixContact(g.id)}>Լրացնել կոնտակտը</button>
+        ) : g && opened ? (
+          <>
+            <button type="button" className="btn primary" style={tall} onClick={confirmSent}>Այո, ուղարկեցի → հաջորդը</button>
+            <button type="button" className="btn ghost" style={tall} onClick={() => setOpened(false)}>Դեռ չեմ ուղարկել</button>
+          </>
+        ) : g ? (
+          <button type="button" className="btn primary" style={tall} onClick={openIt}><Icon name={ch.icon} size={16} /> {PRIMARY[g.channel] || `Բացել ${ch.l}-ում`}</button>
+        ) : (
+          <>
+            {skipped.size > 0 && <button type="button" className="btn primary" style={tall} onClick={() => setSkipped(new Set())}>Անցնել բաց թողնվածներով</button>}
+            <button type="button" className="btn ghost" style={tall} onClick={dash.closeModal}>Փակել</button>
+          </>
+        )}
       </div>
     </>
   );

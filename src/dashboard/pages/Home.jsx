@@ -11,7 +11,7 @@ import { TODAY, dayDiff, fmtDay, num, relTime, nowX } from '../utils/format';
 import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
-import { openSendInvites } from '../modals/SendInvitesModal';
+import { openSendInvites, pendingSend, resumeSend } from '../modals/SendInvitesModal';
 import { answerCells, answerColumns, wishesBookHref } from '../data/orderLinks';
 import '../home.css';
 
@@ -134,6 +134,8 @@ export default function Home() {
         </div>
         <div className="gh-actions">
           <button className="btn" onClick={() => openGuestForm(dash, ev, null)}><Icon name="plus" /> Ավելացնել հյուր</button>
+          {/* a send run left halfway (SendInvitesModal): on from where it stopped */}
+          {pendingSend(ev) && <button className="btn" onClick={() => resumeSend(dash, ev)}><Icon name="send" /> Շարունակել ուղարկումը · մնացել է {pendingSend(ev).left}</button>}
           <button className="btn primary" onClick={sendInvites}><Icon name="send" /> Ուղարկել հրավերը</button>
         </div>
       </header>
