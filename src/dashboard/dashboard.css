@@ -355,6 +355,7 @@
 .siloona-dashboard .set-nav button:hover{color:var(--ink);background:rgba(74,6,17,.04)}
 .siloona-dashboard .set-nav button.active{background:var(--surface);box-shadow:0 0 0 1px var(--line);color:var(--wine)}
 .siloona-dashboard .set-body{max-width:820px}
+.siloona-dashboard .set.one{grid-template-columns:minmax(0,1fr)} /* «Կարգավորումներ»: one page, no tabs */
 .siloona-dashboard .set-sec{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:28px}
 .siloona-dashboard .set-sec:last-of-type{border-bottom:0}
 .siloona-dashboard .set-sec>h3{font-family:var(--serif);font-weight:500;font-size:17px;margin:0 0 2px}
@@ -936,3 +937,14 @@ html:has(.siloona-dashboard){scrollbar-color:#D6D1CA #F8F7F5}
 
 /* admin order drawer: one-tap chats with the client */
 .siloona-dashboard .ord-chat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* phones: the top bar is one line — the menu, the page's name (cut short
+   if long), the profile; nothing drops to a second line */
+@media (max-width:760px){
+  .siloona-dashboard .topbar{flex-wrap:nowrap;gap:10px}
+  .siloona-dashboard .topbar .tb-where{flex:1;min-width:0}
+  .siloona-dashboard .topbar .crumbs{display:none}
+  .siloona-dashboard .topbar .page-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .siloona-dashboard .topbar .spacer-m{display:none}
+  .siloona-dashboard .topbar .profile{flex:none}
+}

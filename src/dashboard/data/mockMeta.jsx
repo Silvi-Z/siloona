@@ -10,9 +10,6 @@ import { TODAY, NOW, nowX, dayDiff } from '../utils/format';
 const EMPTY_PROFILE = { name: '', email: '', phone: '' };
 export const SETTINGS = {
   profile: { ...EMPTY_PROFILE },
-  account: { twofa: false },
-  lang: { ui: 'hy', inv: ['hy', 'en'], dateFmt: 'long' },
-  notif: { rsvp: true, digest: true, deadline: true, views: false, email: true, sms: false, telegram: true },
 };
 
 // Back to empty — on sign-out, and before the next user's profile is

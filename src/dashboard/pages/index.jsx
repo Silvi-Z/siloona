@@ -1,7 +1,7 @@
 import Home from './Home';
 import Invitation from './Invitation';
 import Designs from './Designs';
-import GuestsRsvp from './GuestsRsvp';
+import Seating from './Seating';
 import Details from './Details';
 import Calendar from './Calendar';
 import Events from './Events';
@@ -13,11 +13,8 @@ export const PAGES = {
   home: { component: Home },
   designs: { component: Designs },
   invitation: { component: Invitation },
-  // one page, three tabs: the guest list (#guests), the answers (#rsvp)
-  // and the seating plan (#seating)
-  guests: { component: GuestsRsvp },
-  rsvp: { component: GuestsRsvp },
-  seating: { component: GuestsRsvp },
+  // the guest list and the answers are on «Գլխավոր» (#guests, #rsvp open it: PAGE_ALIASES)
+  seating: { component: Seating },
   details: { component: Details },
   calendar: { component: Calendar },
   events: { component: Events },

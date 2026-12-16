@@ -17,7 +17,6 @@ export function openEventMenu(dash, anchorEl, ev) {
     <>
       <div className="mh">{ev.title}</div>
       <MenuItem label="Գլխավոր" icon="home" onClick={() => { dash.closeMenu(); dash.setEventId(ev.id); dash.go('home'); }} />
-      <MenuItem label="Հյուրեր և RSVP" icon="guests" onClick={() => { dash.closeMenu(); dash.setEventId(ev.id); dash.go('guests'); }} />
       <MenuItem label="Մանրամասներ" icon="edit" onClick={() => { dash.closeMenu(); dash.setEventId(ev.id); dash.go('details'); }} />
       <MenuItem label="Պատճենել հղումը" icon="copy" onClick={() => { dash.closeMenu(); copyLink(); }} />
       {evStatus(ev) === 'draft' && <><hr /><MenuItem label="Ջնջել միջոցառումը" icon="trash" danger onClick={() => { dash.closeMenu(); del(); }} /></>}

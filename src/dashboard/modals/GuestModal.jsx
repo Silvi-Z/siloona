@@ -156,7 +156,7 @@ function GuestDrawerBody({ dash, ev, guestId }) {
           <dl className="kv">
             <dt>Անուն</dt><dd>{g.first}</dd><dt>Ազգանուն</dt><dd>{g.last || '—'}</dd>
             {ev.type === 'wedding' && <><dt>Կողմ</dt><dd>{g.side ? GUEST_SIDE[g.side] : '—'}</dd></>}
-            <dt>Խումբ</dt><dd><button className="link plain" onClick={() => { dash.closeDrawer(); dash.patchUi('g', { rsvp: 'all', group: gr.id, q: '', att: 'all', page: 1, view: 'table' }); dash.go('guests'); }}><span className="gdot" style={{ background: gr.color }} />{gr.name}</button></dd>
+            <dt>Խումբ</dt><dd><span className="gdot" style={{ background: gr.color }} />{gr.name}</dd>
             <dt>Սեղան</dt><dd>{tablesOf(ev).length
               ? <select className="input" style={{ height: 32 }} value={tablesOf(ev).some(t => t.id === g.table) ? g.table : ''} onChange={e => { seatGuest(ev, g.id, e.target.value || null); dash.bump(); }} aria-label="Սեղան">
                   <option value="">Առանց սեղանի</option>

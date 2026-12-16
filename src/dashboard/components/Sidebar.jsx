@@ -17,8 +17,8 @@ export default function Sidebar() {
   const count = myEvents().length;
 
   const navLink = (key, label) => {
-    // guests who haven't answered yet, on «Հյուրեր և RSVP»
-    const n = key === 'guests' && s ? s.pR : 0;
+    // guests who haven't answered yet, on «Գլխավոր» (the guest list is there)
+    const n = key === 'home' && s ? s.pR : 0;
     const showCount = ev && n && ev.inv.status === 'published' && evStatus(ev) !== 'done';
     const active = page === key || NAV_PARENT[page] === key;
     return (

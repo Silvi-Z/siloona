@@ -10,7 +10,7 @@ import { tableById } from '../data/seating';
 import { TODAY, dayDiff, fmtDay, num, relTime, nowX } from '../utils/format';
 import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
-import { openImportModal } from '../modals/GroupsModal';
+import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
 import { openSendInvites } from '../modals/SendInvitesModal';
 import { answerCells, answerColumns, wishesBookHref } from '../data/orderLinks';
 import '../home.css';
@@ -99,8 +99,12 @@ export default function Home() {
     const unsent = ev.guests.filter(g => g.inviteStatus !== 'sent').map(g => g.id);
     openSendInvites(dash, ev, unsent.length ? unsent : ev.guests.map(g => g.id));
   };
-  const exportMenu = (anchorEl) => dash.openMenu(anchorEl, (
+  // «Ավելին»: the groups, importing a list and exporting this one
+  const moreMenu = (anchorEl) => dash.openMenu(anchorEl, (
     <>
+      <MenuItem label="Խմբեր" icon="layers" onClick={() => { dash.closeMenu(); openGroupsModal(dash, ev); }} />
+      <MenuItem label="Ներմուծել ցուցակ" icon="import" onClick={() => { dash.closeMenu(); openImportModal(dash, ev); }} />
+      <hr />
       <div className="mh">Արտահանել {rows.length} հյուր</div>
       <MenuItem label="Ներբեռնել Excel-ի համար (CSV)" icon="import" onClick={() => { dash.closeMenu(); downloadCsv(`hyurer-${ev.inv.slug || 'siloona'}.csv`, guestCsv(ev, rows)); dash.toast('Ֆայլը ներբեռնվեց'); }} />
       <MenuItem label="Պատճենել CSV" icon="copy" onClick={() => { dash.closeMenu(); navigator.clipboard?.writeText(guestCsv(ev, rows)).then(() => dash.toast(`${rows.length} հյուր պատճենվեց`)); }} />
@@ -164,8 +168,7 @@ export default function Home() {
         <div className="gh-list-h">
           <h2>Հյուրերի ցուցակը</h2>
           <input className="gh-search" type="search" value={q} onChange={e => resetShown(setQ)(e.target.value)} placeholder="Որոնել անունով կամ հեռախոսով" aria-label="Որոնել հյուրին" />
-          <button className="btn gh-acc" onClick={() => openImportModal(dash, ev)}><Icon name="import" /> Ներմուծել ցուցակ</button>
-          <button className="btn gh-acc" onClick={e => exportMenu(e.currentTarget)}><Icon name="ext" /> Արտահանել</button>
+          <button className="btn gh-acc" onClick={e => moreMenu(e.currentTarget)} aria-haspopup="menu"><Icon name="more" /> Ավելին</button>
         </div>
         <div className="gh-filters">
           <div className="gh-tabs" role="tablist" aria-label="Պատասխան">
@@ -209,6 +212,13 @@ export default function Home() {
                       </td>
                       <td>
                         <span className={`gh-pill ${g.rsvp}`}>{RSVP[g.rsvp].l}{g.rsvp === 'confirmed' ? ` · ${ppl(g)} հոգի` : ''}</span>
+                        {/* on the day and after: mark who came */}
+                        {d <= 0 && g.rsvp === 'confirmed' && (
+                          <button type="button" className={`btn sm ${g.att === 'arrived' ? 'primary' : ''}`} style={{ marginLeft: 8 }} aria-pressed={g.att === 'arrived'}
+                            onClick={e => { e.stopPropagation(); if (g.att === 'arrived') actions.undoCheckin(g); else actions.checkin(ev, g.id); dash.bump(); }}>
+                            {g.att === 'arrived' ? '✓ Եկավ' : 'Եկավ'}
+                          </button>
+                        )}
                         {g.at && <small className="gh-sub">{relTime(g.at)}</small>}
                       </td>
                       <td className="c-sm"><span className="gdot" style={{ background: gr.color }} />{gr.name}</td>
@@ -230,7 +240,7 @@ export default function Home() {
           <div className="gh-more"><button className="btn" onClick={() => setShown(n => n + PER)}>Ցույց տալ ևս {Math.min(PER, rows.length - shown)}</button><span className="muted small">{shown} / {rows.length}</span></div>
         )}
       </section>
-      <p className="gh-hint">Սեղմեք հյուրի վրա՝ բոլոր մանրամասները տեսնելու համար։ Ավելի շատ ֆիլտրեր՝ <button className="link" onClick={() => dash.go('guests')}>«Հյուրեր» էջում</button>։</p>
+      <p className="gh-hint">Սեղմեք հյուրի վրա՝ բոլոր մանրամասները տեսնելու համար։</p>
     </div>
   );
 }

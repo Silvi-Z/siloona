@@ -14,6 +14,7 @@ import { genInviteToken } from '../utils/inviteToken';
 import { NOT_LINKED, isLive } from './orderLinks';
 import { deleteRemote, persistProfile, persistNow } from './sync';
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
+import { authErrorText, MIN_PASSWORD } from '../auth/authErrors';
 
 /* ---------- Guests ---------- */
 export function setRsvp(ev, g, st) {
@@ -324,23 +325,18 @@ export function saveProfile(form) {
   Object.keys(P).forEach(k => { if (form[k] !== undefined) P[k] = form[k].trim(); });
   persistProfile(P);
 }
-export async function saveAccountSecurity(form) {
-  if (form.pw1 || form.pw2 || form.cur) {
-    if (!form.cur) return { error: 'Նշեք ընթացիկ գաղտնաբառը։' };
-    if (form.pw1.length < 8) return { error: 'Նոր գաղտնաբառը պետք է լինի առնվազն 8 նիշ։' };
-    if (form.pw1 !== form.pw2) return { error: 'Գաղտնաբառերը չեն համընկնում։' };
-    if (isSupabaseConfigured) {
-      const { error: err } = await supabase.auth.updateUser({ password: form.pw1 });
-      if (err) return { error: err.message };
-    }
-  }
-  // Real two-factor auth (SMS verification) needs phone-provider setup in
-  // Supabase Auth beyond this pass's scope — the toggle stays UI-only.
-  SETTINGS.account.twofa = form.twofa;
+// A new password. The current one is checked first (signing in with it
+// again) — updateUser alone would take any.
+export async function changePassword({ cur, pw1, pw2 }) {
+  if (!cur) return { error: 'Նշեք ընթացիկ գաղտնաբառը։' };
+  if (pw1.length < MIN_PASSWORD) return { error: `Նոր գաղտնաբառը պետք է լինի առնվազն ${MIN_PASSWORD} նիշ։` };
+  if (pw1 !== pw2) return { error: 'Գաղտնաբառերը չեն համընկնում։' };
+  if (!isSupabaseConfigured) return {};
+  const { data } = await supabase.auth.getUser();
+  const email = data?.user?.email || SETTINGS.profile.email;
+  const check = await supabase.auth.signInWithPassword({ email, password: cur });
+  if (check.error) return { error: check.error.code === 'invalid_credentials' || /invalid login/i.test(check.error.message || '') ? 'Ընթացիկ գաղտնաբառը սխալ է։' : authErrorText(check.error) };
+  const { error: err } = await supabase.auth.updateUser({ password: pw1 });
+  if (err) return { error: authErrorText(err) };
   return {};
 }
-export function saveLang(form) {
-  SETTINGS.lang.ui = form.ui; SETTINGS.lang.inv = form.inv; SETTINGS.lang.dateFmt = form.dateFmt;
-  return { changedUi: form.ui !== 'hy' };
-}
-export function saveNotif(form) { Object.keys(SETTINGS.notif).forEach(k => { if (form[k] !== undefined) SETTINGS.notif[k] = form[k]; }); }

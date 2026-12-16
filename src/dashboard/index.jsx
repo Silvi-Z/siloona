@@ -6,7 +6,6 @@ import AuthScreen from './auth/AuthScreen';
 import SetupScreen from './auth/SetupScreen';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
-import BulkBar from './components/BulkBar';
 import EmptyState from './components/EmptyState';
 import { ModalHost, DrawerHost, MenuHost, ToastHost } from './components/Overlays';
 import { PAGES } from './pages';
@@ -79,7 +78,6 @@ function Shell() {
           </main>
         </div>
       </div>
-      <BulkBar dash={dash} ev={dash.ctx()} />
       <div className={`scrim ${scrimOn ? 'on' : ''}`} onClick={() => { setSidebarOpen(false); closeDrawer(); }} />
       <DrawerHost />
       <ModalHost />

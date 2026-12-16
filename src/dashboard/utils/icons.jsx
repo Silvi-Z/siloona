@@ -62,7 +62,7 @@ const PATHS = {
   chEmail:    ['<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/>'],
 };
 // Aliases mirroring the original's post-hoc Object.assign overrides.
-const ALIASES = { invitation: 'invitations', guests: 'clients', calendar: 'calendarBox', event: 'overview' };
+const ALIASES = { invitation: 'invitations', guests: 'clients', calendar: 'calendarBox', event: 'overview', seating: 'table' };
 
 export default function Icon({ name, size, className = '', style }) {
   const key = ALIASES[name] || name;
