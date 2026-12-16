@@ -92,7 +92,12 @@ function Field({ field, value, onChange, sample }) {
 }
 
 export default function InvitationEditor({ dash, ev, design, onFocus }) {
-  const [open, setOpen] = useState(null);
+  // a section asked for from elsewhere («Նշել ամսաթիվը» → the date's section)
+  const [open, setOpen] = useState(() => {
+    const ask = dash.ui?.ed?.open || null;
+    if (dash.ui?.ed) dash.ui.ed.open = null;
+    return ask;
+  });
 
   if (!design || !design.previewSlug) {
     return (
@@ -176,9 +181,6 @@ export default function InvitationEditor({ dash, ev, design, onFocus }) {
                 <div className="ed-body form" id={`ed-${sec.id}`}>
                   {(ROLE_HINTS[sec.role] || (sec.fields.length && sec.hint)) && <p className="ed-hint full">{ROLE_HINTS[sec.role] || sec.hint}</p>}
                   {hidden && <p className="ed-hint full warn">Այս բաժինը թաքցված է և չի երևում հրավերում։ Տեքստերը պահպանված են։</p>}
-                  {sec.fromEvent && (
-                    <p className="ed-hint full">Լրացված է «Միջոցառման մանրամասներ»-ից։ Այստեղ փոխելը կփոխի միայն հրավերը։ <button type="button" className="link" onClick={() => dash.go('details')}>Բացել մանրամասները</button></p>
-                  )}
                   {sec.fields.map((f) => (
                     <Field key={f.path} field={f} value={getByPath(content, f.path)} sample={sample} onChange={(v) => set(f.path, v)} />
                   ))}

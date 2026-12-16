@@ -74,7 +74,7 @@ function fillFromOrder(ev, info, design) {
   } else if (identity === 'celebrant' && empty(ev.celebrant) && c.celebrant.first) ev.celebrant = { ...(ev.celebrant || {}), first: c.celebrant.first };
   else if ((identity === 'child' || identity === 'child-parents') && empty(ev.child) && c.child.first) ev.child = { ...(ev.child || {}), first: c.child.first };
   else if (identity === 'company' && !ev.company?.trim() && c.company) ev.company = c.company;
-  if (c.date) ev.date = c.date;
+  if (c.date) { ev.date = c.date; ev.dateUnset = false; }
   if (c.time) ev.time = c.time;
   if (!ev.locations?.length && c.locations.length) {
     ev.locations = c.locations.map((l, i) => ({ id: `l${Date.now().toString(36)}${i}`, kind: 'Վայր', name: l.name, address: '', time: l.time || '' }));
@@ -123,6 +123,8 @@ export async function claimOrder({ id, t }) {
     });
     if (made.error) throw new Error(made.error);
     ev = made.event;
+    // an order with no date: none is invented (data/sync.js dateUnset)
+    if (!c.date) ev.dateUnset = true;
   }
   fillFromOrder(ev, info, design);
   await persistNow(ev);

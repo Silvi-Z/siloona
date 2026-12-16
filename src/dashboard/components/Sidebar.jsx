@@ -40,7 +40,7 @@ export default function Sidebar() {
         <div className="mh">{title}</div>
         {list.map(e => (
           <MenuItem key={e.id} active={e.id === eventId} onClick={() => pick(e.id)}
-            label={<><span className={`gdot ${'ty-' + e.type}`} style={{ background: 'var(--tc)', margin: 0 }} /><span className="cell-2"><span>{e.title}</span><small>{fmtD(e.date)}</small></span></>} />
+            label={<><span className={`gdot ${'ty-' + e.type}`} style={{ background: 'var(--tc)', margin: 0 }} /><span className="cell-2"><span>{(e.title || '').trim() || 'Անվանումը նշված չէ'}</span><small>{e.dateUnset ? 'Ամսաթիվը նշված չէ' : fmtD(e.date)}</small></span></>} />
         ))}
       </div>
     );
@@ -67,7 +67,7 @@ export default function Sidebar() {
                 {g.label && <div className="nav-label">{g.label}</div>}
                 {g.switcher && (
                   <button className="ev-switch" onClick={e => openEvSwitch(e.currentTarget)}>
-                    <div className="cell-2"><span>{ev.title}</span><small>{fmtD(ev.date)} · {EV_ST[evStatus(ev)].l}</small></div>
+                    <div className="cell-2"><span>{(ev.title || '').trim() || 'Անվանումը նշված չէ'}</span><small>{ev.dateUnset ? 'Ամսաթիվը նշված չէ' : fmtD(ev.date)} · {EV_ST[evStatus(ev)].l}</small></div>
                     <Icon name="upDown" />
                   </button>
                 )}

@@ -163,7 +163,10 @@ function EmbeddedInvitation({ slug, Invitation, defaultData }) {
     const focus = (id) => {
       const el = document.querySelector(`[data-sec="${id}"]`)?.firstElementChild
       if (!el) return
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      // only this frame's own window: scrollIntoView would scroll the
+      // dashboard page around the frame too, away from the fields just opened
+      const r = el.getBoundingClientRect()
+      window.scrollTo({ top: Math.max(0, window.scrollY + r.top - (window.innerHeight - r.height) / 2), behavior: 'smooth' })
       el.classList.add('sil-sec-focus')
       setTimeout(() => el.classList.remove('sil-sec-focus'), 1600)
     }

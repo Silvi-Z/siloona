@@ -13,6 +13,7 @@ import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
 import { openSendInvites, pendingSend, resumeSend } from '../modals/SendInvitesModal';
 import { answerCells, answerColumns, wishesBookHref } from '../data/orderLinks';
+import { dateSectionOf, hasSampleData } from '../data/designPrefill';
 import '../home.css';
 
 // «Գլխավոր» — the customer's first screen: how many days are left, who is
@@ -95,9 +96,11 @@ export default function Home() {
   const publish = () => { const r = actions.publishInvitation(ev); if (r?.error) { dash.toast(r.error); return; } dash.bump(); dash.toast('Հրավիրատոմսը հրապարակվեց · հղումն ակտիվ է'); };
   // «Հիշեցնել»: the send window with the reminder, to those who haven't answered
   const remindAll = () => openSendInvites(dash, ev, ev.guests.filter(g => g.rsvp === 'pending').map(g => g.id), { remind: true });
+  // guests who have already answered need no invitation
   const sendInvites = () => {
-    const unsent = ev.guests.filter(g => g.inviteStatus !== 'sent').map(g => g.id);
-    openSendInvites(dash, ev, unsent.length ? unsent : ev.guests.map(g => g.id));
+    const open = ev.guests.filter(g => g.rsvp === 'pending');
+    const unsent = open.filter(g => g.inviteStatus !== 'sent').map(g => g.id);
+    openSendInvites(dash, ev, unsent.length ? unsent : open.map(g => g.id));
   };
   // «Ավելին»: the groups, importing a list and exporting this one
   const moreMenu = (anchorEl) => dash.openMenu(anchorEl, (
@@ -112,7 +115,14 @@ export default function Home() {
   ));
   const resetShown = fn => v => { fn(v); setShown(PER); };
 
-  const strip = d > 0
+  // «Նշել ամսաթիվը» / «Լրացնել հրավերը»: to the invitation's editor (its date section)
+  const toDate = () => { dash.ui.ed.open = dateSectionOf(ev); dash.go('invitation'); };
+  const toInvitation = () => dash.go('invitation');
+  const sample = hasSampleData(ev);
+
+  const strip = ev.dateUnset
+    ? <div><p className="gh-label">Ամսաթիվը նշված չէ</p><button className="btn sm primary" onClick={toDate}>Նշել ամսաթիվը</button></div>
+    : d > 0
     ? <div><p className="gh-label">Մինչև տոնը</p><Countdown target={evDateTime(ev)} /></div>
     : d === 0
       ? <div><p className="gh-label">Այսօր է տոնը · {ev.time}</p><div className="gh-today"><b>{num(s.arrived)}</b><span>/ {num(s.confirmed)} հյուր ժամանել է</span></div></div>
@@ -127,9 +137,17 @@ export default function Home() {
         </div>
       )}
 
+      {/* the invitation still shows the design's sample title / date / place */}
+      {sample && (
+        <div className="banner">
+          <div><b style={{ fontWeight: 500 }}>Հրավերում դեռ օրինակ տվյալներ են։</b></div>
+          <div className="spacer" /><button className="btn sm primary" onClick={toInvitation}>Լրացնել հրավերը</button>
+        </div>
+      )}
+
       <header className="gh-top">
         <div>
-          <p className="gh-eyebrow">{TYPES[ev.type]?.l} · {fmtDay(ev.date)}{ev.time ? ` · ${ev.time}` : ''}</p>
+          <p className="gh-eyebrow">{TYPES[ev.type]?.l} · {ev.dateUnset ? 'Ամսաթիվը նշված չէ' : <>{fmtDay(ev.date)}{ev.time ? ` · ${ev.time}` : ''}</>}</p>
           <h1 className="gh-title"><EventTitle ev={ev} /></h1>
         </div>
         <div className="gh-actions">

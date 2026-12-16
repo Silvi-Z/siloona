@@ -270,10 +270,27 @@ export function saveDetails(ev, form) {
     if (!form.title?.trim()) return { error: 'Նշեք միջոցառման անվանումը' };
     ev.title = form.title.trim();
   }
-  ev.date = fromISO(form.date); ev.time = form.time || ev.time;
+  const dateChanged = !ev.date || ev.dateUnset || form.date !== `${ev.date.getFullYear()}-${String(ev.date.getMonth() + 1).padStart(2, '0')}-${String(ev.date.getDate()).padStart(2, '0')}`;
+  ev.date = fromISO(form.date); ev.time = form.time || ev.time; ev.dateUnset = false;
+  fixDeadline(ev, dateChanged);
   Object.assign(ev.info, { dress: form.dress.trim(), dressColors: form.dressColors?.length ? form.dressColors : ['#6B1D2C'], kids: form.kids.trim(), parking: form.parking.trim(), maxPlus: +form.maxPlus, extra: form.extra.trim() });
   const main = (ev.milestones || []).find(m => m.main); if (main) main.date = ev.date;
   return {};
+}
+
+// The RSVP deadline stays before the event: when the date changes (or the
+// deadline is after it) it moves to two weeks before — never into the past
+// while the event is still ahead, and at the latest the day before.
+export function fixDeadline(ev, dateChanged) {
+  if (ev.dateUnset || !(ev.date instanceof Date)) return;
+  const dl = ev.inv.deadline instanceof Date ? ev.inv.deadline : null;
+  if (!dateChanged && dl && dl < ev.date) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const dayBefore = addDays(ev.date, -1);
+  let next = addDays(ev.date, -14);
+  if (next < today) next = today;
+  if (next > dayBefore) next = dayBefore;
+  ev.inv.deadline = next;
 }
 
 /* ---------- Events ---------- */

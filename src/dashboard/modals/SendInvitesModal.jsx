@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 import Icon from '../utils/icons';
 import { ModalHeader } from '../components/Overlays';
 import { CHANNELS, INVITE_ST } from '../data/constants';
@@ -6,6 +6,7 @@ import { fullName } from '../data/selectors';
 import { buildDelivery } from '../utils/deliveryLinks';
 import * as actions from '../data/actions';
 import { openGuestForm } from './GuestModal';
+import { hasSampleData } from '../data/designPrefill';
 
 // Delivery management, kept separate from guest management (GuestModal) and
 // invitation personalization (InvitationEditor) — this component only
@@ -116,22 +117,21 @@ const tall = { minHeight: 48, width: '100%', justifyContent: 'center' };
 
 function SendBody({ dash, ev, guestIds, remind, resume = false }) {
   // the run: a new one for these guests, or the one kept on this device
-  const [run, setRun] = useState(() => {
-    const kept = resume ? loadRun(ev) : null;
-    const r = kept || { ids: guestIds, remind: !!remind, done: [], at: Date.now() };
-    saveRun(ev, r);
-    return r;
-  });
+  // Nothing is kept or marked just by opening this window: the run is
+  // saved, and the guests' statuses change, at the first «Բացել …-ում».
+  const [run, setRun] = useState(() => (resume && loadRun(ev)) || { ids: guestIds, remind: !!remind, done: [], at: Date.now() });
+  const started = useRef(!!resume);
   const [skipped, setSkipped] = useState(() => new Set());
   const [opened, setOpened] = useState(false);
   const [showList, setShowList] = useState(false);
-
-  // a new invitation run marks the guests as waiting to be sent by hand
-  useEffect(() => {
-    if (resume || remind) return;
-    actions.queueInvites(ev, guestIds);
-    dash.bump();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // the invitation still shows the design's samples: fill it in first («Ուղարկել այսպես» goes on anyway)
+  const [sampleOk, setSampleOk] = useState(() => !hasSampleData(ev));
+  const start = () => {
+    if (started.current) return;
+    started.current = true;
+    if (!run.remind) { actions.queueInvites(ev, run.ids); dash.bump(); }
+    saveRun(ev, run);
+  };
 
   const guests = run.ids.map(id => ev.guests.find(g => g.id === id)).filter(Boolean);
   const queue = guests.filter(hasContact);
@@ -146,6 +146,7 @@ function SendBody({ dash, ev, guestIds, remind, resume = false }) {
 
   const openIt = () => {
     if (!g) return;
+    start();
     if (delivery.copyOnly) {
       // Viber has no link to a number: the text is copied, Viber opens to pick the guest
       navigator.clipboard?.writeText(delivery.text).then(() => dash.toast('Հաղորդագրությունը պատճենվեց'));
@@ -166,6 +167,20 @@ function SendBody({ dash, ev, guestIds, remind, resume = false }) {
   const fixContact = (id) => { dash.closeModal(); openGuestForm(dash, ev, id); };
 
   const title = run.remind ? 'Հիշեցնել' : 'Ուղարկել հրավերներ';
+  if (!sampleOk) {
+    return (
+      <>
+        <ModalHeader title={title} sub={ev.title} />
+        <div className="m-b">
+          <div className="banner" style={{ margin: 0 }}><div><b style={{ fontWeight: 500 }}>Հրավերում դեռ օրինակ տվյալներ են</b></div></div>
+        </div>
+        <div className="m-f" style={{ display: 'grid', gap: 8 }}>
+          <button type="button" className="btn primary" style={tall} onClick={() => { dash.closeModal(); dash.go('invitation'); }}>Լրացնել հրավերը</button>
+          <button type="button" className="link" style={{ justifySelf: 'center', padding: '8px 0' }} onClick={() => setSampleOk(true)}>Ուղարկել այսպես</button>
+        </div>
+      </>
+    );
+  }
   if (showList) {
     return (
       <>

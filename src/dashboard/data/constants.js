@@ -78,9 +78,9 @@ export const CHANNELS = {
 };
 export const INVITE_ST = {
   draft:  { l: 'Սպասում է', c: 'b-grey' },
-  manual: { l: 'Պահանջում է ձեռքով ուղարկում', c: 'b-amber' },
+  manual: { l: 'Ուղարկված չէ', c: 'b-amber' },
   sent:   { l: 'Ուղարկված (ձեռքով)', c: 'b-sage' },
-  failed: { l: 'Չհաջողվեց', c: 'b-red' },
+  failed: { l: 'Համար չկա', c: 'b-red' },
 };
 // Fixed venue-type options for the "New venue" modal's Type select. Accounts
 // can extend this list with their own custom types (see

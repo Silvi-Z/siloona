@@ -14,8 +14,10 @@ export default function EventRow({ ev }) {
   const open = () => { setEventId(ev.id); go('home'); };
   return (
     <div className="evr" onClick={open}>
-      <div className="dblk"><div className="d">{ev.date.getDate()}</div><div className="m">{MONTHS_S[ev.date.getMonth()]} {String(ev.date.getFullYear()).slice(2)}</div></div>
-      <div className="cell-2"><span className="strong">{ev.title}</span><small>{TYPES[ev.type].l} · {ev.time}</small></div>
+      {ev.dateUnset
+        ? <div className="dblk"><div className="m">Ամսաթիվը նշված չէ</div></div>
+        : <div className="dblk"><div className="d">{ev.date.getDate()}</div><div className="m">{MONTHS_S[ev.date.getMonth()]} {String(ev.date.getFullYear()).slice(2)}</div></div>}
+      <div className="cell-2"><span className="strong">{(ev.title || '').trim() || 'Անվանումը նշված չէ'}</span><small>{TYPES[ev.type].l} · {ev.time}</small></div>
       <div className="c-venue c-hide muted">{ev.locations[0]?.name || '—'}</div>
       <div className="c-hide"><Badge map={EV_ST} value={st} /></div>
       <div className="c-hide">

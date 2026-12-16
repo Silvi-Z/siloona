@@ -12,6 +12,7 @@ const initialUi = () => ({
   ev: { q: '', tab: 'upcoming', type: 'all', view: 'list' },
   cal: { view: 'cal', month: new Date(TODAY.getFullYear(), TODAY.getMonth(), 1), mini: new Date(TODAY.getFullYear(), TODAY.getMonth(), 1) },
   set: { tab: 'profile' },
+  ed: { open: null }, // the invitation editor's section to open (InvitationEditor)
 });
 
 const DashboardCtx = createContext(null);
@@ -54,10 +55,14 @@ export function DashboardProvider({ children }) {
   }, [bump]);
   const patchUi = useCallback((ns, patch) => { Object.assign(uiRef.current[ns], patch); bump(); }, [bump]);
 
-  const go = useCallback((to) => {
+  // Another page: the side menu, a drawer and a dialog close; each page is
+  // its own history entry, so the phone's Back returns to the previous one
+  // (`replace` only for the first page shown).
+  const go = useCallback((to, { replace = false } = {}) => {
     const p = PAGE_ALIASES[to] || to;
     setPage(p);
-    try { if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); } catch { /* no-op */ }
+    setSidebarOpen(false); setDrawer(null); setModal(null); setMenu(null);
+    try { if (location.hash !== '#' + p) history[replace ? 'replaceState' : 'pushState'](null, '', '#' + p); } catch { /* no-op */ }
     window.scrollTo(0, 0);
   }, []);
   const setEventId = useCallback((id) => { setEventIdState(prev => { if (prev === id) return prev; resetGuestUi(); return id; }); }, [resetGuestUi]);
@@ -73,17 +78,30 @@ export function DashboardProvider({ children }) {
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', pull); };
   }, []);
 
-  useEffect(() => {
-    const onHash = () => { const h = location.hash.slice(1); if (h) setPage(PAGE_ALIASES[h] || h); };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-
   /* Overlays */
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [modal, setModal] = useState(null);
   const [drawer, setDrawer] = useState(null);
   const [menu, setMenu] = useState(null);
+
+  // Back / a changed address: that page, with every overlay closed. Back
+  // while a dialog or drawer is open only closes it (the page stays).
+  const pageRef = useRef(page);
+  pageRef.current = page;
+  const overlayOpen = useRef(false);
+  overlayOpen.current = !!(modal || drawer);
+  useEffect(() => {
+    const closeAll = () => { setSidebarOpen(false); setDrawer(null); setModal(null); setMenu(null); };
+    const onBack = () => {
+      if (!overlayOpen.current) return;
+      closeAll();
+      try { history.pushState(null, '', '#' + pageRef.current); } catch { /* no-op */ }
+    };
+    const onHash = () => { const h = location.hash.slice(1); closeAll(); if (h) setPage(PAGE_ALIASES[h] || h); };
+    window.addEventListener('popstate', onBack);
+    window.addEventListener('hashchange', onHash);
+    return () => { window.removeEventListener('popstate', onBack); window.removeEventListener('hashchange', onHash); };
+  }, []);
   const [toasts, setToasts] = useState([]);
 
   const openModal = useCallback((content, size = '') => { setMenu(null); setModal({ content, size }); }, []);

@@ -2,7 +2,8 @@ import { createContext, useContext, useState, useEffect, useCallback, useRef } f
 import { supabase, isSupabaseConfigured } from '../../lib/supabaseClient';
 import { EVENTS } from '../data/mockEvents';
 import { SETTINGS, resetProfile } from '../data/mockMeta';
-import { setSyncOwner, markSaved, rowToEvent, flushPending } from '../data/sync';
+import { setSyncOwner, markSaved, rowToEvent, flushPending, schedulePersist } from '../data/sync';
+import { unifyEventDates } from '../data/designPrefill';
 import { syncReplies } from '../data/replies';
 import { loadLinks } from '../data/orderLinks';
 import { authErrorText, MIN_PASSWORD } from './authErrors';
@@ -18,6 +19,8 @@ async function loadEvents(userId) {
   if (error) throw error;
   EVENTS.length = 0;
   (data || []).forEach(row => { const ev = rowToEvent(row); EVENTS.push(ev); markSaved(ev, row.updated_at); });
+  // one date for the event and its invitation (designPrefill.js): once, and saved
+  EVENTS.forEach(ev => { if (unifyEventDates(ev)) schedulePersist(ev); });
 }
 
 export function AuthProvider({ children }) {

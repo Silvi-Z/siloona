@@ -59,7 +59,11 @@ function reviveEventDates(ev) {
   return ev;
 }
 
+// An event with no date yet (an order without one) is marked `dateUnset`:
+// its `date` is only a placeholder for the code that needs a Date, never
+// shown («Ամսաթիվը նշված չէ») and never saved.
 export function rowToEvent(row) {
+  const dateUnset = !row.event_date && !row.data.date;
   const date = row.event_date ? fromISO(row.event_date) : (row.data.date ? new Date(row.data.date) : addDays(new Date(), 60));
   const defaults = {
     guests: [], groups: [], locations: [], schedule: [], milestones: [], customVenueTypes: [],
@@ -76,15 +80,15 @@ export function rowToEvent(row) {
   };
   return reviveEventDates({
     ...defaults, ...row.data,
-    id: row.id, owner: row.owner_mode, type: row.type, title: row.title, date,
+    id: row.id, owner: row.owner_mode, type: row.type, title: row.title, date, dateUnset,
   });
 }
 
 // What is compared and saved: the type, the title, the date (as
 // YYYY-MM-DD) and everything else (data).
 function snapshot(ev) {
-  const { id, owner, type, title, date, ...rest } = ev;
-  const day = date ? toISO(date) : null;
+  const { id, owner, type, title, date, dateUnset, ...rest } = ev;
+  const day = date && !dateUnset ? toISO(date) : null;
   return { id, owner, type, title, date: day, rest, serialized: JSON.stringify({ type, title, date: day, data: rest }) };
 }
 
