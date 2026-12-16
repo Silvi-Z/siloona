@@ -6,6 +6,7 @@ import { deepMerge } from '../invitations/shared/pathUtils'
 import { findDesign } from '../designCatalog'
 import { prefillFromEvent } from '../invitationPrefill'
 import { orderInvitationContent } from '../orderContent'
+import { withRealDates } from '../demoDates'
 import ThankYouHost from '../invitations/shared/ThankYou'
 import { savedLang } from '../i18n'
 
@@ -47,19 +48,60 @@ function Message({ title, text }) {
   )
 }
 
-// An RSVP is retried a few times so a brief connection drop on a guest's
-// phone doesn't lose the answer.
-async function sendRsvp(body) {
-  for (let i = 0; i < 3; i++) {
+// An RSVP must never be lost. It is retried a few times — after a network
+// drop, a server error or «too many requests» (429: a hall full of guests
+// on one Wi-Fi) — and if it still doesn't go through, it waits on this
+// phone (localStorage) and is sent when the connection comes back or the
+// invitation is opened again, then removed. Any other refusal (4xx: an
+// invalid answer, a closed invitation) is final: retrying can't help.
+const RSVP_QUEUE = 'siloona:rsvp-pending'
+const sameBody = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+
+function pendingRsvps() {
+  try {
+    const q = JSON.parse(localStorage.getItem(RSVP_QUEUE) || '[]')
+    return Array.isArray(q) ? q : []
+  } catch { return [] }
+}
+function savePending(q) {
+  try {
+    if (q.length) localStorage.setItem(RSVP_QUEUE, JSON.stringify(q))
+    else localStorage.removeItem(RSVP_QUEUE)
+  } catch { /* private mode, storage full: nothing more we can do */ }
+}
+
+// → 'sent' | 'refused' (a final 4xx) | 'failed' (worth sending later)
+async function postRsvp(body, tries = 3) {
+  for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch('/api/invitations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
-      if (r.ok || r.status < 500) return
+      if (r.ok) return 'sent'
+      if (r.status !== 429 && r.status < 500) return 'refused'
     } catch { /* network — retry */ }
-    await new Promise((res) => setTimeout(res, 1500 * (i + 1)))
+    if (i < tries - 1) await new Promise((res) => setTimeout(res, 2000 * (i + 1)))
+  }
+  return 'failed'
+}
+
+async function sendRsvp(body) {
+  if (await postRsvp(body) === 'failed') savePending([...pendingRsvps().filter((x) => !sameBody(x, body)), body])
+}
+
+// The answers still waiting on this phone, sent one by one.
+let flushing = false
+async function sendPendingRsvps() {
+  if (flushing) return
+  flushing = true
+  try {
+    for (const body of pendingRsvps()) {
+      if (await postRsvp(body, 2) !== 'failed') savePending(pendingRsvps().filter((x) => !sameBody(x, body)))
+    }
+  } finally {
+    flushing = false
   }
 }
 
@@ -117,6 +159,13 @@ export default function SharedInvitation() {
   // the couple's own RSVP questions: the form writes the answers here
   const rsvpAnswers = useRef({})
 
+  // answers that couldn't be sent before go now, and when the phone is back online
+  useEffect(() => {
+    sendPendingRsvps()
+    window.addEventListener('online', sendPendingRsvps)
+    return () => window.removeEventListener('online', sendPendingRsvps)
+  }, [])
+
   useEffect(() => {
     let alive = true
     const qs = new URLSearchParams({ code })
@@ -140,8 +189,10 @@ export default function SharedInvitation() {
     if (!entry || !data) return null
     if (data.kind === 'event') {
       // Same layering as the dashboard preview: design ← event details ← the organizer's edits.
-      const base = deepMerge(entry.defaultData, prefillFromEvent(slug, reviveEvent(data.event)))
-      return deepMerge(base, data.designContent?.[slug])
+      // The demo's own dates become the real ones, as in the dashboard (designPrefill.js).
+      const ev = reviveEvent(data.event)
+      const base = deepMerge(entry.defaultData, prefillFromEvent(slug, ev))
+      return withRealDates(slug, 'hy', deepMerge(base, data.designContent?.[slug]), { deadline: ev.inv.deadline })
     }
     // Purchased: design ← checkout details ← the customer's edits (orderContent.js).
     return orderInvitationContent(slug, data)

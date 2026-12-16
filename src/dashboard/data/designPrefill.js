@@ -7,6 +7,7 @@ import { INVITATION_DEFAULTS, INVITATION_SECTIONS } from '../../site/invitationD
 import { deepMerge, diffData, setByPath } from '../../site/invitations/shared/pathUtils';
 import * as actions from './actions';
 import { prefillFromEvent } from '../../site/invitationPrefill';
+import { withRealDates } from '../../site/demoDates';
 
 export { prefillFromEvent };
 
@@ -16,12 +17,16 @@ export { prefillFromEvent };
 //   content — base + saved, i.e. what the guest would actually see
 // Used by both the editor (InvitationStudio) and the live preview on
 // «Իմ հրավերը», so the two can never disagree.
+// The demo's own dates (the reply deadline, «հունիսի 12-ին») become the
+// real ones in both (site/demoDates.js), as on the guest's page — so an
+// edit elsewhere never saves the date as the user's own text.
 export function eventDesignContent(slug, ev) {
   const defaults = INVITATION_DEFAULTS[slug];
   if (!defaults) return null;
-  const base = deepMerge(defaults, prefillFromEvent(slug, ev));
+  const real = (c) => withRealDates(slug, 'hy', c, { deadline: ev.inv?.deadline });
+  const base = real(deepMerge(defaults, prefillFromEvent(slug, ev)));
   const saved = ev.inv.designContent?.[slug];
-  return { base, saved, content: deepMerge(base, saved) };
+  return { base, saved, content: real(deepMerge(base, saved)) };
 }
 
 // The design's declared sections (site/invitations/<design>/sections.js) —

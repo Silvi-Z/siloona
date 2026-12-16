@@ -33,10 +33,12 @@ export function clientKey(req) {
 export const LIMITS = {
   order: [3600, 12], // orders + custom-design requests, per hour
   upload: [3600, 40], // photos, per hour
-  rsvp: [600, 20], // RSVP answers, per 10 minutes
-  open: [600, 120], // invitation page loads, per 10 minutes
-  seat: [600, 60], // «Ձեր սեղանը» name lookups, per 10 minutes (guests on the venue Wi-Fi share one address)
-  wish: [600, 5], // wishes for the couple, per 10 minutes
+  // Guests' limits are per address, and 150+ guests in a restaurant share
+  // one Wi-Fi address: generous, per 10 minutes.
+  rsvp: [600, 60], // RSVP answers
+  open: [600, 600], // invitation page loads
+  seat: [600, 300], // «Ձեր սեղանը» name lookups
+  wish: [600, 30], // wishes for the couple
 }
 
 // RATE_LIMITS=off turns it off (the local test suite and demo, which make

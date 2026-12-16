@@ -127,3 +127,36 @@ test('old /checkout links open the design page with the dialog and the option', 
   assert.equal(legacyCheckoutTarget(design('card-mouse', 'card'), '?option=diy'), null)
   assert.equal(legacyCheckoutTarget(null, ''), null)
 })
+
+// The demo's own dates in a real invitation (src/site/demoDates.js): an
+// order for 2027-01-20 with no reply deadline keeps none of the demos'
+// deadlines («մինչև մայիսի 12-ը», «до 12 мая», «by May 12») in any design or
+// language; «հունիսի 12-ին՝ ժամը 15:00-ին» becomes the real day and hour.
+test('a real invitation keeps none of the demo deadlines', async () => {
+  const { bundle } = await import('../_lib/renderSite.js')
+  const m = await bundle(`
+    export { orderInvitationContent } from './src/site/orderContent.js'
+    export { hasDemoDeadline } from './src/site/demoDates.js'
+    export { INVITATION_DEFAULTS, invitationLangs } from './src/site/invitationDefaults.js'
+  `)
+  const leaves = (v, out = []) => {
+    if (typeof v === 'string') out.push(v)
+    else if (v && typeof v === 'object') for (const x of Object.values(v)) leaves(x, out)
+    return out
+  }
+  const left = []
+  let checked = 0
+  for (const slug of Object.keys(m.INVITATION_DEFAULTS)) {
+    for (const lang of m.invitationLangs(slug)) {
+      const c = m.orderInvitationContent(slug, { details: { eventDate: '2027-01-20', eventTime: '18:00' }, content: lang === 'hy' ? null : { lang } })
+      checked++
+      for (const s of leaves(c)) if (m.hasDemoDeadline(s)) left.push(`${slug}/${lang}: ${s}`)
+    }
+  }
+  assert.ok(checked > 50)
+  assert.deepEqual(left, [])
+  // the day itself, with the real time; a deadline given by the customer is used
+  const animals = m.orderInvitationContent('bd-animals', { details: { eventDate: '2027-01-20', eventTime: '18:00', deadline: '2027-01-10' }, content: null })
+  assert.match(animals.rsvp.thanksYes, /հունվարի 20-ին՝ ժամը 18:00-ին/)
+  assert.ok(leaves(m.orderInvitationContent('wd-cherry', { details: { eventDate: '2027-01-20', deadline: '2027-01-10' }, content: null })).some((s) => s.includes('մինչև հունվարի 10-ը')))
+})
