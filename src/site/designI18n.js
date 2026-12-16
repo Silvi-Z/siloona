@@ -72,6 +72,16 @@ export const CATEGORY_LABELS_I18N = {
   en: { wedding: 'Wedding', baptism: 'Christening', birthday: 'Birthday', genderReveal: 'Gender reveal', corporate: 'Corporate' },
 }
 
+// A design's name, shown big on its card and page (the code, WEB-WED-11,
+// goes under it in small letters): the id after its prefix, capitalised —
+// wd-rouge → Rouge, wd-noir-lite → Noir Lite — with a few exceptions.
+// Ids, URLs and codes stay as they are.
+const NAMES = { 'bd-stitch': 'Ocean', 'bd-cars': 'Racing', 'bd-build': 'Builder', 'bd-rip': 'Drama', 'gp-balloons': 'Reveal' }
+export function designName(design) {
+  if (NAMES[design.id]) return NAMES[design.id]
+  return design.id.split('-').slice(1).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || design.code
+}
+
 export function designTitle(design, lang) {
   return (lang !== 'hy' && TITLES[design.id]?.[lang]) || design.title
 }

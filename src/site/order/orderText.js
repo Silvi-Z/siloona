@@ -8,8 +8,8 @@ export const ORDER_TEXT = {
     optTitle: 'Ո՞վ լրացնի հրավերը',
     optHint: 'Դիզայնը նույնն է մնում, տարբերությունը միայն այն է, թե ով է լրացնում տեքստը։',
     options: {
-      diy: { name: 'Ինքս կլրացնեմ', text: 'Անունները, ամսաթիվը և տեքստը լրացնում եք կայքում՝ ինքներդ։' },
-      assisted: { name: 'Siloona-ն թող պատրաստի', text: 'Մենք ենք լրացնում հրավերը Ձեր տվյալներով և ուղարկում պատրաստը։' },
+      diy: { name: 'Լրացնում եմ ինքս', text: 'Անունները, ամսաթիվը և տեքստը լրացնում եք կայքում՝ ինքներդ։' },
+      assisted: { name: 'Պատրաստում է Siloona-ն', text: 'Մենք ենք լրացնում հրավերը Ձեր տվյալներով և ուղարկում պատրաստը։' },
     },
     priceLater: 'Գինը կճշտենք',
     demoNote: 'Հրավերում դեռ օրինակ տեքստեր են։', editOnSite: 'Խմբագրել կայքում →',
@@ -57,7 +57,7 @@ export const ORDER_TEXT = {
     optHint: 'Дизайн остаётся тем же — разница только в том, кто заполняет текст.',
     options: {
       diy: { name: 'Заполню сам(а)', text: 'Имена, дату и текст Вы заполняете на сайте сами.' },
-      assisted: { name: 'Пусть подготовит Siloona', text: 'Мы заполняем приглашение Вашими данными и присылаем готовое.' },
+      assisted: { name: 'Подготовит Siloona', text: 'Мы заполняем приглашение Вашими данными и присылаем готовое.' },
     },
     priceLater: 'Цену уточним',
     demoNote: 'В приглашении пока примерные тексты.', editOnSite: 'Редактировать на сайте →',
@@ -103,8 +103,8 @@ export const ORDER_TEXT = {
     optTitle: 'Who fills in the invitation?',
     optHint: 'The design stays the same — the only difference is who fills in the text.',
     options: {
-      diy: { name: 'I’ll fill it in', text: 'You fill in the names, date and text yourself, on the site.' },
-      assisted: { name: 'Let Siloona prepare it', text: 'We fill in the invitation with your details and send it ready.' },
+      diy: { name: 'I’ll fill it in myself', text: 'You fill in the names, date and text yourself, on the site.' },
+      assisted: { name: 'Siloona prepares it', text: 'We fill in the invitation with your details and send it ready.' },
     },
     priceLater: 'Price to be confirmed',
     demoNote: 'The invitation still has sample texts.', editOnSite: 'Edit on the site →',

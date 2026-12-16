@@ -8,15 +8,15 @@ export function formatPrice(v, lang = 'hy') {
 }
 
 export const PRICE_LABELS = {
-  diy: { label: 'Խմբագրում' },
-  assisted: { label: 'Պատվեր' },
+  diy: { label: 'Լրացնում եմ ինքս' },
+  assisted: { label: 'Պատրաստում է Siloona-ն' },
 }
 
 const PRICE_LABELS_I18N = {
   hy: PRICE_LABELS,
   // same names as the checkout (checkout/checkoutApi.js optionInfo)
-  ru: { diy: { label: 'Самостоятельно' }, assisted: { label: 'Под ключ' } },
-  en: { diy: { label: 'Do it yourself' }, assisted: { label: 'Done for you' } },
+  ru: { diy: { label: 'Заполню сам(а)' }, assisted: { label: 'Подготовит Siloona' } },
+  en: { diy: { label: 'I’ll fill it in myself' }, assisted: { label: 'Siloona prepares it' } },
 }
 
 export function priceLabels(lang = 'hy') {

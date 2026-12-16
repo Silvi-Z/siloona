@@ -186,16 +186,16 @@ const METHOD_INFO_I18N = {
 
 const OPTION_INFO_I18N = {
   hy: {
-    diy: { label: 'Խմբագրում', text: 'Հրավերը լրացնում և խմբագրում եք ինքներդ՝ կայքում։' },
-    assisted: { label: 'Պատվեր', text: 'Siloona-ն պատրաստում է հրավերը Ձեր տվյալներով։' },
+    diy: { label: 'Լրացնում եմ ինքս', text: 'Հրավերը լրացնում և խմբագրում եք ինքներդ՝ կայքում։' },
+    assisted: { label: 'Պատրաստում է Siloona-ն', text: 'Siloona-ն պատրաստում է հրավերը Ձեր տվյալներով։' },
   },
   ru: {
-    diy: { label: 'Самостоятельно', text: 'Вы сами заполняете и редактируете приглашение — прямо на сайте.' },
-    assisted: { label: 'Под ключ', text: 'Siloona готовит приглашение по Вашим данным.' },
+    diy: { label: 'Заполню сам(а)', text: 'Вы сами заполняете и редактируете приглашение — прямо на сайте.' },
+    assisted: { label: 'Подготовит Siloona', text: 'Siloona готовит приглашение по Вашим данным.' },
   },
   en: {
-    diy: { label: 'Do it yourself', text: 'You fill in and edit the invitation yourself, right on the site.' },
-    assisted: { label: 'Done for you', text: 'Siloona prepares the invitation with your details.' },
+    diy: { label: 'I’ll fill it in myself', text: 'You fill in and edit the invitation yourself, right on the site.' },
+    assisted: { label: 'Siloona prepares it', text: 'Siloona prepares the invitation with your details.' },
   },
 }
 

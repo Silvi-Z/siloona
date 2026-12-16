@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import './eclipseCard.css'
-import { designType } from './designI18n'
+import { designName, designType } from './designI18n'
 import { formatPrice } from './pricing'
-import { useLang } from './i18n'
+import { LANG_LABELS, useLang } from './i18n'
 
 const FROM = { hy: 'սկսած', ru: 'от', en: 'from' }
 const SOON = { hy: 'Շուտով', ru: 'Скоро', en: 'Coming soon' }
@@ -22,8 +22,8 @@ export function cardPrice(pricing, lang) {
 
 export function cardName(design, lang) {
   const n = design.name
-  if (!n) return design.code
-  return typeof n === 'string' ? n : n[lang] || n.hy || design.code
+  if (!n) return designName(design)
+  return typeof n === 'string' ? n : n[lang] || n.hy || designName(design)
 }
 
 function Phone({ src, className }) {
@@ -67,7 +67,8 @@ function Stage({ design }) {
 //   badge     a small label over the picture (e.g. «✓ Ձեր հրավերը»)
 //   soon      show «coming soon» instead of the price
 //   note      any other text in place of the price (e.g. «Վճարված»)
-export default function EclipseCard({ design, href, actions, badge, soon = false, note, className = '' }) {
+//   langs     the design's languages (['hy', 'ru', 'en']), shown small
+export default function EclipseCard({ design, href, actions, badge, soon = false, note, langs, className = '' }) {
   const { lang } = useLang()
   const name = cardName(design, lang)
   const type = designType(design, lang)
@@ -80,6 +81,8 @@ export default function EclipseCard({ design, href, actions, badge, soon = false
         <span className="ec-text">
           <span className="ec-cat">{type}</span>
           <span className="ec-name">{name}</span>
+          {design.code && <span className="ec-code">{design.code}</span>}
+          {langs?.length > 0 && <span className="ec-langs">{langs.map((l) => LANG_LABELS[l]).join(' · ')}</span>}
           <span className="ec-price">{note || (soon ? SOON[lang] : cardPrice(design.pricing, lang))}</span>
         </span>
         {href && <span className="ec-arrow" aria-hidden="true">→</span>}
@@ -88,7 +91,7 @@ export default function EclipseCard({ design, href, actions, badge, soon = false
   )
   const cls = ['ec-card', hasBack && 'has-back', soon && 'is-soon', className].filter(Boolean).join(' ')
   const style = { '--tint': design.tint || DEFAULT_TINT }
-  const label = `${name}, ${type}`
+  const label = `${name}, ${design.code ? `${design.code}, ` : ''}${type}`
   const face = href
     ? <Link className={actions ? 'ec-face' : cls} style={actions ? undefined : style} to={href} aria-label={label}>{body}</Link>
     : <div className={actions ? 'ec-face' : cls} style={actions ? undefined : style}>{body}</div>

@@ -264,6 +264,10 @@ body{margin:0}
   background:var(--violet); color:#fff; box-shadow:0 10px 22px -10px rgba(74,6,17,.55);
 }
 
+/* «Օգնե՞լ ընտրել», between the mode switch and the categories */
+.siloona-site .catalog-finder{align-self:stretch}
+.siloona-site .catalog-finder .df-teaser{margin-top:0}
+.siloona-site .catalog-finder .df{margin-top:0}
 .siloona-site .category-tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:30px}
 .siloona-site .category-tabs button{
   position:relative; border:none; background:none; padding:4px 2px;
@@ -440,6 +444,6 @@ body{margin:0}
   }
   .siloona-site .catalog-hero .category-tabs::-webkit-scrollbar{display:none}
   .siloona-site .catalog-hero .category-tabs button{flex:none; white-space:nowrap}
-  .siloona-site .catalog-hero .df-teaser{margin-top:14px}
+  .siloona-site .catalog-hero .df-teaser{margin-top:0}
   .siloona-site section.catalog-block{padding-top:32px}
 }

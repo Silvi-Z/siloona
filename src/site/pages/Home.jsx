@@ -87,7 +87,7 @@ export const TEXT = {
     occH: 'Յուրաքանչյուր կարևոր պահի համար',
     occasions: { wedding: 'Հարսանիք', birthday: 'Ծննդյան օր', baptism: 'Կնունք', genderReveal: 'Սեռի բացահայտում', corporate: 'Կորպորատիվ միջոցառում', other: 'Այլ միջոցառումներ' },
 
-    exH: 'Մեր իրական հրավերները',
+    exH: 'Մեր դիզայնները',
     exP: 'Բացեք՝ ինչպես կտեսնեն ձեր հյուրերը։',
     exAll: 'Բոլոր հրավիրատոմսերը',
 
@@ -106,12 +106,12 @@ export const TEXT = {
     customPrice: 'Գինը՝ ըստ գաղափարի',
     tiers: [
       {
-        name: 'Պատրաստի ձևանմուշ',
+        name: 'Լրացնում եմ ինքս',
         items: ['Ընտրում եք դիզայնը հավաքածուից', 'Անունները, ամսաթիվը, վայրը և տեքստը լրացնում եք ինքներդ՝ կայքում', 'Հղումը ստանում եք վճարումից հետո՝ նույն օրը'],
         cta: 'Ընտրել ձևանմուշ',
       },
       {
-        name: 'Հարմարեցված դիզայն',
+        name: 'Պատրաստում է Siloona-ն',
         items: ['Ընտրում եք դիզայնը հավաքածուից', 'Մենք ենք պատրաստում հրավերը ձեր տվյալներով', 'Մանրամասները համաձայնեցնում ենք ձեզ հետ'],
         cta: 'Ընտրել դիզայն',
       },
@@ -141,7 +141,7 @@ export const TEXT = {
     faqEyebrow: 'Հարցեր',
     faqH: 'Հաճախակի տրվող հարցեր',
     faq: [
-      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Պատրաստի ձևանմուշը՝ սկսած ${amt(DIY_FROM)}․ այն լրացնում եք ինքներդ։ Եթե ուզում եք, որ մենք պատրաստենք հրավերը ձեր տվյալներով՝ սկսած ${amt(ASSISTED_FROM)}։ Անհատական դիզայնի գինը կախված է գաղափարից, և այն համաձայնեցնում ենք հայտից հետո։` },
+      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `«Լրացնում եմ ինքս»՝ սկսած ${amt(DIY_FROM)}․ հրավերը լրացնում եք ինքներդ։ «Պատրաստում է Siloona-ն»՝ սկսած ${amt(ASSISTED_FROM)}․ մենք ենք պատրաստում հրավերը ձեր տվյալներով։ Անհատական դիզայնի գինը կախված է գաղափարից, և այն համաձայնեցնում ենք հայտից հետո։` },
       { q: 'Ինչպե՞ս վճարել', a: 'Պատվերը ուղարկելուց հետո մենք կկապվենք ձեզ հետ նույն օրը և կճշտենք վճարման եղանակը։ Վճարումից հետո կուղարկենք հրավերի հղումը։' },
       { q: 'Կարո՞ղ եմ փոփոխել հրավերը ուղարկելուց հետո', a: 'Այո։ Գրեք մեզ, և մենք կթարմացնենք հրավերը։ Հղումը կմնա նույնը, ուստի հյուրերին նորից ուղարկել պետք չէ։' },
       // { q: 'Որքա՞ն ժամանակ է հղումն ակտիվ', a: 'Հղումը ժամկետային սահմանափակում չունի․ այն գործում է թե՛ միջոցառումից առաջ, թե՛ դրանից հետո։' },
@@ -156,7 +156,7 @@ export const TEXT = {
     ],
     // The home page's FAQ: short answers (faq above stays for the prices page).
     homeFaq: (custom) => [
-      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Ձևանմուշը՝ սկսած ${amt(DIY_FROM)}, մեր պատրաստածը՝ սկսած ${amt(ASSISTED_FROM)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
+      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `«Լրացնում եմ ինքս»՝ սկսած ${amt(DIY_FROM)}, «Պատրաստում է Siloona-ն»՝ սկսած ${amt(ASSISTED_FROM)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
       { q: 'Ինչպե՞ս պատվիրել', a: 'Ընտրեք հրավիրատոմսը, լրացրեք տվյալները և ձևակերպեք պատվերը կայքում։' },
       { q: 'Ի՞նչ է լինում պատվերից հետո', a: 'Նույն օրը կկապվենք, կճշտենք վճարումը և կուղարկենք հրավերի հղումը։' },
       { q: 'Որքա՞ն է տևում անհատական դիզայնը', a: custom ? `${custom}։` : 'Ժամկետը համաձայնեցնում ենք պատվերի ժամանակ։' },
@@ -186,7 +186,7 @@ export const TEXT = {
     occH: 'Для каждого важного момента',
     occasions: { wedding: 'Свадьба', birthday: 'День рождения', baptism: 'Крестины', genderReveal: 'Гендер-пати', corporate: 'Корпоратив', other: 'Другие события' },
 
-    exH: 'Наши настоящие приглашения',
+    exH: 'Наши дизайны',
     exP: 'Откройте — такими их увидят ваши гости.',
     exAll: 'Все приглашения',
 
@@ -205,12 +205,12 @@ export const TEXT = {
     customPrice: 'Цена — по вашей идее',
     tiers: [
       {
-        name: 'Готовый шаблон',
+        name: 'Заполню сам(а)',
         items: ['Выбираете дизайн из коллекции', 'Имена, дату, место и текст заполняете сами — прямо на сайте', 'Ссылку получаете после оплаты — в тот же день'],
         cta: 'Выбрать шаблон',
       },
       {
-        name: 'Адаптированный дизайн',
+        name: 'Подготовит Siloona',
         items: ['Выбираете дизайн из коллекции', 'Мы готовим приглашение по вашим данным', 'Детали согласуем с вами'],
         cta: 'Выбрать дизайн',
       },
@@ -238,7 +238,7 @@ export const TEXT = {
     faqEyebrow: 'Вопросы',
     faqH: 'Частые вопросы',
     faq: [
-      { q: 'Сколько стоит приглашение?', a: `Готовый шаблон — от ${amt(DIY_FROM)}, его вы заполняете сами. Если хотите, чтобы мы подготовили приглашение по вашим данным, — от ${amt(ASSISTED_FROM)}. Цена индивидуального дизайна зависит от идеи, её мы согласуем после заявки.` },
+      { q: 'Сколько стоит приглашение?', a: `«Заполню сам(а)» — от ${amt(DIY_FROM)}, приглашение вы заполняете сами. «Подготовит Siloona» — от ${amt(ASSISTED_FROM)}, мы готовим приглашение по вашим данным. Цена индивидуального дизайна зависит от идеи, её мы согласуем после заявки.` },
       { q: 'Как оплатить?', a: 'После заказа мы свяжемся с вами в тот же день и уточним способ оплаты. После оплаты пришлём ссылку на приглашение.' },
       { q: 'Можно ли изменить приглашение после отправки?', a: 'Да. Напишите нам, и мы обновим приглашение. Ссылка останется прежней, поэтому отправлять её гостям заново не нужно.' },
       // { q: 'Как долго действует ссылка?', a: 'У ссылки нет ограничения по сроку: она работает и до события, и после него.' },
@@ -250,7 +250,7 @@ export const TEXT = {
       { q: 'Можно ли отправить приглашение через WhatsApp, Viber или Telegram?', a: 'Да. Приглашение — это ссылка, поэтому её можно отправить в любом мессенджере или сообщении.' },
     ],
     homeFaq: (custom) => [
-      { q: 'Сколько стоит приглашение?', a: `Шаблон — от ${amt(DIY_FROM)}, подготовленное нами — от ${amt(ASSISTED_FROM)}. Цену индивидуального дизайна согласуем после заявки.` },
+      { q: 'Сколько стоит приглашение?', a: `«Заполню сам(а)» — от ${amt(DIY_FROM)}, «Подготовит Siloona» — от ${amt(ASSISTED_FROM)}. Цену индивидуального дизайна согласуем после заявки.` },
       { q: 'Как заказать?', a: 'Выберите приглашение, заполните данные и оформите заказ на сайте.' },
       { q: 'Что происходит после заказа?', a: 'В тот же день свяжемся, уточним оплату и пришлём ссылку на приглашение.' },
       { q: 'Сколько делается индивидуальный дизайн?', a: custom ? `${custom}.` : 'Срок согласуем при заказе.' },
@@ -280,7 +280,7 @@ export const TEXT = {
     occH: 'For every meaningful moment',
     occasions: { wedding: 'Wedding', birthday: 'Birthday', baptism: 'Christening', genderReveal: 'Gender reveal', corporate: 'Corporate event', other: 'Other events' },
 
-    exH: 'Our real invitations',
+    exH: 'Our designs',
     exP: 'Open one — just as your guests will see it.',
     exAll: 'All invitations',
 
@@ -299,12 +299,12 @@ export const TEXT = {
     customPrice: 'Priced to your idea',
     tiers: [
       {
-        name: 'Ready-made template',
+        name: 'I’ll fill it in myself',
         items: ['Pick a design from the collection', 'Fill in the names, date, venue and text yourself, right on the site', 'Get your link after payment — the same day'],
         cta: 'Choose a template',
       },
       {
-        name: 'Tailored design',
+        name: 'Siloona prepares it',
         items: ['Pick a design from the collection', 'We prepare the invitation with your details', 'We agree the details with you'],
         cta: 'Choose a design',
       },
@@ -332,7 +332,7 @@ export const TEXT = {
     faqEyebrow: 'Questions',
     faqH: 'Frequently asked questions',
     faq: [
-      { q: 'How much does an invitation cost?', a: `A ready-made template starts at ${amt(DIY_FROM)}, and you fill it in yourself. If you’d like us to prepare the invitation with your details, it starts at ${amt(ASSISTED_FROM)}. The price of a custom design depends on the idea; we agree it after your request.` },
+      { q: 'How much does an invitation cost?', a: `“I’ll fill it in myself” starts at ${amt(DIY_FROM)} — you fill in the invitation yourself. “Siloona prepares it” starts at ${amt(ASSISTED_FROM)} — we prepare the invitation with your details. The price of a custom design depends on the idea; we agree it after your request.` },
       { q: 'How do I pay?', a: 'After you order, we’ll get in touch the same day to agree how you pay. Once paid, we send you the invitation link.' },
       { q: 'Can I change the invitation after sending it?', a: 'Yes. Write to us and we’ll update the invitation. The link stays the same, so there’s no need to send it to your guests again.' },
       // { q: 'How long does the link stay active?', a: 'The link has no time limit: it works before the event and after it.' },
@@ -344,7 +344,7 @@ export const TEXT = {
       { q: 'Can I send the invitation via WhatsApp, Viber or Telegram?', a: 'Yes. The invitation is a link, so you can send it through any app or message.' },
     ],
     homeFaq: (custom) => [
-      { q: 'How much does an invitation cost?', a: `A template starts at ${amt(DIY_FROM)}, one we prepare at ${amt(ASSISTED_FROM)}. We agree the price of a custom design after your request.` },
+      { q: 'How much does an invitation cost?', a: `“I’ll fill it in myself” starts at ${amt(DIY_FROM)}, “Siloona prepares it” at ${amt(ASSISTED_FROM)}. We agree the price of a custom design after your request.` },
       { q: 'How do I order?', a: 'Choose an invitation, fill in your details and place the order on the site.' },
       { q: 'What happens after I order?', a: 'We get in touch the same day, arrange payment and send the invitation link.' },
       { q: 'How long does a custom design take?', a: custom ? `${custom}.` : 'We agree the timing when you order.' },

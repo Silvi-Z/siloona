@@ -46,7 +46,7 @@ const ORD_ST = {
 };
 const PROVIDER = { arca: 'Քարտ (ArCa)', idram: 'Idram', manual: 'Ձեռքով գրանցված', test: 'Թեստ (սիմուլյացիա)' };
 const TestTag = () => <span className="tag" style={{ marginLeft: 6, fontSize: 10.5, color: '#6A4A12', background: '#F6EAD2', borderColor: 'transparent' }}>Թեստ</span>;
-const OPTION = { diy: 'Խմբագրում', assisted: 'Պատվեր' };
+const OPTION = { diy: 'Լրացնում եմ ինքս', assisted: 'Պատրաստում է Siloona-ն' };
 const RSVP_ST = { confirmed: { l: 'Կգա', c: 'b-sage' }, declined: { l: 'Չի գա', c: 'b-grey' } };
 const MANUAL = [['bank_transfer', 'Բանկային փոխանցում'], ['cash', 'Կանխիկ'], ['other', 'Այլ']];
 const EVENT_KIND = {

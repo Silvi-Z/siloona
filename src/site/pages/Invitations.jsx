@@ -109,6 +109,15 @@ export default function Invitations() {
               ))}
             </div>
 
+            {/* «Օգնե՞լ ընտրել» comes before the categories */}
+            {mode === 'web' && (
+              <div className="catalog-finder">
+                <Suspense fallback={null}>
+                  <DesignFinder onCategory={(c) => setCategory(c)} />
+                </Suspense>
+              </div>
+            )}
+
             <div className="category-tabs" role="tablist" aria-label={t.category} ref={tabsRef}>
               {CATEGORIES.map((c) => (
                 <button
@@ -124,11 +133,6 @@ export default function Invitations() {
               ))}
             </div>
           </div>
-          {mode === 'web' && (
-            <Suspense fallback={null}>
-              <DesignFinder onCategory={(c) => setCategory(c)} />
-            </Suspense>
-          )}
         </div>
       </section>
 

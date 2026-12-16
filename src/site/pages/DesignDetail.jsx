@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { findDesign } from '../designCatalog'
-import { CATEGORY_LABELS_I18N, designTitle } from '../designI18n'
+import { CATEGORY_LABELS_I18N, designName, designTitle } from '../designI18n'
 import { DesignThumb } from '../DesignCard'
 import EclipseCard from '../EclipseCard'
 import PriceOptions from '../PriceOptions'
@@ -18,28 +18,28 @@ const TEXT = {
   hy: {
     back: 'Բոլոր հրավիրատոմսերը', notFound: 'Այս դիզայնը չի գտնվել։',
     live: 'Կենդանի դեմո', liveHint: 'Թերթեք հրավերը հենց այստեղ՝ ինչպես հյուրը կտեսնի հեռախոսում։',
-    full: 'Բացել ամբողջ էկրանով', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
+    full: 'Բացել ամբողջ էկրանով', zoom: 'Մեծացնել', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
     langs: 'Հրավերի լեզուները', included: 'Ներառված է', free: 'անվճար',
     addons: 'Կարելի է ավելացնել', addonsHint: 'Հավելումներն ընտրվում են պատվիրելիս։',
-    how: 'Ինչպես է աշխատում', steps: ['Ընտրում եք տարբերակը՝ ինքնուրույն խմբագրում կամ պատվեր։', 'Լրացնում եք անունները, ամսաթիվը, վայրերը և լուսանկարները։', 'Ստանում եք հրավերի հղումը և ուղարկում հյուրերին։'],
+    how: 'Ինչպես է աշխատում', steps: ['Ընտրում եք տարբերակը՝ «Լրացնում եմ ինքս» կամ «Պատրաստում է Siloona-ն»։', 'Լրացնում եք անունները, ամսաթիվը, վայրերը և լուսանկարները։', 'Ստանում եք հրավերի հղումը և ուղարկում հյուրերին։'],
     similar: 'Նման դիզայններ',
   },
   ru: {
     back: 'Все приглашения', notFound: 'Этот дизайн не найден.',
     live: 'Живое демо', liveHint: 'Пролистайте приглашение прямо здесь — так его увидит гость на телефоне.',
-    full: 'Открыть на весь экран', choose: 'Заказать', option: 'Как подготовить',
+    full: 'Открыть на весь экран', zoom: 'Увеличить', choose: 'Заказать', option: 'Как подготовить',
     langs: 'Языки приглашения', included: 'Включено', free: 'бесплатно',
     addons: 'Можно добавить', addonsHint: 'Дополнения выбираются при заказе.',
-    how: 'Как это работает', steps: ['Выбираете вариант: самостоятельно или под ключ.', 'Заполняете имена, дату, места и фотографии.', 'Получаете ссылку на приглашение и отправляете гостям.'],
+    how: 'Как это работает', steps: ['Выбираете вариант: «Заполню сам(а)» или «Подготовит Siloona».', 'Заполняете имена, дату, места и фотографии.', 'Получаете ссылку на приглашение и отправляете гостям.'],
     similar: 'Похожие дизайны',
   },
   en: {
     back: 'All invitations', notFound: 'This design was not found.',
     live: 'Live demo', liveHint: 'Scroll the invitation right here — exactly as a guest will see it on their phone.',
-    full: 'Open full screen', choose: 'Order', option: 'How it’s made',
+    full: 'Open full screen', zoom: 'Enlarge', choose: 'Order', option: 'How it’s made',
     langs: 'Invitation languages', included: 'Included', free: 'free',
     addons: 'You can add', addonsHint: 'Add-ons are chosen when you order.',
-    how: 'How it works', steps: ['Pick an option: do it yourself, or done for you.', 'Fill in the names, date, places and photos.', 'Get the invitation link and send it to your guests.'],
+    how: 'How it works', steps: ['Pick an option: “I’ll fill it in myself” or “Siloona prepares it”.', 'Fill in the names, date, places and photos.', 'Get the invitation link and send it to your guests.'],
     similar: 'Similar designs',
   },
 }
@@ -72,6 +72,44 @@ export default function DesignDetail() {
     setParams(next, { replace: true })
   }, [params, setParams])
   const screen = useRef(null)
+  const navigate = useNavigate()
+  const previewHref = design?.previewRoute ? to(design.previewRoute) : null
+  // A tap on the phone opens the full-screen preview. The demo is a
+  // same-origin iframe: a press that moves more than 10px (a swipe, a
+  // scroll) is not a tap, so scrolling the demo keeps working.
+  useEffect(() => {
+    const frame = screen.current?.querySelector('iframe')
+    if (!frame || !previewHref) return undefined
+    let doc = null
+    let start = null
+    let moved = false
+    const down = (e) => { start = [e.clientX, e.clientY]; moved = false }
+    const move = (e) => { if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10) moved = true }
+    const scrolled = () => { if (start) moved = true }
+    const click = (e) => {
+      const tap = start && !moved
+      start = null
+      if (!tap) return
+      e.preventDefault(); e.stopPropagation()
+      navigate(previewHref)
+    }
+    const detach = () => {
+      if (!doc) return
+      doc.removeEventListener('pointerdown', down, true); doc.removeEventListener('pointermove', move, true)
+      doc.removeEventListener('scroll', scrolled, true); doc.removeEventListener('click', click, true)
+      doc = null
+    }
+    const attach = () => {
+      detach()
+      try { doc = frame.contentDocument } catch { doc = null }
+      if (!doc) return
+      doc.addEventListener('pointerdown', down, true); doc.addEventListener('pointermove', move, true)
+      doc.addEventListener('scroll', scrolled, true); doc.addEventListener('click', click, true)
+    }
+    frame.addEventListener('load', attach)
+    if (frame.contentDocument?.readyState === 'complete' && frame.contentWindow?.location.href !== 'about:blank') attach()
+    return () => { frame.removeEventListener('load', attach); detach() }
+  }, [id, previewHref, navigate])
   // the invitation runs at a real phone width (390px), scaled to the frame
   useEffect(() => {
     const el = screen.current
@@ -91,6 +129,7 @@ export default function DesignDetail() {
   }
 
   const title = designTitle(design, lang)
+  const name = designName(design)
   const slug = design.previewSlug
   const langs = slug ? invitationLangs(slug) : ['hy']
   const addons = addonsFor(design.id)
@@ -114,14 +153,22 @@ export default function DesignDetail() {
                   <div className="sil-catalog"><DesignThumb design={design} /></div>
                 )}
               </div>
+              {previewHref && (
+                <Link className="dd-zoom" to={previewHref} aria-label={t.zoom} title={t.zoom}>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" />
+                  </svg>
+                </Link>
+              )}
             </div>
             <p className="dd-live-hint">{t.liveHint}</p>
           </div>
 
           <div className="dd-info">
             <Link className="dd-back dd-back-d" to={to('/invitations')}>← {t.back}</Link>
-            <p className="eyebrow">{CATEGORY_LABELS_I18N[lang][design.category]} · {design.code}</p>
-            <h1>{title}</h1>
+            <p className="eyebrow">{CATEGORY_LABELS_I18N[lang][design.category]}</p>
+            <h1>{name}</h1>
+            <p className="dd-code">{design.code}</p>
 
             <div className="dd-order">
               <p className="dd-label">{t.option}</p>
