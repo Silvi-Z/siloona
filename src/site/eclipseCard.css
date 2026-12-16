@@ -84,6 +84,10 @@
   background:var(--ec-burgundy); color:#FBF3F1;
 }
 .ec-actions{display:flex; gap:8px; margin-top:16px}
+/* cards in a row are one height: the button row sits at the bottom of each */
+.ec-card.has-actions{display:flex !important; flex-direction:column; height:100%}
+.ec-card.has-actions .ec-face{flex:1 0 auto}
+.ec-card.has-actions .ec-actions{margin-top:auto; padding-top:16px}
 .ec-actions > *{flex:1 1 0; min-width:0; justify-content:center; text-align:center}
 .ec-card.is-selected .ec-ring{border:1.5px solid var(--ec-burgundy)}
 .ec-face:focus-visible{outline:2px solid var(--ec-burgundy); outline-offset:6px}
@@ -109,6 +113,9 @@ ul.ec-grid{list-style:none; margin:0; padding:0}
      WEB-BDAY-01 stays on one line next to the arrow */
   .ec-meta{gap:8px}
   .ec-name{font-size:min(19px,4.6vw); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  /* the type takes two lines at most, and always the room of two
+     («Կորպորատիվ միջոցառում» next to «Ծննդյան տոն»), so names and prices line up */
+  .ec-cat{line-height:1.45; min-height:2.9em; display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden}
   .ec-arrow{width:32px; height:32px}
   .ec-back{display:none !important}
 }
