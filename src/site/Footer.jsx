@@ -38,13 +38,13 @@ export default function Footer() {
     <footer className="site-footer" id="contact">
       <div className="wrap">
         <div className="foot-col">
-          <h5>Siloona</h5>
+          <h2>Siloona</h2>
           <span className="serif" style={{ fontSize: 15, color: 'var(--ink)' }}>{t.motto}</span>
         </div>
 
         {CONTACTS.length > 0 && (
           <div className="foot-col">
-            <h5>{t.contact}</h5>
+            <h2>{t.contact}</h2>
             {chat && <a href={chat.href} target="_blank" rel="noopener noreferrer">{t.write}</a>}
             <div className="social-row">
               {CONTACTS.map((x) => (

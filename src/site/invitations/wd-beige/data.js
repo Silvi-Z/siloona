@@ -1,5 +1,5 @@
 import heroBouquet from './assets/hero-bouquet.jpg'
-import closingEmbrace from './assets/closing-embrace.png'
+import closingEmbrace from './assets/closing-embrace.webp'
 
 // All guest-facing text, dates and colors for the "wd-beige" wedding
 // invitation live here. Components read this shape via the shared

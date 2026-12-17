@@ -7,7 +7,7 @@
    Values are the marketing site's (see styles.css .siloona-site).
    ========================================================= */
 .sil-catalog{
-  --cat-cream:#FBF7F0; --cat-cream-2:#F6F0E6; --cat-ink:#211C28; --cat-muted:#8A8094;
+  --cat-cream:#FBF7F0; --cat-cream-2:#F6F0E6; --cat-ink:#211C28; --cat-muted:#6E6478;
   --cat-line:rgba(33,28,40,.1); --cat-line-2:rgba(33,28,40,.16);
   --cat-accent:#4A0611;
   --cat-serif:"Noto Serif Armenian","Cormorant Garamond",Georgia,serif;

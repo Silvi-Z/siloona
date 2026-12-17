@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Editable from '../../shared/Editable'
 import EditablePhoto from '../../shared/EditablePhoto'
 import { RowAdd, RowRemove } from '../../shared/ListEdit'
@@ -131,7 +131,8 @@ export function CalendarCard() {
 // list's real pixel size (measured) so it stays even at any width.
 function PlanLine({ listRef, count }) {
   const [box, setBox] = useState(null)
-  useLayoutEffect(() => {
+  // not a layout effect: those run before the measured elements' refs are set
+  useEffect(() => {
     const list = listRef.current
     if (!list) return
     const measure = () => {

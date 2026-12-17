@@ -79,7 +79,7 @@ export default function Invitations() {
   }, [category])
 
   return (
-    <div className="catalog-page" data-theme={theme}>
+    <main className="catalog-page" data-theme={theme}>
       {theme && (
         <div className="ny-snow" aria-hidden="true">
           {Array.from({ length: 18 }, (_, i) => <i key={i} />)}
@@ -148,6 +148,6 @@ export default function Invitations() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   )
 }

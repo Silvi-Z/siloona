@@ -26,11 +26,11 @@ export function cardName(design, lang) {
   return typeof n === 'string' ? n : n[lang] || n.hy || designName(design)
 }
 
-function Phone({ src, className }) {
+function Phone({ src, className, eager }) {
   return (
     <span className={`ec-phone ${className}`} aria-hidden="true">
       <span className="ec-island" />
-      <span className="ec-screen">{src && <img src={src} alt="" loading="lazy" decoding="async" />}</span>
+      <span className="ec-screen">{src && <img src={src} alt="" {...(eager ? { fetchpriority: 'high' } : { loading: 'lazy' })} decoding="async" />}</span>
     </span>
   )
 }
@@ -38,7 +38,7 @@ function Phone({ src, className }) {
 // The eclipse picture: tinted disc + thin ring behind the design — a phone
 // for web invitations (a second phone fans out on hover when there is a
 // second screenshot), the printed sheet itself for card invitations.
-function Stage({ design }) {
+function Stage({ design, eager }) {
   if (design.kind === 'card') {
     return (
       <span className="ec-stage">
@@ -53,7 +53,7 @@ function Stage({ design }) {
       <span className="ec-disc" />
       <span className="ec-ring" />
       {design.image2 && <Phone src={design.image2} className="ec-back" />}
-      <Phone src={design.image} className="ec-front" />
+      <Phone src={design.image} className="ec-front" eager={eager} />
     </span>
   )
 }
@@ -67,15 +67,16 @@ function Stage({ design }) {
 //   badge     a small label over the picture (e.g. «✓ Ձեր հրավերը»)
 //   soon      show «coming soon» instead of the price
 //   note      any other text in place of the price (e.g. «Վճարված»)
+//   eager     on screen at once (the catalogue's first cards): load the picture first
 //   langs     the design's languages (['hy', 'ru', 'en']), shown small
-export default function EclipseCard({ design, href, actions, badge, soon = false, note, langs, className = '' }) {
+export default function EclipseCard({ design, href, actions, badge, soon = false, note, langs, eager = false, className = '' }) {
   const { lang } = useLang()
   const name = cardName(design, lang)
   const type = designType(design, lang)
   const hasBack = design.kind !== 'card' && design.image2
   const body = (
     <>
-      <Stage design={design} />
+      <Stage design={design} eager={eager} />
       {badge && <span className="ec-badge">{badge}</span>}
       <span className="ec-meta">
         <span className="ec-text">

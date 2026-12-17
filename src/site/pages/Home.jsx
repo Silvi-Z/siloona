@@ -95,7 +95,7 @@ export const TEXT = {
     steps: [
       { title: 'Ընտրեք', text: 'Ձեր միջոցառմանն ու ոճին համապատասխան։' },
       { title: 'Լրացրեք', text: 'Անուններ, ամսաթիվ, վայր՝ հենց կայքում։' },
-      { title: 'Ուղարկեք', text: 'Մեկ հղում․ հյուրերը պատասխանում են հրավերից։' },
+      { title: 'Ուղարկեք', text: 'Ամեն հյուրին՝ հղում իր անունով, պատասխանները՝ մեկ ցուցակում։' },
     ],
     choose: 'Ընտրել հրավիրատոմս',
 
@@ -194,7 +194,7 @@ export const TEXT = {
     steps: [
       { title: 'Выберите', text: 'Под ваше событие и стиль.' },
       { title: 'Заполните', text: 'Имена, дата, место — прямо на сайте.' },
-      { title: 'Отправьте', text: 'Одна ссылка, гости отвечают в приглашении.' },
+      { title: 'Отправьте', text: 'Каждому гостю — ссылка с его именем, ответы — в одном списке.' },
     ],
     choose: 'Выбрать приглашение',
 
@@ -288,7 +288,7 @@ export const TEXT = {
     steps: [
       { title: 'Choose', text: 'To suit your event and style.' },
       { title: 'Fill in', text: 'Names, date, venue — right on the site.' },
-      { title: 'Send', text: 'One link; guests reply from the invitation.' },
+      { title: 'Send', text: 'A link with each guest’s own name, and every reply in one list.' },
     ],
     choose: 'Choose an invitation',
 

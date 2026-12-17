@@ -271,7 +271,7 @@
 .hm-hero h1{font-weight:200; letter-spacing:-.015em}
 .hm-hero h1 em{font-weight:300}
 .hm-arch-line{border-color:rgba(211,183,132,.6)}
-.hm-from{color:var(--gold); font-style:italic}
+.hm-from{color:#7E5E2E; font-style:italic}
 
 /* burgundy plates: gold rules along both edges, an inner hairline frame */
 .hm-occasions,.hm-prices,.hm-credo,.hm-closing{position:relative; box-shadow:inset 0 1px 0 var(--gold-line),inset 0 -1px 0 var(--gold-line)}

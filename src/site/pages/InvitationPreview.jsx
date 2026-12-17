@@ -225,7 +225,7 @@ function EmbeddedInvitation({ slug, Invitation, defaultData }) {
         onRsvp={onRsvp}
         skipIntro={view.skipIntro}
       >
-        <Invitation />
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Invitation /></Suspense>
       </InvitationContentProvider>
     </>
   )
@@ -282,7 +282,7 @@ function EditablePreview({ slug, entry, orderable }) {
         onWizard={hasWizard ? () => setWizardOpen(true) : undefined}
         onGuide={() => setGuideOpen(true)}
       />
-      <Invitation />
+      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Invitation /></Suspense>
       <PaletteSwitch palettes={entry.palettes} />
       <OrderBelow design={orderable} />
       {hasWizard && <WizardHost slug={slug} open={wizardOpen} setOpen={setWizardOpen} />}

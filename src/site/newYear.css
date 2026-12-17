@@ -4,7 +4,7 @@
 
 /* ---------- the tab ---------- */
 .siloona-site .category-tabs button.ny-tab{
-  display:inline-flex; align-items:center; gap:6px; color:var(--gold); font-weight:600;
+  display:inline-flex; align-items:center; gap:6px; color:#7E5E2E; font-weight:600;
   padding:6px 14px; border:1px solid transparent; border-radius:999px;
 }
 .siloona-site .category-tabs button.ny-tab::after{display:none}

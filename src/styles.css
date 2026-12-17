@@ -9,7 +9,7 @@
 body{margin:0}
 
 .siloona-site{
-  --cream:#FBF7F0; --cream-2:#F6F0E6; --ink:#211C28; --ink-2:#4B4256; --muted:#8A8094;
+  --cream:#FBF7F0; --cream-2:#F6F0E6; --ink:#211C28; --ink-2:#4B4256; --muted:#6E6478;
   --line:rgba(33,28,40,.1); --line-2:rgba(33,28,40,.16);
   --violet:#4A0611; --violet-2:#6B1726; --rose:#C2639B; --gold:#B0893F;
   --wash: linear-gradient(135deg,#FBF3E8 0%,#F5E4E3 45%,#F6ECE9 100%);
@@ -194,7 +194,7 @@ body{margin:0}
 /* ---------- Footer ---------- */
 .siloona-site .site-footer{border-top:1px solid var(--line); padding:56px 0 40px}
 .siloona-site .site-footer .wrap{display:flex; justify-content:space-between; gap:32px; flex-wrap:wrap}
-.siloona-site .site-footer .foot-col h5{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 14px}
+.siloona-site .site-footer .foot-col h2{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 14px}
 .siloona-site .site-footer .foot-col a, .siloona-site .site-footer .foot-col span{display:block; font-size:14px; color:var(--ink-2); margin-bottom:8px}
 .siloona-site .site-footer .foot-col a:hover{color:var(--violet)}
 .siloona-site .social-row{display:flex; gap:14px}
@@ -227,6 +227,9 @@ body{margin:0}
 .siloona-site .cb-panel a{display:flex; align-items:center; gap:12px; min-height:48px; font-size:15px; color:var(--ink)}
 .siloona-site .cb-panel a:hover{color:var(--violet)}
 .siloona-site .cb-panel svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; color:var(--violet)}
+/* on phones only the round icon: the words covered the cards' own buttons */
+@media (max-width:640px){ .siloona-site .cb-btn{width:52px; min-height:52px; padding:0; justify-content:center}
+  .siloona-site .cb-btn span{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)} }
 @keyframes cbIn{from{opacity:0; transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){ .siloona-site .cb-panel{animation:none} }
 /* room under the footer so the button never covers its last line */

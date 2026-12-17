@@ -142,7 +142,7 @@ export default function DesignDetail() {
   const similar = similarDesigns(design)
 
   return (
-    <div className="dd">
+    <main className="dd">
       <section className="dd-hero">
         <div className="wrap dd-grid">
           <div className="dd-stage">
@@ -245,6 +245,6 @@ export default function DesignDetail() {
           </div>
         </section>
       )}
-    </div>
+    </main>
   )
 }

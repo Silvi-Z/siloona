@@ -1,5 +1,5 @@
 import { CardMouseArt } from './invitations/card-mouse/CardMouse'
-import wdBeigeThumb from './assets/wd-beige-catalog.png'
+import wdBeigeThumb from './assets/wd-beige-catalog.webp'
 import bdAnimalsThumb from './invitations/bd-animals/assets/catalog-thumb.webp'
 import gpBalloonsThumb from './invitations/gp-balloons/assets/catalog-thumb.webp'
 import gpStorkThumb from './invitations/gp-stork/assets/catalog-thumb.webp'

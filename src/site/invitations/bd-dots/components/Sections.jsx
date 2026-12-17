@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Editable from '../../shared/Editable'
 import TimeSelect from '../../shared/TimeSelect'
 import { RowAdd, RowRemove } from '../../shared/ListEdit'
@@ -65,7 +65,8 @@ function Block({ className = '', label, children, innerRef }) {
 // the words; it is laid out again when either changes size.
 function DotFrame({ heroRef, keepRef }) {
   const [dots, setDots] = useState([])
-  useLayoutEffect(() => {
+  // not a layout effect: those run before the measured elements' refs are set
+  useEffect(() => {
     const hero = heroRef.current
     const keep = keepRef.current
     if (!hero || !keep) return undefined

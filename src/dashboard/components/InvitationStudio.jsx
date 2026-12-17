@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { INVITATION_PREVIEWS } from '../../site/invitationRegistry';
 import { InvitationContentProvider } from '../../site/invitations/shared/EditableContext';
@@ -74,7 +74,7 @@ export default function InvitationStudio({ dash, ev, design, initialEditing, onC
             : <a style={{ ...floatingBtnStyle, textDecoration: 'none' }} href={checkoutHref(design)}>Պատվիրել</a>}
         </div>
         {own && <EditBar />}
-        <Invitation />
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Invitation /></Suspense>
       </InvitationContentProvider>
     </div>,
     document.body,

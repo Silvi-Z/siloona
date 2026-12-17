@@ -56,6 +56,8 @@ export async function invitationPage(store, req, page) {
   const word = INVITATION_WORD[lang]
   const title = facts.names ? `${facts.names} · ${word}` : `${word} — Siloona`
   const description = [dayText(facts.date, lang), facts.place].filter(Boolean).join(' · ') || title
-  const image = facts.designId && !NO_PICTURE.has(facts.designId) ? `${SITE}/og/${encodeURIComponent(facts.designId)}.jpg` : undefined
+  // an envelope in the design's colours: the catalogue's picture (/og/<id>.jpg)
+  // shows the demo couple's names, which must never appear on a real invitation
+  const image = facts.designId && !NO_PICTURE.has(facts.designId) ? `${SITE}/og/guest/${encodeURIComponent(facts.designId)}.jpg` : undefined
   return withMeta(html, { title, description, image, url: `${SITE}/i/${code}` })
 }

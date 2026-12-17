@@ -62,10 +62,11 @@ export default function WebCatalog({ category = 'all' }) {
         <p style={{ color: 'var(--muted)' }}>{t.empty}</p>
       ) : (
         <div className="ec-grid" ref={top}>
-          {shown.map((d) => (
+          {shown.map((d, i) => (
             <EclipseCard
               key={d.id}
               design={d}
+              eager={i < 2}
               href={d.available ? to(d.previewRoute || `/invitations/design/${d.id}`) : undefined}
               soon={!d.available}
               langs={langsOf && d.previewSlug ? langsOf(d.previewSlug) : undefined}

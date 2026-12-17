@@ -1513,7 +1513,7 @@ test('an invitation link previews with its own names, date and picture', async (
     assert.equal(page.status, 200)
     assert.match(page.text, /<title>Աննա &amp; Արամ · Հրավեր<\/title>/)
     assert.match(page.text, /og:description" content="12 հունիսի 2027 · Երևան"/)
-    assert.match(page.text, /og:image" content="https:\/\/www\.siloona\.am\/og\/wd-cherry\.jpg"/)
+    assert.match(page.text, /og:image" content="https:\/\/www\.siloona\.am\/og\/guest\/wd-cherry\.jpg"/)
     assert.match(page.text, new RegExp(`og:url" content="https://www.siloona.am/i/${code}"`))
     // an unknown link: the plain page
     const none = await call('GET', '/api/invitations?page=ffffffffffff')

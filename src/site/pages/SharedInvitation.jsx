@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { INVITATION_PREVIEWS } from '../invitationRegistry'
 import { InvitationContentProvider } from '../invitations/shared/EditableContext'
@@ -35,6 +35,8 @@ function guestLang() {
   const nav = (typeof navigator !== 'undefined' && (navigator.languages?.[0] || navigator.language)) || ''
   return /^ru/i.test(nav) ? 'ru' : /^en/i.test(nav) ? 'en' : 'hy'
 }
+
+const Blank = () => <div style={{ minHeight: '100vh', background: '#FBF7F0' }} />
 
 function Message({ title, text }) {
   return (
@@ -214,7 +216,7 @@ export default function SharedInvitation() {
     document.documentElement.lang = lang
   }, [data])
 
-  if (state.status === 'loading') return <div style={{ minHeight: '100vh', background: '#FBF7F0' }} />
+  if (state.status === 'loading') return <Blank />
   const m = MESSAGES[data ? invLangOf(data) : guestLang()] || MESSAGES.hy
   // (the server's own text for «gone» is Armenian: shown only to Armenian readers)
   if (state.status === 'gone') return <Message title={m.gone} text={m === MESSAGES.hy ? state.message : undefined} />
@@ -241,12 +243,14 @@ export default function SharedInvitation() {
   return (
     <InvitationContentProvider defaultData={content} editing={false} setEditing={noop} guestName={guestName} onRsvp={onRsvp} seating={seating} features={features} rsvpQuestions={data.rsvpQuestions || null} rsvpAnswers={rsvpAnswers}
       wishes={data.wishes || null} onWish={(w) => sendWish({ code, t: token, ...w })}>
+      <Suspense fallback={<Blank />}>
       {/* «Շնորհակալական էջ»: over the invitation from the couple's chosen moment */}
       {data.thankYou ? (
         <ThankYouHost thankYou={data.thankYou} names={data.customization?.names || ''} lang={invLangOf(data)}>
           <Invitation />
         </ThankYouHost>
       ) : <Invitation />}
+      </Suspense>
     </InvitationContentProvider>
   )
 }
