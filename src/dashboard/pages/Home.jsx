@@ -11,9 +11,11 @@ import { TODAY, dayDiff, fmtDay, num, relTime, nowX } from '../utils/format';
 import * as actions from '../data/actions';
 import { openGuestForm, openGuestDrawer } from '../modals/GuestModal';
 import { openGroupsModal, openImportModal } from '../modals/GroupsModal';
-import { openSendInvites, pendingSend, resumeSend } from '../modals/SendInvitesModal';
+import { openSendInvites } from '../modals/SendInvitesModal';
 import { answerCells, answerColumns, wishesBookHref } from '../data/orderLinks';
-import { dateSectionOf, hasSampleData, invitationTime } from '../data/designPrefill';
+import { dateSectionOf, invitationTime } from '../data/designPrefill';
+import TelegramNotify from '../components/TelegramNotify';
+import { xlsxBlob } from '../utils/xlsx';
 import '../home.css';
 
 // «Գլխավոր» — the customer's first screen: how many days are left, who is
@@ -42,29 +44,39 @@ function Countdown({ target }) {
   return (
     <div className="gh-cd" aria-label="Մինչև տոնը">
       {vals.map(([v, l], i) => (
-        <div key={l} className="gh-cd-unit">
-          {i > 0 && <i aria-hidden="true">:</i>}
-          <div><b>{i === 0 ? v : String(v).padStart(2, '0')}</b><small>{l}</small></div>
-        </div>
+        <div key={l} className="gh-cd-unit"><b>{i === 0 ? v : String(v).padStart(2, '0')}</b><small>{l}</small></div>
       ))}
     </div>
   );
 }
 
-const csvOf = rows => rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-function guestCsv(ev, list) {
+// The guest list as rows: the same columns for the Excel file and the copied text.
+function guestTable(ev, list) {
   const wed = ev.type === 'wedding';
-  return csvOf([
-    ['Անուն', 'Ազգանուն', ...(wed ? ['Կողմ'] : []), 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Պատասխան', 'Մարդ', 'Ուղեկցողներ', 'Հրավերի ալիք', 'Հրավերի կարգավիճակ', 'Ներկայություն', 'Սեղան', 'Նշումներ', ...answerColumns(ev)],
-    ...list.map(g => [g.first, g.last, ...(wed ? [g.side ? GUEST_SIDE[g.side] : ''] : []), grp(ev, g.group).name, g.family, g.phone, g.email, RSVP[g.rsvp].l, ppl(g), g.companions, CHANNELS[g.channel]?.l, INVITE_ST[g.inviteStatus]?.l, ATT[g.att]?.l, tableById(ev, g.table)?.name || '', g.notes, ...answerCells(ev, g)]),
-  ]);
+  const head = ['Անուն', 'Ազգանուն', ...(wed ? ['Կողմ'] : []), 'Խումբ', 'Ընտանիք', 'Հեռախոս', 'Email', 'Պատասխան', 'Մարդ', 'Ուղեկցողներ', 'Հրավերի ալիք', 'Հրավերի կարգավիճակ', 'Ներկայություն', 'Սեղան', 'Նշումներ', ...answerColumns(ev)];
+  const rows = list.map(g => [g.first, g.last, ...(wed ? [g.side ? GUEST_SIDE[g.side] : ''] : []), grp(ev, g.group).name, g.family, g.phone, g.email, RSVP[g.rsvp].l, ppl(g), +g.companions || 0, CHANNELS[g.channel]?.l, INVITE_ST[g.inviteStatus]?.l, ATT[g.att]?.l, tableById(ev, g.table)?.name || '', g.notes, ...answerCells(ev, g)]);
+  return { head, rows, answerAt: head.indexOf('Պատասխան') };
 }
-function downloadCsv(name, text) {
-  // UTF-8 BOM: Excel then opens Armenian letters correctly.
-  const blob = new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' });
+const csvOf = rows => rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+const guestCsv = (ev, list) => { const t = guestTable(ev, list); return csvOf([t.head, ...t.rows]); };
+
+// «Ներբեռնել Excel ֆայլ»: a formatted .xlsx (utils/xlsx.js) — the event and
+// date on top, a wine header row, the answers coloured, columns sized.
+const WIDTH = { 'Անուն': 16, 'Ազգանուն': 18, 'Կողմ': 14, 'Խումբ': 16, 'Ընտանիք': 16, 'Հեռախոս': 17, 'Email': 24, 'Պատասխան': 18, 'Մարդ': 8, 'Ուղեկցողներ': 13, 'Հրավերի ալիք': 14, 'Հրավերի կարգավիճակ': 18, 'Ներկայություն': 15, 'Սեղան': 12, 'Նշումներ': 30 };
+function downloadGuests(ev, list) {
+  const t = guestTable(ev, list);
+  const answerTone = { [RSVP.confirmed.l]: 'yes', [RSVP.declined.l]: 'no', [RSVP.pending.l]: 'wait' };
+  const blob = xlsxBlob({
+    sheet: 'Հյուրեր',
+    title: `${(ev.title || '').trim() || 'Հյուրերի ցուցակ'} · հյուրերի ցուցակ`,
+    subtitle: [ev.dateUnset ? '' : fmtDay(ev.date), `${list.length} հյուր`, `ներբեռնված՝ ${fmtDay(new Date())}`].filter(Boolean).join(' · '),
+    columns: t.head.map(h => ({ h, w: WIDTH[h] || 22 })),
+    rows: t.rows,
+    tone: (row, i) => (i === t.answerAt ? answerTone[row[i]] : null),
+  });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  a.href = url; a.download = `hyurer-${ev.inv.slug || 'siloona'}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
@@ -84,7 +96,8 @@ export default function Home() {
   const query = q.trim().toLowerCase(), digits = query.replace(/[\s+]/g, '');
   const matchQ = g => !query || `${fullName(g)} ${g.family} ${g.notes}`.toLowerCase().includes(query)
     || (digits.length > 2 && /^\d+$/.test(digits) && g.phone.replace(/[\s+]/g, '').includes(digits));
-  const bySide = g => side === 'all' || g.side === side;
+  const sideOn = wed && ev.guests.some(g => g.side);
+  const bySide = g => !sideOn || side === 'all' || g.side === side;
   const base = ev.guests.filter(g => matchQ(g) && bySide(g));
   const rows = base.filter(g => rsvp === 'all' || g.rsvp === rsvp)
     .sort((a, b) => (b.at || 0) - (a.at || 0) || fullName(a).localeCompare(fullName(b), 'hy'));
@@ -109,16 +122,14 @@ export default function Home() {
       <MenuItem label="Ներմուծել ցուցակ" icon="import" onClick={() => { dash.closeMenu(); openImportModal(dash, ev); }} />
       <hr />
       <div className="mh">Արտահանել {rows.length} հյուր</div>
-      <MenuItem label="Ներբեռնել Excel-ի համար (CSV)" icon="import" onClick={() => { dash.closeMenu(); downloadCsv(`hyurer-${ev.inv.slug || 'siloona'}.csv`, guestCsv(ev, rows)); dash.toast('Ֆայլը ներբեռնվեց'); }} />
+      <MenuItem label="Ներբեռնել Excel ֆայլ" icon="import" onClick={() => { dash.closeMenu(); downloadGuests(ev, rows); dash.toast('Ֆայլը ներբեռնվեց'); }} />
       <MenuItem label="Պատճենել CSV" icon="copy" onClick={() => { dash.closeMenu(); navigator.clipboard?.writeText(guestCsv(ev, rows)).then(() => dash.toast(`${rows.length} հյուր պատճենվեց`)); }} />
     </>
   ));
   const resetShown = fn => v => { fn(v); setShown(PER); };
 
-  // «Նշել ամսաթիվը» / «Լրացնել հրավերը»: to the invitation's editor (its date section)
+  // «Նշել ամսաթիվը»: to the invitation's editor (its date section)
   const toDate = () => { dash.ui.ed.open = dateSectionOf(ev); dash.go('invitation'); };
-  const toInvitation = () => dash.go('invitation');
-  const sample = hasSampleData(ev);
 
   const strip = ev.dateUnset
     ? <div><p className="gh-label">Ամսաթիվը նշված չէ</p><button className="btn sm primary" onClick={toDate}>Նշել ամսաթիվը</button></div>
@@ -137,14 +148,6 @@ export default function Home() {
         </div>
       )}
 
-      {/* the invitation still shows the design's sample title / date / place */}
-      {sample && (
-        <div className="banner">
-          <div><b style={{ fontWeight: 500 }}>Հրավերում դեռ օրինակ տվյալներ են։</b></div>
-          <div className="spacer" /><button className="btn sm primary" onClick={toInvitation}>Լրացնել հրավերը</button>
-        </div>
-      )}
-
       <header className="gh-top">
         <div>
           <p className="gh-eyebrow">{TYPES[ev.type]?.l} · {ev.dateUnset ? 'Ամսաթիվը նշված չէ' : <>{fmtDay(ev.date)}{ev.time ? ` · ${ev.time}` : ''}</>}</p>
@@ -152,8 +155,6 @@ export default function Home() {
         </div>
         <div className="gh-actions">
           <button className="btn" onClick={() => openGuestForm(dash, ev, null)}><Icon name="plus" /> Ավելացնել հյուր</button>
-          {/* a send run left halfway (SendInvitesModal): on from where it stopped */}
-          {pendingSend(ev) && <button className="btn" onClick={() => resumeSend(dash, ev)}><Icon name="send" /> Շարունակել ուղարկումը · մնացել է {pendingSend(ev).left}</button>}
           <button className="btn primary" onClick={sendInvites}><Icon name="send" /> Ուղարկել հրավերը</button>
         </div>
       </header>
@@ -161,10 +162,10 @@ export default function Home() {
       <section className="gh-strip">
         {strip}
         <div className="gh-stats">
-          <button className="yes" onClick={() => resetShown(setRsvp)('confirmed')}><b>{num(s.confirmed)}</b><span>մարդ կգա</span></button>
-          <button className="no" onClick={() => resetShown(setRsvp)('declined')}><b>{num(s.declined)}</b><span>մարդ չի գա</span></button>
-          <button className="wait" onClick={() => resetShown(setRsvp)('pending')}><b>{num(s.pending)}</b><span>մարդ դեռ չի պատասխանել</span></button>
-          <button onClick={() => resetShown(setRsvp)('all')}><b>{num(s.people)}</b><span>մարդ հրավիրված</span></button>
+          <button className="yes" onClick={() => resetShown(setRsvp)('confirmed')}><b>{num(s.confirmed)}</b><span>կգա</span></button>
+          <button className="no" onClick={() => resetShown(setRsvp)('declined')}><b>{num(s.declined)}</b><span>չի գա</span></button>
+          <button className="wait" onClick={() => resetShown(setRsvp)('pending')}><b>{num(s.pending)}</b><span>դեռ չի պատասխանել</span></button>
+          <button onClick={() => resetShown(setRsvp)('all')}><b>{num(s.people)}</b><span>հրավիրված</span></button>
         </div>
         <div className="gh-link">
           <input value={invUrl(ev)} readOnly aria-label="Հրավերի հղումը" onFocus={e => e.target.select()} />
@@ -184,6 +185,9 @@ export default function Home() {
         </div>
       )}
 
+      {/* a message in Telegram for each new answer (until linked) */}
+      <TelegramNotify compact />
+
       <section className="gh-list">
         <div className="gh-list-h">
           <h2>Հյուրերի ցուցակը</h2>
@@ -196,7 +200,9 @@ export default function Home() {
               <button key={k} role="tab" aria-selected={rsvp === k} className={rsvp === k ? 'on' : ''} onClick={() => resetShown(setRsvp)(k)}>{l}<span>{tabCount(k)}</span></button>
             ))}
           </div>
-          {wed && (
+          {/* guests don't choose a side in the invitation: the couple marks it
+              on the guest (GuestModal) — the filter shows once someone has one */}
+          {sideOn && (
             <div className="gh-side" role="group" aria-label="Կողմ">
               <button className={side === 'all' ? 'on' : ''} onClick={() => resetShown(setSide)('all')}>Երկու կողմը</button>
               <button className={side === 'bride' ? 'on' : ''} onClick={() => resetShown(setSide)('bride')}><i className="dot bride" />{GUEST_SIDE.bride}<span>{sideCount('bride')}</span></button>

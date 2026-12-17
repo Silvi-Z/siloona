@@ -10,7 +10,6 @@ import cePineThumb from './invitations/ce-pine/assets/catalog-thumb.webp'
 import ceTruckThumb from './invitations/ce-truck/assets/catalog-thumb.webp'
 import ceToastThumb from './invitations/ce-toast/assets/catalog-thumb.webp'
 import ceHollyThumb from './invitations/ce-holly/assets/catalog-thumb.webp'
-import ceGroovyThumb from './invitations/ce-groovy/assets/catalog-thumb.webp'
 import ceJingleThumb from './invitations/ce-jingle/assets/catalog-thumb.webp'
 import ceSparkleThumb from './invitations/ce-sparkle/assets/catalog-thumb.webp'
 import ceCozyThumb from './invitations/ce-cozy/assets/catalog-thumb.webp'
@@ -23,7 +22,6 @@ import wdGardenThumb from './invitations/wd-garden/assets/catalog-thumb.webp'
 import wdMonoThumb from './invitations/wd-mono/assets/catalog-thumb.webp'
 import wdRougeThumb from './invitations/wd-rouge/assets/catalog-thumb.webp'
 import wdCherryThumb from './invitations/wd-cherry/assets/catalog-thumb.webp'
-import wdChateauThumb from './invitations/wd-chateau/assets/catalog-thumb.webp'
 import wdSageThumb from './invitations/wd-sage/assets/catalog-thumb.webp'
 import wdPortraitThumb from './invitations/wd-portrait/assets/catalog-thumb.webp'
 import wdNoirThumb from './invitations/wd-noir/assets/catalog-thumb.webp'
@@ -32,14 +30,9 @@ import wdVelvetThumb from './invitations/wd-velvet/assets/catalog-thumb.webp'
 import wdLineThumb from './invitations/wd-line/assets/catalog-thumb.webp'
 import wdSketchThumb from './invitations/wd-sketch/assets/catalog-thumb.webp'
 import wdCallaThumb from './invitations/wd-calla/assets/catalog-thumb.webp'
-import wdChapterThumb from './invitations/wd-chapter/assets/catalog-thumb.webp'
 import wdWildflowerThumb from './invitations/wd-wildflower/assets/catalog-thumb.webp'
-import wdGroveThumb from './invitations/wd-grove/assets/catalog-thumb.webp'
-import wdLinenThumb from './invitations/wd-linen/assets/catalog-thumb.webp'
-import wdNurThumb from './invitations/wd-nur/assets/catalog-thumb.webp'
 import wdVowThumb from './invitations/wd-vow/assets/catalog-thumb.webp'
 import wdSkyThumb from './invitations/wd-sky/assets/catalog-thumb.webp'
-import wdMeadowThumb from './invitations/wd-meadow/assets/catalog-thumb.webp'
 import bdPlanetThumb from './invitations/bd-planet/assets/catalog-thumb.webp'
 import bdBalloonsThumb from './invitations/bd-balloons/assets/catalog-thumb.webp'
 import bdStitchThumb from './invitations/bd-stitch/assets/catalog-thumb.webp'
@@ -47,7 +40,6 @@ import bdTeddyThumb from './invitations/bd-teddy/assets/catalog-thumb.webp'
 import bdSpaceThumb from './invitations/bd-space/assets/catalog-thumb.webp'
 import bdToothThumb from './invitations/bd-tooth/assets/catalog-thumb.webp'
 import bdRipThumb from './invitations/bd-rip/assets/catalog-thumb.webp'
-import bdPlushThumb from './invitations/bd-plush/assets/catalog-thumb.webp'
 import bdCarsThumb from './invitations/bd-cars/assets/catalog-thumb.webp'
 import bdBuildThumb from './invitations/bd-build/assets/catalog-thumb.webp'
 import bdCastleThumb from './invitations/bd-castle/assets/catalog-thumb.webp'
@@ -56,19 +48,13 @@ import wdVelvetThumb2 from './invitations/wd-velvet/assets/catalog-thumb2.webp'
 import wdLineThumb2 from './invitations/wd-line/assets/catalog-thumb2.webp'
 import wdSketchThumb2 from './invitations/wd-sketch/assets/catalog-thumb2.webp'
 import wdCallaThumb2 from './invitations/wd-calla/assets/catalog-thumb2.webp'
-import wdChapterThumb2 from './invitations/wd-chapter/assets/catalog-thumb2.webp'
 import wdWildflowerThumb2 from './invitations/wd-wildflower/assets/catalog-thumb2.webp'
-import wdGroveThumb2 from './invitations/wd-grove/assets/catalog-thumb2.webp'
-import wdLinenThumb2 from './invitations/wd-linen/assets/catalog-thumb2.webp'
-import wdNurThumb2 from './invitations/wd-nur/assets/catalog-thumb2.webp'
 import wdVowThumb2 from './invitations/wd-vow/assets/catalog-thumb2.webp'
 import wdSkyThumb2 from './invitations/wd-sky/assets/catalog-thumb2.webp'
-import wdMeadowThumb2 from './invitations/wd-meadow/assets/catalog-thumb2.webp'
 import wdMonoThumb2 from './invitations/wd-mono/assets/catalog-thumb2.webp'
 import wdRougeThumb2 from './invitations/wd-rouge/assets/catalog-thumb2.webp'
 import wdCherryThumb2 from './invitations/wd-cherry/assets/catalog-thumb2.webp'
 import wdPortraitThumb2 from './invitations/wd-portrait/assets/catalog-thumb2.webp'
-import wdChateauThumb2 from './invitations/wd-chateau/assets/catalog-thumb2.webp'
 import wdSageThumb2 from './invitations/wd-sage/assets/catalog-thumb2.webp'
 import wdNoirThumb2 from './invitations/wd-noir/assets/catalog-thumb2.webp'
 import wdNoirLiteThumb2 from './invitations/wd-noir-lite/assets/catalog-thumb2.webp'
@@ -80,7 +66,6 @@ import bdTeddyThumb2 from './invitations/bd-teddy/assets/catalog-thumb2.webp'
 import bdSpaceThumb2 from './invitations/bd-space/assets/catalog-thumb2.webp'
 import bdToothThumb2 from './invitations/bd-tooth/assets/catalog-thumb2.webp'
 import bdRipThumb2 from './invitations/bd-rip/assets/catalog-thumb2.webp'
-import bdPlushThumb2 from './invitations/bd-plush/assets/catalog-thumb2.webp'
 import bdCarsThumb2 from './invitations/bd-cars/assets/catalog-thumb2.webp'
 import bdBuildThumb2 from './invitations/bd-build/assets/catalog-thumb2.webp'
 import bdCastleThumb2 from './invitations/bd-castle/assets/catalog-thumb2.webp'
@@ -94,7 +79,6 @@ import cePineThumb2 from './invitations/ce-pine/assets/catalog-thumb2.webp'
 import ceTruckThumb2 from './invitations/ce-truck/assets/catalog-thumb2.webp'
 import ceToastThumb2 from './invitations/ce-toast/assets/catalog-thumb2.webp'
 import ceHollyThumb2 from './invitations/ce-holly/assets/catalog-thumb2.webp'
-import ceGroovyThumb2 from './invitations/ce-groovy/assets/catalog-thumb2.webp'
 import ceJingleThumb2 from './invitations/ce-jingle/assets/catalog-thumb2.webp'
 import ceSparkleThumb2 from './invitations/ce-sparkle/assets/catalog-thumb2.webp'
 import ceCozyThumb2 from './invitations/ce-cozy/assets/catalog-thumb2.webp'
@@ -228,21 +212,6 @@ export const WEB_DESIGNS = [
     tint: '#E2E7DC',
   },
   {
-    id: 'wd-chapter',
-    kind: 'web',
-    title: 'Արթուր & Վերա',
-    code: 'WEB-WED-20',
-    type: 'Հարսանիք',
-    category: 'wedding',
-    eventTypes: ['wedding'],
-    available: true,
-    previewSlug: 'wd-chapter',
-    previewRoute: '/invitations/preview/wd-chapter',
-    image: wdChapterThumb,
-    image2: wdChapterThumb2,
-    tint: '#EFE9DE',
-  },
-  {
     id: 'wd-wildflower',
     kind: 'web',
     title: 'Էրիկ & Մարի',
@@ -273,51 +242,6 @@ export const WEB_DESIGNS = [
     tint: '#E4E4D6',
   },
   {
-    id: 'wd-grove',
-    kind: 'web',
-    title: 'Դավիթ & Անի',
-    code: 'WEB-WED-23',
-    type: 'Հարսանիք',
-    category: 'wedding',
-    eventTypes: ['wedding'],
-    available: true,
-    previewSlug: 'wd-grove',
-    previewRoute: '/invitations/preview/wd-grove',
-    image: wdGroveThumb,
-    image2: wdGroveThumb2,
-    tint: '#D9D8CB',
-  },
-  {
-    id: 'wd-linen',
-    kind: 'web',
-    title: 'Լևոն & Մարիամ',
-    code: 'WEB-WED-24',
-    type: 'Հարսանիք',
-    category: 'wedding',
-    eventTypes: ['wedding'],
-    available: true,
-    previewSlug: 'wd-linen',
-    previewRoute: '/invitations/preview/wd-linen',
-    image: wdLinenThumb,
-    image2: wdLinenThumb2,
-    tint: '#EEE8DC',
-  },
-  {
-    id: 'wd-nur',
-    kind: 'web',
-    title: 'Աննա & Դավիթ',
-    code: 'WEB-WED-25',
-    type: 'Հարսանիք',
-    category: 'wedding',
-    eventTypes: ['wedding'],
-    available: true,
-    previewSlug: 'wd-nur',
-    previewRoute: '/invitations/preview/wd-nur',
-    image: wdNurThumb,
-    image2: wdNurThumb2,
-    tint: '#EADBD0',
-  },
-  {
     id: 'wd-vow',
     kind: 'web',
     title: 'Աննա & Դավիթ',
@@ -346,21 +270,6 @@ export const WEB_DESIGNS = [
     image: wdSkyThumb,
     image2: wdSkyThumb2,
     tint: '#DCE1E4',
-  },
-  {
-    id: 'wd-meadow',
-    kind: 'web',
-    title: 'Արեն & Նանե',
-    code: 'WEB-WED-09',
-    type: 'Հարսանիք',
-    category: 'wedding',
-    eventTypes: ['wedding'],
-    available: true,
-    previewSlug: 'wd-meadow',
-    previewRoute: '/invitations/preview/wd-meadow',
-    image: wdMeadowThumb,
-    image2: wdMeadowThumb2,
-    tint: '#E6EADF',
   },
   {
     id: 'wd-mono',
@@ -421,21 +330,6 @@ export const WEB_DESIGNS = [
     image: wdPortraitThumb,
     image2: wdPortraitThumb2,
     tint: '#ECE6DC',
-  },
-  {
-    id: 'wd-chateau',
-    kind: 'web',
-    title: 'Դավիթ & Մարիամ',
-    code: 'WEB-WED-16',
-    type: 'Հարսանիք',
-    category: 'wedding',
-    eventTypes: ['wedding'],
-    available: true,
-    previewSlug: 'wd-chateau',
-    previewRoute: '/invitations/preview/wd-chateau',
-    image: wdChateauThumb,
-    image2: wdChateauThumb2,
-    tint: '#E0E6EE',
   },
   {
     id: 'wd-noir',
@@ -648,21 +542,6 @@ export const WEB_DESIGNS = [
     tint: '#FFF1D6',
   },
   {
-    id: 'bd-plush',
-    kind: 'web',
-    title: 'Թավշյա ծրար',
-    code: 'WEB-BDAY-14',
-    type: 'Ծննդյան տոն (մեծահասակների)',
-    category: 'birthday',
-    eventTypes: ['birthday'],
-    available: true,
-    previewSlug: 'bd-plush',
-    previewRoute: '/invitations/preview/bd-plush',
-    image: bdPlushThumb,
-    image2: bdPlushThumb2,
-    tint: '#EFE4E0',
-  },
-  {
     id: 'gp-balloons',
     kind: 'web',
     title: 'Տղա՞, թե՞ Աղջիկ',
@@ -801,21 +680,6 @@ export const WEB_DESIGNS = [
     image: ceHollyThumb,
     image2: ceHollyThumb2,
     tint: '#E5E9DC',
-  },
-  {
-    id: 'ce-groovy',
-    kind: 'web',
-    title: 'Զնգ-զնգ ու պար',
-    code: 'WEB-CORP-07',
-    type: 'Կորպորատիվ միջոցառում',
-    category: 'corporate',
-    eventTypes: ['corporate', 'other'],
-    available: true,
-    previewSlug: 'ce-groovy',
-    previewRoute: '/invitations/preview/ce-groovy',
-    image: ceGroovyThumb,
-    image2: ceGroovyThumb2,
-    tint: '#F1DFD3',
   },
   {
     id: 'ce-jingle',

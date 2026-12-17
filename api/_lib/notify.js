@@ -1,6 +1,5 @@
 import { addonName } from '../../src/site/addons.js'
 import { favorById } from '../../src/site/favors.js'
-import { PALETTES as PLUSH_PALETTES } from '../../src/site/invitations/bd-plush/lib/palettes.js'
 
 // Tells Siloona about new orders, custom-design requests and payments in
 // Telegram — optional: set TELEGRAM_BOT_TOKEN (from @BotFather) and
@@ -39,8 +38,14 @@ async function sendOnce(body) {
 // → whether the message reached Telegram.
 export async function notify(text) {
   if (!notifyEnabled()) return false
+  return notifyChat(process.env.TELEGRAM_CHAT_ID, text)
+}
+
+// The same, to any chat of the bot's (a couple's own, coupleBot.js).
+export async function notifyChat(chatId, text) {
+  if (!process.env.TELEGRAM_BOT_TOKEN || !chatId) return false
   const t = String(text || '')
-  const body = JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text: t.length > MAX_TEXT ? `${t.slice(0, MAX_TEXT)}…` : t, disable_web_page_preview: true })
+  const body = JSON.stringify({ chat_id: chatId, text: t.length > MAX_TEXT ? `${t.slice(0, MAX_TEXT)}…` : t, disable_web_page_preview: true })
   for (let i = 0; i < ATTEMPTS; i++) {
     const r = await sendOnce(body)
     if (r.ok) return true
@@ -89,13 +94,12 @@ const orderPageLine = (order, siteUrl) => {
 
 const LANG_NAME_HY = { hy: 'Հայերեն', ru: 'Ռուսերեն', en: 'Անգլերեն' }
 
-// The colours the customer picked on the preview (content.palette, e.g.
-// bd-plush's lib/palettes.js).
+// The colours the customer picked on the preview (content.palette), for a
+// design that offers a choice of colours.
 function paletteLine(order) {
   const id = order.customization?.content?.palette
   if (!id || typeof id !== 'string') return ''
-  const p = PLUSH_PALETTES.find((x) => x.id === id)
-  return `🎨 Գույնը՝ ${p ? p.name.hy : id.slice(0, 40)}`
+  return `🎨 Գույնը՝ ${id.slice(0, 40)}`
 }
 
 // «🎁 Տարոսիկների հարցում» — a request from the /favors page.

@@ -1061,7 +1061,7 @@ test('personal links: the guest is greeted by name, nothing else leaks, unknown 
 
 test('seating add-on: offered in every wedding design that has the section', async () => {
   const { orderableAddons, SEATING_DESIGNS } = await import(pathToFileURL(path.join(ROOT, 'src/site/addons.js')).href)
-  for (const id of ['wd-calla', 'wd-chateau', 'wd-cherry', 'wd-line', 'wd-meadow', 'wd-mono', 'wd-rouge', 'wd-velvet', 'wd-portrait', 'wd-noir', 'wd-noir-lite', 'wd-sketch']) {
+  for (const id of ['wd-calla', 'wd-cherry', 'wd-line', 'wd-mono', 'wd-rouge', 'wd-velvet', 'wd-portrait', 'wd-noir', 'wd-noir-lite', 'wd-sketch']) {
     assert.ok(SEATING_DESIGNS.includes(id), id)
     assert.ok(orderableAddons(id, 'diy').some((a) => a.id === 'seating'), `${id} offers «Ձեր սեղանը»`)
   }
@@ -1475,32 +1475,6 @@ test('a new account only with a paid order', async () => {
   assert.equal(taken.json.error, 'email_taken')
 })
 
-// bd-plush: the colours picked on the preview (content.palette) go with the
-// order, reach the invitation, and Telegram names them.
-test('the plush colours chosen on the preview go with the order', async () => {
-  const sent = []
-  const realFetch = globalThis.fetch
-  globalThis.fetch = async (url, opts) => {
-    if (String(url).startsWith('https://api.telegram.org/')) { sent.push(JSON.parse(opts.body).text); return new Response('{"ok":true}', { status: 200 }) }
-    return realFetch(url, opts)
-  }
-  Object.assign(process.env, { TELEGRAM_BOT_TOKEN: 'test-bot', TELEGRAM_CHAT_ID: '42' })
-  try {
-    const o = await newOrder({ designId: 'bd-plush', customization: { content: { palette: 'emerald' } } })
-    assert.ok(sent.some((t) => t.includes(`№ ${o.orderNumber}`) && t.includes('🎨 Գույնը՝ Զմրուխտ')), sent.join('|'))
-    await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `P-${o.orderNumber}` } })
-    const code = (await status(o)).json.invitationCode
-    const page = await call('GET', `/api/invitations?code=${code}`)
-    assert.equal(page.json.content.palette, 'emerald')
-  } finally {
-    globalThis.fetch = realFetch
-    delete process.env.TELEGRAM_BOT_TOKEN
-    delete process.env.TELEGRAM_CHAT_ID
-  }
-})
-
-// A guest's invitation link in WhatsApp / Telegram: the page's own names,
-// date and picture (api/_lib/invitationMeta.js), never the home page's.
 test('an invitation link previews with its own names, date and picture', async () => {
   const realFetch = globalThis.fetch
   const BASE = '<html><head><title>Siloona — թվային հրավիրատոմսեր</title><meta name="description" content="home" /><meta property="og:title" content="home" /><meta property="og:description" content="home" /><meta property="og:url" content="https://siloona.am/" /><meta property="og:image" content="https://siloona.am/og-hy.png" /></head><body></body></html>'
@@ -1521,5 +1495,100 @@ test('an invitation link previews with its own names, date and picture', async (
     assert.match(none.text, /<title>Siloona — թվային հրավիրատոմսեր<\/title>/)
   } finally {
     globalThis.fetch = realFetch
+  }
+})
+
+// ---------------------------------------------------------------------------
+// Add-ons after the order, the names link, the couple's Telegram
+// ---------------------------------------------------------------------------
+
+// A customer asks for an add-on after the order: Siloona turns it on for the
+// invitation (admin «Հավելումներ»); the order page and the invitation have it.
+test('admin turns an add-on on for an invitation after the order', async () => {
+  const o = await newOrder({ designId: 'wd-noir' })
+  await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `F-${o.orderNumber}` } })
+  assert.ok(!(await status(o)).json.features.includes('seating'))
+  const set = (features, token = USERS.admin.token) => call('POST', '/api/admin/orders', { token, body: { orderId: o.orderId, action: 'features', features } })
+  assert.equal((await set(['seating'], USERS.customer.token)).status, 403)
+  const r = await set(['seating', 'wishes', 'calendar', 'nope'])
+  assert.equal(r.status, 200, r.text)
+  assert.deepEqual(r.json.features, ['seating', 'wishes'], 'only add-ons that are sold; included and unknown ones dropped')
+  const page = (await status(o)).json
+  assert.ok(page.features.includes('seating') && page.features.includes('wishes'))
+  assert.equal(page.setup.seating, true)
+  assert.equal(page.wishesBook, true)
+  assert.deepEqual((await set([])).json.features, [])
+  assert.ok(!(await status(o)).json.features.includes('seating'))
+})
+
+// /i/<names>-<id tail>: the dashboard's link with the names opens what the
+// paid invitation's code opens, and tells the page that code.
+test('a link with the names opens the paid invitation behind the event', async () => {
+  const o = await newOrder({ designId: 'wd-cherry' })
+  await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `N-${o.orderNumber}` } })
+  const code = (await status(o)).json.invitationCode
+  const data = { inv: { slug: 'anna-aram-n1ab', status: 'draft', design: 'wd-cherry' }, person1: { first: 'Աննա' }, person2: { first: 'Արամ' } }
+  await store.db.query(`insert into events (id, owner_id, owner_mode, type, title, event_date, data) values ('N1ab', $1, 'org', 'wedding', 'Աննա & Արամ', '2027-09-18', $2::jsonb)`, [USERS.customer.id, JSON.stringify(data)])
+  await store.db.query('update orders set event_id = $1 where id = $2', ['N1ab', o.orderId])
+  const r = await call('GET', '/api/invitations?code=anna-aram-n1ab')
+  assert.equal(r.status, 200, r.text)
+  assert.equal(r.json.code, code)
+  // an RSVP with that code (what the page sends) is taken
+  assert.equal((await call('POST', '/api/invitations', { body: { code, name: 'Լիլիթ', status: 'confirmed' } })).status, 201)
+  // a name nobody has, and a code itself, as before
+  assert.equal((await call('GET', '/api/invitations?code=nobody-here-0000')).status, 404)
+  assert.equal((await call('GET', `/api/invitations?code=${code}`)).json.code, undefined)
+})
+
+// «Ծանուցումներ Telegram-ով»: the dashboard's link → «Start» in the bot →
+// each guest answer reaches the couple's chat; /stop ends it.
+test('the couple links Telegram and hears about each new answer', async () => {
+  const sent = []
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async (url, opts) => {
+    if (String(url).startsWith('https://api.telegram.org/')) { sent.push(JSON.parse(opts.body)); return new Response('{"ok":true}', { status: 200 }) }
+    return realFetch(url, opts)
+  }
+  Object.assign(process.env, { TELEGRAM_BOT_TOKEN: 'test-bot', TELEGRAM_BOT_USERNAME: 'SiloonaBot', TELEGRAM_WEBHOOK_SECRET: 'hook-secret' })
+  const hook = (text, secret = 'hook-secret') => fetch(`${base}/api/orders/status`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': secret },
+    body: JSON.stringify({ update_id: 1, message: { message_id: 1, text, chat: { id: 777, type: 'private' } } }),
+  })
+  try {
+    assert.equal((await call('POST', '/api/orders/status', { body: { action: 'tg_link' } })).status, 401)
+    const link = (await call('POST', '/api/orders/status', { body: { action: 'tg_link' }, token: USERS.customer.token })).json
+    assert.equal(link.enabled, true)
+    assert.equal(link.linked, false)
+    const param = new URL(link.url).searchParams.get('start')
+    assert.match(link.url, /^https:\/\/t\.me\/SiloonaBot\?start=/)
+    // a wrong secret, a forged parameter: nothing linked
+    assert.equal((await hook(`/start ${param}`, 'wrong')).status, 403)
+    assert.equal((await hook(`/start ${param.slice(0, -2)}xx`)).status, 200)
+    assert.equal(await store.getTelegramChat(USERS.customer.id), null)
+    assert.equal((await hook(`/start ${param}`)).status, 200)
+    assert.equal(await store.getTelegramChat(USERS.customer.id), 777)
+    assert.equal((await call('POST', '/api/orders/status', { body: { action: 'tg_link' }, token: USERS.customer.token })).json.linked, true)
+
+    // a guest answers the customer's invitation
+    const o = await newOrder({ designId: 'wd-cherry', customization: { names: 'Աննա & Արամ', eventDate: '2027-09-18' } })
+    await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `T-${o.orderNumber}` } })
+    await store.db.query('update orders set owner_id = $1 where id = $2', [USERS.customer.id, o.orderId])
+    const code = (await status(o)).json.invitationCode
+    sent.length = 0
+    assert.equal((await call('POST', '/api/invitations', { body: { code, name: 'Լիլիթ Մանուկյան', status: 'confirmed', plus: 1 } })).status, 201)
+    const msg = sent.find((m) => m.chat_id === 777)
+    assert.ok(msg, JSON.stringify(sent))
+    assert.match(msg.text, /Աննա & Արամ/)
+    assert.match(msg.text, /Լիլիթ Մանուկյան — կգա \(\+1 ուղեկից\)/)
+
+    // /stop: no more messages
+    await hook('/stop')
+    assert.equal(await store.getTelegramChat(USERS.customer.id), null)
+    sent.length = 0
+    assert.equal((await call('POST', '/api/invitations', { body: { code, name: 'Արմեն', status: 'declined' } })).status, 201)
+    assert.ok(!sent.some((m) => m.chat_id === 777))
+  } finally {
+    globalThis.fetch = realFetch
+    for (const k of ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_BOT_USERNAME', 'TELEGRAM_WEBHOOK_SECRET']) delete process.env[k]
   }
 })

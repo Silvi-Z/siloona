@@ -6,6 +6,7 @@ import { claimOrder, signUpWithOrder } from '../_lib/orderEvents.js'
 import { coupleWishes } from '../_lib/wishes.js'
 import { saveThankYou } from '../_lib/thankYou.js'
 import { SETUP_ACTIONS } from '../_lib/coupleSetup.js'
+import { telegramLink, telegramUpdate } from '../_lib/coupleBot.js'
 
 // GET /api/orders/status?id=…&t=… — the customer's order page.
 // While a card payment is still open it re-asks ArCa (at most every few
@@ -19,6 +20,13 @@ export default handler(async (req, res) => {
   const store = getStore()
   if (req.method === 'POST') {
     const body = await readBody(req)
+    // Telegram's webhook for the couples' notifications (coupleBot.js)
+    if (req.headers['x-telegram-bot-api-secret-token']) return sendJson(res, 200, await telegramUpdate(store, req, body))
+    // «Ծանուցումներ Telegram-ով»: the dashboard's link to the bot (signed in)
+    if (body.action === 'tg_link' || body.action === 'tg_unlink') {
+      const token = bearerToken(req)
+      return sendJson(res, 200, await telegramLink(store, token ? await store.getUser(token) : null, body.action))
+    }
     // «Լրացուցիչ հարց RSVP-ում»: the couple's questions (orders.js saveRsvpQuestions)
     if (body.action === 'rsvp_questions') return sendJson(res, 200, await saveRsvpQuestions(store, body))
     // «Մաղթանքների գիրք»: the couple's own page (wishes.js)

@@ -5,7 +5,8 @@ import { SETTINGS, resetProfile } from '../data/mockMeta';
 import { setSyncOwner, markSaved, rowToEvent, flushPending, schedulePersist } from '../data/sync';
 import { unifyEventDates } from '../data/designPrefill';
 import { syncReplies } from '../data/replies';
-import { loadLinks } from '../data/orderLinks';
+import { LINKS, loadLinks } from '../data/orderLinks';
+import { nameLink } from '../data/selectors';
 import { authErrorText, MIN_PASSWORD } from './authErrors';
 
 const AuthCtx = createContext(null);
@@ -65,6 +66,8 @@ export function AuthProvider({ children }) {
       await loadEvents(sess.user.id);
       // which events have a paid order behind them (only those open to guests)
       await loadLinks(sess.user.id);
+      // a paid event's link with the names in it (selectors.js nameLink): once, and saved
+      EVENTS.forEach(ev => { if (LINKS.get(ev.id)?.live && nameLink(ev)) schedulePersist(ev); });
       // Guests' answers from their invitation links since the last visit.
       await syncReplies();
       // A missing admin_users table (payments.sql not run yet) just means no admins.

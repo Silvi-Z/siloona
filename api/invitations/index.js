@@ -2,7 +2,7 @@ import { HttpError, allow, getQuery, handler, readBody, sendJson, siteUrl } from
 import { icsText } from '../../src/site/invitations/shared/calendarEvent.js'
 import { getStore } from '../_lib/store.js'
 import { invitationSeatingPlan, loadInvitation, personalGreeting, publicInvitation, submitRsvp } from '../_lib/orders.js'
-import { loadPublished, publicEventInvitation, rateLimit, seatingPlanForEvent, submitEventRsvp } from '../_lib/guestLinks.js'
+import { codeForSlug, loadPublished, publicEventInvitation, rateLimit, seatingPlanForEvent, submitEventRsvp } from '../_lib/guestLinks.js'
 import { findSeat } from '../_lib/seating.js'
 import { submitWish } from '../_lib/wishes.js'
 import { invitationPage } from '../_lib/invitationMeta.js'
@@ -86,7 +86,11 @@ export default handler(async (req, res) => {
   if (req.method === 'GET') {
     await rateLimit(store, req, 'open')
     const q = getQuery(req)
-    const code = String(q.code || '')
+    // a link with the names in it (/i/ani-aram-3f9a): the paid invitation's
+    // code behind it, sent back as `code` for the page's RSVP / wishes / seat
+    const named = ORDER_CODE.test(String(q.code || '')) ? null : await codeForSlug(store, String(q.code || ''))
+    const code = named || String(q.code || '')
+    const withCode = (page) => (named ? { ...page, code: named } : page)
     if (ORDER_CODE.test(code)) {
       const t = q.t ? String(q.t) : null
       // a guest's personal link to the purchased invitation (personal-links.sql)
@@ -95,11 +99,11 @@ export default handler(async (req, res) => {
         // a guest's link from the linked dashboard event, as before
         const ev = await publicEventInvitation(store, code, t)
           .catch((e) => { if (e instanceof HttpError && [404, 410].includes(e.status)) return null; throw e })
-        if (ev) return sendJson(res, 200, ev)
+        if (ev) return sendJson(res, 200, withCode(ev))
         // an unknown link: the general invitation, no error
       }
       const page = (await linkedEventPage(store, code)) || { kind: 'order', ...(await publicInvitation(store, code)) }
-      return sendJson(res, 200, personal ? { ...page, personal } : page)
+      return sendJson(res, 200, withCode(personal ? { ...page, personal } : page))
     }
     return sendJson(res, 200, await publicEventInvitation(store, code, q.t ? String(q.t) : null))
   }

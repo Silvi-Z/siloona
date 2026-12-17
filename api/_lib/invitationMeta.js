@@ -1,5 +1,5 @@
 import { loadInvitation } from './orders.js'
-import { loadPublished } from './guestLinks.js'
+import { codeForSlug, loadPublished } from './guestLinks.js'
 import { INVITATION_WORD, dayText, withMeta } from '../../src/site/pageMeta.js'
 
 // A guest's invitation link (/i/<code>[/<token>], vercel.json → GET
@@ -39,8 +39,10 @@ async function invitationFacts(store, code) {
     const names = [first(d.person1), first(d.person2)].filter(Boolean).join(' & ') || first(d.celebrant) || first(d.child) || event.title || ''
     return { lang: 'hy', names, date: event.event_date || d.date || '', place: d.locations?.[0]?.name || '', designId: event.order.design_id }
   }
-  if (!ORDER_CODE.test(code)) return null
-  const { order } = await loadInvitation(store, code)
+  // a link with the names in it, not published: its paid invitation's code
+  const real = ORDER_CODE.test(code) ? code : await codeForSlug(store, code)
+  if (!real) return null
+  const { order } = await loadInvitation(store, real)
   const z = order.customization || {}
   const lang = LANGS.includes(z.content?.lang) ? z.content.lang : 'hy'
   return { lang, names: z.names || '', date: z.eventDate || z.details?.eventDate || '', place: z.venue || '', designId: order.design_id }
@@ -49,7 +51,9 @@ async function invitationFacts(store, code) {
 export async function invitationPage(store, req, page) {
   const [code] = String(page || '').split('/')
   let facts = null
-  try { facts = code ? await invitationFacts(store, code) : null } catch { facts = null }
+  // messengers wait a few seconds for a preview: past 4 s, the plain page
+  const late = new Promise((resolve) => setTimeout(() => resolve(null), 4000).unref?.())
+  try { facts = code ? await Promise.race([invitationFacts(store, code), late]) : null } catch { facts = null }
   const lang = facts?.lang || 'hy'
   const html = await baseHtml(req, lang)
   if (!facts) return html

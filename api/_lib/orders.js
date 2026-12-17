@@ -2,12 +2,13 @@ import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { DESIGN_PRICES, PRICE_OPTIONS, pricesFor } from '../../src/site/prices.js'
 import { CUSTOM_DESIGN_ID, CUSTOM_EVENT_TYPES, CUSTOM_KINDS } from '../../src/site/customRequest.js'
 import { FAVORS_REQUEST_ID, favorById } from '../../src/site/favors.js'
-import { invitationFeatures, priceAddons } from '../../src/site/addons.js'
+import { ADDONS, invitationFeatures, priceAddons } from '../../src/site/addons.js'
 import { cleanAnswers, cleanQuestions } from '../../src/site/rsvpQuestions.js'
 import { wishesView } from './wishes.js'
 import { thankYouSettings, thankYouView } from './thankYou.js'
 import { HttpError, siteUrl } from './http.js'
 import { notify, notifyEnabled, orderText, paymentText } from './notify.js'
+import { tellCouple } from './coupleBot.js'
 import { availableMethods, getProvider } from './providers/index.js'
 import { arca } from './providers/arca.js'
 import { seatingPlan, seatingView } from './seating.js'
@@ -292,6 +293,9 @@ export function customerView(order, txs, invitation = null, now = Date.now()) {
     wishesBook: !!invitation && featuresOf(order, invitation).includes('wishes'),
     // «Շնորհակալական էջ»: what the couple has set (null without the add-on)
     thankYou: thankYouSettings(order, invitation),
+    // the add-ons the invitation has (bought, or turned on by Siloona later):
+    // the dashboard shows them and what each one opens
+    features: invitation ? featuresOf(order, invitation) : [],
     // add-ons whose data the couple fills in on this page (coupleSetup.js)
     setup: invitation ? setupOf(featuresOf(order, invitation), order, invitation) : null,
     canPay: order.amount != null && order.order_status !== 'cancelled' && !['paid', 'refunded'].includes(order.payment_status),
@@ -403,6 +407,8 @@ export async function submitRsvp(store, code, body) {
     ...(guest ? { guest_id: guest.id } : {}),
     ...(Object.keys(answers).length ? { answers } : {}),
   })
+  // the couple's own Telegram, if they linked it (coupleBot.js)
+  await tellCouple(store, order.owner_id, { title: order.customization?.names || '', name, status, plus, note: str(body.note, 500) })
 }
 
 // The couple's RSVP questions on an invitation (supabase/rsvp-questions.sql).
@@ -657,6 +663,18 @@ export async function adminAction(store, order, body, actor) {
       await store.updateTransaction(tx.id, { provider_payment_id: `${method}:${reference}`, note: note || null, recorded_by: actor })
       await applyStatus(store, tx.id, 'paid', { provider_payment_id: `${method}:${reference}` }, 'admin', actor)
       return
+    }
+
+    // an add-on turned on (or off) for this invitation after the order —
+    // the customer asked for it later and paid Siloona directly
+    case 'features': {
+      const inv = await store.getInvitationByOrder(order.id)
+      if (!inv) throw new HttpError(409, 'no_invitation', 'Հրավերը դեռ չկա։')
+      const known = new Set(ADDONS.filter((a) => a.type === 'feature' && !a.included).map((a) => a.id))
+      const features = [...new Set((Array.isArray(body.features) ? body.features : []).map(String))].filter((f) => known.has(f))
+      await store.updateInvitationFeatures(inv.id, features)
+      await log('features_updated', { from: inv.features || [], to: features })
+      return { features }
     }
 
     case 'update_details': {

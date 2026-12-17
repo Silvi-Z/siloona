@@ -16,13 +16,11 @@
 /* summary strip */
 .siloona-dashboard .gh-strip{background:var(--gh-wine);color:#F7F3EC;padding:28px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;margin-bottom:20px}
 .siloona-dashboard .gh-label{margin:0 0 8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gh-champ);font-weight:500}
-.siloona-dashboard .gh-cd{display:flex;align-items:flex-start}
-.siloona-dashboard .gh-cd-unit{display:flex;align-items:flex-start}
-.siloona-dashboard .gh-cd-unit>div{text-align:center;min-width:52px}
-.siloona-dashboard .gh-cd-unit:first-child>div{min-width:66px}
-.siloona-dashboard .gh-cd b{display:block;font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.siloona-dashboard .gh-cd small{display:block;font-size:11px;color:rgba(247,243,236,.78);margin-top:6px}
-.siloona-dashboard .gh-cd i{font-style:normal;font-family:var(--serif);font-size:30px;line-height:1.2;color:rgba(232,201,160,.6);padding:0 4px}
+/* «Մինչև տոնը»: four equal cells, the number over its unit */
+.siloona-dashboard .gh-cd{display:grid;grid-template-columns:repeat(4,76px);gap:8px}
+.siloona-dashboard .gh-cd-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0 10px;border:1px solid rgba(232,201,160,.3);background:rgba(0,0,0,.14)}
+.siloona-dashboard .gh-cd b{display:block;font-family:var(--serif);font-weight:300;font-size:38px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.siloona-dashboard .gh-cd small{display:block;font-size:10.5px;letter-spacing:.08em;color:rgba(247,243,236,.75);margin-top:8px}
 .siloona-dashboard .gh-today{display:flex;align-items:baseline;gap:8px}
 .siloona-dashboard .gh-today b{font-family:var(--serif);font-weight:300;font-size:44px;color:#fff;line-height:1}
 .siloona-dashboard .gh-today span{color:rgba(247,243,236,.8)}
@@ -44,6 +42,9 @@
 .siloona-dashboard .gh-nudge{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;background:#FBEFDC;border-left:3px solid #C8861F;margin-bottom:20px;font-size:13.5px;color:var(--ink)}
 .siloona-dashboard .gh-nudge b{font-weight:600}
 .siloona-dashboard .gh-nudge .link{margin-left:auto;color:#7A4E0C;font-weight:500;text-decoration:none}
+/* «Միացնել Telegram-ը» (components/TelegramNotify.jsx) */
+.siloona-dashboard .gh-nudge.gh-tg{background:#EEF4F9;border-left-color:#2A8BC9}
+.siloona-dashboard .gh-nudge.gh-tg .link{color:#1F6E9F}
 
 /* guest list block */
 .siloona-dashboard .gh-list{background:#fff;border:1px solid var(--line)}
@@ -106,9 +107,8 @@
   .siloona-dashboard .gh-actions .btn{flex:1;justify-content:center}
   .siloona-dashboard .gh-strip{grid-template-columns:1fr;gap:20px;padding:22px 20px}
   .siloona-dashboard .gh-cd b,.siloona-dashboard .gh-today b{font-size:34px}
-  .siloona-dashboard .gh-cd-unit>div{min-width:40px}
-  .siloona-dashboard .gh-cd-unit:first-child>div{min-width:52px}
-  .siloona-dashboard .gh-cd i{font-size:24px}
+  .siloona-dashboard .gh-cd{grid-template-columns:repeat(4,1fr);gap:6px}
+  .siloona-dashboard .gh-cd b{font-size:30px}
   .siloona-dashboard .gh-stats{gap:14px 22px}
   .siloona-dashboard .gh-list-h{padding:14px}
   .siloona-dashboard .gh-search{flex:1 1 100%}

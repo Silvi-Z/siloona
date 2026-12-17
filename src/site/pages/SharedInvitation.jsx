@@ -184,6 +184,9 @@ export default function SharedInvitation() {
   }, [code, token])
 
   const data = state.data
+  // a link with the names in it: the server sends the paid invitation's own
+  // code, which the answers / wishes / seat lookups use
+  const apiCode = data?.code || code
   const slug = data ? findDesign(data.designId)?.previewSlug : null
   const entry = slug ? INVITATION_PREVIEWS[slug] : null
 
@@ -202,8 +205,8 @@ export default function SharedInvitation() {
 
   // Only when the server says this invitation has seating.
   const seating = useMemo(
-    () => (data?.seating ? { ...data.seating, key: code, find: (name) => findSeat(code, name) } : null),
-    [data, code],
+    () => (data?.seating ? { ...data.seating, key: apiCode, find: (name) => findSeat(apiCode, name) } : null),
+    [data, apiCode],
   )
 
   useEffect(() => {
@@ -237,12 +240,12 @@ export default function SharedInvitation() {
   const onRsvp = rsvpOn
     ? (answer) => {
       const answers = data.rsvpQuestions?.length ? { answers: rsvpAnswers.current } : {}
-      sendRsvp(isEvent ? { slug: code, t: data.personal ? undefined : token, ...answer, ...answers } : { code, t: token, ...answer, ...answers })
+      sendRsvp(isEvent ? { slug: apiCode, t: data.personal ? undefined : token, ...answer, ...answers } : { code: apiCode, t: token, ...answer, ...answers })
     }
     : undefined
   return (
     <InvitationContentProvider defaultData={content} editing={false} setEditing={noop} guestName={guestName} onRsvp={onRsvp} seating={seating} features={features} rsvpQuestions={data.rsvpQuestions || null} rsvpAnswers={rsvpAnswers}
-      wishes={data.wishes || null} onWish={(w) => sendWish({ code, t: token, ...w })}>
+      wishes={data.wishes || null} onWish={(w) => sendWish({ code: apiCode, t: token, ...w })}>
       <Suspense fallback={<Blank />}>
       {/* «Շնորհակալական էջ»: over the invitation from the couple's chosen moment */}
       {data.thankYou ? (

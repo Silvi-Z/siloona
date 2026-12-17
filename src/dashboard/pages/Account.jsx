@@ -3,9 +3,11 @@ import { useDashboard } from '../state/DashboardContext';
 import { SETTINGS } from '../data/mockMeta';
 import * as actions from '../data/actions';
 import { MIN_PASSWORD } from '../auth/authErrors';
+import TelegramNotify from '../components/TelegramNotify';
 
 // «Կարգավորումներ»: one page — the name and phone, the email (shown only:
-// it is the sign-in), a new password, and how to have the account deleted.
+// it is the sign-in), a new password, Telegram notifications (when the
+// bot is set up) and how to have the account deleted.
 // Nothing here that doesn't actually do something.
 
 function Row({ l, s, children }) {
@@ -23,6 +25,7 @@ export default function Account() {
       <div className="set-body">
         <Profile dash={dash} />
         <Password dash={dash} />
+        <TelegramNotify />
         <p className="muted small" style={{ marginTop: 28 }}>Հաշիվը ջնջելու համար գրեք մեզ՝ <a className="link" href="mailto:siloona.am@gmail.com">siloona.am@gmail.com</a></p>
       </div>
     </div>

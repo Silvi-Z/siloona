@@ -44,6 +44,9 @@ async function loadQuestions(eventId) {
     const r = await fetch(`/api/orders/status?${new URLSearchParams({ id: l.orderId, t: l.token })}`);
     const data = r.ok ? await r.json() : null;
     if (Array.isArray(data?.rsvpQuestions)) QUESTIONS.set(eventId, data.rsvpQuestions);
+    // the add-ons the invitation really has — with those Siloona turned on
+    // after the order (the order's own list is only what was bought)
+    if (Array.isArray(data?.features)) l.features = data.features;
     // the paid invitation's short code: guests' links use it (selectors.js invUrl)
     if (/^[0-9a-f]{12}$/.test(data?.invitationCode || '')) l.code = data.invitationCode;
   } catch { /* offline: the answers show without their questions */ }
@@ -71,8 +74,15 @@ export const answerCells = (ev, g) => questionsOf(ev).map((q) => {
 // paid order has the add-on.
 export function wishesBookHref(ev) {
   const l = linkedOrder(ev);
-  if (!l?.live || !l.orderId || !l.token || !l.addons?.includes('wishes')) return null;
+  if (!l?.live || !l.orderId || !l.token || !hasFeature(ev, 'wishes')) return null;
   return `/checkout/wishes?${new URLSearchParams({ order: l.orderId, t: l.token })}`;
+}
+
+// Does the event's paid invitation have this add-on? (features once loaded,
+// the order's bought add-ons until then)
+export function hasFeature(ev, id) {
+  const l = linkedOrder(ev);
+  return !!l?.live && (l.features || l.addons || []).includes(id);
 }
 
 export const linkedOrder = (ev) => (ev ? LINKS.get(ev.id) || null : null);

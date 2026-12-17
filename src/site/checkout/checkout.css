@@ -181,16 +181,6 @@
 .siloona-site .co-card h1{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,6vw,2.4rem); line-height:1.2; margin:0 0 12px}
 .siloona-site .co-lede{color:var(--ink-2); font-size:15px; max-width:46ch; margin:0 auto}
 .siloona-site .co-reason{font-size:13px; color:var(--muted); margin:10px 0 0}
-.siloona-site .co-details{margin:28px 0 0; text-align:left; border-top:1px solid var(--line)}
-.siloona-site .co-details div{display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px}
-.siloona-site .co-details dt{color:var(--muted); flex:none}
-.siloona-site .co-details dd{margin:0; text-align:right; min-width:0; overflow-wrap:anywhere; color:var(--ink)}
-.siloona-site .co-details .mono{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px}
-.siloona-site .co-retry{text-align:left; margin-top:28px}
-.siloona-site .co-foot{margin-top:28px; padding-top:22px; border-top:1px dashed var(--line-2)}
-.siloona-site .co-foot p{font-size:13px; color:var(--muted); margin:0}
-.siloona-site .co-foot .co-actions{margin-top:16px}
-.siloona-site .co-foot .btn{padding:11px 20px; font-size:13.5px}
 
 .siloona-site .co-empty{text-align:center; padding:80px 16px}
 .siloona-site .co-empty h1{font-family:var(--serif); font-weight:500; font-size:clamp(1.6rem,5vw,2.2rem); margin:0 0 26px}
@@ -355,17 +345,6 @@
 .siloona-site .co-maplink{align-self:flex-start; font-size:13px; color:var(--violet); border-bottom:1px solid rgba(74,6,17,.3); margin-top:2px}
 
 /* guests' answers on the order page */
-.siloona-site .co-answers{margin:26px 0 6px; padding-top:22px; border-top:1px dashed var(--line-2); text-align:left}
-.siloona-site .co-answers h2{font-family:var(--serif); font-weight:500; font-size:19px; margin:0 0 10px; text-align:center}
-.siloona-site .co-ans-sum{text-align:center; font-size:14px; color:var(--ink-2); margin:0 0 12px}
-.siloona-site .co-ans-sum b{font-family:var(--serif); font-size:18px; color:var(--violet)}
-.siloona-site .co-ans-list{list-style:none; margin:0 0 14px; padding:0; max-height:320px; overflow:auto; border-top:1px solid var(--line)}
-.siloona-site .co-ans-list li{display:flex; justify-content:space-between; gap:12px; padding:10px 2px; border-bottom:1px solid var(--line); font-size:14px}
-.siloona-site .co-ans-list .who{min-width:0; overflow-wrap:anywhere}
-.siloona-site .co-ans-list small{display:block; color:var(--muted); font-size:12.5px}
-.siloona-site .co-ans-list .st{flex:none; font-size:12.5px; padding:2px 10px; border-radius:999px; align-self:flex-start; background:rgba(122,140,85,.15); color:#4f5e2f}
-.siloona-site .co-ans-list .st.declined{background:rgba(163,50,43,.1); color:#8f2a24}
-.siloona-site .co-answers .btn{display:flex; margin:0 auto}
 
 /* «Իմ պատվերները» */
 .siloona-site .mo .wrap{max-width:720px}
@@ -428,7 +407,6 @@
 .siloona-site .co-rq-item .co-edit{justify-self:end}
 .siloona-site .co-rq-add{display:grid; gap:8px; margin-top:18px}
 .siloona-site .co-rq-add .co-via-opt{font:inherit; font-size:14px; text-align:left}
-.siloona-site .co-ans-list .who small + small{margin-top:2px}
 
 /* «Շնորհակալական էջ» on the order page (ThankYouEditor.jsx) */
 .siloona-site .co-ty{text-align:left}
@@ -519,27 +497,18 @@
   .siloona-site .sk-actions{justify-content:flex-start}
 }
 
-/* ---------- «Պահեք այս հղումը» under the order page's title (KeepLinkHint.jsx) ---------- */
-.siloona-site .co-keep{
-  position:relative; display:flex; align-items:center; gap:10px 16px; margin:4px auto 20px; max-width:560px;
-  padding:12px 40px 12px 16px; text-align:left; background:#F7F3EC; border:1px solid rgba(143,16,40,.22); border-radius:0;
-  font-family:"Noto Sans Armenian",system-ui,sans-serif;
+
+/* ---------- The way into the dashboard, right under the order page's title ---------- */
+.siloona-site .co-dash{
+  margin:24px 0 0; padding:26px 20px 24px; text-align:center; border-radius:8px;
+  background:var(--violet); color:var(--cream);
 }
-.siloona-site .co-keep-text{margin:0; flex:1; min-width:0; font-size:13.5px; line-height:1.5; color:#191716}
-.siloona-site .co-keep-actions{display:flex; gap:8px; flex:none}
-.siloona-site .co-keep-btn{
-  font:inherit; font-size:13px; padding:6px 12px; background:transparent; color:#8F1028; cursor:pointer;
-  border:1px solid rgba(143,16,40,.4); border-radius:0; white-space:nowrap; transition:background .2s, color .2s;
+.siloona-site .co-dash .eyebrow{color:var(--gold); margin-bottom:8px}
+.siloona-site .co-dash h2{font-family:var(--serif); font-weight:500; font-size:22px; line-height:1.3; margin:0 0 10px; color:var(--cream)}
+.siloona-site .co-dash p:not(.eyebrow){margin:0 auto 18px; max-width:46ch; font-size:14px; line-height:1.6; color:rgba(247,243,236,.78)}
+.siloona-site .co-dash-btn{
+  display:inline-flex; justify-content:center; padding:14px 30px; font-size:15px; font-weight:600;
+  background:var(--cream); color:var(--violet); border:0;
 }
-.siloona-site .co-keep-btn:hover{background:#8F1028; color:#F7F3EC}
-.siloona-site .co-keep-btn:focus-visible,.siloona-site .co-keep-x:focus-visible{outline:2px solid #8F1028; outline-offset:2px}
-.siloona-site .co-keep-x{
-  position:absolute; top:6px; right:6px; width:28px; height:28px; display:grid; place-items:center;
-  background:none; border:0; color:#7A736B; font-size:13px; cursor:pointer;
-}
-.siloona-site .co-keep-x:hover{color:#8F1028}
-@media (max-width:640px){
-  .siloona-site .co-keep{flex-direction:column; align-items:stretch}
-  .siloona-site .co-keep-actions{flex-wrap:wrap}
-}
-@media (prefers-reduced-motion:reduce){ .siloona-site .co-keep-btn{transition:none} }
+.siloona-site .co-dash-btn:hover{background:#fff; color:var(--violet)}
+@media (max-width:640px){ .siloona-site .co-dash-btn{display:flex; width:100%} }

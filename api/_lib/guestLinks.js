@@ -7,6 +7,7 @@ import { cleanAnswers } from '../../src/site/rsvpQuestions.js'
 import { rsvpQuestionsOf } from './orders.js'
 import { wishesView } from './wishes.js'
 import { thankYouView } from './thankYou.js'
+import { tellCouple } from './coupleBot.js'
 
 // Guests' links to a dashboard event's invitation:
 //   siloona.am/i/<event slug>             the general link
@@ -66,6 +67,18 @@ export async function rateLimit(store, req, scope) {
 // of a purchased invitation whose order was linked to an event.
 const eventLinksEnabled = () => process.env.EVENT_LINKS !== 'off'
 const ORDER_CODE = /^[0-9a-f]{12}$/
+
+// A link with the names in it (/i/ani-aram-3f9a, the dashboard's
+// nameLink) or the event's id → the 12-character code of the paid
+// invitation behind that event, so the link opens exactly what the code
+// opens (published event or not). null: no such event or no paid order.
+export async function codeForSlug(store, slug) {
+  if (!SLUG.test(slug || '') || ORDER_CODE.test(slug) || !store.getEventBySlug) return null
+  const row = await store.getEventBySlug(slug)
+  const order = row ? await liveOrderForEvent(store, row.id) : null
+  const inv = order ? await store.getInvitationByOrder(order.id) : null
+  return inv?.code && ORDER_CODE.test(inv.code) ? inv.code : null
+}
 
 export async function loadPublished(store, slug) {
   if (!eventLinksEnabled() || !SLUG.test(slug || '')) throw notFound()
@@ -174,4 +187,6 @@ export async function submitEventRsvp(store, body) {
     guest_name: name, status, plus, note: str(body.note, 500) || null,
     ...(Object.keys(answers).length ? { answers } : {}),
   })
+  // the couple's own Telegram, if they linked it (coupleBot.js)
+  await tellCouple(store, row.owner_id, { title: row.title || '', name, status, plus, note: str(body.note, 500) })
 }

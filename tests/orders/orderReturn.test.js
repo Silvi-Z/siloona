@@ -1,6 +1,5 @@
-// «Իմ պատվերները» out of the navigation, /my-orders as a fallback page, the
-// «Պահեք այս հղումը» tip on the order page, and the order page link in the
-// Telegram messages. Components are rendered with react-dom/server
+// «Իմ պատվերները» out of the navigation, /my-orders as a fallback page, and the
+// order page link in the Telegram messages. Components are rendered with react-dom/server
 // (tests/_lib/renderSite.js) — no browser needed.
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -19,12 +18,10 @@ import { StaticRouter } from 'react-router-dom/server'
 import Header from './src/site/Header.jsx'
 import Footer from './src/site/Footer.jsx'
 import MyOrders from './src/site/pages/MyOrders.jsx'
-import KeepLinkHint from './src/site/checkout/KeepLinkHint.jsx'
 const at = (url, el) => renderToString(<StaticRouter location={url}>{el}</StaticRouter>)
 export const header = (url) => at(url, <Header />)
 export const footer = (url) => at(url, <Footer />)
 export const myOrders = (url) => at(url, <MyOrders />)
-export const hint = (url, orderId) => at(url, <KeepLinkHint orderId={orderId} />)
 `
 
 let ui
@@ -73,24 +70,6 @@ test('/my-orders with saved orders: the list as before (loading first), still no
 test('/my-orders still opens when storage is blocked', () => {
   ls.broken = true
   try { assert.match(ui.myOrders('/my-orders'), /Ձեր պատվերը/) } finally { ls.broken = false }
-})
-
-test('order page tip: shown, hidden for that order once closed, shown again if storage is blocked', () => {
-  store.clear()
-  const id = '22222222-2222-4222-8222-222222222222'
-  const html = ui.hint('/checkout/result', id)
-  assert.match(html, /Պահեք այս հղումը/)
-  assert.match(html, /Պատճենել հղումը/)
-  assert.doesNotMatch(html, /Ուղարկել ինձ/) // no navigator.share in Node: the button isn't shown
-  assert.match(ui.hint('/ru/checkout/result', id), /Сохраните эту ссылку/)
-  assert.match(ui.hint('/en/checkout/result', id), /Keep this link/)
-
-  store.set(`siloona:keep-link-closed:${id}`, '1') // what ✕ stores
-  assert.equal(ui.hint('/checkout/result', id), '')
-  assert.match(ui.hint('/checkout/result', 'another-order'), /Պահեք այս հղումը/)
-
-  ls.broken = true
-  try { assert.match(ui.hint('/checkout/result', id), /Պահեք այս հղումը/) } finally { ls.broken = false }
 })
 
 test('Telegram: new-order and paid messages carry the full order page link', async () => {

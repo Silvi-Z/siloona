@@ -10,7 +10,7 @@ import Icon from '../utils/icons';
 import { intlPhone } from '../data/constants';
 import { findDesign } from '../../site/designCatalog';
 import { pricesFor } from '../../site/prices';
-import { addonName } from '../../site/addons';
+import { ADDONS, addonApplies, addonName } from '../../site/addons';
 import { CUSTOM_DESIGN_ID, CUSTOM_DESIGN_LABEL, CUSTOM_EVENT_TYPES, CUSTOM_KINDS } from '../../site/customRequest';
 import { FAVORS_REQUEST_ID } from '../../site/favors';
 import TimeSelect from '../../site/invitations/shared/TimeSelect';
@@ -59,7 +59,7 @@ const EVENT_KIND = {
   amount_mismatch_needs_review: 'Գումարը չի համապատասխանում — ստուգեք', duplicate_payment_needs_refund: 'Կրկնակի վճարում — անհրաժեշտ է վերադարձ',
   verify_error: 'Բանկի հետ ստուգումը չհաջողվեց', verified: 'Ստուգվեց բանկում', arca_callback: 'ArCa ծանուցում',
   return_order_id_mismatch: 'Վերադարձի հղումը չի համապատասխանում', refund_failed: 'Վերադարձը մերժվեց',
-  order_status: 'Կարգավիճակը փոխվեց', details_updated: 'Հրավերի տվյալները թարմացվեցին', transaction_reused: 'Idram գործարքը կրկին օգտագործվեց (մերժվեց)', amount_set: 'Գինը սահմանվեց',
+  order_status: 'Կարգավիճակը փոխվեց', details_updated: 'Հրավերի տվյալները թարմացվեցին', transaction_reused: 'Idram գործարքը կրկին օգտագործվեց (մերժվեց)', amount_set: 'Գինը սահմանվեց', features_updated: 'Հրավերի հավելումները փոխվեցին',
 };
 // what the customer did themselves (logged with source «admin»)
 const CUSTOMER_KINDS = new Set(['account_created', 'linked_to_event']);
@@ -373,6 +373,22 @@ function OrderDrawer({ orderId, onChanged }) {
                 <a href={`/i/${invitation.code}`} target="_blank" rel="noopener noreferrer">{window.location.host}/i/{invitation.code}</a>
                 {o.payment_status !== 'paid' && <span className="muted"> · անջատված է (պատվերը վճարված չէ)</span>}
                 {o.order_status === 'cancelled' && <span className="muted"> · անջատված է (չեղարկված)</span>}
+              </dd>
+              {/* add-ons for the invitation: bought with the order, or turned on
+                  here later (the customer asked and paid Siloona directly) */}
+              <dt>Հավելումներ</dt>
+              <dd>
+                {ADDONS.filter(a => a.type === 'feature' && a.enabled && !a.included && addonApplies(a, o.design_id, o.design_option)).map(a => {
+                  const bought = (o.addons || []).some(x => (typeof x === 'string' ? x : x?.id) === a.id);
+                  const granted = (invitation.features || []).includes(a.id);
+                  const toggle = () => act({ action: 'features', features: granted ? invitation.features.filter(f => f !== a.id) : [...(invitation.features || []), a.id] }, 'features', granted ? `«${addonName(a.id)}»-ն անջատվեց` : `«${addonName(a.id)}»-ն միացվեց`);
+                  return (
+                    <label key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '2px 0' }}>
+                      <input type="checkbox" className="cbx" checked={bought || granted} disabled={bought || !!busy} onChange={toggle} />
+                      {addonName(a.id)}{bought && <span className="muted small">· գնված պատվերով</span>}
+                    </label>
+                  );
+                })}
               </dd>
               <dt>RSVP</dt>
               <dd>{rsvps.length ? `${rsvps.filter(r => r.status === 'confirmed').length} կգան (+${rsvps.filter(r => r.status === 'confirmed').reduce((s, r) => s + r.plus, 0)} ուղեկից) · ${rsvps.filter(r => r.status === 'declined').length} չեն գա` : 'Պատասխաններ դեռ չկան'}</dd>

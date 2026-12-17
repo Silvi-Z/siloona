@@ -12,7 +12,9 @@ import { eventDesignContent, designSections } from '../data/designPrefill';
 import { getByPath } from '../../site/invitations/shared/pathUtils';
 import * as actions from '../data/actions';
 import { openPublicPreview } from '../modals/PublicPreviewModal';
-import { NOT_LINKED, linkedOrder } from '../data/orderLinks';
+import { NOT_LINKED, hasFeature, linkedOrder } from '../data/orderLinks';
+import { ADDONS, addonApplies, addonText } from '../../site/addons';
+import { CONTACTS } from '../../site/contacts';
 
 // «Իմ հրավերը» — organized around what the user actually does:
 //   left   the invitation itself, live (what guests will see)
@@ -31,6 +33,7 @@ export default function Invitation() {
       <SelectedInvitation dash={dash} ev={ev} focus={focus} />
       <div>
         <PublishPanel dash={dash} ev={ev} design={design} />
+        <AddonsPanel ev={ev} />
         <InvitationEditor dash={dash} ev={ev} design={design} onFocus={setFocus} />
       </div>
     </div>
@@ -95,6 +98,44 @@ function PublishPanel({ dash, ev, design }) {
           <textarea className="input" style={{ minHeight: 120, marginTop: 10 }} value={shareText} onChange={(e) => setShareText(e.target.value)} />
           <div style={{ textAlign: 'right', marginTop: 8 }}><button className="btn sm" onClick={() => copy(shareText, 'Տեքստը պատճենվեց')}><Icon name="copy" /> Պատճենել տեքստը</button></div>
         </details>
+      </div>
+    </section>
+  );
+}
+
+// «Հավելումներ»: what the invitation has, and the rest that fit its design.
+// One added later (e.g. after «no add-ons» at checkout) is asked for in a
+// message to Siloona with the order number; Siloona takes the payment and
+// turns it on for the invitation (admin «Պատվերներ» → «Հավելումներ»).
+function AddonsPanel({ ev }) {
+  const o = linkedOrder(ev);
+  if (!o?.live) return null;
+  const list = ADDONS.filter((a) => a.type === 'feature' && a.enabled && !a.included && addonApplies(a, o.designId, null));
+  if (!list.length) return null;
+  const chat = CONTACTS.find((c) => c.id === 'telegram') || CONTACTS[0];
+  const ask = (a) => {
+    const text = `Բարև Ձեզ։ Ուզում եմ ավելացնել «${a.name.hy}» հավելումը պատվեր №${o.orderNumber}-ին։`;
+    return chat?.id === 'telegram' ? `${chat.href}?text=${encodeURIComponent(text)}` : chat?.href;
+  };
+  return (
+    <section className="panel" style={{ marginBottom: 20 }}>
+      <div className="panel-h"><h3>Հավելումներ</h3></div>
+      <div className="panel-b">
+        {list.map((a) => {
+          const on = hasFeature(ev, a.id);
+          return (
+            <div key={a.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '10px 0', borderTop: '1px solid var(--line)' }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <b style={{ fontWeight: 500 }}>{a.name.hy}</b>
+                <div className="small muted">{addonText(a)}</div>
+              </div>
+              {on
+                ? <span className="small" style={{ color: 'var(--sage, #4f6b3a)', whiteSpace: 'nowrap' }}>✓ Միացված է</span>
+                : chat && <a className="btn sm" href={ask(a)} target="_blank" rel="noopener noreferrer">Ավելացնել</a>}
+            </div>
+          );
+        })}
+        <p className="small muted" style={{ margin: '10px 0 0' }}>Հավելումը կարելի է ավելացնել պատվերից հետո էլ․ գրեք մեզ, և այն կմիանա նույն հղումով։</p>
       </div>
     </section>
   );

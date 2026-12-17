@@ -46,8 +46,8 @@ function InvitationLangSwitch({ slug, current }) {
 
 const noop = () => {}
 
-// «Գույնը»: a design with a few colour sets (registry `palettes`, e.g.
-// bd-plush) lets the visitor pick one right on the preview. It is kept
+// «Գույնը»: a design with a few colour sets (registry `palettes`) lets
+// the visitor pick one right on the preview. It is kept
 // with their other edits (data.palette), so the order carries it.
 const PALETTE_WORD = { hy: 'Գույնը', ru: 'Цвет', en: 'Colour' }
 const paletteBarStyle = { ...floatingBtnStyle, position: 'fixed', bottom: 16, right: 16, zIndex: 200, padding: '6px 10px', gap: 8, alignItems: 'center' }

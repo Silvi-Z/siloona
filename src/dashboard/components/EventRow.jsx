@@ -11,7 +11,8 @@ export default function EventRow({ ev }) {
   const s = stats(ev), st = evStatus(ev);
   const dash = useDashboard();
   const { go, setEventId } = dash;
-  const open = () => { setEventId(ev.id); go('home'); };
+  // an event opened from «Իմ միջոցառումները»: its invitation's page
+  const open = () => { setEventId(ev.id); go('invitation'); };
   return (
     <div className="evr" onClick={open}>
       {ev.dateUnset

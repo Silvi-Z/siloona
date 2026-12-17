@@ -93,6 +93,14 @@ export function createSupabaseStore(db) {
     // (all columns: `answers` exists once supabase/rsvp-questions.sql has run)
     listRsvps: async (invitationId) => must(await db.from('invitation_rsvps').select('*').eq('invitation_id', invitationId).order('created_at', { ascending: false }).limit(1000)),
     updateInvitationSettings: async (id, settings) => must(await db.from('invitations').update({ settings }).eq('id', id).select('id').single()),
+    // «Ծանուցումներ Telegram-ով» (supabase/telegram.sql, coupleBot.js)
+    async getTelegramChat(userId) {
+      const { data, error } = await db.from('telegram_chats').select('chat_id').eq('user_id', userId).maybeSingle()
+      return error ? null : data?.chat_id || null // no table yet: simply no chat
+    },
+    setTelegramChat: async (userId, chatId) => must(await db.from('telegram_chats').upsert({ user_id: userId, chat_id: chatId }, { onConflict: 'user_id' }).select('user_id').single()),
+    deleteTelegramChat: async ({ userId, chatId }) => must(await (userId ? db.from('telegram_chats').delete().eq('user_id', userId) : db.from('telegram_chats').delete().eq('chat_id', chatId))),
+    updateInvitationFeatures: async (id, features) => must(await db.from('invitations').update({ features }).eq('id', id).select('id').single()),
     // the wishes book (supabase/wishes.sql)
     insertWish: async (row) => must(await db.from('invitation_wishes').insert(row).select('id').single()),
     listWishes: async (invitationId) => must(await db.from('invitation_wishes').select('id, guest_name, body, hidden, created_at').eq('invitation_id', invitationId).order('created_at').limit(2000)),

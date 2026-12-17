@@ -21,6 +21,7 @@ import { saveDesignEdit } from './designPrefill';
 import { LINKS } from './orderLinks';
 import { EVENTS } from './mockEvents';
 import { persistNow } from './sync';
+import { nameLink } from './selectors';
 import * as actions from './actions';
 import { toISO } from '../utils/format';
 
@@ -127,6 +128,8 @@ export async function claimOrder({ id, t }) {
     if (!c.date) ev.dateUnset = true;
   }
   fillFromOrder(ev, info, design);
+  // the guests' link with the names in it (selectors.js nameLink)
+  nameLink(ev);
   await persistNow(ev);
   const done = await ask({ id, t, eventId: ev.id });
   LINKS.set(ev.id, { orderNumber: done.orderNumber, designId: info.designId, live: true, orderId: id, token: t, addons: info.addons || [] });

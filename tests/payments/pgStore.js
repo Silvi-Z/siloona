@@ -35,6 +35,7 @@ export async function createPgStore() {
   await db.exec(fs.readFileSync(new URL('wishes.sql', root), 'utf8'))
   await db.exec(fs.readFileSync(new URL('print-interest.sql', root), 'utf8'))
   await db.exec(fs.readFileSync(new URL('event-answers.sql', root), 'utf8'))
+  await db.exec(fs.readFileSync(new URL('telegram.sql', root), 'utf8'))
   for (const u of Object.values(USERS)) {
     await db.query(`insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, '{"mode":"org"}')`, [u.id, u.email])
   }
@@ -87,6 +88,10 @@ export async function createPgStore() {
     },
     insertRsvp: async (r) => fix(await one('insert into invitation_rsvps (invitation_id, guest_name, status, plus, note, guest_id, answers) values ($1, $2, $3, $4, $5, $6, $7::jsonb) returning *', [r.invitation_id, r.guest_name, r.status, r.plus, r.note, r.guest_id ?? null, r.answers ? JSON.stringify(r.answers) : null])),
     updateInvitationSettings: (id, settings) => update('invitations', id, { settings }),
+    updateInvitationFeatures: (id, features) => update('invitations', id, { features }),
+    getTelegramChat: async (userId) => (await one('select chat_id from telegram_chats where user_id = $1', [userId]))?.chat_id ?? null,
+    setTelegramChat: (userId, chatId) => db.query('insert into telegram_chats (user_id, chat_id) values ($1, $2) on conflict (user_id) do update set chat_id = excluded.chat_id', [userId, chatId]),
+    deleteTelegramChat: ({ userId, chatId }) => (userId ? db.query('delete from telegram_chats where user_id = $1', [userId]) : db.query('delete from telegram_chats where chat_id = $1', [chatId])),
     insertWish: async (w) => fix(await one('insert into invitation_wishes (invitation_id, guest_id, guest_name, body) values ($1, $2, $3, $4) returning id', [w.invitation_id, w.guest_id ?? null, w.guest_name, w.body])),
     listWishes: async (invitationId) => (await many('select id, guest_name, body, hidden, created_at from invitation_wishes where invitation_id = $1 order by created_at, id', [invitationId])).map(fix),
     hideWish: async (invitationId, id, hidden) => (await many('update invitation_wishes set hidden = $3 where invitation_id = $1 and id = $2 returning id', [invitationId, id, hidden])).length > 0,

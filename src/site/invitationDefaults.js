@@ -26,12 +26,8 @@ import { wdSketchDefaultData } from './invitations/wd-sketch/data'
 import { wdSketchSections } from './invitations/wd-sketch/sections'
 import { wdCallaDefaultData } from './invitations/wd-calla/data'
 import { wdCallaSections } from './invitations/wd-calla/sections'
-import { wdChapterDefaultData } from './invitations/wd-chapter/data'
-import { wdChapterSections } from './invitations/wd-chapter/sections'
 import { wdWildflowerDefaultData } from './invitations/wd-wildflower/data'
 import { wdWildflowerSections } from './invitations/wd-wildflower/sections'
-import { wdMeadowDefaultData } from './invitations/wd-meadow/data'
-import { wdMeadowSections } from './invitations/wd-meadow/sections'
 import { bdPlanetDefaultData } from './invitations/bd-planet/data'
 import { bdPlanetSections } from './invitations/bd-planet/sections'
 import { bdBalloonsDefaultData } from './invitations/bd-balloons/data'
@@ -46,8 +42,6 @@ import { bdToothDefaultData } from './invitations/bd-tooth/data'
 import { bdToothSections } from './invitations/bd-tooth/sections'
 import { bdRipDefaultData } from './invitations/bd-rip/data'
 import { bdRipSections } from './invitations/bd-rip/sections'
-import { bdPlushDefaultData } from './invitations/bd-plush/data'
-import { bdPlushSections } from './invitations/bd-plush/sections'
 import { bpAngelDefaultData } from './invitations/bp-angel/data'
 import { bpAngelSections } from './invitations/bp-angel/sections'
 import { bdCarsDefaultData } from './invitations/bd-cars/data'
@@ -74,16 +68,8 @@ import { ceToastDefaultData } from './invitations/ce-toast/data'
 import { ceToastSections } from './invitations/ce-toast/sections'
 import { ceHollyDefaultData } from './invitations/ce-holly/data'
 import { ceHollySections } from './invitations/ce-holly/sections'
-import { wdChateauDefaultData } from './invitations/wd-chateau/data'
-import { wdChateauSections } from './invitations/wd-chateau/sections'
 import { wdSageDefaultData } from './invitations/wd-sage/data'
 import { wdSageSections } from './invitations/wd-sage/sections'
-import { wdGroveDefaultData } from './invitations/wd-grove/data'
-import { wdGroveSections } from './invitations/wd-grove/sections'
-import { wdLinenDefaultData } from './invitations/wd-linen/data'
-import { wdLinenSections } from './invitations/wd-linen/sections'
-import { wdNurDefaultData } from './invitations/wd-nur/data'
-import { wdNurSections } from './invitations/wd-nur/sections'
 import { wdVowDefaultData } from './invitations/wd-vow/data'
 import { wdVowSections } from './invitations/wd-vow/sections'
 import { wdSkyDefaultData } from './invitations/wd-sky/data'
@@ -92,8 +78,6 @@ import { wdNoirDefaultData } from './invitations/wd-noir/data'
 import { wdNoirSections } from './invitations/wd-noir/sections'
 import { wdNoirLiteDefaultData } from './invitations/wd-noir-lite/data'
 import { wdNoirLiteSections } from './invitations/wd-noir-lite/sections'
-import { ceGroovyDefaultData } from './invitations/ce-groovy/data'
-import { ceGroovySections } from './invitations/ce-groovy/sections'
 import { ceJingleDefaultData } from './invitations/ce-jingle/data'
 import { ceJingleSections } from './invitations/ce-jingle/sections'
 import { ceSparkleDefaultData } from './invitations/ce-sparkle/data'
@@ -112,9 +96,7 @@ import { bdDotsRu, bdDotsEn } from './invitations/bd-dots/data.i18n'
 import { ceTruckRu, ceTruckEn } from './invitations/ce-truck/data.i18n'
 import { ceToastRu, ceToastEn } from './invitations/ce-toast/data.i18n'
 import { ceHollyRu, ceHollyEn } from './invitations/ce-holly/data.i18n'
-import { wdChateauRu, wdChateauEn } from './invitations/wd-chateau/data.i18n'
 import { wdSageRu, wdSageEn } from './invitations/wd-sage/data.i18n'
-import { ceGroovyRu, ceGroovyEn } from './invitations/ce-groovy/data.i18n'
 import { ceJingleRu, ceJingleEn } from './invitations/ce-jingle/data.i18n'
 
 // Each design's default (demo) content and its section structure, keyed
@@ -137,9 +119,7 @@ export const INVITATION_DEFAULTS = {
   'wd-line': wdLineDefaultData,
   'wd-sketch': wdSketchDefaultData,
   'wd-calla': wdCallaDefaultData,
-  'wd-chapter': wdChapterDefaultData,
   'wd-wildflower': wdWildflowerDefaultData,
-  'wd-meadow': wdMeadowDefaultData,
   'bd-planet': bdPlanetDefaultData,
   'bd-balloons': bdBalloonsDefaultData,
   'bd-stitch': bdStitchDefaultData,
@@ -156,21 +136,15 @@ export const INVITATION_DEFAULTS = {
   'bd-space': bdSpaceDefaultData,
   'bd-tooth': bdToothDefaultData,
   'bd-rip': bdRipDefaultData,
-  'bd-plush': bdPlushDefaultData,
   'bp-angel': bpAngelDefaultData,
   'ce-truck': ceTruckDefaultData,
   'ce-toast': ceToastDefaultData,
   'ce-holly': ceHollyDefaultData,
-  'wd-chateau': wdChateauDefaultData,
   'wd-sage': wdSageDefaultData,
-  'wd-grove': wdGroveDefaultData,
-  'wd-linen': wdLinenDefaultData,
-  'wd-nur': wdNurDefaultData,
   'wd-vow': wdVowDefaultData,
   'wd-sky': wdSkyDefaultData,
   'wd-noir': wdNoirDefaultData,
   'wd-noir-lite': wdNoirLiteDefaultData,
-  'ce-groovy': ceGroovyDefaultData,
   'ce-jingle': ceJingleDefaultData,
   'ce-sparkle': ceSparkleDefaultData,
   'ce-cozy': ceCozyDefaultData,
@@ -194,9 +168,7 @@ export const INVITATION_SECTIONS = {
   'wd-line': wdLineSections,
   'wd-sketch': wdSketchSections,
   'wd-calla': wdCallaSections,
-  'wd-chapter': wdChapterSections,
   'wd-wildflower': wdWildflowerSections,
-  'wd-meadow': wdMeadowSections,
   'bd-planet': bdPlanetSections,
   'bd-balloons': bdBalloonsSections,
   'bd-stitch': bdStitchSections,
@@ -213,21 +185,15 @@ export const INVITATION_SECTIONS = {
   'bd-space': bdSpaceSections,
   'bd-tooth': bdToothSections,
   'bd-rip': bdRipSections,
-  'bd-plush': bdPlushSections,
   'bp-angel': bpAngelSections,
   'ce-truck': ceTruckSections,
   'ce-toast': ceToastSections,
   'ce-holly': ceHollySections,
-  'wd-chateau': wdChateauSections,
   'wd-sage': wdSageSections,
-  'wd-grove': wdGroveSections,
-  'wd-linen': wdLinenSections,
-  'wd-nur': wdNurSections,
   'wd-vow': wdVowSections,
   'wd-sky': wdSkySections,
   'wd-noir': wdNoirSections,
   'wd-noir-lite': wdNoirLiteSections,
-  'ce-groovy': ceGroovySections,
   'ce-jingle': ceJingleSections,
   'ce-sparkle': ceSparkleSections,
   'ce-cozy': ceCozySections,
@@ -249,9 +215,7 @@ export const INVITATION_DEFAULTS_I18N = {
   'ce-truck': { ru: ceTruckRu, en: ceTruckEn },
   'ce-toast': { ru: ceToastRu, en: ceToastEn },
   'ce-holly': { ru: ceHollyRu, en: ceHollyEn },
-  'wd-chateau': { ru: wdChateauRu, en: wdChateauEn },
   'wd-sage': { ru: wdSageRu, en: wdSageEn },
-  'ce-groovy': { ru: ceGroovyRu, en: ceGroovyEn },
   'ce-jingle': { ru: ceJingleRu, en: ceJingleEn },
 }
 

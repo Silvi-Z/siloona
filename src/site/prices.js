@@ -19,9 +19,7 @@ export const DESIGN_PRICES = {
   'wd-line': { diy: 9900, assisted: 17900 },
   'wd-sketch': { diy: 9900, assisted: 17900 },
   'wd-calla': { diy: 9900, assisted: 17900 },
-  'wd-chapter': { diy: 9900, assisted: 17900 },
   'wd-wildflower': { diy: 9900, assisted: 17900 },
-  'wd-meadow': { diy: 9900, assisted: 17900 },
   'wd-mono': { diy: 9900, assisted: 17900 },
   'wd-rouge': { diy: 9900, assisted: 17900 },
   'wd-cherry': { diy: 9900, assisted: 17900 },
@@ -38,7 +36,6 @@ export const DESIGN_PRICES = {
   'bd-space': { diy: 9900, assisted: 17900 },
   'bd-tooth': { diy: 9900, assisted: 17900 },
   'bd-rip': { diy: 9900, assisted: 17900 },
-  'bd-plush': { diy: 9900, assisted: 17900 },
   'gp-balloons': { diy: 9900, assisted: 17900 },
   'gp-stork': { diy: 9900, assisted: 17900 },
   'gp-bows': { diy: 9900, assisted: 17900 },
@@ -47,16 +44,11 @@ export const DESIGN_PRICES = {
   'ce-truck': { diy: 9900, assisted: 17900 },
   'ce-toast': { diy: 9900, assisted: 17900 },
   'ce-holly': { diy: 9900, assisted: 17900 },
-  'wd-chateau': { diy: 9900, assisted: 17900 },
   'wd-sage': { diy: 9900, assisted: 17900 },
-  'wd-grove': { diy: 9900, assisted: 17900 },
-  'wd-linen': { diy: 9900, assisted: 17900 },
-  'wd-nur': { diy: 9900, assisted: 17900 },
   'wd-vow': { diy: 9900, assisted: 17900 },
   'wd-sky': { diy: 9900, assisted: 17900 },
   'wd-noir': { diy: 35000, assisted: 45000 }, // temporary, the owner will set the final price
   'wd-noir-lite': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price
-  'ce-groovy': { diy: 9900, assisted: 17900 },
   'ce-jingle': { diy: 9900, assisted: 17900 },
   'ce-sparkle': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price
   'ce-cozy': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price

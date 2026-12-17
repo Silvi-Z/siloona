@@ -15,10 +15,39 @@ export const grp = (ev, id) => ev.groups.find(g => g.id === id) || { name: '—'
 export const fullName = g => `${g.first} ${g.last}`.trim();
 export const ppl = g => 1 + (+g.companions || 0);
 export const evDateTime = e => { const [h, m] = (e.time || '00:00').split(':').map(Number); return new Date(e.date.getFullYear(), e.date.getMonth(), e.date.getDate(), h || 0, m || 0); };
-// The invitation's address: the paid order's short code when it is known
-// (siloona.am/i/<12 characters>), else the event's slug — both open it, and
-// older links keep working.
-export const invUrl = e => `www.siloona.am/i/${LINKS.get(e.id)?.code || e.inv.slug}`;
+// The invitation's address: the couple's / celebrant's names
+// (siloona.am/i/ani-aram-3f9a, see nameLink) once the event has them, else
+// the paid order's short code (siloona.am/i/<12 characters>), else the
+// event's id — all of them open it, so older links keep working.
+const hasNameSlug = e => !!e.inv.slug && e.inv.slug !== e.id && !String(e.inv.slug).startsWith('event-');
+export const invUrl = e => `www.siloona.am/i/${hasNameSlug(e) ? e.inv.slug : LINKS.get(e.id)?.code || e.inv.slug}`;
+
+// Names in Latin letters for the link: «Անի & Արամ» → «ani-aram».
+const LATIN = {
+  ա: 'a', բ: 'b', գ: 'g', դ: 'd', ե: 'e', զ: 'z', է: 'e', ը: 'e', թ: 't', ժ: 'zh', ի: 'i', լ: 'l', խ: 'kh', ծ: 'ts', կ: 'k',
+  հ: 'h', ձ: 'dz', ղ: 'gh', ճ: 'ch', մ: 'm', յ: 'y', ն: 'n', շ: 'sh', ո: 'o', չ: 'ch', պ: 'p', ջ: 'j', ռ: 'r', ս: 's', վ: 'v',
+  տ: 't', ր: 'r', ց: 'ts', ւ: 'v', փ: 'p', ք: 'k', օ: 'o', ֆ: 'f', և: 'ev',
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o',
+  п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya',
+};
+const latin = s => [...String(s || '').toLowerCase().replace(/ու/g, 'u')].map(c => LATIN[c] ?? c).join('')
+  .normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+export function slugFromNames(e) {
+  const names = e.person1?.first || e.person2?.first
+    ? [e.person1?.first, e.person2?.first]
+    : [e.celebrant?.first || e.child?.first || (e.title || '').split(' & ').join(' ')];
+  return names.map(latin).filter(Boolean).join('-').slice(0, 48).replace(/-+$/, '');
+}
+// Gives an event its name link once (it never changes after that, so links
+// already sent keep working). The tail from the event's id keeps two
+// «Անի & Արամ» apart. → true when it changed (to be saved).
+export function nameLink(e) {
+  if (hasNameSlug(e)) return false;
+  const base = slugFromNames(e);
+  if (!base) return false;
+  e.inv.slug = `${base}-${String(e.id).replace(/[^a-z0-9]/gi, '').slice(0, 4).toLowerCase()}`;
+  return true;
+}
 // A guest's own link is addressed by an unguessable token, not by name or
 // a sequential id — opening it is how the invitation recognizes the guest.
 export const guestInviteUrl = (e, g) => `${invUrl(e)}/${g.inviteToken}`;

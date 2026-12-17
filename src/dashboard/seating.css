@@ -68,17 +68,15 @@
   .siloona-dashboard .st-layout{grid-template-columns:1fr}
   .siloona-dashboard .st-panel{position:static}
 }
-/* phones: a plain list of the tables instead of the floor plan (the
-   panel below it adds guests with its own select); desktop unchanged */
-.siloona-dashboard .st-mlist{display:none;list-style:none;margin:0;padding:0}
+/* phones: the same floor plan as on a computer, a little narrower and
+   scrolled sideways (tables are dragged with a finger, the empty floor
+   scrolls); the hint says so */
+.siloona-dashboard .st-hint-m{display:none;margin-top:8px}
 @media (max-width:760px){
-  .siloona-dashboard .st-hall.has-tables,.siloona-dashboard .st-hint{display:none}
-  .siloona-dashboard .st-mlist{display:grid;gap:8px}
-  .siloona-dashboard .st-mlist button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);text-align:left;font:inherit}
-  .siloona-dashboard .st-mlist button.on{border-color:var(--wine)}
-  .siloona-dashboard .st-mlist small{color:var(--muted);white-space:nowrap}
-  .siloona-dashboard .st-mlist small.over{color:var(--red)}
-  .siloona-dashboard .st-panel{scroll-margin-top:80px}
+  .siloona-dashboard .st-hall{min-width:640px}
+  .siloona-dashboard .st-hall:not(.has-tables){min-width:0;aspect-ratio:auto;min-height:280px}
+  .siloona-dashboard .st-hint{display:none}
+  .siloona-dashboard .st-hint-m{display:block}
 }
 @media (prefers-reduced-motion:reduce){
   .siloona-dashboard .st-table{transition:none}

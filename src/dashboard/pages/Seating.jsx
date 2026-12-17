@@ -9,12 +9,14 @@ import {
   SHAPES, MAX_SEATS, MIN_SEATS, tablesOf, tableById, guestsAt, seatedAt, unseated, seatingStats,
   addTable, updateTable, removeTable, undoRemoveTable, seatGuest, seatingCsv,
 } from '../data/seating';
+import { hasFeature, linkedOrder } from '../data/orderLinks';
 import '../seating.css';
 
 // «Սեղաններ» — the seating plan: tables on a floor plan that can be dragged
 // around, the seats drawn around each table (filled as guests are seated),
 // and the guests without a table beside it. A guest is seated by dragging
 // them onto a table, or (on a phone too) by choosing the table from a list.
+// Phones get the same floor plan, scrolled sideways.
 // Everything is saved with the event (see data/seating.js).
 
 // The drawn size of a table, in px.
@@ -191,9 +193,6 @@ export default function Seating() {
 
   const tables = tablesOf(ev);
   const sel = tableById(ev, selId);
-  const panelRef = useRef(null);
-  // phones: a table picked in the list opens its panel below — bring it into view
-  const pickFromList = (id) => { setSelId(id); requestAnimationFrame(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
   const st = seatingStats(ev);
   const needle = q.trim().toLowerCase();
   const waiting = unseated(ev)
@@ -204,6 +203,33 @@ export default function Seating() {
   const move = (id, x, y) => { updateTable(ev, id, { x, y }); dash.bump(); };
   const seat = (gid, tid) => { seatGuest(ev, gid, tid); dash.bump(); };
   const copyCsv = () => navigator.clipboard?.writeText(seatingCsv(ev)).then(() => dash.toast('Ցուցակը պատճենվեց'));
+  // «Ձեր սեղանը» (the seating add-on): this plan becomes the list guests
+  // search on the invitation — the same list the order page fills in
+  const toInvitation = hasFeature(ev, 'seating');
+  const [sending, setSending] = useState(false);
+  const sendToInvitation = async () => {
+    const l = linkedOrder(ev);
+    const rows = ev.guests.filter((g) => g.table && tableById(ev, g.table) && fullName(g))
+      .map((g) => ({ name: fullName(g), table: tableById(ev, g.table).name }));
+    if (!rows.length) { dash.toast('Դեռ ոչ մեկին սեղան նշանակված չէ'); return; }
+    const post = async (body) => {
+      const r = await fetch('/api/orders/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: l.orderId, t: l.token, ...body }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d?.error?.message || d?.message || 'Չհաջողվեց');
+      return d;
+    };
+    setSending(true);
+    try {
+      // the time guests start seeing their table: as set before, else the event's day
+      const now = await post({ action: 'seating_get' });
+      const p = (n) => String(n).padStart(2, '0');
+      const day = ev.date instanceof Date && !ev.dateUnset ? `${ev.date.getFullYear()}-${p(ev.date.getMonth() + 1)}-${p(ev.date.getDate())}` : null;
+      const revealAt = now.revealAt || day || new Date().toISOString();
+      await post({ action: 'seating_save', rows, revealAt });
+      dash.toast(`Հրավերում թարմացվեց՝ ${rows.length} հյուր`);
+    } catch (e) { dash.toast(e.message); }
+    setSending(false);
+  };
 
   return (
     <>
@@ -212,30 +238,17 @@ export default function Seating() {
         <button className="btn" onClick={() => add('rect')}><Icon name="plus" /> Ուղղանկյուն սեղան</button>
         <div className="spacer" />
         {st.tables > 0 && <button className="btn" onClick={copyCsv}><Icon name="copy" /> Պատճենել ցուցակը</button>}
+        {toInvitation && st.tables > 0 && <button className="btn primary" disabled={sending} onClick={sendToInvitation}><Icon name="send" /> {sending ? 'Թարմացվում է…' : 'Թարմացնել հրավերում'}</button>}
       </div>
       <p className="small muted st-sum">
         {st.tables} սեղան · {st.seated} / {st.seats} տեղ զբաղված · {st.waiting} մարդ առանց սեղանի
         {st.over > 0 && <span className="st-warn"> · {st.over} սեղանում տեղերը չեն բավարարում</span>}
       </p>
+      {/* without the add-on the plan is the couple's own: guests don't see it */}
+      {!toInvitation && st.tables > 0 && <p className="small muted" style={{ margin: '-6px 0 14px' }}>Այս դասավորությունը տեսնում եք միայն Դուք։ Որ հյուրերը հրավերում գտնեն իրենց սեղանը, անհրաժեշտ է «Ձեր սեղանը» հավելումը։</p>}
 
       <div className="st-layout">
         <div className="st-hall-wrap">
-          {/* phones (≤760px, seating.css): the tables as a plain list instead of the floor plan */}
-          {tables.length > 0 && (
-            <ul className="st-mlist">
-              {tables.map((t) => {
-                const n = seatedAt(ev, t.id);
-                return (
-                  <li key={t.id}>
-                    <button type="button" className={t.id === selId ? 'on' : ''} onClick={() => pickFromList(t.id === selId ? null : t.id)}>
-                      <span>{t.name}</span>
-                      <small className={n > t.seats ? 'over' : ''}>{n} / {t.seats}</small>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
           <div className={`st-hall${tables.length ? ' has-tables' : ''}`} ref={hallRef} onPointerDown={(e) => { if (e.target === e.currentTarget) setSelId(null); }}>
             {tables.map((t) => (
               <TableShape key={t.id} ev={ev} t={t} selected={t.id === selId} hallRef={hallRef}
@@ -250,9 +263,11 @@ export default function Seating() {
             )}
           </div>
           {tables.length > 0 && <p className="small muted st-hint">Քաշեք սեղանները՝ տեղաշարժելու համար, և հյուրերին՝ սեղանի վրա։ Սեղմեք սեղանի վրա՝ այն խմբագրելու համար։</p>}
+          {/* phones: the same floor plan, scrolled sideways; guests are seated from the panel below */}
+          {tables.length > 0 && <p className="small muted st-hint-m">Սահեցրեք դահլիճը կողքի վրա և քաշեք սեղանները։ Սեղմեք սեղանին՝ ներքևում հյուրեր ավելացնելու համար։</p>}
         </div>
 
-        <aside className="st-panel panel" ref={panelRef}>
+        <aside className="st-panel panel">
           {sel ? (
             <TablePanel ev={ev} t={sel} dash={dash} onClose={() => setSelId(null)} />
           ) : (
