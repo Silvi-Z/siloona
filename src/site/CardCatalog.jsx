@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import EclipseCard from './EclipseCard'
 import { CARD_DESIGNS } from './designCatalog'
 import { useLang, useText } from './i18n'
+import OrderModal from './order/OrderModal'
 
 const TEXT = {
   hy: { h: 'Թղթի և երանգի ընտրություն', p: 'Վերջնական հավաքածուն և գները դեռ ճշտվում են. ստորև՝ ուղղության օրինակ։', edit: 'Խմբագրել', order: 'Պատվիրել' },
@@ -11,10 +13,11 @@ const TEXT = {
 
 // Designs themselves live in designCatalog.js (shared with the dashboard's
 // design picker) — add new ones there, not here. The card shows the lowest
-// price; the price option is chosen in the checkout.
+// price; «Պատվիրել» opens the same order dialog as the web designs.
 export default function CardCatalog({ showHeading = true }) {
   const { to } = useLang()
   const t = useText(TEXT)
+  const [order, setOrder] = useState({ design: null, open: false })
 
   return (
     <>
@@ -33,12 +36,20 @@ export default function CardCatalog({ showHeading = true }) {
               <>
                 {/* Opens the card's own page in edit mode; the edits ride along into the order. */}
                 {d.previewRoute && <Link className="btn btn-ghost" to={to(`${d.previewRoute}?edit=1`)}>{t.edit}</Link>}
-                <Link className="btn btn-primary" to={to(`/checkout/${d.id}?option=diy`)}>{t.order}</Link>
+                <button type="button" className="btn btn-primary" onClick={() => setOrder({ design: d, open: true })}>{t.order}</button>
               </>
             )}
           />
         ))}
       </div>
+      {order.design && (
+        <OrderModal
+          key={order.design.id}
+          design={order.design}
+          open={order.open}
+          onClose={() => setOrder((o) => ({ ...o, open: false }))}
+        />
+      )}
     </>
   )
 }

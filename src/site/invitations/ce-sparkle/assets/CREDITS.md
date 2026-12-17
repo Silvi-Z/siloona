@@ -2,7 +2,7 @@
 
 | File | Source | License |
 |---|---|---|
-| background.webp | Tim Zänkert — https://unsplash.com/photos/gm3M-CsuynI | Unsplash License (commercial use allowed, attribution not required): https://unsplash.com/license |
+| background.webp | Supplied by the Siloona owner (a tree with red velvet bows and a nutcracker) | Provided by the owner — confirm the right to use it commercially |
 | catalog-thumb.webp | Screenshot of this design's own cover | Siloona's own |
 
 The ring, the sparkle stars and the twinkles are drawn in code (SVG/CSS).

@@ -3,7 +3,7 @@
 // questions asked about them are here.
 export const ORDER_TEXT = {
   hy: {
-    dialog: 'Պատվեր', close: 'Փակել', webKind: 'վեբ հրավեր', step: (n, t) => `Քայլ ${n} / ${t}`,
+    dialog: 'Պատվեր', close: 'Փակել', webKind: 'վեբ հրավեր', cardKind: 'քարտային հրավեր', step: (n, t) => `Քայլ ${n} / ${t}`,
     total: 'Ընդամենը', back: '← Հետ', next: 'Շարունակել', send: 'Ուղարկել հայտը', sending: 'Ուղարկում ենք…',
     optTitle: 'Ո՞վ լրացնի հրավերը',
     optHint: 'Դիզայնը նույնն է մնում, տարբերությունը միայն այն է, թե ով է լրացնում տեքստը։',
@@ -50,7 +50,7 @@ export const ORDER_TEXT = {
     ordersOff: 'Առցանց հայտը դեռ միացված չէ։ Գրեք մեզ Instagram կամ Telegram-ում (կայքի ստորին մասում)։',
   },
   ru: {
-    dialog: 'Заказ', close: 'Закрыть', webKind: 'веб-приглашение', step: (n, t) => `Шаг ${n} / ${t}`,
+    dialog: 'Заказ', close: 'Закрыть', webKind: 'веб-приглашение', cardKind: 'приглашение-открытка', step: (n, t) => `Шаг ${n} / ${t}`,
     total: 'Итого', back: '← Назад', next: 'Продолжить', send: 'Отправить заявку', sending: 'Отправляем…',
     optTitle: 'Кто заполнит приглашение?',
     optHint: 'Дизайн остаётся тем же — разница только в том, кто заполняет текст.',
@@ -96,7 +96,7 @@ export const ORDER_TEXT = {
     ordersOff: 'Онлайн-заявка пока не подключена. Напишите нам в Instagram или Telegram (ссылки внизу сайта).',
   },
   en: {
-    dialog: 'Order', close: 'Close', webKind: 'web invitation', step: (n, t) => `Step ${n} / ${t}`,
+    dialog: 'Order', close: 'Close', webKind: 'web invitation', cardKind: 'card invitation', step: (n, t) => `Step ${n} / ${t}`,
     total: 'Total', back: '← Back', next: 'Continue', send: 'Send the request', sending: 'Sending…',
     optTitle: 'Who fills in the invitation?',
     optHint: 'The design stays the same — the only difference is who fills in the text.',

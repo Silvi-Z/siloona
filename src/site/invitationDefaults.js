@@ -90,6 +90,8 @@ import { ceBaubleDefaultData } from './invitations/ce-bauble/data'
 import { ceBaubleSections } from './invitations/ce-bauble/sections'
 import { cardMouseDefaultData } from './invitations/card-mouse/data'
 import { cardMouseSections } from './invitations/card-mouse/sections'
+import { cardSealDefaultData } from './invitations/card-seal/data'
+import { cardSealSections } from './invitations/card-seal/sections'
 import { bdCastleRu, bdCastleEn } from './invitations/bd-castle/data.i18n'
 import { cePineRu, cePineEn } from './invitations/ce-pine/data.i18n'
 import { bdDotsRu, bdDotsEn } from './invitations/bd-dots/data.i18n'
@@ -151,6 +153,7 @@ export const INVITATION_DEFAULTS = {
   'ce-ornament': ceOrnamentDefaultData,
   'ce-bauble': ceBaubleDefaultData,
   'card-mouse': cardMouseDefaultData,
+  'card-seal': cardSealDefaultData,
 }
 
 export const INVITATION_SECTIONS = {
@@ -200,6 +203,7 @@ export const INVITATION_SECTIONS = {
   'ce-ornament': ceOrnamentSections,
   'ce-bauble': ceBaubleSections,
   'card-mouse': cardMouseSections,
+  'card-seal': cardSealSections,
 }
 
 // ---------------------------------------------------------------------------

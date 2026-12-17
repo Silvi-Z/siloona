@@ -1,4 +1,5 @@
 import { CardMouseArt } from './invitations/card-mouse/CardMouse'
+import { CardSealArt } from './invitations/card-seal/CardSeal'
 import wdBeigeThumb from './assets/wd-beige-catalog.webp'
 import bdAnimalsThumb from './invitations/bd-animals/assets/catalog-thumb.webp'
 import gpBalloonsThumb from './invitations/gp-balloons/assets/catalog-thumb.webp'
@@ -794,6 +795,7 @@ export const WEB_DESIGNS = [
 ]
 
 export const CARD_DESIGNS = [
+  { id: 'card-seal', kind: 'card', title: 'Ամանորյա նամակ', code: 'CARD-CORP-01', type: 'Կորպորատիվ միջոցառում', category: 'corporate', eventTypes: ['corporate', 'other'], Art: CardSealArt, previewSlug: 'card-seal', previewRoute: '/invitations/preview/card-seal' },
   { id: 'card-mouse', kind: 'card', title: 'Էրիկի 1 տարեկանը', code: 'CARD-BDAY-02', type: 'Ծննդյան տոն', category: 'birthday', eventTypes: ['birthday'], Art: CardMouseArt, previewSlug: 'card-mouse', previewRoute: '/invitations/preview/card-mouse' },
 ]
 

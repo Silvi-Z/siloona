@@ -19,10 +19,10 @@
 
 /* the still photograph, darkened evenly; little lights twinkle over it */
 .csp .bg{position:fixed; inset:0; z-index:0; overflow:hidden; background:var(--night)}
-.csp .bg img{width:100%; height:100%; object-fit:cover; object-position:55% 40%; display:block; animation:csp-in 2.4s ease both}
+.csp .bg img{width:100%; height:100%; object-fit:cover; object-position:22% 40%; display:block; animation:csp-in 2.4s ease both}
 .csp .bg::after{content:""; position:absolute; inset:0; background:
-  radial-gradient(110% 70% at 50% 40%,rgba(7,11,26,.2),rgba(7,11,26,.62) 100%),
-  linear-gradient(180deg,rgba(7,11,26,.35),rgba(7,11,26,.5))}
+  radial-gradient(110% 70% at 50% 40%,rgba(22,9,7,.18),rgba(22,9,7,.6) 100%),
+  linear-gradient(180deg,rgba(22,9,7,.32),rgba(22,9,7,.48))}
 .csp .bg i{position:absolute; z-index:1; width:3px; height:3px; border-radius:50%; background:var(--gold-2); box-shadow:0 0 8px 2px rgba(246,227,180,.7); opacity:0; animation:csp-twinkle 4.2s ease-in-out infinite}
 @keyframes csp-in{from{opacity:0; transform:scale(1.06)}}
 @keyframes csp-twinkle{0%,100%{opacity:0; transform:scale(.4)} 45%{opacity:.95; transform:scale(1)} 60%{opacity:.6}}

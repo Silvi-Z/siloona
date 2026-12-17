@@ -57,6 +57,7 @@ export const DESIGN_PRICES = {
   'bp-blue': { diy: 9900, assisted: 17900 },
   'bp-angel': { diy: 9900, assisted: 17900 },
   'card-mouse': { diy: 9900, assisted: 17900 },
+  'card-seal': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price
 }
 
 export const PRICE_OPTIONS = ['diy', 'assisted']

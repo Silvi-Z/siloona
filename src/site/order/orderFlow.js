@@ -111,11 +111,14 @@ export function orderPayload({ design, option, answers, languages, contact, webs
 }
 
 // Old /checkout/:designId links (?option=diy | assisted | order) now open
-// the design's page with the order modal. Only web designs have that page;
-// anything else keeps the old checkout (null).
+// the order dialog: a web design's page, or a card's own page (cards have
+// no design page). Anything else keeps the old checkout (null).
 export function legacyCheckoutTarget(design, search = '') {
-  if (!design || design.kind !== 'web' || design.available === false) return null
+  if (!design || design.available === false) return null
+  const page = design.kind === 'web' ? `/invitations/design/${encodeURIComponent(design.id)}`
+    : design.kind === 'card' && design.previewRoute ? design.previewRoute : null
+  if (!page) return null
   const o = new URLSearchParams(search).get('option')
   const option = o === 'diy' ? 'diy' : o === 'assisted' || o === 'order' ? 'assisted' : ''
-  return `/invitations/design/${encodeURIComponent(design.id)}?order=1${option ? `&option=${option}` : ''}`
+  return `${page}?order=1${option ? `&option=${option}` : ''}`
 }

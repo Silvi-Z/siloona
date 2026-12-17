@@ -49,6 +49,7 @@ const TITLES = {
   'bp-blue': { ru: 'Крещение Самвела', en: 'Samvel’s christening' },
   'bp-angel': { ru: 'Крещение Мариам', en: 'Mariam’s christening' },
   'card-mouse': { ru: 'Эрику 1 год', en: 'Erik turns 1' },
+  'card-seal': { ru: 'Новогоднее письмо', en: 'A New Year letter' },
 }
 
 const TYPES = {

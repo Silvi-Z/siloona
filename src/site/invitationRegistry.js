@@ -60,4 +60,5 @@ export const INVITATION_PREVIEWS = {
   'ce-truck': { component: design(() => import('./invitations/ce-truck/CeTruckInvitation')), title: 'Փոքրիկ ամանորյա երեկույթ', defaultData: INVITATION_DEFAULTS['ce-truck'] },
   // A printed card with an editable preview page (CARD_DESIGNS in designCatalog.js).
   'card-mouse': { component: design(() => import('./invitations/card-mouse/CardMouse')), title: 'Էրիկի 1 տարեկանը', defaultData: INVITATION_DEFAULTS['card-mouse'] },
+  'card-seal': { component: design(() => import('./invitations/card-seal/CardSeal')), title: 'Ամանորյա նամակ', defaultData: INVITATION_DEFAULTS['card-seal'] },
 }

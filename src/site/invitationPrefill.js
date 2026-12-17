@@ -251,6 +251,11 @@ export const PREFILL = {
     eventDate: eventDateTime(ev),
     venue: venue(ev),
   }),
+  'card-seal': (ev) => ({
+    company: ev.company?.trim() || ev.title?.trim(),
+    eventDate: eventDateTime(ev),
+    venue: venue(ev),
+  }),
   'wd-green': (ev) => ({
     couple: { first: ev.person1?.first?.trim(), second: ev.person2?.first?.trim() },
     eventDate: eventDateTime(ev),

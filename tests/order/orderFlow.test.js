@@ -124,8 +124,9 @@ test('old /checkout links open the design page with the dialog and the option', 
   assert.equal(legacyCheckoutTarget(d, '?option=assisted'), '/invitations/design/wd-velvet?order=1&option=assisted')
   assert.equal(legacyCheckoutTarget(d, '?option=order'), '/invitations/design/wd-velvet?order=1&option=assisted')
   assert.equal(legacyCheckoutTarget(d, '?option=xyz'), '/invitations/design/wd-velvet?order=1')
-  // card designs and unknown ones keep the old checkout
-  assert.equal(legacyCheckoutTarget(design('card-mouse', 'card'), '?option=diy'), null)
+  // a card opens the dialog on its own page; a card without one and unknown designs keep the old checkout
+  assert.equal(legacyCheckoutTarget({ ...design('card-mouse', 'card'), previewRoute: '/invitations/preview/card-mouse' }, '?option=diy'), '/invitations/preview/card-mouse?order=1&option=diy')
+  assert.equal(legacyCheckoutTarget(design('card-x', 'card'), ''), null)
   assert.equal(legacyCheckoutTarget(null, ''), null)
 })
 

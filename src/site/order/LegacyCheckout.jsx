@@ -6,10 +6,9 @@ import { legacyCheckoutTarget } from './orderFlow'
 
 const Checkout = lazy(() => import('../checkout/Checkout'))
 
-// /checkout/:designId — web designs are ordered in the dialog on their own
-// page now, so old links (with ?option=diy | assisted | order) go there
-// with the dialog open. Card designs have no such page: they keep the
-// checkout page as it was.
+// /checkout/:designId — web and card designs are ordered in the dialog on
+// their own page now, so old links (with ?option=diy | assisted | order) go
+// there with the dialog open. Anything else keeps the checkout page.
 export default function LegacyCheckout() {
   const { designId } = useParams()
   const { search } = useLocation()

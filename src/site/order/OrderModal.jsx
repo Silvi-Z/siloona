@@ -13,7 +13,7 @@ import { ORDER_TEXT } from './orderText'
 import './orderModal.css'
 
 // The order, as a dialog on the design's page (replaces /checkout/:id for
-// web designs): who fills in the invitation → the add-ons as yes/no
+// web and card designs): who fills in the invitation → the add-ons as yes/no
 // questions → how to contact the customer → done. Nothing is paid here:
 // the request is sent, Siloona gets in touch the same day.
 //
@@ -137,10 +137,10 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
     <div className="om-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
       <div className="om" ref={box} role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="om-head">
-          <span className="om-thumb" aria-hidden="true">{design.image && <img src={design.image} alt="" />}</span>
+          <span className="om-thumb" aria-hidden="true">{design.image ? <img src={design.image} alt="" /> : design.Art ? <span className="om-thumb-art"><design.Art /></span> : null}</span>
           <div>
             <p className="om-title">{design.code}</p>
-            <p className="om-sub">{designType(design, lang)} · {t.webKind}</p>
+            <p className="om-sub">{designType(design, lang)} · {design.kind === 'card' ? t.cardKind : t.webKind}</p>
           </div>
           <button type="button" className="om-x" aria-label={t.close} onClick={close}>✕</button>
         </div>

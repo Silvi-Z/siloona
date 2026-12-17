@@ -79,9 +79,29 @@ function PaletteSwitch({ palettes }) {
 }
 
 // The order form under the invitation (web designs only — cards order
-// through /checkout). Not while editing; it mounts again afterwards, so it
+// in the dialog, CardOrder). Not while editing; it mounts again afterwards, so it
 // picks up the edits just made.
 const OrderSection = lazy(() => import('../order/OrderSection'))
+
+// A card's order: the same dialog as a web design's page (OrderModal), opened
+// by the edit bar's «Պատվիրել» or an old /checkout link (?order=1&option=…).
+const OrderModal = lazy(() => import('../order/OrderModal'))
+function CardOrder({ design }) {
+  const [params, setParams] = useSearchParams()
+  const [open, setOpen] = useState(false)
+  const [preset, setPreset] = useState(null)
+  useEffect(() => {
+    if (params.get('order') !== '1') return
+    const o = params.get('option')
+    setPreset(o === 'diy' || o === 'assisted' ? o : null)
+    setOpen(true)
+    const next = new URLSearchParams(params)
+    next.delete('order'); next.delete('option')
+    setParams(next, { replace: true })
+  }, [params, setParams])
+  if (!design || design.kind !== 'card' || !open) return null
+  return <Suspense fallback={null}><OrderModal key={design.id} design={design} open initialOption={preset} onClose={() => setOpen(false)} /></Suspense>
+}
 function OrderBelow({ design }) {
   const { editing } = useInvitationContent()
   if (!design || design.kind !== 'web' || editing) return null
@@ -278,13 +298,14 @@ function EditablePreview({ slug, entry, orderable }) {
       <Link to={to('/invitations')} style={backBtnStyle} aria-label={t.backLabel}>{t.back}</Link>
       <InvitationLangSwitch slug={slug} current={inv} />
       <EditBar
-        orderTo={orderable ? to(`/checkout/${orderable.id}`) : null}
+        orderTo={orderable ? to(orderable.kind === 'card' && orderable.previewRoute ? `${orderable.previewRoute}?order=1` : `/checkout/${orderable.id}`) : null}
         onWizard={hasWizard ? () => setWizardOpen(true) : undefined}
         onGuide={() => setGuideOpen(true)}
       />
       <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><Invitation /></Suspense>
       <PaletteSwitch palettes={entry.palettes} />
       <OrderBelow design={orderable} />
+      <CardOrder design={orderable} />
       {hasWizard && <WizardHost slug={slug} open={wizardOpen} setOpen={setWizardOpen} />}
       <GuideHost slug={slug} hasWizard={hasWizard} wizardOpen={hasWizard && wizardOpen} open={guideOpen} setOpen={setGuideOpen} />
     </InvitationEditProvider>
