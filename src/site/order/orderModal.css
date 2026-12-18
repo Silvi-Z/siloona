@@ -48,7 +48,14 @@
 .om-hint{font-size:13.5px; color:var(--om-muted); line-height:1.6; margin-bottom:18px!important}
 .om-gap{height:12px}
 
-/* step 1: option cards */
+/* step 1: the price and the «Լրացրեք մեր փոխարեն» box, then the option cards */
+.om-order{margin:6px 0 26px; padding-bottom:22px; border-bottom:1px solid var(--om-line)}
+.om-order-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:14px; color:var(--om-muted)}
+.om-order-row b{font-family:var(--om-serif); font-weight:400; font-size:20px; color:var(--om-ink); white-space:nowrap}
+.om-order .om-draft{margin:4px 0 14px!important}
+.om-fill .om-radio{border-radius:3px}
+.om-fill.sel .om-radio{background:var(--om-burgundy); border-color:var(--om-burgundy)}
+.om-fill.sel .om-radio::after{inset:auto; left:5.5px; top:2px; width:5px; height:9px; border-radius:0; background:none; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
 .om-opts{display:grid; gap:10px}
 .om-opt{display:flex; gap:14px; align-items:flex-start; padding:16px; border:1px solid var(--om-line); cursor:pointer; transition:border-color .2s,background .2s}
 .om-opt:hover{border-color:rgba(143,16,40,.35)}

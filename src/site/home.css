@@ -192,7 +192,7 @@
 
 /* ---------- prices ---------- */
 .hm-prices{background:var(--paper); border-block:1px solid var(--line)}
-.hm-tiers{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--ink)}
+.hm-tiers{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--ink)}
 .hm-tiers>li{display:flex; flex-direction:column; align-items:flex-start; padding:clamp(28px,3vw,44px) clamp(20px,3vw,44px) 4px 0}
 .hm-tiers>li+li{border-left:1px solid var(--line); padding-left:clamp(20px,3vw,44px)}
 .hm-tiers h3{font-size:clamp(24px,2.4vw,32px); line-height:1.2; min-height:2.4em}

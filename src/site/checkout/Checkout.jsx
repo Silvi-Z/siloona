@@ -14,6 +14,7 @@ function SummaryLive({ slug, input }) {
 import { findDesign } from '../designCatalog'
 import { CATEGORY_LABELS_I18N, designTitle } from '../designI18n'
 import { formatPrice } from '../pricing'
+import { ASSISTED_EXTRA } from '../prices'
 import { addonName, addonPrice, addonText, orderableAddons } from '../addons'
 import { legalTitle } from '../legal'
 import { LANG_NAMES_IN, stripLang, useLang, useText, withLang } from '../i18n'
@@ -41,7 +42,7 @@ const TEXT = {
     order: 'Պատվեր', notFound: 'Այս դիզայնը չի գտնվել', viewCollection: 'Դիտել հավաքածուն',
     change: 'Փոխել', schedWhat: 'Ինչ է տեղի ունենում', remove: 'Հեռացնել', addItem: '+ Ավելացնել կետ', checkMap: 'Ստուգել քարտեզում →',
     pay: (a) => `Վճարել ${a}`, sendRequest: 'Ուղարկել հայտը', sendOrder: 'Ուղարկել պատվերը',
-    crumbs: 'Ուղի', collection: 'Հավաքածու', title: 'Պատվերի ձևակերպում', step1: 'Ձեր ընտրությունը', option: 'Տարբերակ', addons: 'Հավելումներ', addonsNote: 'ըստ ցանկության', addonsLabel: 'Հավելումներ',
+    crumbs: 'Ուղի', collection: 'Հավաքածու', title: 'Պատվերի ձևակերպում', step1: 'Ձեր ընտրությունը', option: 'Տարբերակ', invitation: 'Հրավեր', addons: 'Հավելումներ', addonsNote: 'ըստ ցանկության', addonsLabel: 'Հավելումներ',
     print: 'Ինձ հետաքրքրում են նաև տպագիր հրավերներ, շնորհակալական քարտեր և տարոսիկներ նույն ոճով', printNote: 'Կապ հաստատելիս կպատմենք մանրամասները',
     attach: 'Կցել իմ խմբագրած տարբերակը պատվերին',
     edited: 'Դուք խմբագրել եք այս հրավերը կայքում․ Ձեր փոփոխությունները կերևան պատրաստի հրավերում։',
@@ -71,7 +72,7 @@ const TEXT = {
     order: 'Заказ', notFound: 'Этот дизайн не найден', viewCollection: 'Смотреть коллекцию',
     change: 'Изменить', schedWhat: 'Что происходит', remove: 'Удалить', addItem: '+ Добавить пункт', checkMap: 'Проверить на карте →',
     pay: (a) => `Оплатить ${a}`, sendRequest: 'Отправить заявку', sendOrder: 'Отправить заказ',
-    crumbs: 'Навигация', collection: 'Коллекция', title: 'Оформление заказа', step1: 'Ваш выбор', option: 'Вариант', addons: 'Дополнения', addonsNote: 'по желанию', addonsLabel: 'Дополнения',
+    crumbs: 'Навигация', collection: 'Коллекция', title: 'Оформление заказа', step1: 'Ваш выбор', option: 'Вариант', invitation: 'Приглашение', addons: 'Дополнения', addonsNote: 'по желанию', addonsLabel: 'Дополнения',
     print: 'Мне также интересны печатные приглашения, благодарственные открытки и бонбоньерки в том же стиле', printNote: 'Расскажем подробности, когда свяжемся с вами',
     attach: 'Приложить мою отредактированную версию к заказу',
     edited: 'Вы отредактировали это приглашение на сайте — Ваши изменения будут в готовом приглашении.',
@@ -100,7 +101,7 @@ const TEXT = {
     order: 'Order', notFound: 'This design wasn’t found', viewCollection: 'View the collection',
     change: 'Change', schedWhat: 'What happens', remove: 'Remove', addItem: '+ Add an item', checkMap: 'Check on the map →',
     pay: (a) => `Pay ${a}`, sendRequest: 'Send the request', sendOrder: 'Send the order',
-    crumbs: 'Breadcrumb', collection: 'Collection', title: 'Checkout', step1: 'Your choice', option: 'Option', addons: 'Add-ons', addonsNote: 'optional', addonsLabel: 'Add-ons',
+    crumbs: 'Breadcrumb', collection: 'Collection', title: 'Checkout', step1: 'Your choice', option: 'Option', invitation: 'Invitation', addons: 'Add-ons', addonsNote: 'optional', addonsLabel: 'Add-ons',
     print: 'I’m also interested in printed invitations, thank-you cards and favour boxes in the same style', printNote: 'We’ll tell you more when we get in touch',
     attach: 'Attach my edited version to the order',
     edited: 'You’ve edited this invitation on the site — your changes will appear in the finished invitation.',
@@ -161,7 +162,7 @@ export default function Checkout() {
   const OPTION_INFO = optionInfo(lang)
   const design = findDesign(designId)
 
-  const [option, setOption] = useState(params.get('option') === 'assisted' ? 'assisted' : 'diy')
+  const [option, setOption] = useState(['assisted', 'order'].includes(params.get('option')) ? 'assisted' : 'diy')
   // chosen add-on ids (src/site/addons.js); the server prices them again
   const [addons, setAddons] = useState([])
   // «Ինձ հետաքրքրում են նաև տպագիր…» — a note for Siloona, not a price
@@ -511,17 +512,17 @@ export default function Checkout() {
             {stepHead(1, t.step1, [design.code, OPTION_INFO[option].label, ...chosen.map((a) => addonName(a, lang)), formatPrice(price, lang)].join(' · '))}
             {step === 1 && (
               <div className="co-step-b">
-                <div className="co-options" role="radiogroup" aria-label={t.option}>
-                  {Object.entries(OPTION_INFO).map(([k, o]) => (
-                    <label key={k} className={`co-opt ${option === k ? 'on' : ''}`}>
-                      <input type="radio" name="option" value={k} checked={option === k} onChange={() => setOption(k)} />
-                      <span className="co-opt-top">
-                        <span className="co-opt-name">{o.label}</span>
-                        <span className="co-opt-price">{formatPrice(design.pricing[k], lang)}</span>
-                      </span>
-                      <span className="co-opt-text">{o.text}</span>
-                    </label>
-                  ))}
+                {/* the design's price; «Լրացրեք մեր փոխարեն» is one optional box ('assisted') */}
+                <p className="co-base"><span>{t.invitation} · {design.code}</span><b>{formatPrice(design.pricing.diy, lang)}</b></p>
+                <div className="co-options" role="group" aria-label={t.option}>
+                  <label className={`co-opt co-check ${option === 'assisted' ? 'on' : ''}`}>
+                    <input type="checkbox" checked={option === 'assisted'} onChange={(e) => setOption(e.target.checked ? 'assisted' : 'diy')} />
+                    <span className="co-opt-top">
+                      <span className="co-opt-name">{OPTION_INFO.assisted.label}</span>
+                      <span className="co-opt-price">+{formatPrice(ASSISTED_EXTRA, lang)}</span>
+                    </span>
+                    <span className="co-opt-text">{OPTION_INFO.assisted.text}</span>
+                  </label>
                 </div>
                 {addonChoices.length > 0 && (
                   <>

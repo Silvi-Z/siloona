@@ -8,28 +8,31 @@ import {
   PRINT_INTEREST, canContinue, chosenAddons, contactErrors, defaultLanguages, languageChoices,
   legacyCheckoutTarget, orderPayload, orderTotal, questionGroups, stepsFor, toggleLanguage,
 } from '../../src/site/order/orderFlow.js'
-import { ADDON_PRICES, DESIGN_PRICES } from '../../src/site/prices.js'
+import { ADDON_PRICES, ASSISTED_EXTRA, DESIGN_PRICES } from '../../src/site/prices.js'
 import { SEATING_DESIGNS } from '../../src/site/addons.js'
 
 const design = (id, kind = 'web') => ({ id, kind, available: true, pricing: DESIGN_PRICES[id] || { diy: null, assisted: null } })
 const ids = (g) => g.questions.map((q) => q.id)
 
-test('steps: option → the question groups → contact', () => {
-  assert.deepEqual(stepsFor('wd-velvet', 'diy', true), ['option', 'extras', 'guests', 'day', 'last', 'contact'])
+test('steps: the price and «Ավելացնե՞լ հավելումներ» → the question groups → contact', () => {
+  assert.deepEqual(stepsFor('wd-velvet', 'diy', true), ['extras', 'guests', 'day', 'last', 'contact'])
   // «day» has only the wishes book now, and that is for weddings only
-  assert.deepEqual(stepsFor('bd-animals', 'assisted', true), ['option', 'extras', 'guests', 'last', 'contact'])
+  assert.deepEqual(stepsFor('bd-animals', 'assisted', true), ['extras', 'guests', 'last', 'contact'])
   // «Ոչ» or not answered yet: straight from the question to the contact details
-  assert.deepEqual(stepsFor('wd-velvet', 'diy', false), ['option', 'extras', 'contact'])
-  assert.deepEqual(stepsFor('wd-velvet', 'diy'), ['option', 'extras', 'contact'])
+  assert.deepEqual(stepsFor('wd-velvet', 'diy', false), ['extras', 'contact'])
+  assert.deepEqual(stepsFor('wd-velvet', 'diy'), ['extras', 'contact'])
   assert.equal(canContinue('extras', { wantAddons: null }), false)
   assert.equal(canContinue('extras', { wantAddons: false }), true)
 })
 
-test('you can only go on from the first step once an option is chosen', () => {
-  assert.equal(canContinue('option', { option: null }), false)
-  assert.equal(canContinue('option', { option: 'diy' }), true)
-  assert.equal(canContinue('option', { option: 'assisted' }), true)
-  assert.equal(canContinue('option', { option: 'bogus' }), false)
+test('«Լրացրեք մեր փոխարեն» (assisted) is always the design price + ASSISTED_EXTRA', () => {
+  assert.equal(ASSISTED_EXTRA, 7000)
+  for (const [id, p] of Object.entries(DESIGN_PRICES)) assert.equal(p.assisted, p.diy == null ? null : p.diy + ASSISTED_EXTRA, id)
+  assert.deepEqual(DESIGN_PRICES['wd-velvet'], { diy: 9900, assisted: 16900 })
+  assert.deepEqual(DESIGN_PRICES['wd-noir'], { diy: 35000, assisted: 42000 })
+  // ticking the box changes the total by exactly the extra
+  const d = design('wd-velvet')
+  assert.equal(orderTotal(d, 'assisted', {}, []) - orderTotal(d, 'diy', {}, []), ASSISTED_EXTRA)
 })
 
 test('add-on questions are optional: an unanswered question is «Ոչ»', () => {
@@ -66,7 +69,7 @@ test('rush is only asked with «Siloona-ն թող պատրաստի»; print inte
 test('a group left with no question is skipped and the step count follows', () => {
   // a card design gets no feature add-ons, only print adaptation + print interest
   const steps = stepsFor('card-mouse', 'diy', true)
-  assert.deepEqual(steps, ['option', 'extras', 'last', 'contact'])
+  assert.deepEqual(steps, ['extras', 'last', 'contact'])
 })
 
 test('prices come from prices.js; an option without a price counts as 0', () => {

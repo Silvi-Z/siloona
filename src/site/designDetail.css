@@ -27,7 +27,7 @@
 
 .siloona-site .dd-order{border-top:1px solid var(--violet); padding-top:26px; max-width:460px}
 .siloona-site .dd-label{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:0 0 14px}
-.siloona-site .dd-prices .price-options{margin:0}
+.siloona-site .dd-price{font-family:var(--serif); font-size:30px; line-height:1.1; color:var(--ink); margin:0 0 22px}
 .siloona-site .dd-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
 .siloona-site .dd-ctas .arr{margin-left:8px}
 

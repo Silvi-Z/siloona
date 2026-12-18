@@ -5,12 +5,8 @@ export const ORDER_TEXT = {
   hy: {
     dialog: 'Պատվեր', close: 'Փակել', webKind: 'վեբ հրավեր', cardKind: 'քարտային հրավեր', step: (n, t) => `Քայլ ${n} / ${t}`,
     total: 'Ընդամենը', back: '← Հետ', next: 'Շարունակել', send: 'Ուղարկել հայտը', sending: 'Ուղարկում ենք…',
-    optTitle: 'Ո՞վ լրացնի հրավերը',
-    optHint: 'Դիզայնը նույնն է մնում, տարբերությունը միայն այն է, թե ով է լրացնում տեքստը։',
-    options: {
-      diy: { name: 'Լրացնում եմ ինքս', text: 'Անունները, ամսաթիվը և տեքստը լրացնում եք կայքում՝ ինքներդ։' },
-      assisted: { name: 'Պատրաստում է Siloona-ն', text: 'Մենք ենք լրացնում հրավերը Ձեր տվյալներով և ուղարկում պատրաստը։' },
-    },
+    // the design's own price, then the «Լրացրեք մեր փոխարեն» box (pricing.js assistedOption)
+    invitation: 'Հրավեր',
     priceLater: 'Գինը կճշտենք',
     demoNote: 'Հրավերում դեռ օրինակ տեքստեր են։', editOnSite: 'Խմբագրել կայքում →',
     editedNote: 'Ձեր խմբագրած տարբերակը կկցվի հայտին։', continueEdit: 'Շարունակել խմբագրումը →',
@@ -52,12 +48,7 @@ export const ORDER_TEXT = {
   ru: {
     dialog: 'Заказ', close: 'Закрыть', webKind: 'веб-приглашение', cardKind: 'приглашение-открытка', step: (n, t) => `Шаг ${n} / ${t}`,
     total: 'Итого', back: '← Назад', next: 'Продолжить', send: 'Отправить заявку', sending: 'Отправляем…',
-    optTitle: 'Кто заполнит приглашение?',
-    optHint: 'Дизайн остаётся тем же — разница только в том, кто заполняет текст.',
-    options: {
-      diy: { name: 'Заполню сам(а)', text: 'Имена, дату и текст Вы заполняете на сайте сами.' },
-      assisted: { name: 'Подготовит Siloona', text: 'Мы заполняем приглашение Вашими данными и присылаем готовое.' },
-    },
+    invitation: 'Приглашение',
     priceLater: 'Цену уточним',
     demoNote: 'В приглашении пока примерные тексты.', editOnSite: 'Редактировать на сайте →',
     editedNote: 'Ваша отредактированная версия будет приложена к заявке.', continueEdit: 'Продолжить редактирование →',
@@ -98,12 +89,7 @@ export const ORDER_TEXT = {
   en: {
     dialog: 'Order', close: 'Close', webKind: 'web invitation', cardKind: 'card invitation', step: (n, t) => `Step ${n} / ${t}`,
     total: 'Total', back: '← Back', next: 'Continue', send: 'Send the request', sending: 'Sending…',
-    optTitle: 'Who fills in the invitation?',
-    optHint: 'The design stays the same — the only difference is who fills in the text.',
-    options: {
-      diy: { name: 'I’ll fill it in myself', text: 'You fill in the names, date and text yourself, on the site.' },
-      assisted: { name: 'Siloona prepares it', text: 'We fill in the invitation with your details and send it ready.' },
-    },
+    invitation: 'Invitation',
     priceLater: 'Price to be confirmed',
     demoNote: 'The invitation still has sample texts.', editOnSite: 'Edit on the site →',
     editedNote: 'Your edited version will be attached to the request.', continueEdit: 'Continue editing →',

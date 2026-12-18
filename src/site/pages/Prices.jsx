@@ -5,7 +5,9 @@ import '../home.css'
 import '../prices.css'
 import { useLang, useText } from '../i18n'
 import { CONTACTS, opensTab } from '../contacts'
-import { ASSISTED_FROM, Arrow, CUSTOM_HASH, DIY_FROM, TEXT as HOME, amt } from './Home'
+import { Arrow, CUSTOM_HASH, DIY_FROM, TEXT as HOME, amt } from './Home'
+import { ASSISTED_EXTRA } from '../prices'
+import { assistedOption } from '../pricing'
 import { addonName, addonPrice, addonText, offeredAddons } from '../addons'
 import useSeo from '../useSeo'
 
@@ -14,7 +16,8 @@ const CustomRequestDialog = lazy(() => import('../custom/CustomRequestDialog'))
 // «Գներ» — every current price option on one page. The tiers, the
 // «what's included» list and the questions are the home page's own texts
 // (pages/Home.jsx TEXT), the prices come from prices.js through the
-// catalog (the lowest per option — designs differ, so always «from»).
+// catalog (the lowest — designs differ, so always «from»). «Լրացրեք մեր
+// փոխարեն» is not a tier: it is listed first among the add-ons.
 // Built from the home page's classes (.hm …) so it looks like the site.
 // «Հավելումներ»: every add-on switched on in src/site/addons.js, with its
 // price from prices.js.
@@ -30,7 +33,7 @@ const TEXT = {
     incNote: 'Հրավերի բաժինները կախված են ընտրած դիզայնից։',
     addEyebrow: 'Հավելումներ', addH: 'Ավելացրեք Ձեր հրավերին',
     addNote: 'Հավելումներն ընտրում եք պատվերի ժամանակ։ Որոշները հասանելի են միայն որոշ դիզայններում։',
-    included: 'Ներառված է', onlyFor: (x) => `միայն «${x}»-ի համար`,
+    included: 'Ներառված է', onlyFor: (x) => `միայն «${x}»-ի հետ`,
     printEyebrow: 'Տպագրություն',
     printH: 'Տպագիր տարբերակ',
     printText: 'Նույն դիզայնով տպագիր հրավերներ և շնորհակալական քարտեր՝ ըստ պահանջի։ Գինը կախված է քանակից. գրեք մեզ։',
@@ -49,7 +52,7 @@ const TEXT = {
     incNote: 'Разделы приглашения зависят от выбранного дизайна.',
     addEyebrow: 'Дополнения', addH: 'Добавьте к приглашению',
     addNote: 'Дополнения выбираются при заказе. Некоторые доступны только в отдельных дизайнах.',
-    included: 'Включено', onlyFor: (x) => `только для «${x}»`,
+    included: 'Включено', onlyFor: (x) => `только с «${x}»`,
     printEyebrow: 'Печать',
     printH: 'Печатная версия',
     printText: 'Печатные приглашения и благодарственные открытки в том же дизайне — по запросу. Цена зависит от количества: напишите нам.',
@@ -102,7 +105,7 @@ export default function Prices() {
 
   // «from» on its own line above the figure, so the figure reads first
   const fromWord = h.from('').trim()
-  const prices = [DIY_FROM, ASSISTED_FROM].map((v) => (v != null ? amt(v) : null))
+  const fill = assistedOption(lang)
 
   return (
     <main className="hm pr">
@@ -119,16 +122,16 @@ export default function Prices() {
 
           <Reveal as="ul" className="pr-plans">
             {h.tiers.map((tier, i) => (
-              <li key={tier.name} className={`pr-plan${i === 2 ? ' pr-plan--custom' : ''}`}>
+              <li key={tier.name} className={`pr-plan${i === 1 ? ' pr-plan--custom' : ''}`}>
                 <p className="pr-plan-n" aria-hidden="true">0{i + 1}</p>
                 <h2 className="pr-tier-h">{tier.name}</h2>
-                {i < 2 ? (
-                  <p className="pr-price"><small>{fromWord}</small><b>{prices[i]}</b></p>
+                {i === 0 ? (
+                  <p className="pr-price"><small>{fromWord}</small><b>{DIY_FROM != null ? amt(DIY_FROM) : null}</b></p>
                 ) : (
                   <p className="pr-price pr-price--soft"><b>{h.customPrice}</b></p>
                 )}
                 <ul className="pr-plan-list">{tier.items.map((x) => <li key={x}>{x}</li>)}</ul>
-                {i < 2 ? (
+                {i === 0 ? (
                   <Link className="hm-btn hm-btn-solid pr-btn" to={to('/invitations')}>{t.choose} <Arrow /></Link>
                 ) : (
                   <div className="pr-custom">
@@ -165,10 +168,17 @@ export default function Prices() {
             <h2 className="hm-h2" id="pr-add-h">{t.addH}</h2>
           </Reveal>
           <Reveal as="ul" className="pr-add-list">
+            {/* «Լրացրեք մեր փոխարեն» (option 'assisted') — a service, listed with the add-ons */}
+            <li className="pr-add">
+              <div className="pr-add-t">
+                <h3>{fill.name}</h3>
+                <p>{fill.text}</p>
+              </div>
+              <p className="pr-add-p">+{amt(ASSISTED_EXTRA)}</p>
+            </li>
             {offeredAddons().map((a) => {
               const price = addonPrice(a.id)
-              // «Հարմարեցված դիզայն» is the assisted tier (home page tiers)
-              const only = a.options?.length === 1 && a.options[0] === 'assisted' ? t.onlyFor(h.tiers[1].name) : null
+              const only = a.options?.length === 1 && a.options[0] === 'assisted' ? t.onlyFor(fill.name) : null
               return (
                 <li key={a.id} className="pr-add">
                   <div className="pr-add-t">

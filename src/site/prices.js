@@ -6,58 +6,64 @@
 // an order costs. The amount a browser sends is never trusted.
 //
 //   diy       the customer edits the invitation themselves in the dashboard
-//   assisted  Siloona prepares the invitation for the customer
+//             — the one price the site shows
+//   assisted  «Լրացրեք մեր փոխարեն»: Siloona fills it in for the customer,
+//             always the diy price + ASSISTED_EXTRA (an option at checkout)
 //
 // null = no price set yet. The catalog then says the price is being
 // confirmed, and the checkout takes the order as a request with no online
 // payment. Never put in a price that hasn't been confirmed.
+// «Լրացրեք մեր փոխարեն» costs this much on top of any design's price.
+export const ASSISTED_EXTRA = 7000
+const priced = (diy) => ({ diy, assisted: diy == null ? null : diy + ASSISTED_EXTRA })
+
 export const DESIGN_PRICES = {
-  'wd-beige': { diy: 9900, assisted: 17900 },
-  'wd-green': { diy: 9900, assisted: 17900 },
-  'wd-garden': { diy: 9900, assisted: 17900 },
-  'wd-velvet': { diy: 9900, assisted: 17900 },
-  'wd-line': { diy: 9900, assisted: 17900 },
-  'wd-sketch': { diy: 9900, assisted: 17900 },
-  'wd-calla': { diy: 9900, assisted: 17900 },
-  'wd-wildflower': { diy: 9900, assisted: 17900 },
-  'wd-mono': { diy: 9900, assisted: 17900 },
-  'wd-rouge': { diy: 9900, assisted: 17900 },
-  'wd-cherry': { diy: 9900, assisted: 17900 },
-  'wd-portrait': { diy: 9900, assisted: 17900 },
-  'bd-animals': { diy: 9900, assisted: 17900 },
-  'bd-planet': { diy: 9900, assisted: 17900 },
-  'bd-balloons': { diy: 9900, assisted: 17900 },
-  'bd-stitch': { diy: 9900, assisted: 17900 },
-  'bd-cars': { diy: 9900, assisted: 17900 },
-  'bd-build': { diy: 9900, assisted: 17900 },
-  'bd-castle': { diy: 9900, assisted: 17900 },
-  'bd-dots': { diy: 9900, assisted: 17900 },
-  'bd-teddy': { diy: 9900, assisted: 17900 },
-  'bd-space': { diy: 9900, assisted: 17900 },
-  'bd-tooth': { diy: 9900, assisted: 17900 },
-  'bd-rip': { diy: 9900, assisted: 17900 },
-  'gp-balloons': { diy: 9900, assisted: 17900 },
-  'gp-stork': { diy: 9900, assisted: 17900 },
-  'gp-bows': { diy: 9900, assisted: 17900 },
-  'gp-tiny': { diy: 9900, assisted: 17900 },
-  'ce-pine': { diy: 9900, assisted: 17900 },
-  'ce-truck': { diy: 9900, assisted: 17900 },
-  'ce-toast': { diy: 9900, assisted: 17900 },
-  'ce-holly': { diy: 9900, assisted: 17900 },
-  'wd-sage': { diy: 9900, assisted: 17900 },
-  'wd-vow': { diy: 9900, assisted: 17900 },
-  'wd-sky': { diy: 9900, assisted: 17900 },
-  'wd-noir': { diy: 35000, assisted: 45000 }, // temporary, the owner will set the final price
-  'wd-noir-lite': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price
-  'ce-jingle': { diy: 9900, assisted: 17900 },
-  'ce-sparkle': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price
-  'ce-cozy': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price
-  'ce-ornament': { diy: 9900, assisted: 17900 },
-  'ce-bauble': { diy: 9900, assisted: 17900 },
-  'bp-blue': { diy: 9900, assisted: 17900 },
-  'bp-angel': { diy: 9900, assisted: 17900 },
-  'card-mouse': { diy: 9900, assisted: 17900 },
-  'card-seal': { diy: 9900, assisted: 17900 }, // temporary, the owner will set the final price
+  'wd-beige': priced(9900),
+  'wd-green': priced(9900),
+  'wd-garden': priced(9900),
+  'wd-velvet': priced(9900),
+  'wd-line': priced(9900),
+  'wd-sketch': priced(9900),
+  'wd-calla': priced(9900),
+  'wd-wildflower': priced(9900),
+  'wd-mono': priced(9900),
+  'wd-rouge': priced(9900),
+  'wd-cherry': priced(9900),
+  'wd-portrait': priced(9900),
+  'bd-animals': priced(9900),
+  'bd-planet': priced(9900),
+  'bd-balloons': priced(9900),
+  'bd-stitch': priced(9900),
+  'bd-cars': priced(9900),
+  'bd-build': priced(9900),
+  'bd-castle': priced(9900),
+  'bd-dots': priced(9900),
+  'bd-teddy': priced(9900),
+  'bd-space': priced(9900),
+  'bd-tooth': priced(9900),
+  'bd-rip': priced(9900),
+  'gp-balloons': priced(9900),
+  'gp-stork': priced(9900),
+  'gp-bows': priced(9900),
+  'gp-tiny': priced(9900),
+  'ce-pine': priced(9900),
+  'ce-truck': priced(9900),
+  'ce-toast': priced(9900),
+  'ce-holly': priced(9900),
+  'wd-sage': priced(9900),
+  'wd-vow': priced(9900),
+  'wd-sky': priced(9900),
+  'wd-noir': priced(35000), // temporary, the owner will set the final price
+  'wd-noir-lite': priced(9900), // temporary, the owner will set the final price
+  'ce-jingle': priced(9900),
+  'ce-sparkle': priced(9900), // temporary, the owner will set the final price
+  'ce-cozy': priced(9900), // temporary, the owner will set the final price
+  'ce-ornament': priced(9900),
+  'ce-bauble': priced(9900),
+  'bp-blue': priced(9900),
+  'bp-angel': priced(9900),
+  'card-mouse': priced(9900),
+  'card-seal': priced(9900), // temporary, the owner will set the final price
 }
 
 export const PRICE_OPTIONS = ['diy', 'assisted']

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useText } from '../i18n'
-import { formatPrice } from '../pricing'
+import { assistedOption, formatPrice } from '../pricing'
+import { ASSISTED_EXTRA } from '../prices'
 import { CHANNELS, contactErrors } from './orderFlow'
 import { ORDER_TEXT } from './orderText'
 import { orderError, useOrderRequest } from './useOrderRequest'
@@ -12,26 +13,27 @@ const TEXT = {
     kicker: 'Siloona',
     title: 'Ցանկանո՞ւմ եք այս հրավերը Ձեր տոնի համար',
     text: 'Թողեք Ձեր տվյալները՝ վճարել հիմա պետք չէ։ Կկապվենք նույն օրը և կճշտենք մանրամասները։',
-    errOption: 'Ընտրեք տարբերակը։', errChannel: 'Ընտրեք, որտեղ գրենք։', errConsent: 'Հաստատեք համաձայնությունը։',
+    errChannel: 'Ընտրեք, որտեղ գրենք։', errConsent: 'Հաստատեք համաձայնությունը։',
   },
   ru: {
     kicker: 'Siloona',
     title: 'Хотите такое приглашение для своего праздника?',
     text: 'Оставьте свои данные — платить сейчас не нужно. Мы свяжемся в тот же день и уточним детали.',
-    errOption: 'Выберите вариант.', errChannel: 'Выберите, куда написать.', errConsent: 'Подтвердите согласие.',
+    errChannel: 'Выберите, куда написать.', errConsent: 'Подтвердите согласие.',
   },
   en: {
     kicker: 'Siloona',
     title: 'Would you like this invitation for your celebration?',
     text: 'Leave your details — no payment now. We’ll get in touch the same day to go over the details.',
-    errOption: 'Choose an option.', errChannel: 'Choose where we should write.', errConsent: 'Please confirm your consent.',
+    errChannel: 'Choose where we should write.', errConsent: 'Please confirm your consent.',
   },
 }
 
-const blank = { option: '', name: '', phone: '', channel: '', consent: false, website: '' }
+const blank = { option: 'diy', name: '', phone: '', channel: '', consent: false, website: '' }
 
 // The order form under a demo invitation (InvitationPreview): one short
-// screen — who fills it in, name, phone, where to write — instead of the
+// screen — the price (with the «Լրացրեք մեր փոխարեն» box), name, phone,
+// where to write — instead of the
 // dialog's steps; add-ons are agreed when Siloona gets in touch. Visitors'
 // edits to the demo go with the request, as from the dialog. Siloona's
 // look, not the invitation's: it sits after the invitation, on white.
@@ -46,9 +48,11 @@ export default function OrderSection({ design }) {
   const [done, setDone] = useState(null)
   const set = (patch) => setF((x) => ({ ...x, ...patch }))
 
-  const errs = { ...contactErrors(f), ...(f.option ? {} : { option: true }) }
+  const errs = contactErrors(f)
   const show = (k) => tried && errs[k]
   const price = (k) => (design.pricing?.[k] == null ? t.priceLater : formatPrice(design.pricing[k], lang))
+  const fill = assistedOption(lang)
+  const assisted = f.option === 'assisted'
 
   async function submit(e) {
     e.preventDefault()
@@ -83,19 +87,14 @@ export default function OrderSection({ design }) {
 
       {!done && (
         <form className="os-form" noValidate onSubmit={submit}>
-          <fieldset className="os-field">
-            <legend>{t.optTitle}</legend>
-            <div className="os-opts">
-              {['diy', 'assisted'].map((k) => (
-                <label key={k} className={f.option === k ? 'on' : ''}>
-                  <input type="radio" name="os-option" value={k} checked={f.option === k} onChange={() => set({ option: k })} />
-                  <span>{t.options[k].name}</span>
-                  <b>{price(k)}</b>
-                </label>
-              ))}
-            </div>
-            {show('option') && <p className="os-err">{t.errOption}</p>}
-          </fieldset>
+          <div className="os-field">
+            <p className="os-price"><span>{t.invitation}</span><b>{price('diy')}</b></p>
+            <label className={`os-fill${assisted ? ' on' : ''}`}>
+              <input type="checkbox" checked={assisted} onChange={(e) => set({ option: e.target.checked ? 'assisted' : 'diy' })} />
+              <span><b>{fill.name} · +{formatPrice(ASSISTED_EXTRA, lang)}</b><small>{fill.text}</small></span>
+            </label>
+            <p className="os-price os-total"><span>{t.total}</span><b>{price(f.option)}</b></p>
+          </div>
 
           <div className="os-row">
             <div className="os-field">

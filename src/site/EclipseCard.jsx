@@ -8,16 +8,12 @@ const FROM = { hy: 'սկսած', ru: 'от', en: 'from' }
 const SOON = { hy: 'Շուտով', ru: 'Скоро', en: 'Coming soon' }
 const DEFAULT_TINT = '#EDE4D6'
 
-// The card's one price: the lowest of the design's priced options, as
-// "from X" when it has more than one price, the bare price when only one
-// option is priced, and "price to be confirmed" when none is. Reads the
-// same prices.js figures as the checkout; never computes a new price.
+// The card's one price: the design's own (diy) price, or "price to be
+// confirmed" when it has none. «Լրացրեք մեր փոխարեն» is an extra at
+// checkout, never shown here. Reads the same prices.js figures as the
+// checkout; never computes a new price.
 export function cardPrice(pricing, lang) {
-  const set = Object.values(pricing || {}).filter((v) => v != null)
-  if (!set.length) return formatPrice(null, lang)
-  const low = Math.min(...set)
-  const price = formatPrice(low, lang)
-  return set.some((v) => v !== low) ? ` ${price}` : price
+  return formatPrice(pricing?.diy ?? null, lang)
 }
 
 export function cardName(design, lang) {

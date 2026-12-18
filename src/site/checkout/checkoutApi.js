@@ -187,15 +187,15 @@ const METHOD_INFO_I18N = {
 const OPTION_INFO_I18N = {
   hy: {
     diy: { label: 'Լրացնում եմ ինքս', text: 'Հրավերը լրացնում և խմբագրում եք ինքներդ՝ կայքում։' },
-    assisted: { label: 'Պատրաստում է Siloona-ն', text: 'Siloona-ն պատրաստում է հրավերը Ձեր տվյալներով։' },
+    assisted: { label: 'Լրացրեք մեր փոխարեն', text: 'Մենք կլրացնենք հրավերը Ձեր տվյալներով և կուղարկենք ստուգելու։' },
   },
   ru: {
     diy: { label: 'Заполню сам(а)', text: 'Вы сами заполняете и редактируете приглашение — прямо на сайте.' },
-    assisted: { label: 'Подготовит Siloona', text: 'Siloona готовит приглашение по Вашим данным.' },
+    assisted: { label: 'Заполните за нас', text: 'Мы заполним приглашение Вашими данными и пришлём на проверку.' },
   },
   en: {
     diy: { label: 'I’ll fill it in myself', text: 'You fill in and edit the invitation yourself, right on the site.' },
-    assisted: { label: 'Siloona prepares it', text: 'Siloona prepares the invitation with your details.' },
+    assisted: { label: 'Fill it in for us', text: 'We fill in the invitation with your details and send it to you to check.' },
   },
 }
 

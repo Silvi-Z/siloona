@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { designType } from '../designI18n'
-import { formatPrice } from '../pricing'
+import { assistedOption, formatPrice } from '../pricing'
+import { ASSISTED_EXTRA } from '../prices'
 import { addonName } from '../addons'
 import { useLang, useText } from '../i18n'
 import {
@@ -13,15 +14,15 @@ import { ORDER_TEXT } from './orderText'
 import './orderModal.css'
 
 // The order, as a dialog on the design's page (replaces /checkout/:id for
-// web and card designs): who fills in the invitation → the add-ons as yes/no
-// questions → how to contact the customer → done. Nothing is paid here:
+// web and card designs): the price, with «Լրացրեք մեր փոխարեն» as a box →
+// the add-ons as yes/no questions → how to contact the customer → done. Nothing is paid here:
 // the request is sent, Siloona gets in touch the same day.
 //
 // Answers live in memory per design until the page is reloaded (never in
 // localStorage), so closing and reopening the dialog keeps them.
 const memory = new Map()
 const fresh = (option) => ({
-  step: 0, option: option || null, wantAddons: null, answers: {}, languages: null,
+  step: 0, option: option || 'diy', wantAddons: null, answers: {}, languages: null,
   name: '', phone: '', channel: '', consent: false, website: '', touched: {},
 })
 
@@ -44,10 +45,10 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
 
   useEffect(() => { memory.set(design.id, s) }, [design.id, s])
 
-  // A preselected option (old /checkout?option= links) applies only if
-  // nothing was chosen yet.
+  // A preselected option (old /checkout?option=assisted links) ticks the
+  // «Լրացրեք մեր փոխարեն» box when the dialog opens.
   useEffect(() => {
-    if (open && initialOption && !s.option) update({ option: initialOption })
+    if (open && initialOption) update({ option: initialOption })
   }, [open, initialOption]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Page behind: no scrolling while open; Esc closes; Tab stays inside.
@@ -132,6 +133,27 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
   const price = (k) => (design.pricing?.[k] == null ? t.priceLater : formatPrice(design.pricing[k], lang))
   const okNext = canContinue(step, s) && !(step === 'contact' && !ordersEnabled)
   const stepIndex = steps.indexOf(step)
+  const fill = assistedOption(lang)
+  const assisted = s.option === 'assisted'
+  // The order so far: the design's price, then the one optional box
+  // «Լրացրեք մեր փոխարեն» (option 'assisted'); it comes before the add-ons,
+  // which depend on it («Շտապ» is only asked with it).
+  const orderBox = (
+    <div className="om-order">
+      <div className="om-order-row"><span>{t.invitation} · {design.code}</span><b>{price('diy')}</b></div>
+      {design.previewRoute && (
+        <p className="om-draft">
+          {draft ? t.editedNote : t.demoNote}{' '}
+          <Link to={to(`${design.previewRoute}?edit=1`)}>{draft ? t.continueEdit : t.editOnSite}</Link>
+        </p>
+      )}
+      <label className={`om-opt om-fill ${assisted ? 'sel' : ''}`}>
+        <input type="checkbox" checked={assisted} onChange={(e) => update({ option: e.target.checked ? 'assisted' : 'diy' })} />
+        <span className="om-radio" aria-hidden="true" />
+        <span className="om-opt-t"><b>{fill.name} · +{formatPrice(ASSISTED_EXTRA, lang)}</b><span>{fill.text}</span></span>
+      </label>
+    </div>
+  )
 
   return (
     <div className="om-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
@@ -153,36 +175,12 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
         )}
 
         <div className="om-body" ref={body}>
-          {step === 'option' && (
-            <>
-              <h2 className="om-q-title" id={titleId}>{t.optTitle}</h2>
-              <p className="om-hint">{t.optHint}</p>
-              <div className="om-opts" role="radiogroup" aria-labelledby={titleId}>
-                {['diy', 'assisted'].map((k) => (
-                  <div key={k}>
-                    <label className={`om-opt ${s.option === k ? 'sel' : ''}`}>
-                      <input type="radio" name="om-option" value={k} checked={s.option === k} onChange={() => update({ option: k })} />
-                      <span className="om-radio" aria-hidden="true" />
-                      <span className="om-opt-t"><b>{t.options[k].name}</b><span>{t.options[k].text}</span></span>
-                      <span className="om-pr">{price(k)}</span>
-                    </label>
-                    {k === 'diy' && design.previewRoute && (
-                      <p className="om-draft">
-                        {draft ? t.editedNote : t.demoNote}{' '}
-                        <Link to={to(`${design.previewRoute}?edit=1`)}>{draft ? t.continueEdit : t.editOnSite}</Link>
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
           {step === 'extras' && (() => {
             const ids = groups.flatMap((g) => g.questions.map((q) => q.id)).filter((id) => id !== PRINT_INTEREST)
             const names = ids.slice(0, 3).map((id) => addonName(id, lang)).join(', ')
             return (
               <>
+                {orderBox}
                 <h2 className="om-q-title" id={titleId}>{t.extrasTitle}</h2>
                 <p className="om-hint">{t.extrasHint}</p>
                 <div className="om-opts" role="group" aria-labelledby={titleId}>
@@ -241,6 +239,7 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
 
           {step === 'contact' && (
             <form noValidate onSubmit={(e) => { e.preventDefault(); send() }}>
+              {!steps.includes('extras') && orderBox}
               <h2 className="om-q-title" id={titleId}>{t.cTitle}</h2>
               <p className="om-hint">{t.cHint}</p>
               <div className="om-fields">
@@ -283,7 +282,8 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
 
               <details className="om-summary">
                 <summary>{t.summary(chosen.length)}<span>{formatPrice(total, lang)}</span></summary>
-                <div className="row"><span>{t.options[s.option]?.name}</span><span>{price(s.option)}</span></div>
+                <div className="row"><span>{t.invitation}</span><span>{price('diy')}</span></div>
+                {assisted && <div className="row"><span>{fill.name}</span><span>+{formatPrice(ASSISTED_EXTRA, lang)}</span></div>}
                 {chosen.map((id) => (
                   <div className="row" key={id}>
                     <span>{addonName(id, lang)}{id === 'extra_language' ? ` (${languages.map((l) => t.langs[l]).join(', ')})` : ''}</span>

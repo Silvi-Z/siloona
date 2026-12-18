@@ -6,6 +6,7 @@ import '../home.css'
 import '../newYear.css'
 import { NEW_YEAR_HOME_IDS, NEW_YEAR_TEXT, isNewYearDesign, newYearActive } from '../newYear'
 import { CARD_DESIGNS, WEB_DESIGNS } from '../designCatalog'
+import { ASSISTED_EXTRA } from '../prices'
 import { designTitle } from '../designI18n'
 import { formatAmount, useLang, useText } from '../i18n'
 import portraitShot from '../invitations/wd-portrait/assets/catalog-thumb.webp'
@@ -60,7 +61,8 @@ const EXAMPLE_IDS = ['wd-rouge', 'wd-mono', 'wd-calla', 'bd-dots', 'gp-balloons'
 // Order = the order of t.occasions; 'other' (the whole catalog) stays last.
 const LIVE_CATEGORIES = new Set([...WEB_DESIGNS, ...CARD_DESIGNS].filter((d) => d.available !== false).map((d) => d.category))
 
-// Lowest real price of each option across the designs on sale (prices.js).
+// Lowest real price across the designs on sale (prices.js) — the one price
+// the site shows; «Լրացրեք մեր փոխարեն» is an extra at checkout.
 const onSale = WEB_DESIGNS.filter((d) => d.available !== false)
 const lowest = (opt) => {
   const all = onSale.map((d) => d.pricing?.[opt]).filter((v) => v != null)
@@ -68,7 +70,6 @@ const lowest = (opt) => {
 }
 // Prices differ by design: these are the lowest, always shown as «from».
 export const DIY_FROM = lowest('diy')
-export const ASSISTED_FROM = lowest('assisted')
 export const amt = (v) => `${formatAmount(v)} ֏`
 
 // Also read by the prices page (pages/Prices.jsx): tiers, benefits, FAQ.
@@ -111,11 +112,6 @@ export const TEXT = {
         cta: 'Ընտրել ձևանմուշ',
       },
       {
-        name: 'Պատրաստում է Siloona-ն',
-        items: ['Ընտրում եք դիզայնը հավաքածուից', 'Մենք ենք պատրաստում հրավերը ձեր տվյալներով', 'Մանրամասները համաձայնեցնում ենք ձեզ հետ'],
-        cta: 'Ընտրել դիզայն',
-      },
-      {
         name: 'Անհատական դիզայն',
         items: ['Նոր դիզայն՝ ստեղծված հատուկ ձեր միջոցառման համար', 'Կամ ձեր ընտրած դիզայնի փոփոխություն՝ գույներ, կառուցվածք, մանրամասներ', 'Գինն ու ժամկետը համաձայնեցնում ենք հայտից հետո'],
         cta: 'Ներկայացնել հայտ',
@@ -124,7 +120,6 @@ export const TEXT = {
     // the home page's short version of each tier's points (tiers' items stay for the prices page)
     tierPoints: [
       ['Լրացնում եք ինքներդ՝ կայքում', 'Հղումը՝ վճարման օրը'],
-      ['Պատրաստում ենք ձեր տվյալներով', 'Մանրամասները համաձայնեցնում ենք ձեզ հետ'],
       ['Նոր դիզայն կամ ընտրածի փոփոխություն', 'Գինն ու ժամկետը՝ հայտից հետո'],
     ],
 
@@ -141,7 +136,7 @@ export const TEXT = {
     faqEyebrow: 'Հարցեր',
     faqH: 'Հաճախակի տրվող հարցեր',
     faq: [
-      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `«Լրացնում եմ ինքս»՝ սկսած ${amt(DIY_FROM)}․ հրավերը լրացնում եք ինքներդ։ «Պատրաստում է Siloona-ն»՝ սկսած ${amt(ASSISTED_FROM)}․ մենք ենք պատրաստում հրավերը ձեր տվյալներով։ Անհատական դիզայնի գինը կախված է գաղափարից, և այն համաձայնեցնում ենք հայտից հետո։` },
+      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Հրավերը՝ սկսած ${amt(DIY_FROM)}։ Եթե չեք ուզում ինքներդ լրացնել, մենք կլրացնենք Ձեր տվյալներով՝ +${amt(ASSISTED_EXTRA)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
       { q: 'Ինչպե՞ս վճարել', a: 'Պատվերը ուղարկելուց հետո մենք կկապվենք ձեզ հետ նույն օրը և կճշտենք վճարման եղանակը։ Վճարումից հետո կուղարկենք հրավերի հղումը։' },
       { q: 'Կարո՞ղ եմ փոփոխել հրավերը ուղարկելուց հետո', a: 'Այո։ Գրեք մեզ, և մենք կթարմացնենք հրավերը։ Հղումը կմնա նույնը, ուստի հյուրերին նորից ուղարկել պետք չէ։' },
       // { q: 'Որքա՞ն ժամանակ է հղումն ակտիվ', a: 'Հղումը ժամկետային սահմանափակում չունի․ այն գործում է թե՛ միջոցառումից առաջ, թե՛ դրանից հետո։' },
@@ -156,7 +151,7 @@ export const TEXT = {
     ],
     // The home page's FAQ: short answers (faq above stays for the prices page).
     homeFaq: (custom) => [
-      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `«Լրացնում եմ ինքս»՝ սկսած ${amt(DIY_FROM)}, «Պատրաստում է Siloona-ն»՝ սկսած ${amt(ASSISTED_FROM)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
+      { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Հրավերը՝ սկսած ${amt(DIY_FROM)}։ Եթե չեք ուզում ինքներդ լրացնել, մենք կլրացնենք Ձեր տվյալներով՝ +${amt(ASSISTED_EXTRA)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
       { q: 'Ինչպե՞ս պատվիրել', a: 'Ընտրեք հրավիրատոմսը, լրացրեք տվյալները և ձևակերպեք պատվերը կայքում։' },
       { q: 'Ի՞նչ է լինում պատվերից հետո', a: 'Նույն օրը կկապվենք, կճշտենք վճարումը և կուղարկենք հրավերի հղումը։' },
       { q: 'Որքա՞ն է տևում անհատական դիզայնը', a: custom ? `${custom}։` : 'Ժամկետը համաձայնեցնում ենք պատվերի ժամանակ։' },
@@ -210,11 +205,6 @@ export const TEXT = {
         cta: 'Выбрать шаблон',
       },
       {
-        name: 'Подготовит Siloona',
-        items: ['Выбираете дизайн из коллекции', 'Мы готовим приглашение по вашим данным', 'Детали согласуем с вами'],
-        cta: 'Выбрать дизайн',
-      },
-      {
         name: 'Индивидуальный дизайн',
         items: ['Новый дизайн, созданный специально для вашего события', 'Или изменение выбранного дизайна — цвета, структура, детали', 'Цену и срок согласуем после заявки'],
         cta: 'Оставить заявку',
@@ -222,7 +212,6 @@ export const TEXT = {
     ],
     tierPoints: [
       ['Заполняете сами — на сайте', 'Ссылка — в день оплаты'],
-      ['Готовим по вашим данным', 'Детали согласуем с вами'],
       ['Новый дизайн или изменение выбранного', 'Цена и срок — после заявки'],
     ],
 
@@ -238,7 +227,7 @@ export const TEXT = {
     faqEyebrow: 'Вопросы',
     faqH: 'Частые вопросы',
     faq: [
-      { q: 'Сколько стоит приглашение?', a: `«Заполню сам(а)» — от ${amt(DIY_FROM)}, приглашение вы заполняете сами. «Подготовит Siloona» — от ${amt(ASSISTED_FROM)}, мы готовим приглашение по вашим данным. Цена индивидуального дизайна зависит от идеи, её мы согласуем после заявки.` },
+      { q: 'Сколько стоит приглашение?', a: `Приглашение — от ${amt(DIY_FROM)}. Если не хотите заполнять сами, мы заполним его Вашими данными — +${amt(ASSISTED_EXTRA)}. Цену индивидуального дизайна согласуем после заявки.` },
       { q: 'Как оплатить?', a: 'После заказа мы свяжемся с вами в тот же день и уточним способ оплаты. После оплаты пришлём ссылку на приглашение.' },
       { q: 'Можно ли изменить приглашение после отправки?', a: 'Да. Напишите нам, и мы обновим приглашение. Ссылка останется прежней, поэтому отправлять её гостям заново не нужно.' },
       // { q: 'Как долго действует ссылка?', a: 'У ссылки нет ограничения по сроку: она работает и до события, и после него.' },
@@ -250,7 +239,7 @@ export const TEXT = {
       { q: 'Можно ли отправить приглашение через WhatsApp, Viber или Telegram?', a: 'Да. Приглашение — это ссылка, поэтому её можно отправить в любом мессенджере или сообщении.' },
     ],
     homeFaq: (custom) => [
-      { q: 'Сколько стоит приглашение?', a: `«Заполню сам(а)» — от ${amt(DIY_FROM)}, «Подготовит Siloona» — от ${amt(ASSISTED_FROM)}. Цену индивидуального дизайна согласуем после заявки.` },
+      { q: 'Сколько стоит приглашение?', a: `Приглашение — от ${amt(DIY_FROM)}. Если не хотите заполнять сами, мы заполним его Вашими данными — +${amt(ASSISTED_EXTRA)}. Цену индивидуального дизайна согласуем после заявки.` },
       { q: 'Как заказать?', a: 'Выберите приглашение, заполните данные и оформите заказ на сайте.' },
       { q: 'Что происходит после заказа?', a: 'В тот же день свяжемся, уточним оплату и пришлём ссылку на приглашение.' },
       { q: 'Сколько делается индивидуальный дизайн?', a: custom ? `${custom}.` : 'Срок согласуем при заказе.' },
@@ -304,11 +293,6 @@ export const TEXT = {
         cta: 'Choose a template',
       },
       {
-        name: 'Siloona prepares it',
-        items: ['Pick a design from the collection', 'We prepare the invitation with your details', 'We agree the details with you'],
-        cta: 'Choose a design',
-      },
-      {
         name: 'Custom design',
         items: ['A new design created just for your event', 'Or changes to a design you choose — colours, layout, details', 'We agree the price and timing after your request'],
         cta: 'Send a request',
@@ -316,7 +300,6 @@ export const TEXT = {
     ],
     tierPoints: [
       ['You fill it in, on the site', 'Your link the day you pay'],
-      ['We prepare it with your details', 'We agree the details with you'],
       ['A new design, or yours changed', 'Price and timing after your request'],
     ],
 
@@ -332,7 +315,7 @@ export const TEXT = {
     faqEyebrow: 'Questions',
     faqH: 'Frequently asked questions',
     faq: [
-      { q: 'How much does an invitation cost?', a: `“I’ll fill it in myself” starts at ${amt(DIY_FROM)} — you fill in the invitation yourself. “Siloona prepares it” starts at ${amt(ASSISTED_FROM)} — we prepare the invitation with your details. The price of a custom design depends on the idea; we agree it after your request.` },
+      { q: 'How much does an invitation cost?', a: `An invitation starts at ${amt(DIY_FROM)}. If you’d rather not fill it in yourself, we fill it in with your details for +${amt(ASSISTED_EXTRA)}. We agree the price of a custom design after your request.` },
       { q: 'How do I pay?', a: 'After you order, we’ll get in touch the same day to agree how you pay. Once paid, we send you the invitation link.' },
       { q: 'Can I change the invitation after sending it?', a: 'Yes. Write to us and we’ll update the invitation. The link stays the same, so there’s no need to send it to your guests again.' },
       // { q: 'How long does the link stay active?', a: 'The link has no time limit: it works before the event and after it.' },
@@ -344,7 +327,7 @@ export const TEXT = {
       { q: 'Can I send the invitation via WhatsApp, Viber or Telegram?', a: 'Yes. The invitation is a link, so you can send it through any app or message.' },
     ],
     homeFaq: (custom) => [
-      { q: 'How much does an invitation cost?', a: `“I’ll fill it in myself” starts at ${amt(DIY_FROM)}, “Siloona prepares it” at ${amt(ASSISTED_FROM)}. We agree the price of a custom design after your request.` },
+      { q: 'How much does an invitation cost?', a: `An invitation starts at ${amt(DIY_FROM)}. If you’d rather not fill it in yourself, we fill it in with your details for +${amt(ASSISTED_EXTRA)}. We agree the price of a custom design after your request.` },
       { q: 'How do I order?', a: 'Choose an invitation, fill in your details and place the order on the site.' },
       { q: 'What happens after I order?', a: 'We get in touch the same day, arrange payment and send the invitation link.' },
       { q: 'How long does a custom design take?', a: custom ? `${custom}.` : 'We agree the timing when you order.' },
@@ -500,7 +483,7 @@ function Faq({ items }) {
 
 // Lowest real price among the New Year designs on sale (prices.js).
 const NY_FROM = (() => {
-  const all = onSale.filter(isNewYearDesign).flatMap((d) => Object.values(d.pricing || {})).filter((v) => v != null)
+  const all = onSale.filter(isNewYearDesign).map((d) => d.pricing?.diy).filter((v) => v != null)
   return all.length ? Math.min(...all) : null
 })()
 
@@ -557,10 +540,9 @@ export default function Home() {
   const examples = EXAMPLE_IDS.map(byId).filter(Boolean)
   const tierPrices = [
     DIY_FROM != null ? t.from(amt(DIY_FROM)) : null,
-    ASSISTED_FROM != null ? t.from(amt(ASSISTED_FROM)) : null,
     CUSTOM_FROM != null ? t.from(amt(CUSTOM_FROM)) : t.customPrice,
   ]
-  const tierLinks = [to('/invitations'), to('/invitations'), CUSTOM_HASH]
+  const tierLinks = [to('/invitations'), CUSTOM_HASH]
   const faq = t.homeFaq(CUSTOM_TIME?.[lang] || null).filter((f) => !f.langs || INVITATION_LANGS_READY)
 
   return (
@@ -657,7 +639,7 @@ export default function Home() {
             {t.tiers.map((tier, i) => (
               <li key={tier.name}>
                 <h3>{tier.name}</h3>
-                {tierPrices[i] && <p className={`hm-tier-price${i === 2 && CUSTOM_FROM == null ? ' soft' : ''}`}>{tierPrices[i]}</p>}
+                {tierPrices[i] && <p className={`hm-tier-price${i === 1 && CUSTOM_FROM == null ? ' soft' : ''}`}>{tierPrices[i]}</p>}
                 <ul>{t.tierPoints[i].map((x) => <li key={x}>{x}</li>)}</ul>
                 {tierLinks[i].startsWith('#')
                   ? <a className="hm-link" href={tierLinks[i]}>{tier.cta} <Arrow /></a>

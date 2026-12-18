@@ -4,7 +4,7 @@ import { findDesign } from '../designCatalog'
 import { CATEGORY_LABELS_I18N, designName, designTitle, designType } from '../designI18n'
 import { DesignThumb } from '../DesignCard'
 import EclipseCard from '../EclipseCard'
-import PriceOptions from '../PriceOptions'
+import { formatPrice } from '../pricing'
 import { addonsFor, moodsOf, similarDesigns } from '../designFacts'
 import { defaultsFor, invitationLang, invitationLangs } from '../invitationDefaults'
 import { loadOverride } from '../invitations/shared/storage'
@@ -20,7 +20,7 @@ const TEXT = {
   hy: {
     back: 'Բոլոր հրավիրատոմսերը', notFound: 'Այս դիզայնը չի գտնվել։',
     live: 'Կենդանի դեմո', liveHint: 'Թերթեք հրավերը հենց այստեղ՝ ինչպես հյուրը կտեսնի հեռախոսում։',
-    full: 'Բացել ամբողջ էկրանով', zoom: 'Մեծացնել', digital: 'թվային հրավեր', choose: 'Պատվիրել', option: 'Ինչպես պատրաստել',
+    full: 'Բացել ամբողջ էկրանով', zoom: 'Մեծացնել', digital: 'թվային հրավեր', choose: 'Պատվիրել', price: 'Գինը',
     langs: 'Հրավերի լեզուները', included: 'Ներառված է', free: 'անվճար',
     addons: 'Կարելի է ավելացնել', addonsHint: 'Հավելումներն ընտրվում են պատվիրելիս։',
     how: 'Ինչպես է աշխատում', steps: ['Ընտրում եք տարբերակը՝ «Լրացնում եմ ինքս» կամ «Պատրաստում է Siloona-ն»։', 'Լրացնում եք անունները, ամսաթիվը, վայրերը և լուսանկարները։', 'Ստանում եք հրավերի հղումը և ուղարկում հյուրերին։'],
@@ -29,7 +29,7 @@ const TEXT = {
   ru: {
     back: 'Все приглашения', notFound: 'Этот дизайн не найден.',
     live: 'Живое демо', liveHint: 'Пролистайте приглашение прямо здесь — так его увидит гость на телефоне.',
-    full: 'Открыть на весь экран', zoom: 'Увеличить', digital: 'цифровое приглашение', choose: 'Заказать', option: 'Как подготовить',
+    full: 'Открыть на весь экран', zoom: 'Увеличить', digital: 'цифровое приглашение', choose: 'Заказать', price: 'Цена',
     langs: 'Языки приглашения', included: 'Включено', free: 'бесплатно',
     addons: 'Можно добавить', addonsHint: 'Дополнения выбираются при заказе.',
     how: 'Как это работает', steps: ['Выбираете вариант: «Заполню сам(а)» или «Подготовит Siloona».', 'Заполняете имена, дату, места и фотографии.', 'Получаете ссылку на приглашение и отправляете гостям.'],
@@ -38,7 +38,7 @@ const TEXT = {
   en: {
     back: 'All invitations', notFound: 'This design was not found.',
     live: 'Live demo', liveHint: 'Scroll the invitation right here — exactly as a guest will see it on their phone.',
-    full: 'Open full screen', zoom: 'Enlarge', digital: 'digital invitation', choose: 'Order', option: 'How it’s made',
+    full: 'Open full screen', zoom: 'Enlarge', digital: 'digital invitation', choose: 'Order', price: 'Price',
     langs: 'Invitation languages', included: 'Included', free: 'free',
     addons: 'You can add', addonsHint: 'Add-ons are chosen when you order.',
     how: 'How it works', steps: ['Pick an option: “I’ll fill it in myself” or “Siloona prepares it”.', 'Fill in the names, date, places and photos.', 'Get the invitation link and send it to your guests.'],
@@ -57,13 +57,11 @@ export default function DesignDetail() {
   const design = findDesign(id)
   // «Rouge · Հարսանիք · թվային հրավեր — Siloona»
   useSeo(design ? `${designName(design)} · ${designType(design, lang)} · ${t.digital} — Siloona` : null)
-  const [opt, setOpt] = useState('diy')
   // The order dialog. It opens from «Պատվիրել», or straight away when the
   // page is reached from an old /checkout link (?order=1&option=…).
   const [params, setParams] = useSearchParams()
   const [ordering, setOrdering] = useState(false)
   const [preset, setPreset] = useState(null)
-  const optTouched = useRef(false)
   const orderBtn = useRef(null)
   useEffect(() => {
     if (params.get('order') !== '1') return
@@ -137,7 +135,7 @@ export default function DesignDetail() {
   const langs = slug ? invitationLangs(slug) : ['hy']
   const addons = addonsFor(design.id)
   const included = addons.filter((a) => a.included)
-  const extras = addons.filter((a) => !a.included && (!a.options || a.options.includes(opt)))
+  const extras = addons.filter((a) => !a.included && (!a.options || a.options.includes('diy')))
   const moods = moodsOf(design.id)
   const similar = similarDesigns(design)
 
@@ -175,12 +173,10 @@ export default function DesignDetail() {
             <p className="dd-code">{design.code}</p>
 
             <div className="dd-order">
-              <p className="dd-label">{t.option}</p>
-              <div className="sil-catalog dd-prices">
-                <PriceOptions pricing={design.pricing} selected={opt} onSelect={(o) => { optTouched.current = true; setOpt(o) }} />
-              </div>
+              <p className="dd-label">{t.price}</p>
+              <p className="dd-price">{formatPrice(design.pricing?.diy, lang)}</p>
               <div className="dd-ctas">
-                <button ref={orderBtn} type="button" className="btn btn-primary" onClick={() => { setPreset(optTouched.current ? opt : null); setOrdering(true) }}>{t.choose} <span className="arr" aria-hidden="true">→</span></button>
+                <button ref={orderBtn} type="button" className="btn btn-primary" onClick={() => { setPreset(null); setOrdering(true) }}>{t.choose} <span className="arr" aria-hidden="true">→</span></button>
                 {design.previewRoute && <Link className="btn btn-ghost" to={to(design.previewRoute)}>{t.full}</Link>}
               </div>
             </div>

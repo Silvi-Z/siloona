@@ -17,7 +17,8 @@ export const GROUPS = [
 ]
 export const PRINT_INTEREST = 'print_interest'
 
-// The steps for a design + option: 'option', the non-empty groups, 'contact'.
+// The add-on groups for a design + option (the steps between «Ավելացնե՞լ
+// հավելումներ» and the contact details).
 export function questionGroups(designId, option) {
   const orderable = orderableAddons(designId, option).map((a) => a.id)
   const listed = new Set(GROUPS.flatMap((g) => g.addons))
@@ -31,15 +32,16 @@ export function questionGroups(designId, option) {
   }).filter((g) => g.questions.length)
 }
 
-// After the option comes one question, «Ավելացնե՞լ հավելումներ» ('extras'):
-// «Ոչ» (wantAddons false) goes straight to the contact details, «Այո»
-// (true) asks the add-on groups first. Not answered yet (null): the steps
-// end at the contact details, so the progress shows the short way. A
-// design with nothing to add skips the question.
+// The option is 'diy' unless «Լրացրեք մեր փոխարեն» is ticked ('assisted');
+// that box sits on the first step, 'extras', above its one question,
+// «Ավելացնե՞լ հավելումներ»: «Ոչ» (wantAddons false) goes straight to the
+// contact details, «Այո» (true) asks the add-on groups first. Not answered
+// yet (null): the steps end at the contact details, so the progress shows
+// the short way. A design with nothing to add has the box on the contact step.
 export function stepsFor(designId, option, wantAddons = null) {
   const groups = questionGroups(designId, option).map((g) => g.id)
-  if (!groups.length) return ['option', 'contact']
-  return ['option', 'extras', ...(wantAddons === true ? groups : []), 'contact']
+  if (!groups.length) return ['contact']
+  return ['extras', ...(wantAddons === true ? groups : []), 'contact']
 }
 
 // «Լրացուցիչ լեզու»: the languages offered — every invitation language
@@ -88,7 +90,6 @@ export function contactErrors({ name = '', phone = '', channel = '', consent = f
 
 // Whether «Շարունակել» / «Ուղարկել հայտը» can be pressed on a step.
 export function canContinue(step, state) {
-  if (step === 'option') return state.option === 'diy' || state.option === 'assisted'
   if (step === 'extras') return state.wantAddons === true || state.wantAddons === false
   if (step === 'contact') return Object.keys(contactErrors(state)).length === 0
   return true // add-on questions are optional

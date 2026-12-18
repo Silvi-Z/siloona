@@ -17,7 +17,7 @@
 .pr .pr-head .hm-h2{color:var(--ivory); font-size:clamp(34px,4.4vw,60px)}
 .pr-lede{margin-top:16px!important; color:rgba(247,243,236,.8); max-width:34em; font-size:18px}
 
-.pr-plans{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.6vw,22px)}
+.pr-plans{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,1.6vw,22px)}
 .pr-plan{display:flex; flex-direction:column; align-items:flex-start; padding:clamp(26px,2.6vw,40px); background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--burgundy)}
 .pr-plan-n{font-family:var(--serif); font-style:italic; font-size:16px; line-height:1; color:var(--burgundy)}
 .pr .pr-tier-h{margin-top:14px; font-family:var(--serif); font-weight:300; font-size:clamp(24px,2.3vw,30px); line-height:1.2}

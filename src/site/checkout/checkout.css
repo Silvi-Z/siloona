@@ -50,6 +50,8 @@
 @media (prefers-reduced-motion:reduce){.siloona-site .co-step-b{animation:none}}
 
 /* ---------- 01 options ---------- */
+.siloona-site .co-base{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:0 0 14px; font-size:14px; color:var(--ink-2)}
+.siloona-site .co-base b{font-family:var(--serif); font-weight:400; font-size:19px; color:var(--ink); white-space:nowrap}
 .siloona-site .co-options{display:grid; gap:12px}
 .siloona-site .co-opt{
   position:relative; display:block; padding:16px 18px 16px 46px; border:1px solid var(--line-2); border-radius:6px;

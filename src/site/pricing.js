@@ -7,18 +7,16 @@ export function formatPrice(v, lang = 'hy') {
   return v == null ? (TBD[lang] || TBD.hy) : `${v.toLocaleString('en-US').replace(/,/g, ' ')} ֏`
 }
 
-export const PRICE_LABELS = {
-  diy: { label: 'Լրացնում եմ ինքս' },
-  assisted: { label: 'Պատրաստում է Siloona-ն' },
+// «Լրացրեք մեր փոխարեն» — the one choice besides the design's own price:
+// Siloona fills the invitation in (option 'assisted', prices.js
+// ASSISTED_EXTRA on top). The order forms show it as a checkbox, the
+// prices page as a service next to the add-ons.
+const ASSISTED_I18N = {
+  hy: { name: 'Լրացրեք մեր փոխարեն', text: 'Մենք կլրացնենք հրավերը Ձեր տվյալներով և կուղարկենք ստուգելու։' },
+  ru: { name: 'Заполните за нас', text: 'Мы заполним приглашение Вашими данными и пришлём на проверку.' },
+  en: { name: 'Fill it in for us', text: 'We fill in the invitation with your details and send it to you to check.' },
 }
 
-const PRICE_LABELS_I18N = {
-  hy: PRICE_LABELS,
-  // same names as the checkout (checkout/checkoutApi.js optionInfo)
-  ru: { diy: { label: 'Заполню сам(а)' }, assisted: { label: 'Подготовит Siloona' } },
-  en: { diy: { label: 'I’ll fill it in myself' }, assisted: { label: 'Siloona prepares it' } },
-}
-
-export function priceLabels(lang = 'hy') {
-  return PRICE_LABELS_I18N[lang] || PRICE_LABELS
+export function assistedOption(lang = 'hy') {
+  return ASSISTED_I18N[lang] || ASSISTED_I18N.hy
 }
