@@ -20,17 +20,17 @@ const TEXT = {
   hy: {
     title: 'Տարոսիկների հարցում', items: 'Ապրանք', qty: 'Մոտավոր քանակ', date: 'Միջոցառման ամսաթիվ',
     optional: 'ոչ պարտադիր', send: 'Ուղարկել հարցումը',
-    done: (n) => `Շնորհակալություն, ${n}։ Նույն օրը կգրենք Ձեզ։`,
+    done: (n) => `Շնորհակալություն, ${n}։ Հնարավորինս շուտ կգրենք Ձեզ։`,
   },
   ru: {
     title: 'Запрос на бонбоньерки', items: 'Товар', qty: 'Примерное количество', date: 'Дата события',
     optional: 'необязательно', send: 'Отправить запрос',
-    done: (n) => `Спасибо, ${n}! Мы напишем Вам в тот же день.`,
+    done: (n) => `Спасибо, ${n}! Мы напишем Вам как можно скорее.`,
   },
   en: {
     title: 'Favors request', items: 'Item', qty: 'Rough quantity', date: 'Event date',
     optional: 'optional', send: 'Send the request',
-    done: (n) => `Thank you, ${n}. We’ll write to you the same day.`,
+    done: (n) => `Thank you, ${n}. We’ll write to you as soon as possible.`,
   },
 }
 

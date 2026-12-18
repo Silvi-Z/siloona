@@ -298,6 +298,13 @@
 .siloona-site .co-link button{flex:none; border:0; background:var(--ink); color:var(--cream); border-radius:999px; padding:9px 16px; font-size:13px; font-weight:600}
 .siloona-site .co-share-btns{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px}
 .siloona-site .co-share-btns .btn{padding:10px 18px; font-size:13.5px}
+/* the customer changes the link's part with the names */
+.siloona-site .co-link-change{display:inline-block; margin-top:10px; padding:4px 2px; border:0; background:none; font:inherit; font-size:13px; color:var(--violet); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.siloona-site .co-link-pre{flex:none; font-size:14px; color:var(--muted)}
+.siloona-site .co-link-edit .co-link input{flex:1; min-width:0; border:0; background:transparent; padding:9px 0; font:inherit; font-size:14px; color:var(--ink); outline:none}
+.siloona-site .co-link-edit .co-link:focus-within{border-color:var(--violet)}
+.siloona-site .co-link-note{font-size:12.5px; color:var(--muted); margin:8px 0 0; line-height:1.5}
+.siloona-site .co-link-note.bad{color:var(--violet)}
 .siloona-site .co-share-note{font-size:12.5px; color:var(--muted); margin:14px auto 0; max-width:44ch; line-height:1.55}
 @media (min-width:640px){ .siloona-site .co-share{padding:28px 28px 22px} }
 
@@ -514,3 +521,28 @@
 }
 .siloona-site .co-dash-btn:hover{background:#fff; color:var(--violet)}
 @media (max-width:640px){ .siloona-site .co-dash-btn{display:flex; width:100%} }
+
+/* The order page with the invitation's preview: on wide screens the phone
+   stays on the left, everything else beside it, so nothing waits below it */
+@media (min-width:960px){
+  .siloona-site .co-result:has(.co-card-side){padding:28px 0 40px}
+  .siloona-site .co-card.co-card-side{
+    max-width:1000px; display:grid; grid-template-columns:250px minmax(0,1fr); column-gap:48px; align-items:start;
+    padding:28px 40px;
+  }
+  .siloona-site .co-card-side > *{grid-column:2}
+  .siloona-site .co-card-side > .co-preview{grid-column:1; grid-row:1 / span 30; margin:0; position:sticky; top:100px}
+  /* compact, so the whole section fits on one screen */
+  .siloona-site .co-card-side .co-preview .eyebrow{margin-bottom:10px}
+  .siloona-site .co-card-side .co-preview-phone{width:250px; padding:9px; border-radius:30px}
+  .siloona-site .co-card-side .co-mark{width:40px; height:40px; margin-bottom:10px}
+  .siloona-site .co-card-side .co-mark svg{width:40px; height:40px}
+  .siloona-site .co-card-side h1{font-size:2rem; margin-bottom:6px}
+  .siloona-site .co-card-side .co-dash{margin-top:18px; padding:18px 24px}
+  .siloona-site .co-card-side .co-dash h2{font-size:20px; margin-bottom:6px}
+  .siloona-site .co-card-side .co-dash p:not(.eyebrow){margin-bottom:14px; font-size:13.5px; line-height:1.5}
+  .siloona-site .co-card-side .co-dash-btn{padding:11px 26px; font-size:14px}
+  .siloona-site .co-card-side .co-share{margin-top:14px; padding:18px 24px 16px}
+  .siloona-site .co-card-side .co-share h2{font-size:19px; margin-bottom:12px}
+  .siloona-site .co-card-side .co-share-btns{margin-top:10px}
+}

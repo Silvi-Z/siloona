@@ -12,6 +12,7 @@ import { eventDesignContent, designSections } from '../data/designPrefill';
 import { getByPath } from '../../site/invitations/shared/pathUtils';
 import * as actions from '../data/actions';
 import { openPublicPreview } from '../modals/PublicPreviewModal';
+import { canChangeLink, openChangeLink } from '../modals/ChangeLinkModal';
 import { NOT_LINKED, hasFeature, linkedOrder } from '../data/orderLinks';
 import { ADDONS, addonApplies, addonText } from '../../site/addons';
 import { CONTACTS } from '../../site/contacts';
@@ -32,7 +33,8 @@ export default function Invitation() {
     <div className="two inv-layout">
       <SelectedInvitation dash={dash} ev={ev} focus={focus} />
       <div>
-        <PublishPanel dash={dash} ev={ev} design={design} />
+        {/* keyed by the link: the share text starts again with a changed link */}
+        <PublishPanel key={invUrl(ev)} dash={dash} ev={ev} design={design} />
         <AddonsPanel ev={ev} />
         <InvitationEditor dash={dash} ev={ev} design={design} onFocus={setFocus} />
       </div>
@@ -83,6 +85,7 @@ function PublishPanel({ dash, ev, design }) {
         <div className="url pub-url">
           <span className="mono" style={{ flex: 1 }}>https://{invUrl(ev)}</span>
           <button className="btn sm" onClick={() => copy(`https://${invUrl(ev)}`, 'Հղումը պատճենվեց')}><Icon name="copy" /> Պատճենել</button>
+          {canChangeLink(ev) && <button className="btn sm" onClick={() => openChangeLink(dash, ev)}><Icon name="edit" /> Փոխել</button>}
           <button className="btn sm" onClick={() => openPublicPreview(dash, ev)}><Icon name="ext" /> Բացել</button>
         </div>
         <div className="pub-row">

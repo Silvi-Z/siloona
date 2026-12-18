@@ -1,7 +1,7 @@
 import { allow, bearerToken, getQuery, handler, readBody, sendJson } from '../_lib/http.js'
 import { getStore } from '../_lib/store.js'
 import { rateLimit } from '../_lib/guestLinks.js'
-import { customerView, invitationForOrder, loadOrderForCustomer, saveRsvpQuestions, settleOpenAttempts } from '../_lib/orders.js'
+import { customerView, invitationForOrder, loadOrderForCustomer, saveInvitationLink, saveRsvpQuestions, settleOpenAttempts } from '../_lib/orders.js'
 import { claimOrder, signUpWithOrder } from '../_lib/orderEvents.js'
 import { coupleWishes } from '../_lib/wishes.js'
 import { saveThankYou } from '../_lib/thankYou.js'
@@ -29,6 +29,8 @@ export default handler(async (req, res) => {
     }
     // «Լրացուցիչ հարց RSVP-ում»: the couple's questions (orders.js saveRsvpQuestions)
     if (body.action === 'rsvp_questions') return sendJson(res, 200, await saveRsvpQuestions(store, body))
+    // the invitation's link with the names, changed by the customer (orders.js)
+    if (body.action === 'set_link') return sendJson(res, 200, await saveInvitationLink(store, body))
     // «Մաղթանքների գիրք»: the couple's own page (wishes.js)
     if (['wishes', 'wish_hide', 'wishes_close'].includes(body.action)) return sendJson(res, 200, await coupleWishes(store, body))
     // «Շնորհակալական էջ» (thankYou.js)
@@ -58,5 +60,14 @@ export default handler(async (req, res) => {
   const invitation = await invitationForOrder(store, order)
   // the guests' answers so far, for the customer's order page
   if (invitation && store.listRsvps) invitation.rsvps = await store.listRsvps(invitation.id)
-  sendJson(res, 200, customerView(order, txs, invitation))
+  const view = customerView(order, txs, invitation)
+  // the link with the names: the invitation's own (invitation-slugs.sql), or
+  // the linked dashboard event's (/i/ani-aram-3f9a, its nameLink); else the code
+  if (view.invitationCode && invitation?.slug) view.invitationLink = invitation.slug
+  else if (view.invitationCode && order.event_id && store.getEventBySlug) {
+    const ev = await store.getEventBySlug(order.event_id).catch(() => null)
+    const slug = ev?.data?.inv?.slug
+    if (slug && slug !== ev.id && !/^(event-|patver-\d)/.test(slug) && /^[a-z0-9-]{3,80}$/.test(slug)) view.invitationLink = slug
+  }
+  sendJson(res, 200, view)
 })

@@ -108,7 +108,7 @@ export const TEXT = {
     tiers: [
       {
         name: 'Լրացնում եմ ինքս',
-        items: ['Ընտրում եք դիզայնը հավաքածուից', 'Անունները, ամսաթիվը, վայրը և տեքստը լրացնում եք ինքներդ՝ կայքում', 'Հղումը ստանում եք վճարումից հետո՝ նույն օրը'],
+        items: ['Ընտրում եք դիզայնը հավաքածուից', 'Անունները, ամսաթիվը, վայրը և տեքստը լրացնում եք ինքներդ՝ կայքում', 'Հղումը ստանում եք վճարումից հետո՝ հնարավորինս շուտ'],
         cta: 'Ընտրել ձևանմուշ',
       },
       {
@@ -137,7 +137,7 @@ export const TEXT = {
     faqH: 'Հաճախակի տրվող հարցեր',
     faq: [
       { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Հրավերը՝ սկսած ${amt(DIY_FROM)}։ Եթե չեք ուզում ինքներդ լրացնել, մենք կլրացնենք Ձեր տվյալներով՝ +${amt(ASSISTED_EXTRA)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
-      { q: 'Ինչպե՞ս վճարել', a: 'Պատվերը ուղարկելուց հետո մենք կկապվենք ձեզ հետ նույն օրը և կճշտենք վճարման եղանակը։ Վճարումից հետո կուղարկենք հրավերի հղումը։' },
+      { q: 'Ինչպե՞ս վճարել', a: 'Պատվերը ուղարկելուց հետո մենք կկապվենք ձեզ հետ հնարավորինս շուտ և կճշտենք վճարման եղանակը։ Վճարումից հետո կուղարկենք հրավերի հղումը։' },
       { q: 'Կարո՞ղ եմ փոփոխել հրավերը ուղարկելուց հետո', a: 'Այո։ Գրեք մեզ, և մենք կթարմացնենք հրավերը։ Հղումը կմնա նույնը, ուստի հյուրերին նորից ուղարկել պետք չէ։' },
       // { q: 'Որքա՞ն ժամանակ է հղումն ակտիվ', a: 'Հղումը ժամկետային սահմանափակում չունի․ այն գործում է թե՛ միջոցառումից առաջ, թե՛ դրանից հետո։' },
       { q: 'Կարո՞ղ եմ ավելացնել երաժշտություն, լուսանկարներ, քարտեզ', a: 'Քարտեզի հղումը կա բոլոր հրավերներում՝ հյուրը մեկ սեղմումով բացում է ճանապարհը։ Լուսանկարներ կարելի է ավելացնել այն դիզայններում, որոնք դրանք նախատեսում են։ Որոշ դիզայններ ունեն երաժշտություն, որը հյուրը միացնում է մեկ սեղմումով, իսկ մյուսներում այն կարող ենք քննարկել անհատական դիզայնի դեպքում։' },
@@ -153,7 +153,7 @@ export const TEXT = {
     homeFaq: (custom) => [
       { q: 'Որքա՞ն արժե հրավիրատոմսը', a: `Հրավերը՝ սկսած ${amt(DIY_FROM)}։ Եթե չեք ուզում ինքներդ լրացնել, մենք կլրացնենք Ձեր տվյալներով՝ +${amt(ASSISTED_EXTRA)}։ Անհատական դիզայնի գինը համաձայնեցնում ենք հայտից հետո։` },
       { q: 'Ինչպե՞ս պատվիրել', a: 'Ընտրեք հրավիրատոմսը, լրացրեք տվյալները և ձևակերպեք պատվերը կայքում։' },
-      { q: 'Ի՞նչ է լինում պատվերից հետո', a: 'Նույն օրը կկապվենք, կճշտենք վճարումը և կուղարկենք հրավերի հղումը։' },
+      { q: 'Ի՞նչ է լինում պատվերից հետո', a: 'Հնարավորինս շուտ կկապվենք, կճշտենք վճարումը և կուղարկենք հրավերի հղումը։' },
       { q: 'Որքա՞ն է տևում անհատական դիզայնը', a: custom ? `${custom}։` : 'Ժամկետը համաձայնեցնում ենք պատվերի ժամանակ։' },
       { q: 'Կարո՞ղ եմ անհատականացնել հրավերը', a: 'Այո, անունները, ամսաթիվը, վայրը և տեքստը փոխում եք ինքներդ։ Կարող ենք փոխել նաև գույներն ու կառուցվածքը կամ ստեղծել նոր դիզայն։' },
       { q: 'Կարո՞ղ եմ փոփոխել ուղարկելուց հետո', a: 'Այո, գրեք մեզ։ Հղումը մնում է նույնը։' },
@@ -201,7 +201,7 @@ export const TEXT = {
     tiers: [
       {
         name: 'Заполню сам(а)',
-        items: ['Выбираете дизайн из коллекции', 'Имена, дату, место и текст заполняете сами — прямо на сайте', 'Ссылку получаете после оплаты — в тот же день'],
+        items: ['Выбираете дизайн из коллекции', 'Имена, дату, место и текст заполняете сами — прямо на сайте', 'Ссылку получаете после оплаты — как можно скорее'],
         cta: 'Выбрать шаблон',
       },
       {
@@ -228,7 +228,7 @@ export const TEXT = {
     faqH: 'Частые вопросы',
     faq: [
       { q: 'Сколько стоит приглашение?', a: `Приглашение — от ${amt(DIY_FROM)}. Если не хотите заполнять сами, мы заполним его Вашими данными — +${amt(ASSISTED_EXTRA)}. Цену индивидуального дизайна согласуем после заявки.` },
-      { q: 'Как оплатить?', a: 'После заказа мы свяжемся с вами в тот же день и уточним способ оплаты. После оплаты пришлём ссылку на приглашение.' },
+      { q: 'Как оплатить?', a: 'После заказа мы свяжемся с вами как можно скорее и уточним способ оплаты. После оплаты пришлём ссылку на приглашение.' },
       { q: 'Можно ли изменить приглашение после отправки?', a: 'Да. Напишите нам, и мы обновим приглашение. Ссылка останется прежней, поэтому отправлять её гостям заново не нужно.' },
       // { q: 'Как долго действует ссылка?', a: 'У ссылки нет ограничения по сроку: она работает и до события, и после него.' },
       { q: 'Можно ли добавить музыку, фотографии, карту?', a: 'Ссылка на карту есть во всех приглашениях — гость открывает маршрут одним нажатием. Фотографии можно добавить в дизайнах, где они предусмотрены. В некоторых дизайнах есть музыка, которую гость включает одним нажатием, а для остальных её можно обсудить в индивидуальном дизайне.' },
@@ -241,7 +241,7 @@ export const TEXT = {
     homeFaq: (custom) => [
       { q: 'Сколько стоит приглашение?', a: `Приглашение — от ${amt(DIY_FROM)}. Если не хотите заполнять сами, мы заполним его Вашими данными — +${amt(ASSISTED_EXTRA)}. Цену индивидуального дизайна согласуем после заявки.` },
       { q: 'Как заказать?', a: 'Выберите приглашение, заполните данные и оформите заказ на сайте.' },
-      { q: 'Что происходит после заказа?', a: 'В тот же день свяжемся, уточним оплату и пришлём ссылку на приглашение.' },
+      { q: 'Что происходит после заказа?', a: 'Как можно скорее свяжемся, уточним оплату и пришлём ссылку на приглашение.' },
       { q: 'Сколько делается индивидуальный дизайн?', a: custom ? `${custom}.` : 'Срок согласуем при заказе.' },
       { q: 'Можно ли персонализировать приглашение?', a: 'Да, имена, дату, место и текст вы меняете сами. Можем изменить и цвета, и структуру или создать новый дизайн.' },
       { q: 'Можно ли изменить после отправки?', a: 'Да, напишите нам. Ссылка останется прежней.' },
@@ -289,7 +289,7 @@ export const TEXT = {
     tiers: [
       {
         name: 'I’ll fill it in myself',
-        items: ['Pick a design from the collection', 'Fill in the names, date, venue and text yourself, right on the site', 'Get your link after payment — the same day'],
+        items: ['Pick a design from the collection', 'Fill in the names, date, venue and text yourself, right on the site', 'Get your link after payment — as soon as possible'],
         cta: 'Choose a template',
       },
       {
@@ -316,7 +316,7 @@ export const TEXT = {
     faqH: 'Frequently asked questions',
     faq: [
       { q: 'How much does an invitation cost?', a: `An invitation starts at ${amt(DIY_FROM)}. If you’d rather not fill it in yourself, we fill it in with your details for +${amt(ASSISTED_EXTRA)}. We agree the price of a custom design after your request.` },
-      { q: 'How do I pay?', a: 'After you order, we’ll get in touch the same day to agree how you pay. Once paid, we send you the invitation link.' },
+      { q: 'How do I pay?', a: 'After you order, we’ll get in touch as soon as possible to agree how you pay. Once paid, we send you the invitation link.' },
       { q: 'Can I change the invitation after sending it?', a: 'Yes. Write to us and we’ll update the invitation. The link stays the same, so there’s no need to send it to your guests again.' },
       // { q: 'How long does the link stay active?', a: 'The link has no time limit: it works before the event and after it.' },
       { q: 'Can I add music, photos or a map?', a: 'Every invitation has a map link, so guests open directions with one tap. Photos can be added in the designs made for them. Some designs have music guests turn on with one tap; for the others, we can discuss it as a custom design.' },
@@ -329,7 +329,7 @@ export const TEXT = {
     homeFaq: (custom) => [
       { q: 'How much does an invitation cost?', a: `An invitation starts at ${amt(DIY_FROM)}. If you’d rather not fill it in yourself, we fill it in with your details for +${amt(ASSISTED_EXTRA)}. We agree the price of a custom design after your request.` },
       { q: 'How do I order?', a: 'Choose an invitation, fill in your details and place the order on the site.' },
-      { q: 'What happens after I order?', a: 'We get in touch the same day, arrange payment and send the invitation link.' },
+      { q: 'What happens after I order?', a: 'We get in touch as soon as possible, arrange payment and send the invitation link.' },
       { q: 'How long does a custom design take?', a: custom ? `${custom}.` : 'We agree the timing when you order.' },
       { q: 'Can I personalize the invitation?', a: 'Yes, you change the names, date, venue and text yourself. We can also change colours and layout, or create a new design.' },
       { q: 'Can I change it after sending?', a: 'Yes, write to us. The link stays the same.' },

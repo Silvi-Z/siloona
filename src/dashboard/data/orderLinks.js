@@ -49,6 +49,8 @@ async function loadQuestions(eventId) {
     if (Array.isArray(data?.features)) l.features = data.features;
     // the paid invitation's short code: guests' links use it (selectors.js invUrl)
     if (/^[0-9a-f]{12}$/.test(data?.invitationCode || '')) l.code = data.invitationCode;
+    // …and its link with the names, when it has one (siloona.am/i/anna-aram-7k2p)
+    if (/^[a-z0-9-]{3,80}$/.test(data?.invitationLink || '')) l.link = data.invitationLink;
   } catch { /* offline: the answers show without their questions */ }
 }
 export const questionsOf = (ev) => (ev ? QUESTIONS.get(ev.id) || [] : []);

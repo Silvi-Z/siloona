@@ -78,7 +78,7 @@ function OrderCard({ o }) {
   // a payment left on the bank's page (none going on now) is simply unpaid
   const ps = d.paymentStatus === 'pending' && !d.payingNow ? 'unpaid' : d.paymentStatus
   const [label, tone] = d.amount == null && ps === 'unpaid' ? [t.priceTbd, 'wait'] : TONE[ps] ? [t.status[ps], TONE[ps]] : [ps, 'muted']
-  const link = d.invitationCode && design?.previewSlug ? `${window.location.origin}/i/${d.invitationCode}` : null
+  const link = d.invitationCode && design?.previewSlug ? `${window.location.origin}/i/${d.invitationLink || d.invitationCode}` : null
   const coming = (d.rsvps || []).filter((r) => r.status === 'confirmed')
   const people = coming.reduce((n, r) => n + 1 + (r.plus || 0), 0)
   const [copied, setCopied] = useState(false)

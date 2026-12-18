@@ -31,6 +31,18 @@ test('the link carries the couple’s or the celebrant’s names, set once', () 
   // an old local event («event-…») gets one too; no names → none
   assert.equal(m.nameLink(ev({ inv: { slug: 'event-x' } })), true)
   assert.equal(m.nameLink(ev({ person1: null, person2: null, title: '' })), false)
+  // the claimed order's placeholder title is not a name; a link made from it
+  // earlier («patver-1048-…») gives way to the names once they're filled in
+  assert.equal(m.nameLink(ev({ person1: null, person2: null, title: 'Պատվեր №1048' })), false)
+  const o = ev({ inv: { slug: 'patver-1048-e179' } })
+  m.LINKS.set(o.id, { live: true, code: '0123456789ab' })
+  assert.equal(m.invUrl(o), 'www.siloona.am/i/0123456789ab')
+  assert.equal(m.nameLink(o), true)
+  assert.equal(o.inv.slug, 'anna-aram-a1b2')
+  // the paid invitation's own link with the names (set from the order, or by
+  // Siloona) is the one shown
+  m.LINKS.set(o.id, { live: true, code: '0123456789ab', link: 'anna-aram-2027' })
+  assert.equal(m.invUrl(o), 'www.siloona.am/i/anna-aram-2027')
 })
 
 test('the guest list as a real, formatted Excel file', async () => {

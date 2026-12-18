@@ -19,7 +19,7 @@
 .om-overlay :focus-visible{outline:2px solid var(--om-burgundy); outline-offset:2px}
 
 .om{
-  width:100%; max-width:560px; max-height:min(760px,calc(100vh - 48px)); background:var(--om-paper);
+  width:100%; max-width:560px; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); background:var(--om-paper);
   display:flex; flex-direction:column; box-shadow:0 30px 80px -30px rgba(25,23,22,.45);
   animation:om-rise .35s cubic-bezier(.2,.7,.2,1) both;
 }
@@ -43,21 +43,24 @@
 .om-step{padding:10px 22px 0!important; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--om-muted)}
 
 /* body */
-.om-body{padding:8px 22px 24px; overflow-y:auto; flex:1; overscroll-behavior:contain}
+/* no scrollbar: the steps are short enough to fit; on a very short screen
+   the content still scrolls by wheel or touch */
+.om-body{padding:6px 22px 18px; overflow-y:auto; flex:1; overscroll-behavior:contain; scrollbar-width:none}
+.om-body::-webkit-scrollbar{display:none}
 .om-q-title{font-family:var(--om-serif); font-weight:300; font-size:27px; line-height:1.25; margin:6px 0!important; color:var(--om-ink)}
-.om-hint{font-size:13.5px; color:var(--om-muted); line-height:1.6; margin-bottom:18px!important}
+.om-hint{font-size:13.5px; color:var(--om-muted); line-height:1.6; margin-bottom:14px!important}
 .om-gap{height:12px}
 
 /* step 1: the price and the «Լրացրեք մեր փոխարեն» box, then the option cards */
-.om-order{margin:6px 0 26px; padding-bottom:22px; border-bottom:1px solid var(--om-line)}
+.om-order{margin:2px 0 18px; padding-bottom:16px; border-bottom:1px solid var(--om-line)}
 .om-order-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:14px; color:var(--om-muted)}
 .om-order-row b{font-family:var(--om-serif); font-weight:400; font-size:20px; color:var(--om-ink); white-space:nowrap}
-.om-order .om-draft{margin:4px 0 14px!important}
+.om-order .om-draft{margin:4px 0 12px!important}
 .om-fill .om-radio{border-radius:3px}
 .om-fill.sel .om-radio{background:var(--om-burgundy); border-color:var(--om-burgundy)}
 .om-fill.sel .om-radio::after{inset:auto; left:5.5px; top:2px; width:5px; height:9px; border-radius:0; background:none; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
 .om-opts{display:grid; gap:10px}
-.om-opt{display:flex; gap:14px; align-items:flex-start; padding:16px; border:1px solid var(--om-line); cursor:pointer; transition:border-color .2s,background .2s}
+.om-opt{display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border:1px solid var(--om-line); cursor:pointer; transition:border-color .2s,background .2s}
 .om-opt:hover{border-color:rgba(143,16,40,.35)}
 .om-opt.sel{border-color:var(--om-burgundy); background:rgba(143,16,40,.035)}
 .om-opt input,.om-chips input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
@@ -143,7 +146,7 @@
 /* phones: a bottom sheet */
 @media (max-width:760px){
   .om-overlay{padding:0; align-items:flex-end}
-  .om{max-width:none; max-height:92vh; border-radius:18px 18px 0 0; animation-name:om-sheet}
+  .om{max-width:none; max-height:94vh; max-height:94dvh; border-radius:18px 18px 0 0; animation-name:om-sheet}
   .om-q-title{font-size:23px}
   .om-q-row{flex-direction:column; gap:10px}
   .om-foot{gap:8px; padding:12px 16px calc(12px + env(safe-area-inset-bottom))}

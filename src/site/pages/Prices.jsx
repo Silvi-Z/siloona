@@ -106,6 +106,19 @@ export default function Prices() {
   // «from» on its own line above the figure, so the figure reads first
   const fromWord = h.from('').trim()
   const fill = assistedOption(lang)
+  const addonRow = (a) => {
+    const price = addonPrice(a.id)
+    const only = a.options?.length === 1 && a.options[0] === 'assisted' ? t.onlyFor(fill.name) : null
+    return (
+      <li key={a.id} className="pr-add">
+        <div className="pr-add-t">
+          <h3>{addonName(a, lang)}</h3>
+          <p>{addonText(a, lang)}{only && <span className="pr-add-only"> · {only}</span>}</p>
+        </div>
+        <p className="pr-add-p">{price === 0 || a.included ? <em>{t.included}</em> : <>+{amt(price)}</>}</p>
+      </li>
+    )
+  }
 
   return (
     <main className="hm pr">
@@ -168,7 +181,9 @@ export default function Prices() {
             <h2 className="hm-h2" id="pr-add-h">{t.addH}</h2>
           </Reveal>
           <Reveal as="ul" className="pr-add-list">
-            {/* «Լրացրեք մեր փոխարեն» (option 'assisted') — a service, listed with the add-ons */}
+            {/* what every invitation already includes comes first, then
+                «Լրացրեք մեր փոխարեն» (option 'assisted', a service), then the paid add-ons */}
+            {offeredAddons().filter((a) => a.included || addonPrice(a.id) === 0).map(addonRow)}
             <li className="pr-add">
               <div className="pr-add-t">
                 <h3>{fill.name}</h3>
@@ -176,19 +191,7 @@ export default function Prices() {
               </div>
               <p className="pr-add-p">+{amt(ASSISTED_EXTRA)}</p>
             </li>
-            {offeredAddons().map((a) => {
-              const price = addonPrice(a.id)
-              const only = a.options?.length === 1 && a.options[0] === 'assisted' ? t.onlyFor(fill.name) : null
-              return (
-                <li key={a.id} className="pr-add">
-                  <div className="pr-add-t">
-                    <h3>{addonName(a, lang)}</h3>
-                    <p>{addonText(a, lang)}{only && <span className="pr-add-only"> · {only}</span>}</p>
-                  </div>
-                  <p className="pr-add-p">{price === 0 || a.included ? <em>{t.included}</em> : <>+{amt(price)}</>}</p>
-                </li>
-              )
-            })}
+            {offeredAddons().filter((a) => !(a.included || addonPrice(a.id) === 0)).map(addonRow)}
           </Reveal>
           <p className="pr-note">{t.addNote}</p>
         </div>

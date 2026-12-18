@@ -1540,6 +1540,55 @@ test('a link with the names opens the paid invitation behind the event', async (
   assert.equal((await call('GET', `/api/invitations?code=${code}`)).json.code, undefined)
 })
 
+// siloona.am/i/anna-aram-7k2p: a paid invitation's own link with the names,
+// set from the order when it is paid (invitation-slugs.sql); Siloona can
+// change it; the code keeps working.
+test('a paid invitation gets a link with the names, and the admin can change it', async () => {
+  const o = await newOrder({ designId: 'wd-cherry', customization: { names: 'Աննա & Արամ', eventDate: '2027-06-12', venue: 'Երևան' } })
+  assert.equal((await status(o)).json.invitationLink, undefined, 'nothing before payment')
+  await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: o.orderId, action: 'manual_payment', method: 'cash', reference: `L-${o.orderNumber}` } })
+  const page = (await status(o)).json
+  assert.match(page.invitationLink, /^anna-aram-[a-z2-9]{4}$/)
+  // the link and the code open the same invitation; the page is told the code
+  const byName = await call('GET', `/api/invitations?code=${page.invitationLink}`)
+  assert.equal(byName.status, 200, byName.text)
+  assert.equal(byName.json.code, page.invitationCode)
+  assert.equal((await call('GET', `/api/invitations?code=${page.invitationCode}`)).status, 200)
+  // a guest's personal link with the names opens too (the general page for an unknown token)
+  assert.equal((await call('GET', `/api/invitations?code=${page.invitationLink}&t=unknowntoken`)).status, 200)
+  assert.equal((await status(o)).json.invitationLink, page.invitationLink, 'set once, never changes by itself')
+
+  const set = (slug, token = USERS.admin.token, orderId = o.orderId) => call('POST', '/api/admin/orders', { token, body: { orderId, action: 'set_link', slug } })
+  assert.equal((await set('anna-aram-2027', USERS.customer.token)).status, 403)
+  for (const bad of ['ab', 'Anna Aram', 'anna--aram', '-anna', 'ffffffffffff', 'a'.repeat(61), 'աննա']) assert.equal((await set(bad)).status, 422, bad)
+  const r = await set('Anna-Aram-2027')
+  assert.equal(r.status, 200, r.text)
+  assert.equal(r.json.slug, 'anna-aram-2027')
+  assert.equal((await status(o)).json.invitationLink, 'anna-aram-2027')
+  assert.equal((await call('GET', '/api/invitations?code=anna-aram-2027')).json.code, page.invitationCode)
+  assert.equal((await call('GET', `/api/invitations?code=${page.invitationLink}`)).status, 404, 'the old link is gone')
+  // another invitation can't take it
+  const other = await newOrder({ designId: 'wd-cherry', customization: { names: 'Աննա & Արամ', eventDate: '2027-07-01' } })
+  await call('POST', '/api/admin/orders', { token: USERS.admin.token, body: { orderId: other.orderId, action: 'manual_payment', method: 'cash', reference: `L2-${other.orderNumber}` } })
+  const second = (await status(other)).json.invitationLink
+  assert.match(second, /^anna-aram-[a-z2-9]{4}$/)
+  assert.notEqual(second, page.invitationLink)
+  assert.equal((await set('anna-aram-2027', USERS.admin.token, other.orderId)).status, 409)
+
+  // the customer changes it too, on their order page (the order's link is the key)
+  const mine = (slug, t = other.token) => call('POST', '/api/orders/status', { body: { action: 'set_link', id: other.orderId, t, slug } })
+  assert.equal((await mine('lilit-aram', 'wrong-token')).status, 404)
+  assert.equal((await mine('Լիլիթ')).status, 422)
+  assert.equal((await mine('anna-aram-2027')).status, 409, 'taken by the first one')
+  const own = await mine('anna-ev-aram')
+  assert.equal(own.status, 200, own.text)
+  assert.equal((await status(other)).json.invitationLink, 'anna-ev-aram')
+  assert.equal((await call('GET', '/api/invitations?code=anna-ev-aram')).json.code, (await status(other)).json.invitationCode)
+  // not before payment
+  const unpaid = await newOrder({ designId: 'wd-cherry', customization: { names: 'Լիլիթ', eventDate: '2027-08-01' } })
+  assert.equal((await call('POST', '/api/orders/status', { body: { action: 'set_link', id: unpaid.orderId, t: unpaid.token, slug: 'lilit-2027' } })).status, 409)
+})
+
 // «Ծանուցումներ Telegram-ով»: the dashboard's link → «Start» in the bot →
 // each guest answer reaches the couple's chat; /stop ends it.
 test('the couple links Telegram and hears about each new answer', async () => {

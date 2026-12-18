@@ -73,7 +73,11 @@ const ORDER_CODE = /^[0-9a-f]{12}$/
 // invitation behind that event, so the link opens exactly what the code
 // opens (published event or not). null: no such event or no paid order.
 export async function codeForSlug(store, slug) {
-  if (!SLUG.test(slug || '') || ORDER_CODE.test(slug) || !store.getEventBySlug) return null
+  if (!SLUG.test(slug || '') || ORDER_CODE.test(slug)) return null
+  // the paid invitation's own link with the names (invitation-slugs.sql)
+  const own = store.getInvitationBySlug ? await store.getInvitationBySlug(slug) : null
+  if (own?.code && ORDER_CODE.test(own.code)) return own.code
+  if (!store.getEventBySlug) return null
   const row = await store.getEventBySlug(slug)
   const order = row ? await liveOrderForEvent(store, row.id) : null
   const inv = order ? await store.getInvitationByOrder(order.id) : null

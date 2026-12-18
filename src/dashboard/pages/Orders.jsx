@@ -13,6 +13,7 @@ import { pricesFor } from '../../site/prices';
 import { ADDONS, addonApplies, addonName } from '../../site/addons';
 import { CUSTOM_DESIGN_ID, CUSTOM_DESIGN_LABEL, CUSTOM_EVENT_TYPES, CUSTOM_KINDS } from '../../site/customRequest';
 import { FAVORS_REQUEST_ID } from '../../site/favors';
+import { LINK_RULE, isLinkSlug } from '../../site/nameSlug';
 import TimeSelect from '../../site/invitations/shared/TimeSelect';
 import { detailGroups, detailValue, namesFromDetails, venueFromDetails } from '../../site/invitationDetails';
 
@@ -59,7 +60,7 @@ const EVENT_KIND = {
   amount_mismatch_needs_review: 'Գումարը չի համապատասխանում — ստուգեք', duplicate_payment_needs_refund: 'Կրկնակի վճարում — անհրաժեշտ է վերադարձ',
   verify_error: 'Բանկի հետ ստուգումը չհաջողվեց', verified: 'Ստուգվեց բանկում', arca_callback: 'ArCa ծանուցում',
   return_order_id_mismatch: 'Վերադարձի հղումը չի համապատասխանում', refund_failed: 'Վերադարձը մերժվեց',
-  order_status: 'Կարգավիճակը փոխվեց', details_updated: 'Հրավերի տվյալները թարմացվեցին', transaction_reused: 'Idram գործարքը կրկին օգտագործվեց (մերժվեց)', amount_set: 'Գինը սահմանվեց', features_updated: 'Հրավերի հավելումները փոխվեցին',
+  order_status: 'Կարգավիճակը փոխվեց', details_updated: 'Հրավերի տվյալները թարմացվեցին', transaction_reused: 'Idram գործարքը կրկին օգտագործվեց (մերժվեց)', amount_set: 'Գինը սահմանվեց', features_updated: 'Հրավերի հավելումները փոխվեցին', link_updated: 'Հրավերի հղումը փոխվեց',
 };
 // what the customer did themselves (logged with source «admin»)
 const CUSTOMER_KINDS = new Set(['account_created', 'linked_to_event']);
@@ -241,6 +242,7 @@ function OrderDrawer({ orderId, onChanged }) {
   const [panel, setPanel] = useState(null); // 'manual' | 'amount' | {refundTx}
   const [form, setForm] = useState({ method: 'bank_transfer', reference: '', note: '', amount: '' });
   const [det, setDet] = useState(null); // invitation details being edited
+  const [linkEdit, setLinkEdit] = useState(null); // the invitation's link (slug) being changed
 
   // «Գրանցել վճարում»: the form opens below — bring it into view
   useEffect(() => {
@@ -370,9 +372,26 @@ function OrderDrawer({ orderId, onChanged }) {
             <dl className="kv">
               <dt>Հղում</dt>
               <dd style={{ wordBreak: 'break-all' }}>
-                <a href={`/i/${invitation.code}`} target="_blank" rel="noopener noreferrer">{window.location.host}/i/{invitation.code}</a>
-                {o.payment_status !== 'paid' && <span className="muted"> · անջատված է (պատվերը վճարված չէ)</span>}
-                {o.order_status === 'cancelled' && <span className="muted"> · անջատված է (չեղարկված)</span>}
+                {/* the link with the names (invitation-slugs.sql); the code opens it too */}
+                {linkEdit === null ? (
+                  <>
+                    <a href={`/i/${invitation.slug || invitation.code}`} target="_blank" rel="noopener noreferrer">{window.location.host}/i/{invitation.slug || invitation.code}</a>
+                    {' '}<button className="link small" style={{ padding: 0 }} onClick={() => setLinkEdit(invitation.slug || '')}>Փոխել</button>
+                    {o.payment_status !== 'paid' && <span className="muted"> · անջատված է (պատվերը վճարված չէ)</span>}
+                    {o.order_status === 'cancelled' && <span className="muted"> · անջատված է (չեղարկված)</span>}
+                    {invitation.slug && <span className="muted small" style={{ display: 'block' }}>Աշխատում է նաև՝ /i/{invitation.code}</span>}
+                  </>
+                ) : (
+                  <form onSubmit={async (e) => { e.preventDefault(); if (await act({ action: 'set_link', slug: linkEdit.trim().toLowerCase() }, 'link', 'Հղումը փոխվեց')) setLinkEdit(null); }}>
+                    <span className="muted small">{window.location.host}/i/</span>
+                    <input className="input" value={linkEdit} autoFocus placeholder="anna-aram" onChange={e => setLinkEdit(e.target.value)} style={{ maxWidth: 260 }} />
+                    <span className="muted small" style={{ display: 'block', margin: '4px 0 6px' }}>
+                      {linkEdit && !isLinkSlug(linkEdit.trim().toLowerCase()) ? LINK_RULE : 'Եթե հին հղումն արդեն ուղարկվել է հյուրերին, այն կդադարի աշխատել (կոդով հղումը կմնա)։'}
+                    </span>
+                    <button className="btn sm primary" type="submit" disabled={!!busy || !isLinkSlug(linkEdit.trim().toLowerCase())}>{busy === 'link' ? 'Պահպանվում է…' : 'Պահպանել'}</button>
+                    {' '}<button className="btn sm" type="button" onClick={() => setLinkEdit(null)}>Չեղարկել</button>
+                  </form>
+                )}
               </dd>
               {/* add-ons for the invitation: bought with the order, or turned on
                   here later (the customer asked and paid Siloona directly) */}

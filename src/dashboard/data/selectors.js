@@ -1,6 +1,7 @@
 import { EVENTS } from './mockEvents';
 import { TYPES } from './constants';
 import { LINKS } from './orderLinks';
+import { latinSlug } from '../../site/nameSlug.js';
 import { TODAY, dayDiff, pct } from '../utils/format';
 
 export const EV = id => EVENTS.find(e => e.id === id);
@@ -19,23 +20,22 @@ export const evDateTime = e => { const [h, m] = (e.time || '00:00').split(':').m
 // (siloona.am/i/ani-aram-3f9a, see nameLink) once the event has them, else
 // the paid order's short code (siloona.am/i/<12 characters>), else the
 // event's id — all of them open it, so older links keep working.
-const hasNameSlug = e => !!e.inv.slug && e.inv.slug !== e.id && !String(e.inv.slug).startsWith('event-');
-export const invUrl = e => `www.siloona.am/i/${hasNameSlug(e) ? e.inv.slug : LINKS.get(e.id)?.code || e.inv.slug}`;
+// «Պատվեր №1048» is the title a claimed order's event gets until the names
+// are filled in (data/claim.js): not a name, so no link is made from it, and
+// a link once made from it («patver-1048-e179») is replaced by the names.
+const ORDER_TITLE = /^Պատվեր №\d+$/;
+const ORDER_SLUG = /^patver-\d+-[a-z0-9]{1,4}$/;
+const hasNameSlug = e => !!e.inv.slug && e.inv.slug !== e.id && !String(e.inv.slug).startsWith('event-') && !ORDER_SLUG.test(e.inv.slug);
+// The paid invitation's own link with the names (set from the order, or by
+// Siloona by hand — /api/orders/status invitationLink) comes first.
+export const invUrl = e => `www.siloona.am/i/${LINKS.get(e.id)?.link || (hasNameSlug(e) ? e.inv.slug : LINKS.get(e.id)?.code || e.inv.slug)}`;
 
 // Names in Latin letters for the link: «Անի & Արամ» → «ani-aram».
-const LATIN = {
-  ա: 'a', բ: 'b', գ: 'g', դ: 'd', ե: 'e', զ: 'z', է: 'e', ը: 'e', թ: 't', ժ: 'zh', ի: 'i', լ: 'l', խ: 'kh', ծ: 'ts', կ: 'k',
-  հ: 'h', ձ: 'dz', ղ: 'gh', ճ: 'ch', մ: 'm', յ: 'y', ն: 'n', շ: 'sh', ո: 'o', չ: 'ch', պ: 'p', ջ: 'j', ռ: 'r', ս: 's', վ: 'v',
-  տ: 't', ր: 'r', ց: 'ts', ւ: 'v', փ: 'p', ք: 'k', օ: 'o', ֆ: 'f', և: 'ev',
-  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o',
-  п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya',
-};
-const latin = s => [...String(s || '').toLowerCase().replace(/ու/g, 'u')].map(c => LATIN[c] ?? c).join('')
-  .normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const latin = latinSlug;
 export function slugFromNames(e) {
   const names = e.person1?.first || e.person2?.first
     ? [e.person1?.first, e.person2?.first]
-    : [e.celebrant?.first || e.child?.first || (e.title || '').split(' & ').join(' ')];
+    : [e.celebrant?.first || e.child?.first || (ORDER_TITLE.test((e.title || '').trim()) ? '' : (e.title || '').split(' & ').join(' '))];
   return names.map(latin).filter(Boolean).join('-').slice(0, 48).replace(/-+$/, '');
 }
 // Gives an event its name link once (it never changes after that, so links

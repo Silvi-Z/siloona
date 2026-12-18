@@ -28,8 +28,8 @@ test('steps: the price and «Ավելացնե՞լ հավելումներ» → t
 test('«Լրացրեք մեր փոխարեն» (assisted) is always the design price + ASSISTED_EXTRA', () => {
   assert.equal(ASSISTED_EXTRA, 7000)
   for (const [id, p] of Object.entries(DESIGN_PRICES)) assert.equal(p.assisted, p.diy == null ? null : p.diy + ASSISTED_EXTRA, id)
-  assert.deepEqual(DESIGN_PRICES['wd-velvet'], { diy: 9900, assisted: 16900 })
-  assert.deepEqual(DESIGN_PRICES['wd-noir'], { diy: 35000, assisted: 42000 })
+  assert.deepEqual(DESIGN_PRICES['wd-velvet'], { diy: 12900, assisted: 19900 })
+  assert.deepEqual(DESIGN_PRICES['wd-noir'], { diy: 19900, assisted: 26900 })
   // ticking the box changes the total by exactly the extra
   const d = design('wd-velvet')
   assert.equal(orderTotal(d, 'assisted', {}, []) - orderTotal(d, 'diy', {}, []), ASSISTED_EXTRA)

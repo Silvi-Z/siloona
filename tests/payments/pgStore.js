@@ -36,6 +36,7 @@ export async function createPgStore() {
   await db.exec(fs.readFileSync(new URL('print-interest.sql', root), 'utf8'))
   await db.exec(fs.readFileSync(new URL('event-answers.sql', root), 'utf8'))
   await db.exec(fs.readFileSync(new URL('telegram.sql', root), 'utf8'))
+  await db.exec(fs.readFileSync(new URL('invitation-slugs.sql', root), 'utf8'))
   for (const u of Object.values(USERS)) {
     await db.query(`insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, '{"mode":"org"}')`, [u.id, u.email])
   }
@@ -82,6 +83,13 @@ export async function createPgStore() {
     },
     getInvitationByCode: async (code) => fix(await one('select * from invitations where code = $1', [code])),
     getInvitationByOrder: async (orderId) => fix(await one('select * from invitations where order_id = $1', [orderId])),
+    getInvitationBySlug: async (slug) => fix(await one('select * from invitations where slug = $1', [slug])),
+    async setInvitationSlug(id, slug) {
+      try { return fix(await one('update invitations set slug = $2 where id = $1 returning *', [id, slug])) } catch (e) {
+        if (e.code === '23505' || /duplicate key|unique/i.test(e.message)) return null
+        throw e
+      }
+    },
     async createInvitation(row) {
       await db.query('insert into invitations (code, order_id, design_id) values ($1, $2, $3) on conflict do nothing', [row.code, row.order_id, row.design_id])
       return fix(await one('select * from invitations where order_id = $1', [row.order_id]))

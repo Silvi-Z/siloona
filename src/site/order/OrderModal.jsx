@@ -16,7 +16,7 @@ import './orderModal.css'
 // The order, as a dialog on the design's page (replaces /checkout/:id for
 // web and card designs): the price, with «Լրացրեք մեր փոխարեն» as a box →
 // the add-ons as yes/no questions → how to contact the customer → done. Nothing is paid here:
-// the request is sent, Siloona gets in touch the same day.
+// the request is sent, Siloona gets in touch as soon as possible.
 //
 // Answers live in memory per design until the page is reloaded (never in
 // localStorage), so closing and reopening the dialog keeps them.
@@ -198,7 +198,7 @@ export default function OrderModal({ design, open, initialOption, onClose }) {
 
           {groups.map((g) => step === g.id && (
             <div key={g.id}>
-              <h2 className="om-q-title" id={titleId}>{t.groups[g.id].title}</h2>
+              {t.groups[g.id].title && <h2 className="om-q-title" id={titleId}>{t.groups[g.id].title}</h2>}
               {t.groups[g.id].hint ? <p className="om-hint">{t.groups[g.id].hint}</p> : <div className="om-gap" />}
               <div className="om-qs">
                 {g.questions.map((q) => {

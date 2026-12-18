@@ -13,10 +13,12 @@ const TEXT = {
   en: { empty: 'There are no designs in this category yet.', order: 'Order', prev: 'Previous', next: 'Next', pages: 'Pages', page: (n) => `Page ${n}` },
 }
 
-// 14 designs a page. The page is in the address (?page=2), so coming back
-// from a design's preview lands on the same page; a new category starts
-// again at the first (pages/Invitations.jsx).
-const PER_PAGE = 14
+// 12 designs a page: whole rows both in 3 columns (desktop) and in 2
+// (phones), so a full page never ends with a half-empty row. The page is in
+// the address (?page=2), so coming back from a design's preview lands on
+// the same page; a new category starts again at the first
+// (pages/Invitations.jsx).
+const PER_PAGE = 12
 
 // Designs themselves live in designCatalog.js (shared with the dashboard's
 // design picker) — add new ones there, not here. A card opens the design

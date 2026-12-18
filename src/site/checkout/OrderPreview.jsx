@@ -32,7 +32,9 @@ export function useOrderContent(slug, preview) {
 export default function OrderPreview({ slug, preview, paid }) {
   const t = useText(PREVIEW_TEXT)
   const content = useOrderContent(slug, preview)
-  const width = typeof window !== 'undefined' && window.innerWidth <= 360 ? 240 : 280
+  // 232 beside the rest of the order page on wide screens (checkout.css .co-card-side)
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1024
+  const width = vw <= 360 ? 240 : vw >= 960 ? 232 : 280
   return (
     <section className="co-preview" aria-label={t.frame}>
       <p className="eyebrow">{paid ? t.title : t.eyebrow}</p>

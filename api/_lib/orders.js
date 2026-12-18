@@ -1,9 +1,10 @@
-import { randomBytes, timingSafeEqual } from 'node:crypto'
+import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
 import { DESIGN_PRICES, PRICE_OPTIONS, pricesFor } from '../../src/site/prices.js'
 import { CUSTOM_DESIGN_ID, CUSTOM_EVENT_TYPES, CUSTOM_KINDS } from '../../src/site/customRequest.js'
 import { FAVORS_REQUEST_ID, favorById } from '../../src/site/favors.js'
 import { ADDONS, invitationFeatures, priceAddons } from '../../src/site/addons.js'
 import { cleanAnswers, cleanQuestions } from '../../src/site/rsvpQuestions.js'
+import { LINK_RULE, isLinkSlug, linkBase } from '../../src/site/nameSlug.js'
 import { wishesView } from './wishes.js'
 import { thankYouSettings, thankYouView } from './thankYou.js'
 import { HttpError, siteUrl } from './http.js'
@@ -323,8 +324,31 @@ function previewOf(order) {
 // before invitations existed.
 export async function invitationForOrder(store, order) {
   if (order.payment_status !== 'paid') return null
-  return (await store.getInvitationByOrder(order.id)) ||
-    store.createInvitation({ code: randomBytes(6).toString('hex'), order_id: order.id, design_id: order.design_id })
+  const inv = (await store.getInvitationByOrder(order.id)) ||
+    await store.createInvitation({ code: randomBytes(6).toString('hex'), order_id: order.id, design_id: order.design_id })
+  return namedLink(store, order, inv)
+}
+
+// The invitation's link with the names (supabase/invitation-slugs.sql):
+// set once, from the order's names, so links already sent keep working —
+// «Աննա & Արամ» → anna-aram-7k2p. The 4 characters at the end keep two
+// couples with the same names apart and the link not easy to guess. No
+// names, or the SQL not run yet: the code stays the link.
+const TAIL = 'abcdefghijkmnpqrstuvwxyz23456789'
+export async function namedLink(store, order, inv) {
+  if (!inv || inv.slug || !store.setInvitationSlug) return inv
+  const base = linkBase(order.customization?.names)
+  if (!base) return inv
+  try {
+    for (let i = 0; i < 4; i++) {
+      const tail = Array.from({ length: 4 }, () => TAIL[randomInt(TAIL.length)]).join('')
+      const done = await store.setInvitationSlug(inv.id, `${base}-${tail}`)
+      if (done) return done
+    }
+  } catch (e) {
+    console.error('[invitations] could not set the named link', e.message)
+  }
+  return inv
 }
 
 // ---------------------------------------------------------------------------
@@ -428,6 +452,30 @@ export async function saveRsvpQuestions(store, body) {
   return { rsvpQuestions: questions }
 }
 
+// The invitation's link with the names, set by hand: by Siloona (admin
+// «Պատվերներ») or by the customer on their order page. The code keeps working.
+async function changeLink(store, inv, value, logIt) {
+  const slug = String(value || '').trim().toLowerCase()
+  if (!isLinkSlug(slug)) throw new HttpError(422, 'bad_link', LINK_RULE)
+  if (slug === inv.slug) return { slug }
+  // a dashboard event's link opens something else: never the same one
+  const taken = (store.getEventBySlug && await store.getEventBySlug(slug)) || null
+  const done = taken ? null : await store.setInvitationSlug(inv.id, slug)
+  if (!done) throw new HttpError(409, 'link_taken', 'Այս հղումն արդեն զբաղված է։ Ընտրեք ուրիշը։')
+  await logIt(inv.slug || null, slug)
+  return { slug }
+}
+
+// POST /api/orders/status { action: 'set_link', id, t, slug } — the customer's own change
+export async function saveInvitationLink(store, body) {
+  const order = await loadOrderForCustomer(store, body.id, body.t)
+  if (order.order_status === 'cancelled') throw new HttpError(409, 'cancelled', 'Այս պատվերը չեղարկված է։')
+  const inv = await invitationForOrder(store, order)
+  if (!inv) throw new HttpError(409, 'not_paid', 'Հղումը կարելի է փոխել վճարումից հետո։')
+  return changeLink(store, inv, body.slug, (from, to) =>
+    store.logEvent({ order_id: order.id, source: 'customer', kind: 'link_updated', payload: { from, to } }))
+}
+
 // Every payment status change goes through here: the SQL state machine
 // decides (supabase/payments.sql), and when a payment really became paid
 // or refunded just now (not a repeated callback), Siloona gets told.
@@ -439,6 +487,8 @@ export async function applyStatus(store, txId, status, patch, source, actor = nu
     const after = await store.getTransaction(txId)
     if (after?.status === status) {
       const order = await store.getOrder(after.order_id)
+      // just paid: the invitation's link with the names, ready for every page
+      if (order && status === 'paid') await invitationForOrder(store, order).catch(() => null)
       let site = ''
       try { site = siteUrl() } catch { /* not set */ }
       if (order) await notify(paymentText(order, after, status, site))
@@ -675,6 +725,13 @@ export async function adminAction(store, order, body, actor) {
       await store.updateInvitationFeatures(inv.id, features)
       await log('features_updated', { from: inv.features || [], to: features })
       return { features }
+    }
+
+    // the invitation's link with the names, changed by hand (siloona.am/i/<slug>)
+    case 'set_link': {
+      const inv = await store.getInvitationByOrder(order.id)
+      if (!inv) throw new HttpError(409, 'no_invitation', 'Հրավերը դեռ չկա։')
+      return changeLink(store, inv, body.slug, (from, to) => log('link_updated', { from, to }))
     }
 
     case 'update_details': {

@@ -15,6 +15,7 @@ import { openSendInvites } from '../modals/SendInvitesModal';
 import { answerCells, answerColumns, wishesBookHref } from '../data/orderLinks';
 import { dateSectionOf, invitationTime } from '../data/designPrefill';
 import TelegramNotify from '../components/TelegramNotify';
+import { canChangeLink, openChangeLink } from '../modals/ChangeLinkModal';
 import { xlsxBlob } from '../utils/xlsx';
 import '../home.css';
 
@@ -170,6 +171,7 @@ export default function Home() {
         <div className="gh-link">
           <input value={invUrl(ev)} readOnly aria-label="Հրավերի հղումը" onFocus={e => e.target.select()} />
           <button onClick={copyLink}>Պատճենել</button>
+          {canChangeLink(ev) && <button onClick={() => openChangeLink(dash, ev)}>Փոխել</button>}
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
-import { EV, myEvents } from '../data/selectors';
+import { EV, myEvents, nameLink } from '../data/selectors';
+import { LINKS } from '../data/orderLinks';
 import { schedulePersist } from '../data/sync';
 import { syncReplies } from '../data/replies';
 import { PAGE_ALIASES } from '../navConfig';
@@ -37,7 +38,10 @@ export function DashboardProvider({ children }) {
   // Supabase save on the same signal instead of touching every action.
   const bump = useCallback(() => {
     setRev(r => r + 1);
-    schedulePersist(EV(eventId));
+    const ev = EV(eventId);
+    // a paid event gets its link with the names as soon as they're filled in
+    if (ev && LINKS.get(ev.id)?.live) nameLink(ev);
+    schedulePersist(ev);
   }, [eventId]);
 
   const resetGuestUi = useCallback(() => {

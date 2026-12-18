@@ -12,19 +12,19 @@ const TEXT = {
   hy: {
     kicker: 'Siloona',
     title: 'Ցանկանո՞ւմ եք այս հրավերը Ձեր տոնի համար',
-    text: 'Թողեք Ձեր տվյալները՝ վճարել հիմա պետք չէ։ Կկապվենք նույն օրը և կճշտենք մանրամասները։',
+    text: 'Թողեք Ձեր տվյալները՝ վճարել հիմա պետք չէ։ Կկապվենք հնարավորինս շուտ և կճշտենք մանրամասները։',
     errChannel: 'Ընտրեք, որտեղ գրենք։', errConsent: 'Հաստատեք համաձայնությունը։',
   },
   ru: {
     kicker: 'Siloona',
     title: 'Хотите такое приглашение для своего праздника?',
-    text: 'Оставьте свои данные — платить сейчас не нужно. Мы свяжемся в тот же день и уточним детали.',
+    text: 'Оставьте свои данные — платить сейчас не нужно. Мы свяжемся как можно скорее и уточним детали.',
     errChannel: 'Выберите, куда написать.', errConsent: 'Подтвердите согласие.',
   },
   en: {
     kicker: 'Siloona',
     title: 'Would you like this invitation for your celebration?',
-    text: 'Leave your details — no payment now. We’ll get in touch the same day to go over the details.',
+    text: 'Leave your details — no payment now. We’ll get in touch as soon as possible to go over the details.',
     errChannel: 'Choose where we should write.', errConsent: 'Please confirm your consent.',
   },
 }

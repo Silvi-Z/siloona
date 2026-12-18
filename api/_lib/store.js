@@ -75,6 +75,19 @@ export function createSupabaseStore(db) {
 
     getInvitationByCode: async (code) => must(await db.from('invitations').select('*').eq('code', code).maybeSingle()),
     getInvitationByOrder: async (orderId) => must(await db.from('invitations').select('*').eq('order_id', orderId).maybeSingle()),
+    // the link with the names (supabase/invitation-slugs.sql). Before that
+    // SQL has run there is no slug column: then simply no such link
+    async getInvitationBySlug(slug) {
+      const { data, error } = await db.from('invitations').select('*').eq('slug', slug).maybeSingle()
+      return error ? null : data
+    },
+    // → the invitation, or null when another one already has this link
+    async setInvitationSlug(id, slug) {
+      const { data, error } = await db.from('invitations').update({ slug }).eq('id', id).select('*').single()
+      if (error?.code === '23505') return null
+      if (error) throw mapSqlError(error)
+      return data
+    },
     async createInvitation(row) {
       const { error } = await db.from('invitations').insert(row)
       if (error && error.code !== '23505') throw mapSqlError(error)

@@ -33,7 +33,7 @@
 .siloona-dashboard .gh-stats .no b::before{background:#F0A3B2}
 .siloona-dashboard .gh-stats .wait b::before{background:#E8C27A}
 .siloona-dashboard .gh-stats button:hover span{color:#fff}
-.siloona-dashboard .gh-link{display:flex;width:260px;border:1px solid rgba(232,201,160,.35);background:rgba(0,0,0,.18)}
+.siloona-dashboard .gh-link{display:flex;width:320px;border:1px solid rgba(232,201,160,.35);background:rgba(0,0,0,.18)}
 .siloona-dashboard .gh-link input{flex:1;min-width:0;border:0;background:none;color:#F7F3EC;padding:0 12px;height:40px;font-size:12.5px;outline:none}
 .siloona-dashboard .gh-link button{border:0;border-left:1px solid rgba(232,201,160,.35);background:none;color:var(--gh-champ);padding:0 14px;font-weight:500;font-size:12.5px}
 .siloona-dashboard .gh-link button:hover{color:#fff}
