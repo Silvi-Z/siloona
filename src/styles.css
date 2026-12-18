@@ -446,3 +446,13 @@ body{margin:0}
   .siloona-site .catalog-hero .df-teaser{margin-top:0}
   .siloona-site section.catalog-block{padding-top:32px}
 }
+
+/* iPhone Safari zooms the page when a focused field's text is under 16px.
+   On touch screens every text field gets 16px, so tapping it never zooms. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
